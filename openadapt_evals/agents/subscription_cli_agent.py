@@ -156,8 +156,9 @@ def parse_structured_action(
     # Some CLIs wrap output in {"result": "..."} or {"action": {...}}
     if "action" in payload and isinstance(payload["action"], dict):
         inner = dict(payload["action"])
-        if "is_commit" in payload and "is_commit" not in inner:
-            inner["is_commit"] = payload["is_commit"]
+        for outer_key in ("is_commit", "dismiss_modal", "shared_content"):
+            if outer_key in payload and outer_key not in inner:
+                inner[outer_key] = payload[outer_key]
         payload = inner
     elif "result" in payload and isinstance(payload["result"], str) and "type" not in payload:
         nested = _extract_json_object(payload["result"])
@@ -174,6 +175,10 @@ def parse_structured_action(
     }
     if "is_commit" in payload:
         raw_action["is_commit"] = bool(payload["is_commit"])
+    if "dismiss_modal" in payload:
+        raw_action["dismiss_modal"] = bool(payload["dismiss_modal"])
+    if "shared_content" in payload:
+        raw_action["shared_content"] = payload["shared_content"]
     if "reasoning" in payload:
         raw_action["reasoning"] = payload["reasoning"]
 
@@ -387,6 +392,20 @@ class SubscriptionCliAgent(BenchmarkAgent):
         if observation.accessibility_tree:
             tree_text = format_accessibility_tree(observation.accessibility_tree)
             sections.append(f"ACCESSIBILITY_TREE:\n{tree_text[:4000]}")
+        elif observation.accessibility_tree is None and screenshot_path is not None:
+            viewport_note = (
+                f" (viewport {observation.viewport[0]}x{observation.viewport[1]})"
+                if observation.viewport
+                else ""
+            )
+            sections.append(
+                "VISUAL_GROUNDING_REQUIRED:\n"
+                "The accessibility tree is unavailable for this screen. "
+                "Locate buttons and controls visually in the attached screenshot"
+                f"{viewport_note} and output pixel or normalized (0..1) (x, y) coordinates, "
+                'for example: {"type":"click","x":...,"y":...,"is_commit":true}. '
+                "Do not rely on text-only target_name clicks without (x, y) coordinates."
+            )
 
         if history:
             recent = history[-self.max_history_turns :]

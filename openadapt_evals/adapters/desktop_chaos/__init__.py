@@ -7,6 +7,10 @@ from openadapt_evals.adapters.desktop_chaos.adapter import (
     DesktopChaosConfig,
 )
 from openadapt_evals.adapters.desktop_chaos.faults import (
+    BASE_CANVAS_HEIGHT,
+    BASE_CANVAS_WIDTH,
+    BASE_DISMISS_BOX,
+    BASE_SAVE_BOX,
     VALID_DPI_SCALES,
     AsyncFocusStealModalFault,
     DesktopChaosFault,
@@ -24,6 +28,10 @@ from openadapt_evals.adapters.desktop_chaos.tasks import (
 __all__ = [
     "SUPPORTED_BACKENDS",
     "VALID_DPI_SCALES",
+    "BASE_CANVAS_WIDTH",
+    "BASE_CANVAS_HEIGHT",
+    "BASE_SAVE_BOX",
+    "BASE_DISMISS_BOX",
     "DESKTOP_CHAOS_FAULTS",
     "DesktopChaosFault",
     "MixedDpiLetterboxFault",
