@@ -181,6 +181,9 @@ def parse_structured_action(
         raw_action["shared_content"] = payload["shared_content"]
     if "reasoning" in payload:
         raw_action["reasoning"] = payload["reasoning"]
+    for key in ("command", "path", "content"):
+        if payload.get(key) is not None:
+            raw_action[key] = payload[key]
 
     def _maybe_float(val: Any) -> float | None:
         if val is None or isinstance(val, bool):
@@ -227,7 +230,15 @@ def parse_structured_action(
         y=y,
         end_x=end_x,
         end_y=end_y,
-        text=str(payload["text"]) if payload.get("text") is not None else None,
+        text=(
+            str(payload["text"])
+            if payload.get("text") is not None
+            else (
+                str(payload["command"])
+                if action_type == "bash" and payload.get("command")
+                else None
+            )
+        ),
         key=str(payload["key"]) if payload.get("key") is not None else None,
         modifiers=modifiers,
         scroll_direction=(
@@ -407,12 +418,26 @@ class SubscriptionCliAgent(BenchmarkAgent):
                 "Do not rely on text-only target_name clicks without (x, y) coordinates."
             )
 
+        raw = observation.raw_observation or {}
+        terminal_output = raw.get("terminal_output")
+        if isinstance(terminal_output, str) and terminal_output.strip():
+            sections.append(f"TERMINAL_OUTPUT:\n{terminal_output[:12000]}")
+        document_text = raw.get("document_text")
+        if isinstance(document_text, str) and document_text.strip():
+            sections.append(f"DOCUMENT_CONTEXT:\n{document_text[:8000]}")
+
         if history:
             recent = history[-self.max_history_turns :]
-            hist_lines = [
-                f"  - step {i + 1}: {action_to_string(act)}"
-                for i, (_, act) in enumerate(recent)
-            ]
+            recent_start = max(0, len(recent) - 4)
+            hist_lines = []
+            for i, (past_obs, act) in enumerate(recent):
+                hist_lines.append(f"  - step {i + 1}: {action_to_string(act)}")
+                if i >= recent_start:
+                    past_raw = getattr(past_obs, "raw_observation", None) or {}
+                    out = past_raw.get("terminal_output")
+                    if isinstance(out, str) and out.strip():
+                        snippet = out.strip()[:1200].replace("\n", "\n      ")
+                        hist_lines.append(f"      output: {snippet}")
             sections.append("RECENT_ACTIONS:\n" + "\n".join(hist_lines))
 
         if self._supervisor_interventions:
