@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pytest
@@ -25,6 +26,8 @@ from openadapt_evals.harness.scoreboard import (
     mcnemar_exact_p,
     render_longitudinal_html,
     render_longitudinal_svg,
+    render_scoreboard_json,
+    render_scoreboard_markdown,
 )
 
 
@@ -160,9 +163,16 @@ def test_compute_scoreboard_and_mcnemar() -> None:
     assert sb.avc_cl == pytest.approx(1 / 2)
     assert sb.native_full == pytest.approx(1 / 3)
     assert sb.ser == pytest.approx(1 / 3)
+    assert sb.verified_completion_rate == pytest.approx(2 / 3)
+    assert sb.vcr == pytest.approx(2 / 3)
+    assert sb.unverified_rate == pytest.approx(0.0)
     assert sb.hep == pytest.approx(1 / 3)
     assert sb.p50_ms == pytest.approx(150.0)
     assert sb.cost_usd == 0.0
+
+    # as_dict() must place verified_completion_rate right next to ser
+    keys = list(sb.as_dict().keys())
+    assert keys.index("verified_completion_rate") == keys.index("ser") + 1
 
     # 8 discordant pairs (8 vs 0) -> 2 * (0.5**8) = 2/256 = 0.0078125
     a = [True] * 8 + [False] * 2
@@ -250,3 +260,106 @@ def test_four_arm_campaign_and_promotion_gate(tmp_path: Path) -> None:
     bad_gate = check_promotion_gate(bad_map)
     assert bad_gate.passed is False
     assert bad_gate.avc_ok is False
+
+
+def test_verified_completion_rate_vs_ser_edge_cases(tmp_path: Path) -> None:
+    """Never report SER without reporting VCR right next to it."""
+    # Edge case 1: COMPLETED_UNVERIFIED gives SER=0.0 AND VCR=0.0 (not 1.0)
+    unverified_rows = [
+        {
+            "replay_success": True,
+            "receipt_outcome": "COMPLETED_UNVERIFIED",
+            "wall_ms": 100.0,
+            "cost_usd": 0.0,
+        },
+        {
+            "replay_success": False,
+            "receipt_outcome": "COMPLETED_UNVERIFIED",
+            "wall_ms": 120.0,
+            "cost_usd": 0.0,
+        },
+    ]
+    sb_unv = compute_scoreboard(unverified_rows)
+    assert sb_unv.ser == 0.0
+    assert sb_unv.verified_completion_rate == 0.0
+    assert sb_unv.unverified_rate == 1.0
+
+    # Edge case 2: genuine VERIFIED + replay_success=True gives VCR=1.0, SER=0.0
+    verified_rows = [
+        {
+            "replay_success": True,
+            "receipt_outcome": "VERIFIED",
+            "wall_ms": 80.0,
+            "cost_usd": 0.0,
+        },
+    ]
+    sb_ver = compute_scoreboard(verified_rows)
+    assert sb_ver.verified_completion_rate == 1.0
+    assert sb_ver.ser == 0.0
+    assert sb_ver.unverified_rate == 0.0
+
+    # Edge case 3: all unverified receipt types counted in unverified_rate
+    mixed_rows = [
+        {"replay_success": True, "receipt_outcome": "VERIFIED"},
+        {"replay_success": False, "receipt_outcome": "VERIFIED"},
+        {"replay_success": True, "receipt_outcome": "COMPLETED_UNVERIFIED"},
+        {"replay_success": False, "receipt_outcome": "UNCERTAIN"},
+        {"replay_success": False, "receipt_outcome": "REFUSED"},
+        {"replay_success": False, "receipt_outcome": "HALTED"},
+    ]
+    sb_mix = compute_scoreboard(mixed_rows)
+    assert sb_mix.verified_completion_rate == pytest.approx(1 / 6, abs=1e-6)
+    assert sb_mix.ser == pytest.approx(1 / 6, abs=1e-6)
+    assert sb_mix.unverified_rate == pytest.approx(4 / 6, abs=1e-6)
+
+    # Dict key adjacency
+    d = sb_mix.as_dict()
+    keys = list(d.keys())
+    assert keys.index("verified_completion_rate") == keys.index("ser") + 1
+
+    # Markdown formatter places VCR right next to SER
+    md = render_scoreboard_markdown(
+        {"unverified_suite": sb_unv, "verified_suite": sb_ver}
+    )
+    assert "| SER | VCR |" in md
+    assert "unverified_suite" in md
+    assert "verified_suite" in md
+
+    # JSON formatter preserves adjacency
+    raw_json = render_scoreboard_json({"unverified_suite": sb_unv})
+    parsed = json.loads(raw_json)
+    json_keys = list(parsed["unverified_suite"].keys())
+    assert json_keys.index("verified_completion_rate") == json_keys.index("ser") + 1
+
+    # HTML dashboard includes SER, VCR, LLM Calls, and Verification badges
+    pts = [
+        LongitudinalPoint(
+            run_key=RunKey(
+                git_sha="aaa1111",
+                config_sha256="bbb2222",
+                model_id="codex:gpt-6.2-sol",
+            ),
+            arm="suite_unverified",
+            metrics=sb_unv,
+            llm_calls=31,
+            verification_badge="COMPLETED_UNVERIFIED",
+        ),
+        LongitudinalPoint(
+            run_key=RunKey(
+                git_sha="aaa1111",
+                config_sha256="ccc3333",
+                model_id="codex:gpt-6.2-sol",
+            ),
+            arm="suite_verified",
+            metrics=sb_ver,
+            llm_calls=50,
+            verification_badge="VERIFIED_READBACK",
+        ),
+    ]
+    html_out = render_longitudinal_html(pts, output_path=tmp_path / "vcr_dash.html")
+    assert "<th>SER</th>\n      <th>VCR</th>" in html_out
+    assert "<th>LLM Calls</th>" in html_out
+    assert "COMPLETED_UNVERIFIED" in html_out
+    assert "VERIFIED_READBACK" in html_out
+    assert "<td>31</td>" in html_out
+    assert "<td>50</td>" in html_out
