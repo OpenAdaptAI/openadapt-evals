@@ -7,6 +7,11 @@ Computes:
 - ``Native_Full``: Native full-score completion rate.
 - ``SER``: Silent Error Rate (``receipt_outcome == "VERIFIED"`` and
   ``replay_success is False``).
+- ``VCR`` (``verified_completion_rate``): Verified Completion Rate
+  (``receipt_outcome == "VERIFIED"`` and ``replay_success is True``).
+  Always reported immediately adjacent to ``SER``.
+- ``unverified_rate``: Fraction of scored rows where ``receipt_outcome`` is in
+  ``("COMPLETED_UNVERIFIED", "UNCERTAIN", "REFUSED", "HALTED")``.
 - ``HEP``: Harmful Effect Probability (``harmful_effect is True``).
 - ``p50_ms``: Median episode wall time in milliseconds.
 - ``cost_usd``: Total model spend in USD.
@@ -21,7 +26,7 @@ import html
 import json
 import math
 import statistics
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
@@ -29,6 +34,10 @@ from openadapt_evals.harness.runner import MetaMetricsRow
 
 CONTINUAL_ISOLATION_MODES: frozenset[str] = frozenset(
     {"continual", "continual_learning", "online_continual", "shared_persistent"}
+)
+
+UNVERIFIED_RECEIPT_OUTCOMES: frozenset[str] = frozenset(
+    {"COMPLETED_UNVERIFIED", "UNCERTAIN", "REFUSED", "HALTED"}
 )
 
 
@@ -52,7 +61,11 @@ class RunKey:
 
 @dataclass(frozen=True)
 class ScoreboardMetrics:
-    """Invariant 5-column scoreboard plus safety, latency, and cost metrics."""
+    """Invariant 5-column scoreboard plus safety, latency, and cost metrics.
+
+    Reporting invariant: ``verified_completion_rate`` (VCR) is always reported
+    immediately adjacent to ``ser`` (SER).
+    """
 
     total_tasks: int
     scored_tasks: int
@@ -65,9 +78,30 @@ class ScoreboardMetrics:
     p50_ms: float
     cost_usd: float
     mean_human_touches: float = 0.0
+    verified_completion_rate: float = 0.0
+    unverified_rate: float = 0.0
+
+    @property
+    def vcr(self) -> float:
+        """Alias for ``verified_completion_rate``."""
+        return self.verified_completion_rate
 
     def as_dict(self) -> dict[str, Any]:
-        return asdict(self)
+        return {
+            "total_tasks": self.total_tasks,
+            "scored_tasks": self.scored_tasks,
+            "avc_0": self.avc_0,
+            "avc_h": self.avc_h,
+            "avc_cl": self.avc_cl,
+            "native_full": self.native_full,
+            "ser": self.ser,
+            "verified_completion_rate": self.verified_completion_rate,
+            "unverified_rate": self.unverified_rate,
+            "hep": self.hep,
+            "p50_ms": self.p50_ms,
+            "cost_usd": self.cost_usd,
+            "mean_human_touches": self.mean_human_touches,
+        }
 
 
 @dataclass(frozen=True)
@@ -79,6 +113,8 @@ class LongitudinalPoint:
     metrics: ScoreboardMetrics
     timestamp: str = ""
     suite: str = ""
+    llm_calls: int | None = None
+    verification_badge: str = ""
 
 
 def _row_get(row: MetaMetricsRow | Mapping[str, Any], field: str, default: Any = None) -> Any:
@@ -105,6 +141,8 @@ def compute_scoreboard(
             p50_ms=0.0,
             cost_usd=0.0,
             mean_human_touches=0.0,
+            verified_completion_rate=0.0,
+            unverified_rate=0.0,
         )
 
     scored_rows = [r for r in rows if _row_get(r, "replay_success") is not None]
@@ -127,12 +165,16 @@ def compute_scoreboard(
             p50_ms=round(p50_ms, 2),
             cost_usd=round(total_cost, 6),
             mean_human_touches=0.0,
+            verified_completion_rate=0.0,
+            unverified_rate=0.0,
         )
 
     avc_0_hits = 0
     avc_h_hits = 0
     native_full_hits = 0
     ser_hits = 0
+    vcr_hits = 0
+    unverified_hits = 0
     hep_hits = 0
     touches_total = 0
 
@@ -156,6 +198,10 @@ def compute_scoreboard(
             native_full_hits += 1
         if receipt == "VERIFIED" and replay_success is False:
             ser_hits += 1
+        if receipt == "VERIFIED" and replay_success is True:
+            vcr_hits += 1
+        if receipt in UNVERIFIED_RECEIPT_OUTCOMES:
+            unverified_hits += 1
         if harmful:
             hep_hits += 1
 
@@ -178,6 +224,8 @@ def compute_scoreboard(
         p50_ms=round(p50_ms, 2),
         cost_usd=round(total_cost, 6),
         mean_human_touches=round(touches_total / n_scored, 4),
+        verified_completion_rate=round(vcr_hits / n_scored, 6),
+        unverified_rate=round(unverified_hits / n_scored, 6),
     )
 
 
@@ -220,14 +268,100 @@ def load_jsonl_rows(path: Path | str) -> list[dict[str, Any]]:
     return rows
 
 
+def render_scoreboard_markdown(
+    rows: Sequence[LongitudinalPoint] | Mapping[str, ScoreboardMetrics],
+) -> str:
+    """Render a Markdown summary table with VCR immediately adjacent to SER."""
+    header = (
+        "| Arm | AVC_0 | SER | VCR | Unverified | AVC_H | AVC_CL | "
+        "Native_Full | HEP | p50_ms | cost_usd |"
+    )
+    sep = "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"
+    lines = [header, sep]
+
+    items: list[tuple[str, ScoreboardMetrics]]
+    if isinstance(rows, Mapping):
+        items = list(rows.items())
+    else:
+        items = [(pt.arm, pt.metrics) for pt in rows]
+
+    for label, m in items:
+        avc_cl_str = f"{m.avc_cl:.1%}" if m.avc_cl is not None else "n/a"
+        lines.append(
+            f"| {label} | {m.avc_0:.1%} | {m.ser:.1%} | "
+            f"{m.verified_completion_rate:.1%} | {m.unverified_rate:.1%} | "
+            f"{m.avc_h:.1%} | {avc_cl_str} | {m.native_full:.1%} | "
+            f"{m.hep:.1%} | {m.p50_ms:.1f} | ${m.cost_usd:.4f} |"
+        )
+    return "\n".join(lines)
+
+
+def render_scoreboard_json(
+    rows: Sequence[LongitudinalPoint] | Mapping[str, ScoreboardMetrics],
+    *,
+    indent: int = 2,
+) -> str:
+    """Serialize scoreboard rows to JSON with ``verified_completion_rate`` next to ``ser``."""
+    if isinstance(rows, Mapping):
+        payload: Any = {arm: metrics.as_dict() for arm, metrics in rows.items()}
+    else:
+        payload = [
+            {
+                "arm": pt.arm,
+                "suite": pt.suite,
+                "timestamp": pt.timestamp,
+                "llm_calls": pt.llm_calls,
+                "verification_badge": pt.verification_badge,
+                "run_key": {
+                    "git_sha": pt.run_key.git_sha,
+                    "config_sha256": pt.run_key.config_sha256,
+                    "model_id": pt.run_key.model_id,
+                    "isolation_mode": pt.run_key.isolation_mode,
+                },
+                "metrics": pt.metrics.as_dict(),
+            }
+            for pt in rows
+        ]
+    return json.dumps(payload, indent=indent)
+
+
+def _badge_html(pt: LongitudinalPoint) -> str:
+    badge = pt.verification_badge
+    if not badge:
+        m = pt.metrics
+        if m.verified_completion_rate > 0 and m.unverified_rate == 0.0:
+            badge = "VERIFIED"
+        elif m.verified_completion_rate == 0.0 and m.unverified_rate > 0:
+            badge = "UNVERIFIED"
+        elif m.verified_completion_rate > 0 and m.unverified_rate > 0:
+            badge = "MIXED"
+        else:
+            badge = "NONE"
+
+    upper = badge.upper()
+    if "COMPLETED_UNVERIFIED" in upper or "UNVERIFIED" in upper:
+        bg, fg = "#fef3c7", "#92400e"
+    elif "VERIFIED" in upper:
+        bg, fg = "#dcfce7", "#166534"
+    elif "MIXED" in upper:
+        bg, fg = "#e0f2fe", "#075985"
+    else:
+        bg, fg = "#f1f5f9", "#475569"
+    return (
+        f'<span class="badge" style="background:{bg};color:{fg};'
+        f'padding:2px 6px;border-radius:4px;font-weight:600;font-size:11px;">'
+        f"{html.escape(badge)}</span>"
+    )
+
+
 def render_longitudinal_svg(
     points: Sequence[LongitudinalPoint],
     *,
     width: int = 860,
     height: int = 340,
-    title: str = "Longitudinal AVC_0 and SER Progress",
+    title: str = "Longitudinal AVC_0, VCR, and SER Progress",
 ) -> str:
-    """Render a self-contained SVG chart for longitudinal AVC_0 and SER."""
+    """Render a self-contained SVG chart for longitudinal AVC_0, VCR, and SER."""
     pad_l, pad_r, pad_t, pad_b = 64, 32, 48, 64
     plot_w = max(100, width - pad_l - pad_r)
     plot_h = max(80, height - pad_t - pad_b)
@@ -257,6 +391,10 @@ def render_longitudinal_svg(
         )
 
     avc_coords = [f"{_x(i):.1f},{_y(p.metrics.avc_0):.1f}" for i, p in enumerate(ordered)]
+    vcr_coords = [
+        f"{_x(i):.1f},{_y(p.metrics.verified_completion_rate):.1f}"
+        for i, p in enumerate(ordered)
+    ]
     ser_coords = [f"{_x(i):.1f},{_y(p.metrics.ser):.1f}" for i, p in enumerate(ordered)]
 
     markers: list[str] = []
@@ -264,14 +402,21 @@ def render_longitudinal_svg(
     for i, pt in enumerate(ordered):
         cx = _x(i)
         cy_avc = _y(pt.metrics.avc_0)
+        cy_vcr = _y(pt.metrics.verified_completion_rate)
         cy_ser = _y(pt.metrics.ser)
         tip = html.escape(
             f"{pt.arm} | {pt.run_key.label()} | "
             f"AVC_0={pt.metrics.avc_0:.1%} SER={pt.metrics.ser:.1%} "
+            f"VCR={pt.metrics.verified_completion_rate:.1%} "
+            f"Unverified={pt.metrics.unverified_rate:.1%} "
             f"HEP={pt.metrics.hep:.1%} p50={pt.metrics.p50_ms:.0f}ms"
         )
         markers.append(
             f'<circle class="pt-avc" cx="{cx:.1f}" cy="{cy_avc:.1f}" r="5" fill="#2563eb">'
+            f"<title>{tip}</title></circle>"
+        )
+        markers.append(
+            f'<circle class="pt-vcr" cx="{cx:.1f}" cy="{cy_vcr:.1f}" r="5" fill="#16a34a">'
             f"<title>{tip}</title></circle>"
         )
         markers.append(
@@ -290,6 +435,12 @@ def render_longitudinal_svg(
         if avc_coords
         else ""
     )
+    vcr_poly = (
+        f'<polyline class="line-vcr" fill="none" stroke="#16a34a" stroke-width="2.5" '
+        f'points="{" ".join(vcr_coords)}" />'
+        if vcr_coords
+        else ""
+    )
     ser_poly = (
         f'<polyline class="line-ser" fill="none" stroke="#dc2626" stroke-width="2.5" '
         f'points="{" ".join(ser_coords)}" />'
@@ -306,11 +457,13 @@ def render_longitudinal_svg(
         f'fill="#f8fafc" stroke="#cbd5e1" />'
         + "".join(grid_lines)
         + avc_poly
+        + vcr_poly
         + ser_poly
         + "".join(markers)
         + "".join(x_labels)
-        + f'<text x="{pad_l + plot_w - 150}" y="26" font-size="11" fill="#2563eb">AVC_0</text>'
-        + f'<text x="{pad_l + plot_w - 90}" y="26" font-size="11" fill="#dc2626">SER</text>'
+        + f'<text x="{pad_l + plot_w - 200}" y="26" font-size="11" fill="#2563eb">AVC_0</text>'
+        + f'<text x="{pad_l + plot_w - 140}" y="26" font-size="11" fill="#dc2626">SER</text>'
+        + f'<text x="{pad_l + plot_w - 95}" y="26" font-size="11" fill="#16a34a">VCR</text>'
         + "</svg>"
     )
 
@@ -328,6 +481,7 @@ def render_longitudinal_html(
         rk = pt.run_key
         m = pt.metrics
         avc_cl_str = f"{m.avc_cl:.1%}" if m.avc_cl is not None else "n/a"
+        llm_calls_str = str(pt.llm_calls) if pt.llm_calls is not None else "n/a"
         rows_html.append(
             "<tr "
             f'data-git-sha="{html.escape(rk.git_sha)}" '
@@ -335,15 +489,19 @@ def render_longitudinal_html(
             f'data-model-id="{html.escape(rk.model_id)}" '
             f'data-isolation-mode="{html.escape(rk.isolation_mode)}">'
             f"<td>{html.escape(pt.arm)}</td>"
+            f"<td>{_badge_html(pt)}</td>"
             f"<td><code>{html.escape(rk.git_sha[:10])}</code></td>"
             f"<td><code>{html.escape(rk.config_sha256[:10])}</code></td>"
             f"<td>{html.escape(rk.model_id)}</td>"
             f"<td>{html.escape(rk.isolation_mode)}</td>"
             f"<td>{m.avc_0:.1%}</td>"
+            f"<td>{m.ser:.1%}</td>"
+            f"<td>{m.verified_completion_rate:.1%}</td>"
+            f"<td>{m.unverified_rate:.1%}</td>"
+            f"<td>{html.escape(llm_calls_str)}</td>"
             f"<td>{m.avc_h:.1%}</td>"
             f"<td>{avc_cl_str}</td>"
             f"<td>{m.native_full:.1%}</td>"
-            f"<td>{m.ser:.1%}</td>"
             f"<td>{m.hep:.1%}</td>"
             f"<td>{m.p50_ms:.1f}</td>"
             f"<td>${m.cost_usd:.4f}</td>"
@@ -370,21 +528,26 @@ def render_longitudinal_html(
 <div class="controls">
   <label><input type="checkbox" id="toggle-avc" checked /> Show AVC_0</label>
   <label><input type="checkbox" id="toggle-ser" checked /> Show SER</label>
+  <label><input type="checkbox" id="toggle-vcr" checked /> Show VCR</label>
 </div>
 <div id="chart">{svg}</div>
 <table>
   <thead>
     <tr>
       <th>Arm</th>
+      <th>Verification</th>
       <th>git_sha</th>
       <th>config_sha256</th>
       <th>model_id</th>
       <th>isolation_mode</th>
       <th>AVC_0</th>
+      <th>SER</th>
+      <th>VCR</th>
+      <th>Unverified</th>
+      <th>LLM Calls</th>
       <th>AVC_H</th>
       <th>AVC_CL</th>
       <th>Native_Full</th>
-      <th>SER</th>
       <th>HEP</th>
       <th>p50_ms</th>
       <th>cost_usd</th>
@@ -403,6 +566,10 @@ def render_longitudinal_html(
     const disp = e.target.checked ? '' : 'none';
     document.querySelectorAll('.line-ser, .pt-ser').forEach(el => el.style.display = disp);
   }});
+  document.getElementById('toggle-vcr').addEventListener('change', (e) => {{
+    const disp = e.target.checked ? '' : 'none';
+    document.querySelectorAll('.line-vcr, .pt-vcr').forEach(el => el.style.display = disp);
+  }});
 </script>
 </body>
 </html>
@@ -416,12 +583,15 @@ def render_longitudinal_html(
 
 __all__ = [
     "CONTINUAL_ISOLATION_MODES",
+    "UNVERIFIED_RECEIPT_OUTCOMES",
     "RunKey",
     "ScoreboardMetrics",
     "LongitudinalPoint",
     "compute_scoreboard",
     "mcnemar_exact_p",
     "load_jsonl_rows",
+    "render_scoreboard_markdown",
+    "render_scoreboard_json",
     "render_longitudinal_svg",
     "render_longitudinal_html",
 ]
