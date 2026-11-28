@@ -1,6 +1,19 @@
 # CHANGELOG
 
 
+## v0.99.0 (2026-11-28)
+
+### Features
+
+- **scoreboard**: Add Verified Completion Rate (VCR) and unverified_rate adjacent to SER (#356) ([`9981fab`](https://github.com/OpenAdaptAI/openadapt-evals/commit/9981fabd5d16051291cbf79de7f70a7c17dec749))
+- **desktop-chaos**: Render 640x400 canvas, enforce hit-boxes, and add visual grounding prompt (#355) ([`54b273d`](https://github.com/OpenAdaptAI/openadapt-evals/commit/54b273d8e02ef3429a6a640bc551e6116b07686f))
+- Add 4-arm harness, zero-dollar agents, chaos suites, and Tier 1/2 adapters (#353) ([`47670d3`](https://github.com/OpenAdaptAI/openadapt-evals/commit/47670d37cd21fd8f662d064036cac2537413a813))
+
+### Bug Fixes
+
+- **agents**: Show terminal stdout and document text in CLI agent prompt; keep bash command in action.text (#357) ([`1d02851`](https://github.com/OpenAdaptAI/openadapt-evals/commit/1d02851573f5b584e0122ffb153379775f268af8))
+
+
 ## v0.98.0 (2026-10-17)
 
 ### Features
