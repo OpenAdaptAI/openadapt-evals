@@ -130,8 +130,8 @@ class TestDesktopChaosBench:
         t_dpi = env.adapter.load_task("dcb_mixed_dpi_letterbox_02")  # 125% DPI
         obs_dpi = env.reset(t_dpi)
         assert obs_dpi.viewport is not None
-        assert obs_dpi.viewport[0] == 400  # 320 * 1.25
-        assert obs_dpi.viewport[1] > 250  # 200 * 1.25 + 2 * letterbox
+        assert obs_dpi.viewport[0] == 800  # 640 * 1.25
+        assert obs_dpi.viewport[1] > 500  # 400 * 1.25 + 2 * letterbox
 
         # 2. Lossy H.264/AVC444 stream degradation
         t_lossy = env.adapter.load_task("dcb_lossy_stream_degradation_01")

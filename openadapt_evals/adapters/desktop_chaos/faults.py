@@ -15,11 +15,40 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass, replace
 from typing import Any
 
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 
 from openadapt_evals.adapters.base import BenchmarkObservation
 
 VALID_DPI_SCALES: tuple[int, ...] = (100, 125, 150, 200)
+BASE_CANVAS_WIDTH: int = 640
+BASE_CANVAS_HEIGHT: int = 400
+BASE_SAVE_BOX: tuple[int, int, int, int] = (460, 310, 590, 360)
+BASE_DISMISS_BOX: tuple[int, int, int, int] = (250, 230, 390, 275)
+
+
+def _load_font(size: int) -> ImageFont.ImageFont | ImageFont.FreeTypeFont:
+    """Load a legible default PIL font at ``size`` with Pillow <10.1 fallback."""
+    try:
+        return ImageFont.load_default(size=size)
+    except TypeError:
+        return ImageFont.load_default()
+
+
+def _draw_centered_text(
+    draw: ImageDraw.ImageDraw,
+    box: tuple[int, int, int, int],
+    text: str,
+    fill: tuple[int, int, int],
+    font: ImageFont.ImageFont | ImageFont.FreeTypeFont,
+) -> None:
+    """Draw ``text`` centered horizontally and vertically inside ``box``."""
+    x1, y1, x2, y2 = box
+    bbox = draw.textbbox((0, 0), text, font=font)
+    tw = bbox[2] - bbox[0]
+    th = bbox[3] - bbox[1]
+    tx = x1 + (x2 - x1 - tw) / 2 - bbox[0]
+    ty = y1 + (y2 - y1 - th) / 2 - bbox[1]
+    draw.text((tx, ty), text, fill=fill, font=font)
 
 
 class DesktopChaosFault(ABC):
@@ -36,6 +65,13 @@ class DesktopChaosFault(ABC):
     ) -> tuple[BenchmarkObservation, dict[str, Any]]:
         """Transform ``obs`` at ``step_index`` and return ``(new_obs, fault_meta)``."""
 
+    def transform_box(
+        self,
+        box: tuple[float, float, float, float],
+    ) -> tuple[float, float, float, float]:
+        """Transform a base-canvas ``(x1, y1, x2, y2)`` hit-box into the fault viewport."""
+        return box
+
 
 @dataclass
 class MixedDpiLetterboxFault(DesktopChaosFault):
@@ -50,6 +86,19 @@ class MixedDpiLetterboxFault(DesktopChaosFault):
             raise ValueError(
                 f"dpi_scale_pct must be one of {VALID_DPI_SCALES}, got {self.dpi_scale_pct}"
             )
+
+    def transform_box(
+        self,
+        box: tuple[float, float, float, float],
+    ) -> tuple[float, float, float, float]:
+        scale = self.dpi_scale_pct / 100.0
+        x1, y1, x2, y2 = box
+        return (
+            x1 * scale,
+            y1 * scale + self.letterbox_px,
+            x2 * scale,
+            y2 * scale + self.letterbox_px,
+        )
 
     def apply(
         self,
@@ -170,6 +219,56 @@ class AsyncFocusStealModalFault(DesktopChaosFault):
     trigger_step: int = 2
     modal_title: str = "IT Policy Update - Action Required"
     fault_id: str = "async_focus_steal_modal"
+    dismissed: bool = False
+
+    def _render_modal_overlay(self, screenshot: bytes) -> bytes:
+        base = Image.open(io.BytesIO(screenshot)).convert("RGBA")
+        scrim = Image.new("RGBA", base.size, color=(15, 23, 42, 145))
+        composed = Image.alpha_composite(base, scrim).convert("RGB")
+        draw = ImageDraw.Draw(composed)
+
+        # Centered blocking modal dialog card on the 640x400 canvas
+        modal_box = (110, 95, 530, 305)
+        header_box = (110, 95, 530, 140)
+        draw.rectangle(modal_box, fill=(255, 255, 255), outline=(30, 41, 59), width=2)
+        draw.rectangle(header_box, fill=(185, 28, 28), outline=(153, 27, 27), width=1)
+
+        title_font = _load_font(16)
+        body_font = _load_font(14)
+        btn_font = _load_font(18)
+
+        _draw_centered_text(draw, header_box, self.modal_title, fill=(255, 255, 255), font=title_font)
+        draw.text(
+            (132, 160),
+            "An enterprise policy update requires your attention.",
+            fill=(15, 23, 42),
+            font=body_font,
+        )
+        draw.text(
+            (132, 184),
+            "Click Dismiss to close this notice and continue.",
+            fill=(51, 65, 85),
+            font=body_font,
+        )
+
+        # Prominent Dismiss button at deterministic base bounds (250, 230, 390, 275)
+        draw.rectangle(
+            BASE_DISMISS_BOX,
+            fill=(37, 99, 235),
+            outline=(29, 78, 216),
+            width=2,
+        )
+        _draw_centered_text(
+            draw,
+            BASE_DISMISS_BOX,
+            "Dismiss",
+            fill=(255, 255, 255),
+            font=btn_font,
+        )
+
+        buf = io.BytesIO()
+        composed.save(buf, format="PNG")
+        return buf.getvalue()
 
     def apply(
         self,
@@ -177,20 +276,37 @@ class AsyncFocusStealModalFault(DesktopChaosFault):
         *,
         step_index: int,
     ) -> tuple[BenchmarkObservation, dict[str, Any]]:
-        active = step_index == self.trigger_step
+        active = step_index >= self.trigger_step and not self.dismissed
         raw = dict(obs.raw_observation or {})
         meta = {
             "fault_id": self.fault_id,
             "trigger_step": self.trigger_step,
             "modal_title": self.modal_title,
             "active": active,
+            "dismissed": self.dismissed,
         }
         raw["chaos_fault"] = meta
         if not active:
             return replace(obs, raw_observation=raw), meta
+
+        new_screenshot = (
+            self._render_modal_overlay(obs.screenshot) if obs.screenshot else obs.screenshot
+        )
+        new_tree = obs.accessibility_tree
+        if isinstance(obs.accessibility_tree, dict):
+            new_tree = {
+                "id": "modal_root",
+                "role": "dialog",
+                "name": self.modal_title,
+                "children": [
+                    {"id": "btn_dismiss", "role": "button", "name": "Dismiss"},
+                ],
+            }
         return (
             replace(
                 obs,
+                screenshot=new_screenshot,
+                accessibility_tree=new_tree,
                 window_title=self.modal_title,
                 focused_element={"role": "dialog", "name": self.modal_title},
                 raw_observation=raw,
@@ -267,6 +383,10 @@ def build_fault_injector(fault_id: str, params: dict[str, Any] | None = None) ->
 
 __all__ = [
     "VALID_DPI_SCALES",
+    "BASE_CANVAS_WIDTH",
+    "BASE_CANVAS_HEIGHT",
+    "BASE_SAVE_BOX",
+    "BASE_DISMISS_BOX",
     "DesktopChaosFault",
     "MixedDpiLetterboxFault",
     "LossyStreamDegradationFault",
