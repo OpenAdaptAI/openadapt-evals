@@ -77,6 +77,7 @@ from openadapt_evals.agents.base import (
 from openadapt_evals.agents.claude_computer_use_agent import ClaudeComputerUseAgent
 from openadapt_evals.agents.demo_guided_agent import DemoGuidedAgent
 from openadapt_evals.agents.http_agent import HttpAgent
+from openadapt_evals.agents.local_mlx_agent import LocalMlxAgent
 from openadapt_evals.agents.planner_grounder_agent import PlannerGrounderAgent
 from openadapt_evals.agents.retrieval_agent import RetrievalAugmentedAgent
 from openadapt_evals.agents.scripted_agent import (
@@ -84,6 +85,7 @@ from openadapt_evals.agents.scripted_agent import (
     ScriptedAgent,
     SmartMockAgent,
 )
+from openadapt_evals.agents.subscription_cli_agent import SubscriptionCliAgent
 
 
 # Lazy imports for agents requiring additional dependencies
@@ -113,6 +115,8 @@ __all__ = [
     "ApiAgent",
     "ClaudeComputerUseAgent",
     "HttpAgent",
+    "LocalMlxAgent",
+    "SubscriptionCliAgent",
     "Qwen3VLAgent",
     "SmolOperatorAgent",
     "PolicyAgent",

@@ -307,6 +307,8 @@ class ClaudeComputerUseAgent(BenchmarkAgent):
         self._messages: list[dict[str, Any]] = []
         self._step_count = 0
         self._last_tool_use_id: str | None = None
+        self._supervisor_interventions: list[dict[str, Any]] = []
+        self._pending_supervisor_notes: list[str] = []
 
         # Plan progress tracking (enabled when multi-level demo is provided)
         self._parsed_demo: dict | None = _parse_multilevel_demo(demo) if demo else None
@@ -368,6 +370,8 @@ class ClaudeComputerUseAgent(BenchmarkAgent):
         self._step_count = 0
         self._last_tool_use_id = None
         self._consecutive_done_overrides = 0
+        self._supervisor_interventions = []
+        self._pending_supervisor_notes = []
 
         # Re-initialize plan progress if multi-level demo was parsed
         if self._parsed_demo:
@@ -383,6 +387,67 @@ class ClaudeComputerUseAgent(BenchmarkAgent):
 
     # Maximum internal retries for screenshot/wait actions before returning
     MAX_INTERNAL_RETRIES = 5
+
+    def on_supervisor_intervention(
+        self,
+        hint: str,
+        delta_note: str = "",
+        fast_forward_obs: BenchmarkObservation | None = None,
+    ) -> None:
+        """Append a supervisor intervention while keeping prior KV-cache blocks intact.
+
+        Never mutates earlier messages or image blocks in ``self._messages``.
+        If a ``tool_use`` block is currently open (``self._last_tool_use_id`` is
+        set), closes it cleanly by appending a ``user`` message containing the
+        matching ``tool_result`` plus the supervisor text block, then clears
+        ``self._last_tool_use_id``. Otherwise queues the note for the next turn.
+        """
+        note_parts = [f"SUPERVISOR INTERVENTION: {hint}"]
+        if delta_note:
+            note_parts.append(f"DELTA NOTE: {delta_note}")
+        note_text = "\n".join(note_parts)
+
+        self._supervisor_interventions.append(
+            {
+                "step_index": self._step_count,
+                "hint": hint,
+                "delta_note": delta_note,
+                "closed_tool_use_id": self._last_tool_use_id,
+                "has_fast_forward_obs": fast_forward_obs is not None,
+            }
+        )
+
+        if self._last_tool_use_id is not None:
+            ff_b64 = (
+                self._encode_screenshot(fast_forward_obs)
+                if fast_forward_obs is not None
+                else None
+            )
+            if ff_b64 is not None:
+                tool_result = self._build_tool_result(ff_b64, self._last_tool_use_id)
+            else:
+                tool_result = {
+                    "type": "tool_result",
+                    "tool_use_id": self._last_tool_use_id,
+                    "content": [
+                        {
+                            "type": "text",
+                            "text": "Supervisor intervened before tool completion.",
+                        }
+                    ],
+                }
+            self._messages.append(
+                {
+                    "role": "user",
+                    "content": [
+                        tool_result,
+                        {"type": "text", "text": note_text},
+                    ],
+                }
+            )
+            self._last_tool_use_id = None
+        else:
+            self._pending_supervisor_notes.append(note_text)
 
     def act(
         self,
@@ -424,6 +489,10 @@ class ClaudeComputerUseAgent(BenchmarkAgent):
             self._messages = self._build_initial_messages(
                 task.instruction, screenshot_b64
             )
+            if self._pending_supervisor_notes:
+                for note in self._pending_supervisor_notes:
+                    self._messages[0]["content"].append({"type": "text", "text": note})
+                self._pending_supervisor_notes.clear()
         else:
             # Subsequent steps: send screenshot as tool_result
             if self._last_tool_use_id:
@@ -431,6 +500,10 @@ class ClaudeComputerUseAgent(BenchmarkAgent):
                     screenshot_b64, self._last_tool_use_id
                 )
                 content: list[dict[str, Any]] = [tool_result]
+                if self._pending_supervisor_notes:
+                    for note in self._pending_supervisor_notes:
+                        content.append({"type": "text", "text": note})
+                    self._pending_supervisor_notes.clear()
                 # Re-inject demo at every step so it doesn't drift out of context.
                 # When _external_step_control is True the DemoController provides
                 # its own step-aware prompt via the augmented task instruction, so
@@ -460,6 +533,22 @@ class ClaudeComputerUseAgent(BenchmarkAgent):
                             f"{self._step_count}):\n---\n{self.demo}\n---"
                         ),
                     })
+                self._messages.append({"role": "user", "content": content})
+            elif self._messages and self._messages[-1].get("role") == "assistant":
+                content = [
+                    {
+                        "type": "image",
+                        "source": {
+                            "type": "base64",
+                            "media_type": "image/png",
+                            "data": screenshot_b64,
+                        },
+                    }
+                ]
+                if self._pending_supervisor_notes:
+                    for note in self._pending_supervisor_notes:
+                        content.append({"type": "text", "text": note})
+                    self._pending_supervisor_notes.clear()
                 self._messages.append({"role": "user", "content": content})
 
         # Loop: call API, and if Claude requests a screenshot/wait, send the

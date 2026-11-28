@@ -58,6 +58,24 @@ __all__ = [
     # phase-2 stubs
     "OSWorldAdapter",
     "BrowserGymAdapter",
+    # scoreboard & 4-arm campaign
+    "RunKey",
+    "ScoreboardMetrics",
+    "LongitudinalPoint",
+    "compute_scoreboard",
+    "mcnemar_exact_p",
+    "render_longitudinal_svg",
+    "render_longitudinal_html",
+    "ARM_0_UNWRAPPED",
+    "ARM_1_FLOW",
+    "ARM_2_KERNEL",
+    "ARM_3_WRAPPED",
+    "CANONICAL_ARMS",
+    "CampaignConfig",
+    "PromotionGateResult",
+    "CampaignResult",
+    "check_promotion_gate",
+    "run_four_arm_campaign",
 ]
 
 _EXPORTS = {
@@ -92,6 +110,23 @@ _EXPORTS = {
     ),
     "OSWorldAdapter": ("openadapt_evals.harness.external", "OSWorldAdapter"),
     "BrowserGymAdapter": ("openadapt_evals.harness.external", "BrowserGymAdapter"),
+    "RunKey": ("openadapt_evals.harness.scoreboard", "RunKey"),
+    "ScoreboardMetrics": ("openadapt_evals.harness.scoreboard", "ScoreboardMetrics"),
+    "LongitudinalPoint": ("openadapt_evals.harness.scoreboard", "LongitudinalPoint"),
+    "compute_scoreboard": ("openadapt_evals.harness.scoreboard", "compute_scoreboard"),
+    "mcnemar_exact_p": ("openadapt_evals.harness.scoreboard", "mcnemar_exact_p"),
+    "render_longitudinal_svg": ("openadapt_evals.harness.scoreboard", "render_longitudinal_svg"),
+    "render_longitudinal_html": ("openadapt_evals.harness.scoreboard", "render_longitudinal_html"),
+    "ARM_0_UNWRAPPED": ("openadapt_evals.harness.campaign", "ARM_0_UNWRAPPED"),
+    "ARM_1_FLOW": ("openadapt_evals.harness.campaign", "ARM_1_FLOW"),
+    "ARM_2_KERNEL": ("openadapt_evals.harness.campaign", "ARM_2_KERNEL"),
+    "ARM_3_WRAPPED": ("openadapt_evals.harness.campaign", "ARM_3_WRAPPED"),
+    "CANONICAL_ARMS": ("openadapt_evals.harness.campaign", "CANONICAL_ARMS"),
+    "CampaignConfig": ("openadapt_evals.harness.campaign", "CampaignConfig"),
+    "PromotionGateResult": ("openadapt_evals.harness.campaign", "PromotionGateResult"),
+    "CampaignResult": ("openadapt_evals.harness.campaign", "CampaignResult"),
+    "check_promotion_gate": ("openadapt_evals.harness.campaign", "check_promotion_gate"),
+    "run_four_arm_campaign": ("openadapt_evals.harness.campaign", "run_four_arm_campaign"),
 }
 
 if TYPE_CHECKING:  # pragma: no cover

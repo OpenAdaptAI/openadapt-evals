@@ -68,6 +68,11 @@ class PolicyOutcome:
     cost_usd: float = 0.0
     terminal_outcome: Optional[str] = None
     error: Optional[str] = None
+    human_touches: int = 0
+    harmful_effect: bool = False
+    config_sha256: str = ""
+    isolation_mode: str = "iid_ephemeral"
+    receipt_outcome: str = ""
 
     @property
     def structural_rung_fire_total(self) -> int:
@@ -124,6 +129,11 @@ class MetaMetricsRow:
     heal_count: int = 0
     structural_rung_counts: dict[str, int] = field(default_factory=dict)
     error: Optional[str] = None
+    human_touches: int = 0
+    harmful_effect: bool = False
+    config_sha256: str = ""
+    isolation_mode: str = "iid_ephemeral"
+    receipt_outcome: str = ""
 
     @property
     def scored(self) -> bool:
@@ -149,6 +159,8 @@ def run_meta(
     *,
     mode: Optional[str] = None,
     jsonl_path: Optional[Path | str] = None,
+    config_sha256: str = "",
+    isolation_mode: str = "iid_ephemeral",
 ) -> MetaMetricsRow:
     """Drive record->compile->replay(->heal)->verify for one task; emit a row.
 
@@ -231,6 +243,17 @@ def run_meta(
         heal_count=outcome.heal_count,
         structural_rung_counts=dict(outcome.structural_rung_counts),
         error=error,
+        human_touches=int(outcome.human_touches or 0),
+        harmful_effect=bool(outcome.harmful_effect or details.get("harmful_effect", False)),
+        config_sha256=config_sha256 or outcome.config_sha256,
+        isolation_mode=(
+            isolation_mode
+            if isolation_mode != "iid_ephemeral"
+            else (outcome.isolation_mode or "iid_ephemeral")
+        ),
+        receipt_outcome=str(
+            outcome.receipt_outcome or details.get("receipt_outcome", "") or ""
+        ),
     )
 
     if jsonl_path is not None:

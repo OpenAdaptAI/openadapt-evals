@@ -33,6 +33,11 @@ Example:
     ```
 """
 
+from openadapt_evals.adapters.agent_ci import (
+    AgentCIBenchAdapter,
+    AgentCIBenchConfig,
+    AgentCIBenchEnvironment,
+)
 from openadapt_evals.adapters.base import (
     BENCHMARK_ERROR_TYPES,
     BenchmarkAction,
@@ -45,13 +50,53 @@ from openadapt_evals.adapters.base import (
     UIElement,
     normalize_benchmark_result,
 )
+from openadapt_evals.adapters.continual_gui import (
+    ContinualGUIAdapter,
+    ContinualGUIConfig,
+    ContinualGUIEnvironment,
+)
+from openadapt_evals.adapters.desktop_chaos import (
+    DesktopChaosBenchAdapter,
+    DesktopChaosBenchEnvironment,
+    DesktopChaosConfig,
+)
+from openadapt_evals.adapters.erp_bench import (
+    ERPBenchAdapter,
+    ERPBenchConfig,
+    ERPBenchEnvironment,
+)
+from openadapt_evals.adapters.health_admin import (
+    HealthAdminBenchAdapter,
+    HealthAdminBenchConfig,
+    HealthAdminBenchEnvironment,
+)
 from openadapt_evals.adapters.local import LocalAdapter
+from openadapt_evals.adapters.med_harness import (
+    MedHarnessBenchAdapter,
+    MedHarnessBenchConfig,
+    MedHarnessBenchEnvironment,
+)
 from openadapt_evals.adapters.rl_env import (
     ResetConfig,
     RLEnvironment,
     RolloutStep,
 )
 from openadapt_evals.adapters.scrub_middleware import ScrubMiddleware
+from openadapt_evals.adapters.scuba_crm import (
+    ScubaCRMAdapter,
+    ScubaCRMConfig,
+    ScubaCRMEnvironment,
+)
+from openadapt_evals.adapters.session_chaos import (
+    EnterpriseSessionBenchAdapter,
+    EnterpriseSessionBenchConfig,
+    EnterpriseSessionBenchEnvironment,
+)
+from openadapt_evals.adapters.st_web import (
+    STWebAgentBenchAdapter,
+    STWebAgentBenchConfig,
+    STWebAgentBenchEnvironment,
+)
 from openadapt_evals.adapters.verl_env import (
     WAADesktopEnv,
     generate_env_spec,
@@ -66,6 +111,16 @@ from openadapt_evals.adapters.waa import (
     WAAMockAdapter,
     is_real_waa_task_id,
     is_synthetic_task_id,
+)
+from openadapt_evals.adapters.windows_world import (
+    WindowsWorldAdapter,
+    WindowsWorldConfig,
+    WindowsWorldEnvironment,
+)
+from openadapt_evals.adapters.wow_servicenow import (
+    WoWServiceNowAdapter,
+    WoWServiceNowConfig,
+    WoWServiceNowEnvironment,
 )
 
 __all__ = [
@@ -102,4 +157,39 @@ __all__ = [
     "SyntheticTaskError",
     "is_real_waa_task_id",
     "is_synthetic_task_id",
+    # Custom chaos benchmarks
+    "EnterpriseSessionBenchAdapter",
+    "EnterpriseSessionBenchConfig",
+    "EnterpriseSessionBenchEnvironment",
+    "DesktopChaosBenchAdapter",
+    "DesktopChaosConfig",
+    "DesktopChaosBenchEnvironment",
+    # Tier 1 & Tier 2 external adapters
+    "ERPBenchAdapter",
+    "ERPBenchConfig",
+    "ERPBenchEnvironment",
+    "HealthAdminBenchAdapter",
+    "HealthAdminBenchConfig",
+    "HealthAdminBenchEnvironment",
+    "MedHarnessBenchAdapter",
+    "MedHarnessBenchConfig",
+    "MedHarnessBenchEnvironment",
+    "AgentCIBenchAdapter",
+    "AgentCIBenchConfig",
+    "AgentCIBenchEnvironment",
+    "STWebAgentBenchAdapter",
+    "STWebAgentBenchConfig",
+    "STWebAgentBenchEnvironment",
+    "ContinualGUIAdapter",
+    "ContinualGUIConfig",
+    "ContinualGUIEnvironment",
+    "WindowsWorldAdapter",
+    "WindowsWorldConfig",
+    "WindowsWorldEnvironment",
+    "ScubaCRMAdapter",
+    "ScubaCRMConfig",
+    "ScubaCRMEnvironment",
+    "WoWServiceNowAdapter",
+    "WoWServiceNowConfig",
+    "WoWServiceNowEnvironment",
 ]
