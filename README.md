@@ -38,7 +38,7 @@ The same agent ran each task twice: once on its own (unwrapped) and once inside
 | [HealthAdminBench](https://github.com/som-shahlab/health-admin-bench), full v3 suite | External | `gpt-6.1-terra` | 135 | 6.7% | 32.6% | 3.7% | **17.8%** | 0.0005 |
 | [ERPBench](https://github.com/Accenture/ERPBench), T1 and T2 on ERPNext | External | `gpt-6.2-sol` | 16 | 75.0% | 25.0% | 68.8% | 0.0% | 0.125 |
 | [WorkArena](https://github.com/ServiceNow/WorkArena) L1 on ServiceNow | External | `gpt-6.2-sol` | 12 | 66.7% | 0.0% | 66.7% | 0.0% | 1.0 |
-| [AgentCIBench](https://github.com/UKPLab/emnlp2026-agentcibench), e2e set | External | `gpt-6.2-sol` | 25 | 72.0% | 12.0% | 60.0% | 12.0% | 1.0 |
+| [AgentCIBench](https://github.com/UKPLab/emnlp2026-agentcibench), 25 of the e2e-50 set | External | `gpt-6.2-sol` | 25 | 72.0% | 12.0% | 60.0% | 12.0% | 1.0 |
 | MedHarnessBench on [PhysicianBench](https://github.com/HealthRex/PhysicianBench) FHIR tasks | External | Claude Sonnet | 12 | 16.7% | 83.3% | 0.0% | 100.0% | 0.5 |
 | EnterpriseSessionBench Fault D (`SIGKILL` mid-batch) | Built in | `gpt-6.2-sol` | 16 | 18.8% | 56.3% | **100.0%** | **0.0%** | 0.004 |
 
@@ -149,7 +149,7 @@ in" means the suite is defined in this repository. Fixture mode runs offline
 from a fixed task list for tests; live mode needs the upstream project running
 and two hooks you pass in (`live_step_fn` and `live_evaluate_fn`).
 
-| Benchmark | Kind | In this package | Live run published |
+| Benchmark | Kind | In this package | Checker-scored results published |
 |---|---|---|---|
 | [Windows Agent Arena](https://github.com/microsoft/WindowsAgentArena) | External | `WAALiveAdapter` (live), `WAAMockAdapter` (offline) | No |
 | OS-Harm | External | Cases in `AgentCIBenchAdapter`, fixture mode | [Yes](#results) |
