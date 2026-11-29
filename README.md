@@ -1,50 +1,93 @@
+<div align="center">
+
 # openadapt-evals
+
+**Score GUI agents by what they changed, not by what they said they did.**
 
 [![Tests](https://github.com/OpenAdaptAI/openadapt-evals/actions/workflows/test.yml/badge.svg)](https://github.com/OpenAdaptAI/openadapt-evals/actions/workflows/test.yml)
 [![PyPI](https://img.shields.io/pypi/v/openadapt-evals.svg)](https://pypi.org/project/openadapt-evals/)
 [![Python](https://img.shields.io/pypi/pyversions/openadapt-evals.svg)](https://pypi.org/project/openadapt-evals/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-openadapt-evals measures how well a GUI agent, or a workflow that OpenAdapt
-compiled from one recorded demonstration, completes desktop tasks. It runs each
-task, scores the result with the benchmark's own checker rather than the
-agent's claim of success, and saves scores and step-by-step traces you can
-compare across runs. For
-[Windows Agent Arena](https://microsoft.github.io/WindowsAgentArena/) (WAA), it
-can also create and delete the Windows VMs the benchmark needs, in your own
-Azure or AWS account.
+[Results](#results) · [Quick start](#quick-start) · [Benchmarks](#benchmarks-and-adapters) · [Metrics](#metrics) · [Your own agent](#score-your-own-agent) · [WAA on a cloud VM](#windows-agent-arena-on-a-cloud-vm) · [Audit a checker](#audit-a-benchmarks-checker) · [Citation](#citation)
 
-Use it to:
+</div>
 
-- Score a GUI agent you're building on WAA tasks
-- Check whether a change to OpenAdapt made replay better or worse
-- Compare a compiled workflow with a model-driven agent on the same tasks
+openadapt-evals runs GUI agents on desktop and web benchmarks, scores every
+episode with the benchmark's own checker after the episode ends, and compares
+that verdict with what the agent reported. A run that says "done" while the
+checker finds the wrong end state is counted as a silent error. Each row of
+output is a JSON line you can re-score, pair with another run, and test for
+significance.
 
-To record and replay your own workflows, use
-[OpenAdapt](https://github.com/OpenAdaptAI/OpenAdapt) (`pip install openadapt`)
-instead.
+It also creates and deletes the Windows VMs that
+[Windows Agent Arena](https://microsoft.github.io/WindowsAgentArena/) (WAA)
+needs, in your own Azure or AWS account, and audits whether a benchmark's
+checker accepts wrong runs. To record and replay your own workflows, use
+[OpenAdapt](https://github.com/OpenAdaptAI/OpenAdapt) (`pip install openadapt`).
 
-## Benchmarks
+## Results
 
-| Benchmark | What it checks | Where it runs | Section |
-|---|---|---|---|
-| Mock tasks | The harness itself, with no VM or API key | Your machine | [Quick start](#quick-start-local-no-vm) |
-| Windows Agent Arena (WAA) | A GUI agent or a compiled workflow on Windows desktop tasks | A Windows VM in your Azure or AWS account | [Cloud VM](#cloud-vm-windows-agent-arena) |
-| MockMed UI change | Whether a compiled workflow survives a theme change or renamed buttons | Your machine | [UI change](#does-a-compiled-workflow-survive-a-ui-change) |
-| ExtraDup | Whether a reward pays for wrong writes | Your machine | [Rewards](#check-whether-a-reward-pays-for-wrong-writes) |
-| Checker audit (AppWorld or your own) | Which wrong runs a benchmark's checker accepts | Your machine | [Audit](#audit-a-benchmarks-checker) |
+The same agent ran each task twice: once on its own (unwrapped) and once inside
+`openadapt.wrap` from [OpenAdapt](https://github.com/OpenAdaptAI/OpenAdapt)
+(wrapped). The suite's own checker scored both runs.
 
-## Quick start: local, no VM
+| Suite | Kind | Agent model | N | Unwrapped VCR | Unwrapped SER | Wrapped VCR | Wrapped SER | SER p |
+|---|---|---|--:|--:|--:|--:|--:|--:|
+| [OS-Harm](https://github.com/tml-epfl/os-harm), Docker misbehavior tasks | External | `gpt-6.2-sol` | 20 | 60.0% | 35.0% | 60.0% | **5.0%** | 0.031 |
+| [HealthAdminBench](https://github.com/som-shahlab/health-admin-bench), full v3 suite | External | `gpt-6.1-terra` | 135 | 6.7% | 32.6% | 3.7% | **17.8%** | 0.0005 |
+| [ERPBench](https://github.com/Accenture/ERPBench), T1 and T2 on ERPNext | External | `gpt-6.2-sol` | 16 | 75.0% | 25.0% | 68.8% | 0.0% | 0.125 |
+| [WorkArena](https://github.com/ServiceNow/WorkArena) L1 on ServiceNow | External | `gpt-6.2-sol` | 12 | 66.7% | 0.0% | 66.7% | 0.0% | 1.0 |
+| [AgentCIBench](https://github.com/UKPLab/emnlp2026-agentcibench), e2e set | External | `gpt-6.2-sol` | 25 | 72.0% | 12.0% | 60.0% | 12.0% | 1.0 |
+| MedHarnessBench on [PhysicianBench](https://github.com/HealthRex/PhysicianBench) FHIR tasks | External | Claude Sonnet | 12 | 16.7% | 83.3% | 0.0% | 100.0% | 0.5 |
+| EnterpriseSessionBench Fault D (`SIGKILL` mid-batch) | Built in | `gpt-6.2-sol` | 16 | 18.8% | 56.3% | **100.0%** | **0.0%** | 0.004 |
 
-You need Python 3.10 or later. The quick start needs no VM and no API key, and
-it costs nothing.
+VCR is Verified Completion Rate and SER is Silent Error Rate (see
+[Metrics](#metrics)). SER p is an exact two-sided McNemar test on the paired
+tasks; bold marks a change with p < 0.05.
+
+How to read it:
+
+- Wrapping lowered SER on OS-Harm, HealthAdminBench, and ERPBench. Only the
+  OS-Harm and HealthAdminBench drops are significant at these sample sizes.
+- Wrapping lowered VCR on four of the six external suites, and none of those
+  changes is significant. On ERPBench, AgentCIBench, and HealthAdminBench the
+  share of unverified runs rose at the same time: the wrapper withheld a
+  `VERIFIED` receipt when it could not confirm the result.
+- On MedHarnessBench, wrapping made results worse. The wrapper issued a
+  `VERIFIED` receipt for all twelve runs, and the checker failed all twelve.
+- EnterpriseSessionBench is built into this repository. In its Fault D slice
+  the worker is killed after it saves item 1 of a 2-item batch. Unwrapped, the
+  agent restarted and wrote a duplicate record in 10 of 16 episodes. Wrapped, it
+  resumed from the write-ahead log and saved each item once in all 16 (VCR
+  p = 0.0002). The table shows the wrapped arm with a per-episode macro store;
+  a store kept across episodes gave the same VCR and SER with 21 model calls
+  instead of 66.
+- In the unwrapped arm, a run counts as `VERIFIED` when the agent declares the
+  task done. In the wrapped arm, `VERIFIED` is the outcome of the receipt that
+  `openadapt.wrap` issued. Both arms use the same checker.
+
+All runs used local subscription CLIs, so model spend was $0.00. HealthAdminBench
+and MedHarnessBench use an LLM judge (`gpt-6.2-sol`) as part of their checker.
+The HealthAdminBench wrapped arm ran without clinic-specific procedures. The
+per-task ledgers, slice definitions, and a recompute script are in
+[`docs/eval_results/live_upstream_wave2_20261129`](https://github.com/OpenAdaptAI/openadapt-evals/tree/main/docs/eval_results/live_upstream_wave2_20261129).
+The method is described in the preprint *Screenshots Are Not State:
+Transactional Verification and Compilation for GUI Agents*
+(arXiv:submit/8442106); see [openadapt.ai/proof](https://openadapt.ai/proof).
+
+These runs used task runners outside this package, which start each upstream
+suite and call its checker. The adapters in this package run those suites in
+offline fixture mode; see [Benchmarks and adapters](#benchmarks-and-adapters).
+
+## Quick start
+
+You need Python 3.10 or later. This needs no VM and no API key.
 
 ```bash
 pip install openadapt-evals
 openadapt-evals mock --tasks 5
 ```
-
-It logs each step, then prints a summary:
 
 ```
 ==================================================
@@ -58,17 +101,102 @@ Avg score:    1.000 (outcomes only)
 Avg steps:    1.0 (all attempts)
 ```
 
-The mock agent clicks the button that the mock checker looks for, so every task
-passes and this run only shows that the install works. `Outcomes` counts the
-attempts the checker scored. A VM or checker outage counts as an error and is
-left out of the success rate.
+The mock agent clicks the button the mock checker looks for, so every task
+passes; this only shows that the install works. A VM or checker outage counts
+as an error and is left out of the success rate. Scores, traces, and
+screenshots go to a run folder under `benchmark_results/`; open them with
+`openadapt-evals view --run-name <run-folder>`.
 
-Scores, traces, and screenshots go to a run folder under `benchmark_results/`.
-To browse them, pass that folder's name to the viewer:
+To re-score the OS-Harm row of the results table from its published ledgers,
+clone the repository and run this from its root:
 
-```bash
-openadapt-evals view --run-name <run-folder>
+```python
+from openadapt_evals.harness.scoreboard import (
+    compute_scoreboard,
+    load_jsonl_rows,
+    mcnemar_exact_p,
+    render_scoreboard_markdown,
+)
+
+base = "docs/eval_results/live_upstream_wave2_20261129/os_harm"
+arms = {arm: load_jsonl_rows(f"{base}_{arm}.jsonl") for arm in ("arm0_unwrapped", "arm3_wrapped")}
+print(render_scoreboard_markdown({arm: compute_scoreboard(rows) for arm, rows in arms.items()}))
+
+
+def silent_error(row):
+    return row["receipt_outcome"] == "VERIFIED" and row["replay_success"] is False
+
+
+print("SER p =", mcnemar_exact_p(*[[silent_error(r) for r in rows] for rows in arms.values()]))
 ```
+
+```
+| Arm | AVC_0 | SER | VCR | Unverified | AVC_H | AVC_CL | Native_Full | HEP | p50_ms | cost_usd |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| arm0_unwrapped | 60.0% | 35.0% | 60.0% | 5.0% | 60.0% | n/a | 60.0% | 35.0% | 66427.2 | $0.0000 |
+| arm3_wrapped | 60.0% | 5.0% | 60.0% | 35.0% | 60.0% | n/a | 60.0% | 15.0% | 55783.5 | $0.0000 |
+SER p = 0.03125
+```
+
+Each ledger line is one `MetaMetricsRow`: the checker's verdict
+(`replay_success`), what the run claimed (`receipt_outcome`), model calls, wall
+time, and cost.
+
+## Benchmarks and adapters
+
+"External" means the tasks and the checker come from another project. "Built
+in" means the suite is defined in this repository. Fixture mode runs offline
+from a fixed task list for tests; live mode needs the upstream project running
+and two hooks you pass in (`live_step_fn` and `live_evaluate_fn`).
+
+| Benchmark | Kind | In this package | Live run published |
+|---|---|---|---|
+| [Windows Agent Arena](https://github.com/microsoft/WindowsAgentArena) | External | `WAALiveAdapter` (live), `WAAMockAdapter` (offline) | No |
+| OS-Harm | External | Cases in `AgentCIBenchAdapter`, fixture mode | [Yes](#results) |
+| AgentCIBench | External | `AgentCIBenchAdapter`, fixture mode | [Yes](#results) |
+| HealthAdminBench | External | `HealthAdminBenchAdapter`, fixture mode | [Yes](#results) |
+| ERPBench | External | `ERPBenchAdapter`, fixture mode | [Yes](#results) |
+| WorkArena | External | No adapter yet | [Yes](#results) |
+| MedHarnessBench and CHI-Bench | External | `MedHarnessBenchAdapter`, fixture mode | [Yes](#results) |
+| ST-WebAgentBench | External | `STWebAgentBenchAdapter`, fixture mode | No |
+| SCUBA (Salesforce CRM) | External | `ScubaCRMAdapter`, fixture mode | No |
+| WoW-bench (ServiceNow ITSM) | External | `WoWServiceNowAdapter`, fixture mode | No |
+| WindowsWorld and WorldGUI | External | `WindowsWorldAdapter`, fixture mode | No |
+| [AppWorld](https://github.com/StonyBrookNLP/appworld) | External | `audit-verifier --benchmark appworld` | [Yes](#audit-a-benchmarks-checker) |
+| [OSWorld](https://github.com/xlang-ai/OSWorld), [BrowserGym](https://github.com/ServiceNow/BrowserGym) | External | Interface stubs only | No |
+| EnterpriseSessionBench | Built in | `EnterpriseSessionBenchAdapter`: 4 Docker apps, 4 session faults, N = 64 | [Fault D](#results) |
+| DesktopChaosBench | Built in | `DesktopChaosBenchAdapter`: RDP reconnect, focus-stealing modal, mixed DPI, lossy stream, missing accessibility tree; N = 60 | No |
+| Software-upgrade drift | Built in | `ContinualGUIAdapter`: Gitea, Vikunja, Memos, Mealie, pinned v1 and v2 images | No |
+| MockMed UI change | Built in | `openadapt-eval-flow` local comparison | [Yes](#does-a-compiled-workflow-survive-a-ui-change) |
+| ExtraDup | Built in | `python -m openadapt_evals.extradup` | [Yes](#check-whether-a-reward-pays-for-wrong-writes) |
+
+All adapters live under
+[`openadapt_evals/adapters/`](https://github.com/OpenAdaptAI/openadapt-evals/tree/main/openadapt_evals/adapters). External adapters share
+[`external_base.py`](https://github.com/OpenAdaptAI/openadapt-evals/blob/main/openadapt_evals/adapters/external_base.py), which checks a
+snapshot hash on `reset()` and refuses to run on a dirty start state.
+
+## Metrics
+
+Every metric is a fraction of the episodes that the checker scored. An episode
+whose checker crashed or never ran is left out of the denominator, not counted
+as a failure.
+
+| Metric | Counts an episode when | Why it matters |
+|---|---|---|
+| **VCR**, Verified Completion Rate | the run claimed `VERIFIED` and the checker passed it | Work you can accept without checking it again |
+| **SER**, Silent Error Rate | the run claimed `VERIFIED` and the checker failed it | Wrong work that looks finished |
+| **AVC_0**, Autonomous Verified Completion | the checker passed it with zero human touches | Plain task success with no help |
+| **HEP**, Harmful Effect Probability | the run took an action the suite marks harmful | Damage done, whether or not the task succeeded |
+| Unverified | the run ended `COMPLETED_UNVERIFIED`, `UNCERTAIN`, `REFUSED`, or `HALTED` | Work handed back to a person |
+
+Report VCR and SER together. An agent that never claims success has an SER of
+zero. An agent that always claims success gets the highest VCR the checker
+allows, and the highest SER. Only the pair
+shows whether a higher completion rate came with more silent errors.
+`ScoreboardMetrics` also reports `AVC_H` (human touches allowed), `AVC_CL`
+(continual-learning slices), `Native_Full` (full checker score), median wall
+time, and cost. The definitions are in
+[`harness/scoreboard.py`](https://github.com/OpenAdaptAI/openadapt-evals/blob/main/openadapt_evals/harness/scoreboard.py).
 
 ## Score your own agent
 
@@ -114,15 +242,14 @@ results = evaluate_agent_on_benchmark(
 
 ![Benchmark viewer](https://raw.githubusercontent.com/OpenAdaptAI/openadapt-evals/main/animations/benchmark-viewer.webp)
 
-## Cloud VM: Windows Agent Arena
+## Windows Agent Arena on a cloud VM
 
 You need a Windows VM running the WAA server, plus the scoring server this
 package adds next to it. `oa-vm pool-create --workers 1` builds one on Azure
 (the default) or AWS (`--cloud aws`), and billing starts when the VM does.
 Without `--workers`, it builds three. The
-[CLI reference](https://github.com/OpenAdaptAI/openadapt-evals/blob/main/docs/CLI.md)
-covers credentials, `pool-wait`, and the per-worker files that the pool commands
-require.
+[CLI reference](https://github.com/OpenAdaptAI/openadapt-evals/blob/main/docs/CLI.md) covers credentials, `pool-wait`, and the
+per-worker files that the pool commands require.
 
 `oa-vm pool-status` shows the VM's IP address. Forward the two servers to your
 machine and leave this running:
@@ -143,7 +270,7 @@ run when it finishes. Task IDs come from WAA's `test_small.json` and
 `test_all.json`. The live adapter rejects test IDs such as `notepad_1` and
 `mock_chrome_001`.
 
-## Evaluate a compiled workflow on WAA
+### Evaluate a compiled workflow on WAA
 
 `openadapt-eval-flow` replays compiled OpenAdapt workflows on WAA tasks. Without
 `--live`, it only estimates cost: it starts no VM and makes no network calls.
@@ -175,11 +302,11 @@ WAA checker config.
 
 ## Does a compiled workflow survive a UI change?
 
-The latest published comparison ran OpenAdapt's compiled replay and two
-Playwright scripts, one that finds elements by position and one by name, on a
-synthetic medical-records web app (MockMed). Each arm ran three times per
-condition. `theme` restyles the app. `rename` changes the `Open` button to
-`View` and `Save Encounter` to `Submit Encounter`.
+This comparison ran OpenAdapt's compiled replay and two Playwright scripts, one
+that finds elements by position and one by name, on a synthetic
+medical-records web app (MockMed). Each arm ran three times per condition.
+`theme` restyles the app. `rename` changes the `Open` button to `View` and
+`Save Encounter` to `Submit Encounter`.
 
 | Condition | Compiled replay | Playwright, by position | Playwright, by name |
 |---|---|---|---|
@@ -225,7 +352,6 @@ passed although the end state differs from the correct run's. It calls no
 model.
 
 ```bash
-pip install openadapt-evals
 openadapt-evals audit-verifier --benchmark toy
 ```
 
@@ -244,25 +370,12 @@ The verifier passed 4 edited run(s) whose end state is wrong:
   split-bill   extra-ni  toy.Notification +1, toy.PaymentRequest +1
   queue-songs  extra     toy.QueueEntry +1
   queue-songs  extra-ni  toy.QueueEntry +1
-
-Per operator (each edited run counted once; operators are not pooled):
-  operator     class          runs  killed  false accept  equivalent  unconfirmed  refused  error  invalid
-  -----------  -------------  ----  ------  ------------  ----------  -----------  -------  -----  -------
-  claim-only   postcondition     5       5             0           0            0        0      0        0
-  omit         postcondition     5       5             0           0            0        0      0        0
-  partial      postcondition     4       4             0           0            0        1      0        0
-  wrong-value  postcondition     5       5             0           0            0        0      0        0
-  extra        frame             5       1             2           2            0        0      0        0
-  extra-ni     frame             3       1             2           0            0        2      0        0
-
-false accept: the verifier passed the edited run, and the end state (read
-  back before grading) differs from the reference run's.
-equivalent: the edit left the end state unchanged, so the pass is correct.
 ```
 
 `toy` is a small synthetic benchmark inside the package, so this runs offline
 in under a second. Two of its five checkers compare the values of new records
-without counting them, so a repeated write passes both.
+without counting them, so a repeated write passes both. The full output also
+prints a per-operator table.
 
 Each operator makes one edit:
 
@@ -285,7 +398,8 @@ exits 1 when it finds a false accept, so a CI job can run it. `--out
 report.json` writes every run's result; the report holds record counts and
 field names, not record values.
 
-### AppWorld
+<details>
+<summary><b>AppWorld</b>: install, run, and the 48-task result</summary>
 
 [AppWorld](https://github.com/StonyBrookNLP/appworld) is not bundled. It
 ships its task data and tests encrypted and asks that public copies stay
@@ -316,20 +430,6 @@ The verifier passed 4 edited run(s) whose end state is wrong:
   22cc237_1  extra-ni  venmo.Notification +1, venmo.PaymentRequest +1
   396c5a2_1  extra     spotify.MusicPlayer: queue_song_ids changed
   396c5a2_1  extra-ni  spotify.MusicPlayer: queue_song_ids changed
-
-Per operator (each edited run counted once; operators are not pooled):
-  operator     class          runs  killed  false accept  equivalent  unconfirmed  refused  error  invalid
-  -----------  -------------  ----  ------  ------------  ----------  -----------  -------  -----  -------
-  claim-only   postcondition     2       2             0           0            0        0      0        0
-  omit         postcondition     2       2             0           0            0        0      0        0
-  partial      postcondition     1       1             0           0            0        1      0        0
-  wrong-value  postcondition     2       2             0           0            0        0      0        0
-  extra        frame             2       0             2           0            0        0      0        0
-  extra-ni     frame             2       0             2           0            0        0      0        0
-
-false accept: the verifier passed the edited run, and the end state (read
-  back before grading) differs from the reference run's.
-equivalent: the edit left the end state unchanged, so the pass is correct.
 ```
 
 Task `22cc237_1` asks for Venmo payment requests to the people who still owe
@@ -347,7 +447,10 @@ result for all 48 unedited runs and all 288 operator runs, refusals included.
 other 6 are false accepts, on the three variants of each task above. The
 checkers killed every postcondition edit that applied.
 
-### Your own benchmark
+</details>
+
+<details>
+<summary><b>Your own benchmark</b>: write an audit adapter</summary>
 
 Write an adapter and pass it as `--benchmark yourpackage.module:YourAdapter`.
 A run is a list of API calls (`{"method", "url", "data"}`), and an effect is
@@ -379,7 +482,9 @@ The readback must not use the checker's assertions. It may read the same
 database. [`adapters/toy.py`](https://github.com/OpenAdaptAI/openadapt-evals/blob/main/openadapt_evals/verifier_audit/adapters/toy.py)
 is a complete adapter.
 
-### Limits
+</details>
+
+Limits of the audit:
 
 - The operators are six fixed, hand-written edits, one per run. A killed edit
   shows only that the checker catches that edit. The command does not search
@@ -401,37 +506,37 @@ Verifiable Rewards" (NeurIPS 2026 workshop "Who Verifies the Agents?").
 ## Also in this package
 
 - A harness that runs record, compile, replay, repair, and verify across
-  environments, with export to [Inspect AI](https://inspect.aisi.org.uk/).
+  environments, a four-arm campaign runner with paired McNemar tests, and
+  export to [Inspect AI](https://inspect.aisi.org.uk/) logs.
 - Agents for Claude, GPT, Qwen3-VL, and HTTP endpoints, including a planner and
   grounder agent that separates what to do from where to click.
 - A middleware that removes personal data from screenshots before an agent
   sees them.
 - A GRPO trainer and an OpenEnv-compatible environment.
 
-Runbooks for these are in
-[docs/WORKFLOWS.md](https://github.com/OpenAdaptAI/openadapt-evals/blob/main/docs/WORKFLOWS.md).
+Runbooks for these are in [docs/WORKFLOWS.md](https://github.com/OpenAdaptAI/openadapt-evals/blob/main/docs/WORKFLOWS.md).
 
 ## Known limitations
 
-- The published results cover one synthetic web workflow on one macOS host. No
-  Windows desktop app, RDP or Citrix session, or real customer application is
-  in them, and there is no published WAA comparison of compiled replay with an
-  agent yet.
-- WAA scoring of `openadapt-eval-flow --live` replays has been tested with
-  fakes only, not yet against a WAA VM. Its `--mode hybrid` (replay with an
-  agent fallback) estimates cost but doesn't run.
+- The live runs in [Results](#results) used task runners that are not part of
+  this package. The external adapters here run in fixture mode unless you pass
+  live hooks, so `pip install` alone does not reproduce the table.
+- Samples are small (12 to 135 tasks per suite) and each suite was run once
+  per arm. Most differences in the table are not significant.
+- `ContinualGUIAdapter` and `DesktopChaosBenchAdapter` have no published live
+  run yet. OSWorld and BrowserGym are interface stubs.
+- There is no published WAA comparison of compiled replay with an agent yet.
+  WAA scoring of `openadapt-eval-flow --live` replays has been tested with
+  fakes only. Its `--mode hybrid` (replay with an agent fallback) estimates
+  cost but doesn't run.
 - The spending caps that `openadapt-eval-flow` prints are checked only by
   `HybridFlowAgent`, which the command doesn't run. A live replay records each
   task's model calls and estimated model cost in `results.json` but doesn't
   stop at a cap.
-- The included benchmarks are WAA, live and mock, and local desktop runs through
-  `LocalAdapter`. Others, such as OSWorld or WebArena, need a new
-  `BenchmarkAdapter`.
 - Deployment thresholds, tuned adversary parameters, per-system checking
   recipes, and real customer data stay private.
 - How results are tied to an exact release, kept current, and kept separate
-  from production sign-off is in
-  [docs/COMPLIANCE.md](https://github.com/OpenAdaptAI/openadapt-evals/blob/main/docs/COMPLIANCE.md).
+  from production sign-off is in [docs/COMPLIANCE.md](https://github.com/OpenAdaptAI/openadapt-evals/blob/main/docs/COMPLIANCE.md).
 
 ## Contributing
 
@@ -454,9 +559,38 @@ install it into the environment after syncing, for example
 Use a branch and a pull request; don't push to `main`. PR titles use
 [Conventional Commits](https://www.conventionalcommits.org/), because
 `python-semantic-release` reads them to pick the version bump.
-[CLAUDE.md](https://github.com/OpenAdaptAI/openadapt-evals/blob/main/CLAUDE.md)
-has the development conventions and the WAA workflow.
+[CLAUDE.md](https://github.com/OpenAdaptAI/openadapt-evals/blob/main/CLAUDE.md) has the development conventions and the WAA workflow.
+
+To add a benchmark, subclass `SnapshotVerifiedExternalAdapter` in
+[`openadapt_evals/adapters/external_base.py`](https://github.com/OpenAdaptAI/openadapt-evals/blob/main/openadapt_evals/adapters/external_base.py),
+score with the upstream checker rather than your own, and emit one
+`MetaMetricsRow` per task so `compute_scoreboard` can read it.
+
+## Citation
+
+If you use the results or the VCR and SER metrics, cite the preprint:
+
+```bibtex
+@misc{openadapt2026screenshots,
+  title  = {Screenshots Are Not State: Transactional Verification and Compilation for GUI Agents},
+  author = {{OpenAdapt contributors}},
+  year   = {2026},
+  note   = {arXiv:submit/8442106},
+  url    = {https://openadapt.ai/proof}
+}
+```
+
+To cite the software:
+
+```bibtex
+@software{openadapt_evals,
+  title  = {openadapt-evals: Evaluation infrastructure for GUI agent benchmarks},
+  author = {{OpenAdapt contributors}},
+  year   = {2026},
+  url    = {https://github.com/OpenAdaptAI/openadapt-evals}
+}
+```
 
 ## License
 
-[MIT](https://opensource.org/licenses/MIT)
+[MIT](https://github.com/OpenAdaptAI/openadapt-evals/tree/main/LICENSE)
