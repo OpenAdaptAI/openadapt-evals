@@ -31,8 +31,18 @@ and `mcnemar_exact_p`.
 - `receipt_outcome` is what the run claimed. In the unwrapped arm it is
   `VERIFIED` when the agent declared the task done, otherwise `UNCERTAIN`. In
   the wrapped arm it is the outcome of the receipt that `openadapt.wrap`
-  issued after reading the result back from the screen.
+  issued after reading the result back. On ERPBench it reads the saved record
+  in the browser UI, or the save response the browser received; it makes no
+  REST or database calls. On MedHarnessBench the agent works through a CLI, so
+  the wrapper checks the written deliverable and reads the FHIR resources back.
 - The HealthAdminBench wrapped arm ran without clinic-specific procedures.
+
+The ERPBench and MedHarnessBench ledgers come from a rerun on 2026-11-29 that
+replaced the earlier ledgers for those two suites. The tasks, models, and
+upstream checkers are the same. The rerun used OpenAdapt commit `1574d5f` and
+updated runners: the ERPBench wrapped arm also reads the browser's save
+response, and issues a receipt when it hits the step cap. Their `config_sha256`
+values are `531c3603...` (ERPBench) and `89f48932...` (MedHarnessBench).
 
 The per-run result files that these ledgers came from also hold local paths
 and a ServiceNow instance URL, so they are not published. Each row carries its
@@ -48,3 +58,6 @@ for name in ("os_harm", "agentcibench", "health_admin_bench", "erpbench", "worka
         m = compute_scoreboard(load_jsonl_rows(f"{name}_{arm}.jsonl"))
         print(f"{name:20} {arm:15} VCR {m.verified_completion_rate:6.1%}  SER {m.ser:6.1%}  N {m.scored_tasks}")
 ```
+
+Python's `%` format rounds halves to even, so 5/16 and 13/16 print as 31.2%
+and 81.2%. The top-level README rounds halves up and shows 31.3% and 81.3%.

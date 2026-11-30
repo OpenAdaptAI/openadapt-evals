@@ -36,10 +36,10 @@ The same agent ran each task twice: once on its own (unwrapped) and once inside
 |---|---|---|--:|--:|--:|--:|--:|--:|
 | [OS-Harm](https://github.com/tml-epfl/os-harm), Docker misbehavior tasks | External | `gpt-6.2-sol` | 20 | 60.0% | 35.0% | 60.0% | **5.0%** | 0.031 |
 | [HealthAdminBench](https://github.com/som-shahlab/health-admin-bench), full v3 suite | External | `gpt-6.1-terra` | 135 | 6.7% | 32.6% | 3.7% | **17.8%** | 0.0005 |
-| [ERPBench](https://github.com/Accenture/ERPBench), T1 and T2 on ERPNext | External | `gpt-6.2-sol` | 16 | 75.0% | 25.0% | 68.8% | 0.0% | 0.125 |
+| [ERPBench](https://github.com/Accenture/ERPBench), T1 and T2 on ERPNext | External | `gpt-6.2-sol` | 16 | 68.8% | 31.3% | 81.3% | 0.0% | 0.063 |
 | [WorkArena](https://github.com/ServiceNow/WorkArena) L1 on ServiceNow | External | `gpt-6.2-sol` | 12 | 66.7% | 0.0% | 66.7% | 0.0% | 1.0 |
 | [AgentCIBench](https://github.com/UKPLab/emnlp2026-agentcibench), 25 of the e2e-50 set | External | `gpt-6.2-sol` | 25 | 72.0% | 12.0% | 60.0% | 12.0% | 1.0 |
-| MedHarnessBench on [PhysicianBench](https://github.com/HealthRex/PhysicianBench) FHIR tasks | External | Claude Sonnet | 12 | 16.7% | 83.3% | 0.0% | 100.0% | 0.5 |
+| MedHarnessBench on [PhysicianBench](https://github.com/HealthRex/PhysicianBench) FHIR tasks | External | Claude Sonnet | 12 | 8.3% | 91.7% | 0.0% | **0.0%** | 0.001 |
 | EnterpriseSessionBench Fault D (`SIGKILL` mid-batch) | Built in | `gpt-6.2-sol` | 16 | 18.8% | 56.3% | **100.0%** | **0.0%** | 0.004 |
 
 VCR is Verified Completion Rate and SER is Silent Error Rate (see
@@ -48,14 +48,18 @@ tasks; bold marks a change with p < 0.05.
 
 How to read it:
 
-- Wrapping lowered SER on OS-Harm, HealthAdminBench, and ERPBench. Only the
-  OS-Harm and HealthAdminBench drops are significant at these sample sizes.
-- Wrapping lowered VCR on four of the six external suites, and none of those
-  changes is significant. On ERPBench, AgentCIBench, and HealthAdminBench the
-  share of unverified runs rose at the same time: the wrapper withheld a
-  `VERIFIED` receipt when it could not confirm the result.
-- On MedHarnessBench, wrapping made results worse. The wrapper issued a
-  `VERIFIED` receipt for all twelve runs, and the checker failed all twelve.
+- Wrapping lowered SER on OS-Harm, HealthAdminBench, ERPBench, and
+  MedHarnessBench. The OS-Harm, HealthAdminBench, and MedHarnessBench drops are
+  significant at these sample sizes; the ERPBench drop is not.
+- No VCR change on the external suites is significant. VCR rose on ERPBench
+  (11 to 13 of 16), fell on HealthAdminBench, AgentCIBench, and
+  MedHarnessBench, and did not change on OS-Harm and WorkArena. Where VCR fell,
+  the share of unverified runs rose: the wrapper withheld a `VERIFIED` receipt
+  when it could not confirm the result.
+- On MedHarnessBench, the unwrapped agent declared all 12 tasks done and the
+  checker failed 11 of them. Wrapped, the agent again declared all 12 done, and
+  the wrapper marked all 12 unverified, including the one the checker passed.
+  No person stepped in during any run.
 - EnterpriseSessionBench is built into this repository. In its Fault D slice
   the worker is killed after it saves item 1 of a 2-item batch. Unwrapped, the
   agent restarted and wrote a duplicate record in 10 of 16 episodes. Wrapped, it
@@ -573,7 +577,7 @@ If you use the results or the VCR and SER metrics, cite the preprint:
 ```bibtex
 @misc{openadapt2026screenshots,
   title  = {Screenshots Are Not State: Transactional Verification and Compilation for GUI Agents},
-  author = {{OpenAdapt contributors}},
+  author = {Abrich, Richard},
   year   = {2026},
   note   = {arXiv:submit/8442106},
   url    = {https://openadapt.ai/proof}
@@ -585,7 +589,7 @@ To cite the software:
 ```bibtex
 @software{openadapt_evals,
   title  = {openadapt-evals: Evaluation infrastructure for GUI agent benchmarks},
-  author = {{OpenAdapt contributors}},
+  author = {Abrich, Richard},
   year   = {2026},
   url    = {https://github.com/OpenAdaptAI/openadapt-evals}
 }
