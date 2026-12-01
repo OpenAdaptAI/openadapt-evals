@@ -233,7 +233,8 @@ def desktop_dimming(measured: dict, verifier_ledger_sha: str) -> dict:
     """Share of each frame the desktop verifier's dimming darkens, 160 held-out runs.
 
     Measured by scripts/measure_desktop_dim_share.py with the runner's own
-    dim_the_chrome, on the first and last frame of each run.
+    dim_the_chrome, on the first and last frame of each run. As in the runner,
+    the click that places the bright box is read from the next-to-last action.
     """
     agree("dim-share runs ledger", measured["runs_ledger_sha256"], verifier_ledger_sha)
     runs = measured["runs"]
@@ -246,7 +247,7 @@ def desktop_dimming(measured: dict, verifier_ledger_sha: str) -> dict:
         "frame_sizes": sorted({"x".join(map(str, run["after_size"])) for run in runs}),
         "before_frame": _share_stats([run["before_dimmed_share"] for run in runs]),
         "after_frame": _share_stats([run["after_dimmed_share"] for run in runs]),
-        "after_frame_last_action_is_click": ratio(len(clicked), len(runs)),
+        "after_frame_click_in_next_to_last_action": ratio(len(clicked), len(runs)),
         "after_frame_click": _share_stats([run["after_dimmed_share"] for run in clicked]),
         "after_frame_no_click": _share_stats([run["after_dimmed_share"] for run in unclicked]),
         "by_app": {},
@@ -257,7 +258,7 @@ def desktop_dimming(measured: dict, verifier_ledger_sha: str) -> dict:
         out["by_app"][app] = {
             "before_frame": _share_stats([run["before_dimmed_share"] for run in rows]),
             "after_frame": _share_stats([run["after_dimmed_share"] for run in rows]),
-            "after_frame_last_action_is_click": ratio(len(app_clicked), len(rows)),
+            "after_frame_click_in_next_to_last_action": ratio(len(app_clicked), len(rows)),
             "after_frame_click": _share_stats([run["after_dimmed_share"] for run in app_clicked]),
         }
     return out

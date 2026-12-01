@@ -129,7 +129,7 @@
         "min_pct": 75.1,
         "n": 102
       },
-      "after_frame_last_action_is_click": {
+      "after_frame_click_in_next_to_last_action": {
         "k": 102,
         "n": 160,
         "pct": 63.8
@@ -166,7 +166,7 @@
             "min_pct": 75.1,
             "n": 25
           },
-          "after_frame_last_action_is_click": {
+          "after_frame_click_in_next_to_last_action": {
             "k": 25,
             "n": 40,
             "pct": 62.5
@@ -191,7 +191,7 @@
             "min_pct": 75.1,
             "n": 18
           },
-          "after_frame_last_action_is_click": {
+          "after_frame_click_in_next_to_last_action": {
             "k": 18,
             "n": 40,
             "pct": 45.0
@@ -216,7 +216,7 @@
             "min_pct": 75.1,
             "n": 35
           },
-          "after_frame_last_action_is_click": {
+          "after_frame_click_in_next_to_last_action": {
             "k": 35,
             "n": 40,
             "pct": 87.5
@@ -241,7 +241,7 @@
             "min_pct": 75.1,
             "n": 24
           },
-          "after_frame_last_action_is_click": {
+          "after_frame_click_in_next_to_last_action": {
             "k": 24,
             "n": 40,
             "pct": 60.0
