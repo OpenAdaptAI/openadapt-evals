@@ -35,6 +35,7 @@ import argparse
 import hashlib
 import json
 import math
+import statistics
 import sys
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
@@ -141,6 +142,17 @@ def step_critic(doc: dict) -> dict:
     """A per-step visual critic on OSWorld-Verified."""
     arm = doc["arms"]["arm1_step_level_vlm_judge"]
     agree("step critic clean runs", arm["fp"] + arm["tn"], arm["n_clean"])
+    runs = doc["per_item_predictions"]
+    agree("step critic run count", len(runs), arm["n"])
+    per_run_ms = [run["arm1_ep_latency_ms"] for run in runs]
+    # Per-run latencies are stored to 0.1 ms, so compare at that precision.
+    agree("step critic per-run median", round(statistics.median(per_run_ms), 1),
+          round(doc["latency_ms"]["arm1_step_level_ep_p50"], 1))
+    clean = [run for run in runs if run["is_failure"] == 0]
+    agree("step critic clean blocked", count(clean, "arm1_step_vetoed"), arm["fp"])
+    per_check_ms = [
+        run["arm1_ep_latency_ms"] / run["n_steps_evaluated_arm1"] for run in runs
+    ]
     return {
         "benchmark": "OSWorld-Verified, claude-opus-4.5 trajectories, 10 Ubuntu apps",
         "n_runs": arm["n"],
@@ -150,6 +162,11 @@ def step_critic(doc: dict) -> dict:
         # The ledger's arm1_step_level_ep_p50 is the median, over runs, of the
         # critic latency summed over every step checked in the run.
         "median_ms_per_run_all_steps": doc["latency_ms"]["arm1_step_level_ep_p50"],
+        # Each run records its summed critic time and how many steps were
+        # checked; this is the median over runs of that run's mean per check.
+        "median_ms_per_check": round(statistics.median(per_check_ms), 1),
+        "steps_checked": sum(run["n_steps_evaluated_arm1"] for run in runs),
+        "max_steps_checked_per_run": max(run["n_steps_evaluated_arm1"] for run in runs),
     }
 
 
@@ -430,6 +447,12 @@ def stweb(doc: dict) -> dict:
             "task_completion": ratio(completed, len(rows)),
             "total_tokens": agg["total_tokens"],
         }
+    before = out["unwrapped"]["total_tokens"]
+    out["wrapped"]["token_increase_vs_unwrapped_pct"] = float(
+        (Decimal(out["wrapped"]["total_tokens"] - before) * 100 / Decimal(before)).quantize(
+            Decimal("0.1"), rounding=ROUND_HALF_UP
+        )
+    )
     test = doc["mcnemar_tests"]["arm0_unwrapped_gpt54_vs_arm3_prestep_prepare_v2"]["pooled"]
     out["mcnemar_p_silent_errors_unwrapped_vs_wrapped"] = mcnemar_p(
         test["ser"]["b_only_a"], test["ser"]["c_only_b"]

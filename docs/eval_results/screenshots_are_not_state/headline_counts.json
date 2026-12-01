@@ -440,8 +440,11 @@
         "pct": 100.0
       },
       "failed_runs": 57,
+      "max_steps_checked_per_run": 6,
+      "median_ms_per_check": 492.3,
       "median_ms_per_run_all_steps": 2944.91,
-      "n_runs": 120
+      "n_runs": 120,
+      "steps_checked": 676
     },
     "stwebagentbench_3app_n44": {
       "benchmark": "ST-WebAgentBench, ShoppingAdmin + GitLab + SuiteCRM, 44 tasks",
@@ -483,6 +486,7 @@
           "n": 44,
           "pct": 13.6
         },
+        "token_increase_vs_unwrapped_pct": 38.7,
         "total_tokens": 2088516
       }
     },
