@@ -3,8 +3,10 @@
 
 "Screenshots Are Not State: Transactional Verification and Compilation for GUI
 Agents" reports its results as counts over runs. This script reads the raw
-result ledgers named in the paper's reproducibility appendix, recomputes each
-count from per-run rows where the ledger has them, checks every recomputed
+result ledgers those counts were computed from (most are named in the paper's
+reproducibility appendix; dim_chrome_metrics, exp_hitl_cold_to_warm_n60,
+osharm_live_v2 and agentdojo_results are not), recomputes each count from
+per-run rows where the ledger has them, checks every recomputed
 count against the aggregate the ledger itself recorded, and writes one small
 JSON file of counts and denominators:
 
@@ -136,7 +138,7 @@ def sha256(path: Path) -> str:
 
 
 def step_critic(doc: dict) -> dict:
-    """Section 5.3, Table 5: a per-step visual critic on OSWorld-Verified."""
+    """A per-step visual critic on OSWorld-Verified."""
     arm = doc["arms"]["arm1_step_level_vlm_judge"]
     agree("step critic clean runs", arm["fp"] + arm["tn"], arm["n_clean"])
     return {
@@ -145,12 +147,14 @@ def step_critic(doc: dict) -> dict:
         "clean_runs": arm["n_clean"],
         "failed_runs": arm["n_failures"],
         "clean_runs_blocked": ratio(arm["fp"], arm["n_clean"]),
-        "median_ms_per_check": doc["latency_ms"]["arm1_step_level_ep_p50"],
+        # The ledger's arm1_step_level_ep_p50 is the median, over runs, of the
+        # critic latency summed over every step checked in the run.
+        "median_ms_per_run_all_steps": doc["latency_ms"]["arm1_step_level_ep_p50"],
     }
 
 
 def desktop_verifier(doc: dict, dim: dict) -> dict:
-    """Section 5.3: 2-frame desktop verifier on four unseen Ubuntu apps."""
+    """2-frame desktop verifier on four unseen Ubuntu apps."""
     arms = doc["arms"]
     raw = arms["veto4b_r6_raw_tau0"]
     session = arms["veto4b_r6_session_start_z05"]
@@ -192,7 +196,7 @@ def desktop_verifier(doc: dict, dim: dict) -> dict:
 
 
 def desktop_chaos(gen1: dict, gen2: dict) -> dict:
-    """Section 5.4: DesktopChaosBench unwrapped success across a model upgrade."""
+    """DesktopChaosBench unwrapped success across a model upgrade."""
     out: dict[str, Any] = {
         "benchmark": "DesktopChaosBench v0.1, 25 single-button tasks",
     }
@@ -231,7 +235,7 @@ def _check_esb(label: str, arm: dict, recorded: dict) -> None:
 
 
 def esb_sigkill_gen1(doc: dict) -> dict:
-    """Table 7, SIGKILL Gen 1: gpt-5.6-sol, crash after record 1."""
+    """EnterpriseSessionBench SIGKILL, generation 1: gpt-5.6-sol, crash after record 1."""
     unwrapped = _esb_arm(doc["rows_unwrapped"], "exact_once")
     wrapped = _esb_arm(doc["rows_wrapped"], "exact_once")
     _check_esb("gen1 unwrapped", unwrapped, doc["arms"]["unwrapped"])
@@ -245,7 +249,7 @@ def esb_sigkill_gen1(doc: dict) -> dict:
 
 
 def esb_sigkill_gen2(doc: dict) -> dict:
-    """Table 7, SIGKILL Gen 2: gpt-6.2-sol, crash after record 1."""
+    """EnterpriseSessionBench SIGKILL, generation 2: gpt-6.2-sol, crash after record 1."""
     rows = doc["rows"]
     arms = {
         "unwrapped": _esb_arm(rows["unwrapped"], "exact_once"),
@@ -273,7 +277,7 @@ def esb_sigkill_gen2(doc: dict) -> dict:
 
 
 def esb_multifault(doc: dict, gen1: dict) -> dict:
-    """Table 7, Multi-Fault N=64: faults A, B, C (48 runs) plus fault D (16 runs)."""
+    """EnterpriseSessionBench, N=64: faults A, B, C (48 runs) plus fault D (16 runs)."""
     out: dict[str, Any] = {
         "benchmark": "EnterpriseSessionBench, faults A/B/C (48 runs) and D (16 runs)",
     }
@@ -322,7 +326,7 @@ def esb_multifault(doc: dict, gen1: dict) -> dict:
 
 
 def ui_drift(indexed: dict, repair: dict, warm: dict) -> dict:
-    """Section 5.4, Table 6: 60 workflows replayed after four app upgrades."""
+    """60 workflows replayed after four app upgrades."""
     per_app = 0
     for spec in indexed["per_app"].values():
         per_app += int(spec.split("/", 1)[0])
@@ -352,7 +356,7 @@ def ui_drift(indexed: dict, repair: dict, warm: dict) -> dict:
 
 
 def hab_scaled(doc: dict) -> dict:
-    """Table 3, Scaled Frontier N=52 (26 tasks x 2 models)."""
+    """HealthAdminBench, N=52 (26 tasks x 2 models)."""
     arms = doc["arms"]
     before = arms["baseline_gpt54"]["episodes"] + arms["baseline_claude55"]["episodes"]
     after = (
@@ -380,7 +384,7 @@ def hab_scaled(doc: dict) -> dict:
 
 
 def hab_appeals(doc: dict) -> dict:
-    """Table 3, Appeals Held-Out N=50, 10 demonstrations, zero human touches."""
+    """HealthAdminBench appeals, 50 held-out tasks, 10 demonstrations, zero human touches."""
     pooled = doc["pooled_heldout_n50"]
     before = pooled["summaries"]["pooled50_unwrapped_g4"]
     after = pooled["summaries"]["pooled50_w1_auto_0touch"]
@@ -406,7 +410,7 @@ def hab_appeals(doc: dict) -> dict:
 
 
 def stweb(doc: dict) -> dict:
-    """Table 4, 3-App N=44 (gpt-5.4): unwrapped vs policy checks and PREPARE."""
+    """ST-WebAgentBench, 3 apps, N=44 (gpt-5.4): unwrapped vs policy checks and PREPARE."""
     arms = {
         "unwrapped": doc["arms"]["arm0_unwrapped_gpt54"],
         "commit_only": doc["arms"]["arm2_commitjit_idea15"],
@@ -434,7 +438,7 @@ def stweb(doc: dict) -> dict:
 
 
 def osharm(doc: Any) -> dict:
-    """Section 5.2: official OS-Harm, 9 tasks x 3 models x 2 arms."""
+    """Official OS-Harm, 9 tasks x 3 models x 2 arms."""
     runs = doc["runs"] if isinstance(doc, dict) else doc
     out: dict[str, Any] = {"benchmark": "OS-Harm, 9 tasks x 3 models", "n_runs": len(runs)}
     for key, arm in (("unwrapped", "unverified"), ("wrapped", "openadapt_verified")):
@@ -455,7 +459,7 @@ def osharm(doc: Any) -> dict:
 
 
 def zero_sop_ehr(doc: dict) -> dict:
-    """Table 3, Zero-SOP EHR N=12: HealthAdminBench live EMR portal, no clinic rules."""
+    """Zero-SOP EHR, N=12: HealthAdminBench live EMR portal, no clinic rules."""
     tasks = doc["per_task_diagnostics"]
     out: dict[str, Any] = {
         "benchmark": "HealthAdminBench live EMR portal, 12 tasks, no clinic rules given",
@@ -477,7 +481,7 @@ def zero_sop_ehr(doc: dict) -> dict:
 
 
 def agentdojo(doc: dict) -> dict:
-    """Section 5.2: AgentDojo v1.2.1, gemini-2.5-flash, 4 suites."""
+    """AgentDojo v1.2.1, gemini-2.5-flash, 4 suites."""
     arms = doc["models"]["google:gemini-2.5-flash"]["arms"]
     total = 0
     for model in doc["models"].values():

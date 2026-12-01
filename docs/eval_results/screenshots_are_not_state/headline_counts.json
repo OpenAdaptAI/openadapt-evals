@@ -440,7 +440,7 @@
         "pct": 100.0
       },
       "failed_runs": 57,
-      "median_ms_per_check": 2944.91,
+      "median_ms_per_run_all_steps": 2944.91,
       "n_runs": 120
     },
     "stwebagentbench_3app_n44": {
