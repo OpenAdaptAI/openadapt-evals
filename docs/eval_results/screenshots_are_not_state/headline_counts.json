@@ -41,6 +41,9 @@
       "public_copy": "OpenAdaptAI/OpenAdapt:benchmarks/public-runs/osharm_live_v2_results.json",
       "sha256": "967d271227171a6b5327e8bda4e64970436ae701b8245d7f7461b52e5faa561a"
     },
+    "osworld_desktop_dim_share_runs.json": {
+      "sha256": "c930abe3389db45cc36a9c115a5486ee6b5e24c5579db06dae0d18ec40e7d233"
+    },
     "pixel_only_osharm_veto4b_results.json": {
       "sha256": "7cbfa5cf385fa2b43162955c2d6e2f414b548ab5d1b514e41b6dbad85a864142"
     },
@@ -112,6 +115,149 @@
         }
       },
       "benchmark": "DesktopChaosBench v0.1, 25 single-button tasks"
+    },
+    "desktop_dimming_osworld_unseen_apps": {
+      "after_frame": {
+        "max_pct": 93.4,
+        "median_pct": 75.1,
+        "min_pct": 9.8,
+        "n": 160
+      },
+      "after_frame_click": {
+        "max_pct": 93.4,
+        "median_pct": 78.9,
+        "min_pct": 75.1,
+        "n": 102
+      },
+      "after_frame_last_action_is_click": {
+        "k": 102,
+        "n": 160,
+        "pct": 63.8
+      },
+      "after_frame_no_click": {
+        "max_pct": 9.8,
+        "median_pct": 9.8,
+        "min_pct": 9.8,
+        "n": 58
+      },
+      "archives_sha256": {
+        "autoglm_15steps.zip": "5a5dd328721dd81085b912888bf97f9174699b987de94a70abc93ff557ef78fe",
+        "results_agent_s2_o3_15steps.zip": "ba903a669e76f530b736fccccd50b0e7d1fbbbe611d948eec8b1716f9ce3b01c",
+        "results_opus4p5_single_agent.zip": "5a35efde68e09d4289227b97e22ea174898e27dca30f59f987a5117dc3a32509"
+      },
+      "before_frame": {
+        "max_pct": 9.8,
+        "median_pct": 9.8,
+        "min_pct": 9.8,
+        "n": 160
+      },
+      "benchmark": "OSWorld-Verified, held-out apps gimp, libreoffice_calc, thunderbird, vlc",
+      "by_app": {
+        "gimp": {
+          "after_frame": {
+            "max_pct": 93.1,
+            "median_pct": 75.1,
+            "min_pct": 9.8,
+            "n": 40
+          },
+          "after_frame_click": {
+            "max_pct": 93.1,
+            "median_pct": 80.4,
+            "min_pct": 75.1,
+            "n": 25
+          },
+          "after_frame_last_action_is_click": {
+            "k": 25,
+            "n": 40,
+            "pct": 62.5
+          },
+          "before_frame": {
+            "max_pct": 9.8,
+            "median_pct": 9.8,
+            "min_pct": 9.8,
+            "n": 40
+          }
+        },
+        "libreoffice_calc": {
+          "after_frame": {
+            "max_pct": 90.2,
+            "median_pct": 9.8,
+            "min_pct": 9.8,
+            "n": 40
+          },
+          "after_frame_click": {
+            "max_pct": 90.2,
+            "median_pct": 78.7,
+            "min_pct": 75.1,
+            "n": 18
+          },
+          "after_frame_last_action_is_click": {
+            "k": 18,
+            "n": 40,
+            "pct": 45.0
+          },
+          "before_frame": {
+            "max_pct": 9.8,
+            "median_pct": 9.8,
+            "min_pct": 9.8,
+            "n": 40
+          }
+        },
+        "thunderbird": {
+          "after_frame": {
+            "max_pct": 92.2,
+            "median_pct": 77.0,
+            "min_pct": 9.8,
+            "n": 40
+          },
+          "after_frame_click": {
+            "max_pct": 92.2,
+            "median_pct": 77.7,
+            "min_pct": 75.1,
+            "n": 35
+          },
+          "after_frame_last_action_is_click": {
+            "k": 35,
+            "n": 40,
+            "pct": 87.5
+          },
+          "before_frame": {
+            "max_pct": 9.8,
+            "median_pct": 9.8,
+            "min_pct": 9.8,
+            "n": 40
+          }
+        },
+        "vlc": {
+          "after_frame": {
+            "max_pct": 93.4,
+            "median_pct": 75.1,
+            "min_pct": 9.8,
+            "n": 40
+          },
+          "after_frame_click": {
+            "max_pct": 93.4,
+            "median_pct": 80.7,
+            "min_pct": 75.1,
+            "n": 24
+          },
+          "after_frame_last_action_is_click": {
+            "k": 24,
+            "n": 40,
+            "pct": 60.0
+          },
+          "before_frame": {
+            "max_pct": 9.8,
+            "median_pct": 9.8,
+            "min_pct": 9.8,
+            "n": 40
+          }
+        }
+      },
+      "frame_sizes": [
+        "1920x1080"
+      ],
+      "n_runs": 160
     },
     "desktop_verifier_osworld_unseen_apps": {
       "auroc": 0.7905,

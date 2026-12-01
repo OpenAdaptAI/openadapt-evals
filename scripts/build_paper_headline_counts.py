@@ -5,7 +5,8 @@
 Agents" reports its results as counts over runs. This script reads the raw
 result ledgers those counts were computed from (most are named in the paper's
 reproducibility appendix; dim_chrome_metrics, exp_hitl_cold_to_warm_n60,
-osharm_live_v2 and agentdojo_results are not), recomputes each count from
+osharm_live_v2, agentdojo_results and osworld_desktop_dim_share_runs are not;
+the last is written by scripts/measure_desktop_dim_share.py), recomputes each count from
 per-run rows where the ledger has them, checks every recomputed
 count against the aggregate the ledger itself recorded, and writes one small
 JSON file of counts and denominators:
@@ -73,6 +74,7 @@ LEDGERS = (
     "osharm_live_v2_results.json",
     "agentdojo_results.json",
     "wave2_health_admin_v4_ehr_results.json",
+    "osworld_desktop_dim_share_runs.json",
 )
 
 
@@ -210,6 +212,55 @@ def desktop_verifier(doc: dict, dim: dict) -> dict:
             ),
         },
     }
+
+
+def _share_stats(values: list[float]) -> dict:
+    ordered = sorted(values)
+    n = len(ordered)
+
+    def as_pct(x: float) -> float:
+        return float((Decimal(str(x)) * 100).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))
+
+    return {
+        "n": n,
+        "median_pct": as_pct(statistics.median(ordered)),
+        "min_pct": as_pct(ordered[0]),
+        "max_pct": as_pct(ordered[-1]),
+    }
+
+
+def desktop_dimming(measured: dict, verifier_ledger_sha: str) -> dict:
+    """Share of each frame the desktop verifier's dimming darkens, 160 held-out runs.
+
+    Measured by scripts/measure_desktop_dim_share.py with the runner's own
+    dim_the_chrome, on the first and last frame of each run.
+    """
+    agree("dim-share runs ledger", measured["runs_ledger_sha256"], verifier_ledger_sha)
+    runs = measured["runs"]
+    clicked = [run for run in runs if run["after_has_click"]]
+    unclicked = [run for run in runs if not run["after_has_click"]]
+    out: dict[str, Any] = {
+        "benchmark": "OSWorld-Verified, held-out apps gimp, libreoffice_calc, thunderbird, vlc",
+        "archives_sha256": measured["archives_sha256"],
+        "n_runs": len(runs),
+        "frame_sizes": sorted({"x".join(map(str, run["after_size"])) for run in runs}),
+        "before_frame": _share_stats([run["before_dimmed_share"] for run in runs]),
+        "after_frame": _share_stats([run["after_dimmed_share"] for run in runs]),
+        "after_frame_last_action_is_click": ratio(len(clicked), len(runs)),
+        "after_frame_click": _share_stats([run["after_dimmed_share"] for run in clicked]),
+        "after_frame_no_click": _share_stats([run["after_dimmed_share"] for run in unclicked]),
+        "by_app": {},
+    }
+    for app in sorted({run["app"] for run in runs}):
+        rows = [run for run in runs if run["app"] == app]
+        app_clicked = [run for run in rows if run["after_has_click"]]
+        out["by_app"][app] = {
+            "before_frame": _share_stats([run["before_dimmed_share"] for run in rows]),
+            "after_frame": _share_stats([run["after_dimmed_share"] for run in rows]),
+            "after_frame_last_action_is_click": ratio(len(app_clicked), len(rows)),
+            "after_frame_click": _share_stats([run["after_dimmed_share"] for run in app_clicked]),
+        }
+    return out
 
 
 def desktop_chaos(gen1: dict, gen2: dict) -> dict:
@@ -533,6 +584,10 @@ def build(paths: dict[str, Path]) -> dict:
         "step_critic_osworld": step_critic(docs["pixel_only_osharm_veto4b_results.json"]),
         "desktop_verifier_osworld_unseen_apps": desktop_verifier(
             docs["veto4b_r6_desktop_results.json"], docs["dim_chrome_metrics.json"]
+        ),
+        "desktop_dimming_osworld_unseen_apps": desktop_dimming(
+            docs["osworld_desktop_dim_share_runs.json"],
+            sha256(paths["veto4b_r6_desktop_results.json"]),
         ),
         "desktop_chaos_model_upgrade": desktop_chaos(
             docs["upstream_desktop_chaos_v2_results.json"],

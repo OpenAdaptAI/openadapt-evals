@@ -61,3 +61,14 @@ def test_file_is_canonical_and_carries_no_paths():
     assert sorted(summary["inputs"]) == sorted(builder.LEDGERS)
     for entry in summary["inputs"].values():
         assert len(entry["sha256"]) == 64
+
+
+def test_desktop_dimming_geometry():
+    import measure_desktop_dim_share as dim
+    from PIL import Image
+
+    frame = Image.new("RGB", (1920, 1080), (0, 0, 0))
+    # No click: only a border is dimmed.
+    assert round(dim.dimmed_share(frame, None), 4) == 0.0979
+    # A click in the middle keeps a 921 x 561 box bright.
+    assert round(dim.dimmed_share(frame, (960, 540)), 4) == round(1 - 921 * 561 / (1920 * 1080), 4)
