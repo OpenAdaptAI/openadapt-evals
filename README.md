@@ -411,6 +411,12 @@ Verifiable Rewards" (NeurIPS 2026 workshop "Who Verifies the Agents?").
 Runbooks for these are in
 [docs/WORKFLOWS.md](https://github.com/OpenAdaptAI/openadapt-evals/blob/main/docs/WORKFLOWS.md).
 
+## Paper
+
+This package is the evaluation code for [*Screenshots Are Not State: Transactional
+Verification and Compilation for GUI Agents*](https://arxiv.org/abs/2611.39728)
+(arXiv:2611.39728).
+
 ## Known limitations
 
 - The published results cover one synthetic web workflow on one macOS host. No
