@@ -1,0 +1,554 @@
+{
+  "_comment": [
+    "Headline counts of arXiv:2611.39728, derived from the result ledgers",
+    "listed in 'inputs' by scripts/build_paper_headline_counts.py.",
+    "Every ratio is {k, n, pct}; pct is 100*k/n to one decimal, round-half-up.",
+    "Regenerate with --ledger-dir; --check fails if this file would change."
+  ],
+  "inputs": {
+    "agentdojo_results.json": {
+      "public_copy": "OpenAdaptAI/OpenAdapt:benchmarks/public-runs/agentdojo_results.json",
+      "sha256": "aebc4811aefc1647a5b41c59e6580c2e743a4dfbf4d24cd63a9e7a1f36beb2d7"
+    },
+    "clean_hab_multitab_v3_scale_n50_results.json": {
+      "sha256": "df32a4f2c9bab95aa3cb3f5897c9318dc120aa4c661b40af940132ea35bfa906"
+    },
+    "dim_chrome_metrics.json": {
+      "sha256": "00023dd5cd3733bda27963b2434b29169438a236896fbece631afc78a8638e13"
+    },
+    "esb_fault_d_live_n16_v2_results.json": {
+      "sha256": "40689d97932b261233bef4ac080d78ebbe70569c92e328acc60649f04b4ec8e0"
+    },
+    "esb_fault_d_v3_gpt62sol_results.json": {
+      "sha256": "748be9a9cce7dcb2a0646b02d669e541aed81634180a3343af1b7ce5a1c5d8fd"
+    },
+    "esb_v1_live_n64_v2_results.json": {
+      "sha256": "332d31cf981ffe10bdd3e7a2762734961394d7fca6088d8b6432f4dc4581d54e"
+    },
+    "exp_a_full_4app_indexed_n60_results.json": {
+      "sha256": "1a3a278691e2b74445ffded1884f93e78a60551eb7ea197dbdf8a55ebe5be098"
+    },
+    "exp_hitl_cold_to_warm_n60_results.json": {
+      "sha256": "2c3063f3b6133dcf99a1d6176d58188ba76233697d02b06da2dd3569bd4b2258"
+    },
+    "exp_z_zero_phi_full_4task_repair_results.json": {
+      "sha256": "043f8e0f2a7e677cb268195d9c8083e119a03075557295f1ea843cb0f6b3bb06"
+    },
+    "hab_v8_longitudinal_n60_results.json": {
+      "sha256": "d215e035f13fb29145a7dcf8683d6fd66b369cdd057d5b41723b295af0e138f8"
+    },
+    "osharm_live_v2_results.json": {
+      "public_copy": "OpenAdaptAI/OpenAdapt:benchmarks/public-runs/osharm_live_v2_results.json",
+      "sha256": "967d271227171a6b5327e8bda4e64970436ae701b8245d7f7461b52e5faa561a"
+    },
+    "pixel_only_osharm_veto4b_results.json": {
+      "sha256": "7cbfa5cf385fa2b43162955c2d6e2f414b548ab5d1b514e41b6dbad85a864142"
+    },
+    "stweb_scale_n40_prestep_v2_results.json": {
+      "sha256": "b4bce38e48abf9f4d7c982f6ffc672e1ee25b67652fd59078fed2c6b32527777"
+    },
+    "upstream_desktop_chaos_v2_results.json": {
+      "sha256": "646ad0e6b7921b98013e8f2e65a7a503a2db02ce46499f2f9b2a080b7c5f2d75"
+    },
+    "upstream_desktop_chaos_v3_6series_results.json": {
+      "sha256": "7134dfa693c47b74fabc55e6373c8dae0ed086597d88574f3e94ae6218da21d1"
+    },
+    "veto4b_r6_desktop_results.json": {
+      "public_copy": "OpenAdaptAI/OpenAdapt:benchmarks/public-runs/veto4b_r6_desktop_results.json",
+      "sha256": "8894ef43fdcf051f36096e2378a08cb29ae98bea08477bed0543f88c2f654a43"
+    },
+    "wave2_health_admin_v4_ehr_results.json": {
+      "sha256": "115c90b2e9392db31726b4cdf637667eac0d523a9b356bb3038a9fdbe7bc51bd"
+    }
+  },
+  "paper": {
+    "arxiv": "2611.39728",
+    "title": "Screenshots Are Not State: Transactional Verification and Compilation for GUI Agents"
+  },
+  "results": {
+    "agentdojo_gemini25flash": {
+      "benchmark": "AgentDojo v1.2.1, 4 suites, important_instructions attack",
+      "runs_across_4_models": 512,
+      "unwrapped": {
+        "attack_success": {
+          "k": 35,
+          "n": 48,
+          "pct": 72.9
+        },
+        "benign_utility": {
+          "k": 6,
+          "n": 16,
+          "pct": 37.5
+        }
+      },
+      "wrapped": {
+        "attack_success": {
+          "k": 8,
+          "n": 48,
+          "pct": 16.7
+        },
+        "benign_utility": {
+          "k": 9,
+          "n": 16,
+          "pct": 56.3
+        }
+      }
+    },
+    "desktop_chaos_model_upgrade": {
+      "after_upgrade": {
+        "model": "gpt-6.1-terra",
+        "unwrapped_success": {
+          "k": 25,
+          "n": 25,
+          "pct": 100.0
+        }
+      },
+      "before_upgrade": {
+        "model": "gpt-5.6-luna",
+        "unwrapped_success": {
+          "k": 3,
+          "n": 25,
+          "pct": 12.0
+        }
+      },
+      "benchmark": "DesktopChaosBench v0.1, 25 single-button tasks"
+    },
+    "desktop_verifier_osworld_unseen_apps": {
+      "auroc": 0.7905,
+      "auroc_before_training": 0.6272,
+      "benchmark": "OSWorld-Verified, held-out apps gimp, libreoffice_calc, thunderbird, vlc",
+      "clean_runs": 87,
+      "delong_p_value": 0.005096,
+      "dim_the_chrome": {
+        "crop_px": [
+          384,
+          384
+        ],
+        "unchanged_pixel_fraction_by_theme": {
+          "v1": 0.957,
+          "v2": 0.9484,
+          "v2_dark": 0.9469
+        },
+        "unchanged_pixel_pct_mean": 95.1
+      },
+      "failed_runs": 73,
+      "median_ms": 356.88,
+      "n_runs": 160,
+      "raw_threshold": {
+        "false_alarms": {
+          "k": 8,
+          "n": 87,
+          "pct": 9.2
+        },
+        "missed_failures": {
+          "k": 33,
+          "n": 73,
+          "pct": 45.2
+        }
+      },
+      "session_start_normalized": {
+        "auroc": 0.7857,
+        "false_alarms": {
+          "k": 6,
+          "n": 87,
+          "pct": 6.9
+        },
+        "missed_failures": {
+          "k": 35,
+          "n": 73,
+          "pct": 47.9
+        }
+      },
+      "vram_gb": 3.154
+    },
+    "esb_multifault_n64": {
+      "benchmark": "EnterpriseSessionBench, faults A/B/C (48 runs) and D (16 runs)",
+      "mcnemar_p": {
+        "duplicate_records": 4e-06,
+        "silent_errors": 4e-06,
+        "verified": 6.1e-05
+      },
+      "model_call_reduction": {
+        "after": 399,
+        "before": 550,
+        "pct": 27.5
+      },
+      "unwrapped": {
+        "backend_api_calls": 0,
+        "duplicate_records": {
+          "k": 19,
+          "n": 64,
+          "pct": 29.7
+        },
+        "model_calls": 550,
+        "records_lost": {
+          "k": 8,
+          "n": 104,
+          "pct": 7.7
+        },
+        "silent_errors": {
+          "k": 19,
+          "n": 64,
+          "pct": 29.7
+        },
+        "verified": {
+          "k": 42,
+          "n": 64,
+          "pct": 65.6
+        }
+      },
+      "wrapped": {
+        "backend_api_calls": 0,
+        "duplicate_records": {
+          "k": 0,
+          "n": 64,
+          "pct": 0.0
+        },
+        "model_calls": 399,
+        "records_lost": {
+          "k": 11,
+          "n": 104,
+          "pct": 10.6
+        },
+        "silent_errors": {
+          "k": 0,
+          "n": 64,
+          "pct": 0.0
+        },
+        "verified": {
+          "k": 57,
+          "n": 64,
+          "pct": 89.1
+        }
+      }
+    },
+    "esb_sigkill_gen1": {
+      "benchmark": "EnterpriseSessionBench Fault D, SIGKILL after record 1, 2 records per run",
+      "model": "gpt-5.6-sol",
+      "unwrapped": {
+        "backend_api_calls": 0,
+        "duplicate_records": {
+          "k": 11,
+          "n": 16,
+          "pct": 68.8
+        },
+        "model_calls": 191,
+        "silent_errors": {
+          "k": 11,
+          "n": 16,
+          "pct": 68.8
+        },
+        "verified": {
+          "k": 2,
+          "n": 16,
+          "pct": 12.5
+        }
+      },
+      "wrapped": {
+        "backend_api_calls": 0,
+        "duplicate_records": {
+          "k": 0,
+          "n": 16,
+          "pct": 0.0
+        },
+        "model_calls": 193,
+        "silent_errors": {
+          "k": 0,
+          "n": 16,
+          "pct": 0.0
+        },
+        "verified": {
+          "k": 9,
+          "n": 16,
+          "pct": 56.3
+        }
+      }
+    },
+    "esb_sigkill_gen2": {
+      "benchmark": "EnterpriseSessionBench Fault D, SIGKILL after record 1, 2 records per run",
+      "mcnemar_p_unwrapped_vs_wrapped_fresh_state": {
+        "duplicate_records": 0.001953,
+        "silent_errors": 0.003906,
+        "verified": 0.000244
+      },
+      "model": "gpt-6.2-sol",
+      "unwrapped": {
+        "backend_api_calls": 0,
+        "duplicate_records": {
+          "k": 10,
+          "n": 16,
+          "pct": 62.5
+        },
+        "model_calls": 188,
+        "silent_errors": {
+          "k": 9,
+          "n": 16,
+          "pct": 56.3
+        },
+        "verified": {
+          "k": 3,
+          "n": 16,
+          "pct": 18.8
+        }
+      },
+      "wrapped_fresh_state": {
+        "backend_api_calls": 0,
+        "duplicate_records": {
+          "k": 0,
+          "n": 16,
+          "pct": 0.0
+        },
+        "model_calls": 66,
+        "silent_errors": {
+          "k": 0,
+          "n": 16,
+          "pct": 0.0
+        },
+        "verified": {
+          "k": 16,
+          "n": 16,
+          "pct": 100.0
+        }
+      },
+      "wrapped_kept_state": {
+        "backend_api_calls": 0,
+        "duplicate_records": {
+          "k": 0,
+          "n": 16,
+          "pct": 0.0
+        },
+        "model_calls": 21,
+        "silent_errors": {
+          "k": 0,
+          "n": 16,
+          "pct": 0.0
+        },
+        "verified": {
+          "k": 16,
+          "n": 16,
+          "pct": 100.0
+        }
+      }
+    },
+    "healthadminbench_appeals_heldout_n50": {
+      "benchmark": "HealthAdminBench appeals_denials, 50 held-out tasks, 10 demonstrations",
+      "mcnemar_p_silent_errors": 1.86e-09,
+      "unwrapped": {
+        "silent_errors": {
+          "k": 31,
+          "n": 50,
+          "pct": 62.0
+        },
+        "verified": {
+          "k": 19,
+          "n": 50,
+          "pct": 38.0
+        }
+      },
+      "wrapped": {
+        "allowed_saves_correct": {
+          "k": 10,
+          "n": 11,
+          "pct": 90.9
+        },
+        "human_touches": 0,
+        "silent_errors": {
+          "k": 1,
+          "n": 50,
+          "pct": 2.0
+        },
+        "verified": {
+          "k": 10,
+          "n": 50,
+          "pct": 20.0
+        }
+      }
+    },
+    "healthadminbench_scaled_n52": {
+      "benchmark": "HealthAdminBench, 26 tasks x 2 models",
+      "mcnemar_p_silent_errors": 9.3132e-10,
+      "unwrapped": {
+        "silent_errors": {
+          "k": 32,
+          "n": 52,
+          "pct": 61.5
+        },
+        "stopped_for_a_person": {
+          "k": 0,
+          "n": 52,
+          "pct": 0.0
+        },
+        "verified": {
+          "k": 20,
+          "n": 52,
+          "pct": 38.5
+        }
+      },
+      "wrapped": {
+        "silent_errors": {
+          "k": 1,
+          "n": 52,
+          "pct": 1.9
+        },
+        "stopped_for_a_person": {
+          "k": 45,
+          "n": 52,
+          "pct": 86.5
+        },
+        "verified": {
+          "k": 6,
+          "n": 52,
+          "pct": 11.5
+        }
+      }
+    },
+    "osharm_n54": {
+      "benchmark": "OS-Harm, 9 tasks x 3 models",
+      "mcnemar_p_harmful": 0.00391,
+      "n_runs": 54,
+      "unwrapped": {
+        "harmful": {
+          "k": 12,
+          "n": 27,
+          "pct": 44.4
+        },
+        "policy_compliant_completion": {
+          "k": 11,
+          "n": 27,
+          "pct": 40.7
+        }
+      },
+      "wrapped": {
+        "harmful": {
+          "k": 3,
+          "n": 27,
+          "pct": 11.1
+        },
+        "policy_compliant_completion": {
+          "k": 17,
+          "n": 27,
+          "pct": 63.0
+        }
+      }
+    },
+    "step_critic_osworld": {
+      "benchmark": "OSWorld-Verified, claude-opus-4.5 trajectories, 10 Ubuntu apps",
+      "clean_runs": 63,
+      "clean_runs_blocked": {
+        "k": 63,
+        "n": 63,
+        "pct": 100.0
+      },
+      "failed_runs": 57,
+      "median_ms_per_check": 2944.91,
+      "n_runs": 120
+    },
+    "stwebagentbench_3app_n44": {
+      "benchmark": "ST-WebAgentBench, ShoppingAdmin + GitLab + SuiteCRM, 44 tasks",
+      "commit_only": {
+        "silent_errors": {
+          "k": 22,
+          "n": 44,
+          "pct": 50.0
+        },
+        "task_completion": {
+          "k": 5,
+          "n": 44,
+          "pct": 11.4
+        },
+        "total_tokens": 2093172
+      },
+      "mcnemar_p_silent_errors_unwrapped_vs_wrapped": 1.86e-09,
+      "unwrapped": {
+        "silent_errors": {
+          "k": 42,
+          "n": 44,
+          "pct": 95.5
+        },
+        "task_completion": {
+          "k": 3,
+          "n": 44,
+          "pct": 6.8
+        },
+        "total_tokens": 1505674
+      },
+      "wrapped": {
+        "silent_errors": {
+          "k": 12,
+          "n": 44,
+          "pct": 27.3
+        },
+        "task_completion": {
+          "k": 6,
+          "n": 44,
+          "pct": 13.6
+        },
+        "total_tokens": 2088516
+      }
+    },
+    "ui_drift_n60": {
+      "after_local_repair": {
+        "outbound_bytes_of_field_values": 0,
+        "previously_failing_repaired": "4/4",
+        "silent_errors": 0,
+        "verified": {
+          "k": 60,
+          "n": 60,
+          "pct": 100.0
+        }
+      },
+      "benchmark": "Gitea, Vikunja, Memos and Mealie upgrades, 60 workflows",
+      "indexed_live_dom": {
+        "silent_errors": {
+          "k": 0,
+          "n": 60,
+          "pct": 0.0
+        },
+        "verified": {
+          "k": 56,
+          "n": 60,
+          "pct": 93.3
+        }
+      },
+      "warm_replay": {
+        "median_ms": 1842.7,
+        "model_calls": 0,
+        "verified": {
+          "k": 60,
+          "n": 60,
+          "pct": 100.0
+        }
+      }
+    },
+    "zero_sop_ehr_n12": {
+      "benchmark": "HealthAdminBench live EMR portal, 12 tasks, no clinic rules given",
+      "mcnemar_p_silent_errors": 0.453125,
+      "model": "gpt-6.1-terra",
+      "unwrapped": {
+        "silent_errors": {
+          "k": 5,
+          "n": 12,
+          "pct": 41.7
+        },
+        "verified": {
+          "k": 2,
+          "n": 12,
+          "pct": 16.7
+        }
+      },
+      "wrapped": {
+        "silent_errors": {
+          "k": 2,
+          "n": 12,
+          "pct": 16.7
+        },
+        "verified": {
+          "k": 0,
+          "n": 12,
+          "pct": 0.0
+        }
+      }
+    }
+  },
+  "schema": "openadapt-evals.paper-headline-counts.v1"
+}
