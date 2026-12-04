@@ -253,6 +253,15 @@ ignore = ["E501"]
 # a single blank line here was enough to fail that test.
 "scripts/report_openadapt_performance.py" = ["I001"]
 
+# EnterpriseSessionBench run scripts, published as they ran apart from path
+# handling. Each one extends `sys.path` (the shared ESB folder, an optional
+# OpenAdapt checkout) or strips paid API keys from the environment before the
+# imports that depend on it:
+"benchmark/enterprise_session_bench/esb/esb_bridge.py" = ["E402"]
+"benchmark/enterprise_session_bench/esb/induce_packs.py" = ["E402"]
+"benchmark/enterprise_session_bench/fault_d_v4_obsv2/esb_fault_d_v4_obsv2_bridge.py" = ["E402"]
+"benchmark/enterprise_session_bench/fault_d_v4_obsv2/run_esb_fault_d_v4_obsv2.py" = ["E402"]
+
 [tool.semantic_release]
 version_toml = ["pyproject.toml:project.version"]
 commit_message = "chore: release {version}"
