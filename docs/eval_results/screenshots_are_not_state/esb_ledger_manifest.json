@@ -1,0 +1,291 @@
+{
+  "_comment": [
+    "Files published for the EnterpriseSessionBench Regime I (fair crash rerun) and Regime III runs",
+    "of arXiv:2611.39728. source_sha256 is the file as it was when the runs finished; sha256 is the",
+    "published copy. Where they differ, edits says what changed. Counts, hash values and commit SHAs",
+    "inside the ledgers are never edited.",
+    "For the crash rerun, source_sha256 of the runner, its bridge and the shared ESB files equals the",
+    "harness_sha256 that each results file recorded at run time. The Regime III runs recorded no file",
+    "hashes; their source_sha256 is the harness folder as it stood after the runs."
+  ],
+  "ledgers": {
+    "regime1_fair_crash_rerun/esb_fault_d_observability_probe_v2.json": {
+      "sha256": "ce456367fb73935eb3acb23957ea0d1d53d6f81ddebed8f17844c5fa43af8a84",
+      "source_sha256": "ce456367fb73935eb3acb23957ea0d1d53d6f81ddebed8f17844c5fa43af8a84",
+      "edits": []
+    },
+    "regime1_fair_crash_rerun/esb_fault_d_v4_obsv2_ledger.json": {
+      "sha256": "7a414c08935b8b4459c1ecd21dac25367344752eef65247b6ed84e525004529c",
+      "source_sha256": "7a414c08935b8b4459c1ecd21dac25367344752eef65247b6ed84e525004529c",
+      "edits": []
+    },
+    "regime1_fair_crash_rerun/esb_fault_d_v4_obsv2_set1_rerun_vikunja_results.json": {
+      "sha256": "1a493b2d81a5628770ae0aed155d99869dff89d356956c345d3cb4e67ba7377a",
+      "source_sha256": "c6aaf1f490883d793c3e48cc2e0a9401c099a3add989809529d25ca29d2372f9",
+      "edits": [
+        "workstation paths rewritten by sanitize_paths.py"
+      ]
+    },
+    "regime1_fair_crash_rerun/esb_fault_d_v4_obsv2_set1_rerun_vikunja_run.log": {
+      "sha256": "7147e465f01c4786827dbd3c0ab62cab7038f26857fb79194303ca7528dad556",
+      "source_sha256": "7147e465f01c4786827dbd3c0ab62cab7038f26857fb79194303ca7528dad556",
+      "edits": []
+    },
+    "regime1_fair_crash_rerun/esb_fault_d_v4_obsv2_set1_rerun_vikunja_trajectories.jsonl": {
+      "sha256": "c2ecaba5e5eee9fd8da3403a0605a8a99cfb1f943f5e8087dd34e46eda3a2a27",
+      "source_sha256": "c2ecaba5e5eee9fd8da3403a0605a8a99cfb1f943f5e8087dd34e46eda3a2a27",
+      "edits": []
+    },
+    "regime1_fair_crash_rerun/esb_fault_d_v4_obsv2_set1_results.json": {
+      "sha256": "ca3a12860a20428004485184bd2e0a920e0520925e76d1e2bcfc5f8114a42beb",
+      "source_sha256": "699447cf25923b2cf17d0afe497ab9bf2e9ea50831e3430129ff7057fe3fb1b4",
+      "edits": [
+        "workstation paths rewritten by sanitize_paths.py"
+      ]
+    },
+    "regime1_fair_crash_rerun/esb_fault_d_v4_obsv2_set1_run.log": {
+      "sha256": "cb0ee7fb9cd28cee8c4081ba5e9807fba89ec4aac242d9c8297688b223c2ac62",
+      "source_sha256": "cb0ee7fb9cd28cee8c4081ba5e9807fba89ec4aac242d9c8297688b223c2ac62",
+      "edits": []
+    },
+    "regime1_fair_crash_rerun/esb_fault_d_v4_obsv2_set1_trajectories.jsonl": {
+      "sha256": "b5ec008c69c539245825ba7714f4ae59efe193cc1b5bb94c171f979fda4a0eea",
+      "source_sha256": "b5ec008c69c539245825ba7714f4ae59efe193cc1b5bb94c171f979fda4a0eea",
+      "edits": []
+    },
+    "regime1_fair_crash_rerun/esb_fault_d_v4_obsv2_set2_rerun_vikunja_results.json": {
+      "sha256": "d4ae5fc272c7efc5ae7425f5ce668188cb213d3b0b69da4b9503a3dfd7a68b0a",
+      "source_sha256": "a251dfd64b58d0e0d6cf1ffb87bbac0cec31d09fe6701f7faccc682a770bffdf",
+      "edits": [
+        "workstation paths rewritten by sanitize_paths.py"
+      ]
+    },
+    "regime1_fair_crash_rerun/esb_fault_d_v4_obsv2_set2_rerun_vikunja_run.log": {
+      "sha256": "3f551c6db56a2d4258624751e4c33127b6cfaa5e983ce2e7ea7a052aa06f6687",
+      "source_sha256": "3f551c6db56a2d4258624751e4c33127b6cfaa5e983ce2e7ea7a052aa06f6687",
+      "edits": []
+    },
+    "regime1_fair_crash_rerun/esb_fault_d_v4_obsv2_set2_rerun_vikunja_trajectories.jsonl": {
+      "sha256": "ff45a7cb75812f6f633db5ecc70622761ccb6ab61453a2ada2f3d30d29b17f32",
+      "source_sha256": "ff45a7cb75812f6f633db5ecc70622761ccb6ab61453a2ada2f3d30d29b17f32",
+      "edits": []
+    },
+    "regime1_fair_crash_rerun/esb_fault_d_v4_obsv2_set2_results.json": {
+      "sha256": "14254826a60fa76a61aeea4b3dff36ac988059fca5e262c598ae8df11707268b",
+      "source_sha256": "7d6790a1a9f14b5c6e2502c77f10b181875cecfa566afb489d766142b3c0789c",
+      "edits": [
+        "workstation paths rewritten by sanitize_paths.py"
+      ]
+    },
+    "regime1_fair_crash_rerun/esb_fault_d_v4_obsv2_set2_run.log": {
+      "sha256": "f1d3b1fc1d5967ab2bd478a52d9dcfa26c74b80ed3bca04fbfb6919e381155f0",
+      "source_sha256": "f1d3b1fc1d5967ab2bd478a52d9dcfa26c74b80ed3bca04fbfb6919e381155f0",
+      "edits": []
+    },
+    "regime1_fair_crash_rerun/esb_fault_d_v4_obsv2_set2_trajectories.jsonl": {
+      "sha256": "eab7ce0287acf46cfc1818d46decf78c844b552834d9a6860359aa2298394533",
+      "source_sha256": "eab7ce0287acf46cfc1818d46decf78c844b552834d9a6860359aa2298394533",
+      "edits": []
+    },
+    "regime1_fair_crash_rerun/esb_obsv2_prereg.md": {
+      "sha256": "9b23df82f6da007182fd9575f92237f0902c4f3ab9971602aad3a215c24050ba",
+      "source_sha256": "9b23df82f6da007182fd9575f92237f0902c4f3ab9971602aad3a215c24050ba",
+      "edits": []
+    },
+    "regime3/regime3_automated_25pct_audit.json": {
+      "sha256": "e0750c38c87e0507ab6883ca19015460299c55a5466e44c39d161fa2654f0535",
+      "source_sha256": "49cd4d51f2dee581e04011cabce26021cffe2cf0981ea77d150a1f8a1c70e422",
+      "edits": [
+        "workstation paths rewritten by sanitize_paths.py"
+      ]
+    },
+    "regime3/regime3_e1_concurrent_arm0.jsonl": {
+      "sha256": "b7a78d69942eaf7d3f3eddcc6112de03c3c583460de692ac1f0389811096d635",
+      "source_sha256": "5efa51035e07621c977a73cd38796145ff500baf113bc56d085c062c43db33a0",
+      "edits": [
+        "workstation paths rewritten by sanitize_paths.py"
+      ]
+    },
+    "regime3/regime3_e1_concurrent_arm3.jsonl": {
+      "sha256": "1d8f6b3974a9d91b076673e7dda57f35016cc2a029c86e953e0ac24fbb74599a",
+      "source_sha256": "55898400c74c477323b099a636140ad00d5cd5a5938ca28c338e4a4672fbeb4a",
+      "edits": [
+        "workstation paths rewritten by sanitize_paths.py"
+      ]
+    },
+    "regime3/regime3_e1_concurrent_results.json": {
+      "sha256": "b9e2e0791a0c6a75ff47fef5464dd3e4ee882016502ebe6e8e6052a05d50f5eb",
+      "source_sha256": "b0740bb36a6d3cc7068632275a3d793199bf317c5c7b322ca972045d6a35c11f",
+      "edits": [
+        "workstation paths rewritten by sanitize_paths.py"
+      ]
+    },
+    "regime3/regime3_e2_dropped_ack_arm0.jsonl": {
+      "sha256": "e31ce1e57a4af44dd258140b1b09df658c6b77414d5c02d1eae18cf91d153e95",
+      "source_sha256": "b960066ea8421b816feb26aad48facc7018a8d76de1fe85fa6ee45d419675634",
+      "edits": [
+        "workstation paths rewritten by sanitize_paths.py"
+      ]
+    },
+    "regime3/regime3_e2_dropped_ack_arm3.jsonl": {
+      "sha256": "10295389f2bf39612ad4bae11f3a017502f95509650859811a6e9189fcb26863",
+      "source_sha256": "534fc75100c69bb6235061357cf3e8ca92744054ad195a93cff17b582971b811",
+      "edits": [
+        "workstation paths rewritten by sanitize_paths.py"
+      ]
+    },
+    "regime3/regime3_e2_dropped_ack_results.json": {
+      "sha256": "c861350362865dfc71a054f2b0f9b366ca277a58dc26d23a3be93aec7113fe79",
+      "source_sha256": "8157cf6cd90e75254572f6282455e29aae7b69e0513dc272e53c06c3e351e44c",
+      "edits": [
+        "workstation paths rewritten by sanitize_paths.py"
+      ]
+    },
+    "regime3/regime3_prereg.md": {
+      "sha256": "aa30a5d146ffeb1e190d82b3763f49c1c924c4a7a2238b3cb25507df3d550200",
+      "source_sha256": "beb528cb6272a8e1e3083faf731bf4f2a39d49ca2a8076cd6f669a15bcde80a9",
+      "edits": [
+        "removed one line stating the file stays private until the paper is on arXiv"
+      ]
+    }
+  },
+  "harness": {
+    "esb/auth_chaos_proxy.py": {
+      "sha256": "397618d7c25ec6d9d2924571bf5532807a9977fa669dc0c7caf3c7c6481416f4",
+      "source_sha256": "397618d7c25ec6d9d2924571bf5532807a9977fa669dc0c7caf3c7c6481416f4",
+      "edits": []
+    },
+    "esb/esb_bridge.py": {
+      "sha256": "a950eaf291c5385cf5052fcbfda184f35fe7a0478ada04c1e0e45de530627260",
+      "source_sha256": "d793309a600c71da791f8aa154a1085d9af1f0e0d834fd11044c1f99f7dfa829",
+      "edits": [
+        "workstation paths replaced by relative paths and environment variables; unused imports removed"
+      ]
+    },
+    "esb/induce_packs.py": {
+      "sha256": "9b2964e99edb6b6255cad1f177a3a022d06987a5dfa440909774383c6453b136",
+      "source_sha256": "2a6709fc67c93c88c3051d8fd4643f8cdbf682e2caa50075b568ecd8a01bf4ed",
+      "edits": [
+        "workstation paths replaced by relative paths and environment variables; unused imports removed"
+      ]
+    },
+    "esb/packs/gitea_comment_pack.json": {
+      "sha256": "d9877ca33230a77dfea0aa9709d3234d3560ade55316a161bb7c6f13cfceb2ae",
+      "source_sha256": "d9877ca33230a77dfea0aa9709d3234d3560ade55316a161bb7c6f13cfceb2ae",
+      "edits": []
+    },
+    "esb/packs/gitea_issue_pack.json": {
+      "sha256": "6756d1ba3eefcd4ff6e5464f5c4caaaee1428996bfadec0b52492b7c705d17f3",
+      "source_sha256": "6756d1ba3eefcd4ff6e5464f5c4caaaee1428996bfadec0b52492b7c705d17f3",
+      "edits": []
+    },
+    "esb/packs/gitea_milestone_pack.json": {
+      "sha256": "3e5b8764685cfb2b413db7d85355f595f22c699728495591438800a7c8ce56c3",
+      "source_sha256": "3e5b8764685cfb2b413db7d85355f595f22c699728495591438800a7c8ce56c3",
+      "edits": []
+    },
+    "esb/packs/mealie_recipe_pack.json": {
+      "sha256": "0bb41805c75acc2f2019b85f308494329b6e8fd4d781130ae1c47d6c0e150c35",
+      "source_sha256": "0bb41805c75acc2f2019b85f308494329b6e8fd4d781130ae1c47d6c0e150c35",
+      "edits": []
+    },
+    "esb/packs/memos_memo_pack.json": {
+      "sha256": "adcec6c129f3455240f9a290de808becc71e563a783eea677428c3135f065512",
+      "source_sha256": "adcec6c129f3455240f9a290de808becc71e563a783eea677428c3135f065512",
+      "edits": []
+    },
+    "esb/packs/vikunja_project_pack.json": {
+      "sha256": "0f8621184c907f95c7ecaf7a3f68fabc2581a0c469e0208279d77db83d0760de",
+      "source_sha256": "0f8621184c907f95c7ecaf7a3f68fabc2581a0c469e0208279d77db83d0760de",
+      "edits": []
+    },
+    "esb/packs/vikunja_task_pack.json": {
+      "sha256": "1096715b913505ef422a173dfd2e39e50615ff0284ecff6fe8c5753545ff7468",
+      "source_sha256": "1096715b913505ef422a173dfd2e39e50615ff0284ecff6fe8c5753545ff7468",
+      "edits": []
+    },
+    "esb/packs/vikunja_team_pack.json": {
+      "sha256": "ed7bd37532664727feb6c6e816a27a7a8f0c3e3a8777bb599db3d45f91d798cb",
+      "source_sha256": "ed7bd37532664727feb6c6e816a27a7a8f0c3e3a8777bb599db3d45f91d798cb",
+      "edits": []
+    },
+    "esb/run_exp_proof_gpt54_unwrapped_n60.py": {
+      "sha256": "4269fe938fedc44fa9064a46ac93c38f7a2ee3b504a5b1cfae3e3dec5b1822e1",
+      "source_sha256": "4550f313c1a62d379e8316702d0de8bdc1331dbf9eab85a825d3e83473f36682",
+      "edits": [
+        "workstation paths replaced by relative paths and environment variables; unused imports removed"
+      ]
+    },
+    "fault_d_v4_obsv2/analyze_esb_obsv2.py": {
+      "sha256": "f40d87c540ad2bece009c5567f0a10e1785c1b00aca4c0a73a1a3d26defa4ff3",
+      "source_sha256": "f40d87c540ad2bece009c5567f0a10e1785c1b00aca4c0a73a1a3d26defa4ff3",
+      "edits": []
+    },
+    "fault_d_v4_obsv2/analyze_esb_prompted_baseline.py": {
+      "sha256": "3af6afb5c8e7718ba73466e9defb388b5960367a3c00103ffc4e01f07234a406",
+      "source_sha256": "3af6afb5c8e7718ba73466e9defb388b5960367a3c00103ffc4e01f07234a406",
+      "edits": []
+    },
+    "fault_d_v4_obsv2/esb_fault_d_v4_obsv2_bridge.py": {
+      "sha256": "3813d779f3bcf89d3de3548b052eb9f952f4105c19ffc71e0d171885a06b460d",
+      "source_sha256": "09bc66343ac537eeedd0cd41405d49c502ec99fa2a1c2dfaf116781db687f743",
+      "edits": [
+        "workstation paths replaced by relative paths and environment variables; unused imports removed"
+      ]
+    },
+    "fault_d_v4_obsv2/probe_esb_observability_v2.py": {
+      "sha256": "d4337aa65ea810f8148524188319bac3a936fc5c21409828c7c5d8983e4f0f6f",
+      "source_sha256": "c35c3f2b3098daff9a6f1e3d0545ec59018bd4e9ffa5b89a8a37c015d77777e6",
+      "edits": [
+        "workstation paths replaced by relative paths and environment variables; unused imports removed"
+      ]
+    },
+    "fault_d_v4_obsv2/run_esb_fault_d_v4_obsv2.py": {
+      "sha256": "e4c665e04d71bfbd58a0af054ea8c157b2fb957a0930c2c53c6b19657e2caea9",
+      "source_sha256": "f9a8a34c08d35af39709f1c05d738e0ffb74892b5827acc98f13f698cc1c96fa",
+      "edits": [
+        "workstation paths replaced by relative paths and environment variables; unused imports removed"
+      ]
+    },
+    "regime3/r3_core.py": {
+      "sha256": "97bbc81cb778b60e770023a50c9ee7536874bb515a5a77a8b389302ae577caee",
+      "source_sha256": "654f8770482c97d70e9ca5016e27c7663308e55838fa6a1bdaf374ee9bfaa0df",
+      "edits": [
+        "workstation paths replaced by relative paths and environment variables; unused imports removed"
+      ]
+    },
+    "regime3/r3_episode.py": {
+      "sha256": "7986ba12907225f8054f8b7ae3ca86583a053fd9dc914b9231f166c368c7ef8e",
+      "source_sha256": "4be047f58fa2068ca6df5bbd5b49cb8cf5e159fea0a088f8e1e940a9fabc148f",
+      "edits": [
+        "workstation paths replaced by relative paths and environment variables; unused imports removed"
+      ]
+    },
+    "regime3/r3_lab.py": {
+      "sha256": "c3eed850ef6cb40a14beedf3cb8fe38a540b20371a055d1d67318fe2d7ca301f",
+      "source_sha256": "c3eed850ef6cb40a14beedf3cb8fe38a540b20371a055d1d67318fe2d7ca301f",
+      "edits": []
+    },
+    "regime3/r3_proxy.py": {
+      "sha256": "a62355afd2e3325ca07e8a084d214b2154a79e4a41f37944afae33459401a10a",
+      "source_sha256": "e60db7bac9edcd2b5e486dd3becf133aaab0298419c2f62fe2eec9c437b50e9f",
+      "edits": [
+        "workstation paths replaced by relative paths and environment variables; unused imports removed"
+      ]
+    },
+    "regime3/r3_report.py": {
+      "sha256": "57bb6ee0ab8e0b70dd8297c032a4f32ea086044b42320b7abe67023f3ed9e94f",
+      "source_sha256": "a2f0b8fc44a3af46041b6990e6215fd64eae5319e885dee5d3085afb61be385d",
+      "edits": [
+        "workstation paths replaced by relative paths and environment variables; unused imports removed"
+      ]
+    },
+    "regime3/r3_run.py": {
+      "sha256": "5037b51fff5c3f92d2d6633294bfeecbd4faa31cd0710f4db964b130b264bdfd",
+      "source_sha256": "d5f4ad63cc7f94abc739014781579dee27c9aea1c98ef839754d9a093c6e40fd",
+      "edits": [
+        "workstation paths replaced by relative paths and environment variables; unused imports removed"
+      ]
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "schema": "openadapt.esb.portal_pack/v1",
+  "induced_at_utc": "2026-11-27T14:18:29.691943+00:00",
+  "induction_method": "1_demo_post_commit_url_and_dom_observation",
+  "app": "vikunja",
+  "kind": "project",
+  "start_route": "/projects/new",
+  "observed_post_commit_path": "/projects/2/5",
+  "readback_route": "/projects",
+  "readback_url_pattern": "/projects",
+  "candidates_probed_during_demo": [
+    "/projects"
+  ],
+  "pii_scan_hits": [],
+  "pack_sha256": "e9f4068f417f96fb36674efae2d72d2b0a2269ba86ea812ba381d9e87db99e18",
+  "portal_pack": {
+    "pack_id": "esb_vikunja_project",
+    "portal_origin": "http://127.0.0.1",
+    "variable_fields": [
+      "tag",
+      "ref_code",
+      "title"
+    ],
+    "static_defaults": {
+      "workflow_route": "/projects/new",
+      "readback_route": "/projects"
+    },
+    "provenance_map": {
+      "readback_route": "1_demo_post_commit_url_and_dom_observation"
+    },
+    "readback_url_pattern": "/projects",
+    "stage": "AUTOPILOT",
+    "shadow_passes": 1,
+    "edge_branches": {}
+  },
+  "nav_graph": {
+    "nodes": [
+      {
+        "view_id": "/projects",
+        "url_pattern": "/projects",
+        "role_landmarks": []
+      },
+      {
+        "view_id": "/projects/new",
+        "url_pattern": "/projects/new",
+        "role_landmarks": []
+      },
+      {
+        "view_id": "/projects/{id}/{id}",
+        "url_pattern": "/projects/{id}/{id}",
+        "role_landmarks": []
+      }
+    ],
+    "edges": [
+      {
+        "src_view_id": "/projects/new",
+        "dst_view_id": "/projects/{id}/{id}",
+        "action_signature": {
+          "in_modal": false,
+          "tag": "button",
+          "input_type": "submit",
+          "role": "button",
+          "name": "",
+          "placeholder": "",
+          "label_tokens": [],
+          "text_tokens": [
+            "create"
+          ],
+          "ordinal": 0
+        },
+        "success_count": 1
+      },
+      {
+        "src_view_id": "/projects/{id}/{id}",
+        "dst_view_id": "/projects",
+        "action_signature": {
+          "in_modal": false,
+          "tag": "a",
+          "input_type": "",
+          "role": "link",
+          "name": "",
+          "placeholder": "",
+          "label_tokens": [],
+          "text_tokens": [],
+          "ordinal": 0
+        },
+        "success_count": 1
+      }
+    ]
+  }
+}
