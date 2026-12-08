@@ -123,7 +123,7 @@
     },
     {
       "path": "docs/eval_results/current_flow_v1_35_1_local_20261014",
-      "status": "current",
+      "status": "superseded",
       "flow_version": "1.35.1",
       "flow_source_commit": "44e99a48ebf048c18892aa17cef6ae594db0d0c2",
       "flow_release_tag": "v1.35.1",
@@ -131,6 +131,20 @@
       "sdist_sha256": "c5c6c437472b23999223b0d2473dbf21de2ca05274c270ae3854adeda6b07dca",
       "evidence_manifest": "docs/eval_results/current_flow_v1_35_1_local_20261014/EVIDENCE_MANIFEST.json",
       "measured_on": "2026-10-14",
+      "production_acceptance": false,
+      "superseded_by": "docs/eval_results/current_flow_v4_2_0_local_20261208",
+      "stale_reason": "These retained results measured Flow 1.35.1. They were not relabeled. A complete Flow 4.2.0 rerun replaced them after the published release changed."
+    },
+    {
+      "path": "docs/eval_results/current_flow_v4_2_0_local_20261208",
+      "status": "current",
+      "flow_version": "4.2.0",
+      "flow_source_commit": "7aa9bcf9b96fc2c5698d556f3cfb0fdce568b98a",
+      "flow_release_tag": "openadapt-flow-v4.2.0",
+      "wheel_sha256": "fdd6636bd39402c8b36879b587c33b83d22a1015afa1c9bc730ed582995816f1",
+      "sdist_sha256": "3d58744f7dd1c9f64c04a74eed5d1e1ecbc0aa82f82c0e1502299db4befb57d7",
+      "evidence_manifest": "docs/eval_results/current_flow_v4_2_0_local_20261208/EVIDENCE_MANIFEST.json",
+      "measured_on": "2026-12-08",
       "production_acceptance": false
     }
   ]

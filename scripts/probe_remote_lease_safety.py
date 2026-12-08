@@ -66,6 +66,10 @@ capture_runtime = _BENCH.capture_runtime
 # evidence set can never drift on how they pin a wheel, a commit, or a tag.
 _sha256 = _BENCH._sha256
 _source_binding = _BENCH._source_binding
+_release_tag = _BENCH._release_tag
+_wheel_version = _BENCH._wheel_version
+_check_flow_import = _BENCH._check_flow_import
+_at_rest_mode = _BENCH._at_rest_mode
 _extract_wheel = _BENCH._extract_wheel
 _git = _BENCH._git
 
@@ -469,6 +473,7 @@ def _render_report(document: dict[str, Any]) -> str:
         f"- Runner SHA-256: `{source['runner_sha256']}`",
         f"- Platform: `{document['environment']['platform']}`",
         f"- Python: `{document['environment']['python']}`",
+        f"- Flow at-rest encryption: `{document['environment']['flow_at_rest']}`",
         "- Network/provider use: none. No server, no browser, no model API.",
         "",
         "## Counted result",
@@ -540,6 +545,8 @@ def probe(flow_source: Path, flow_wheel: Path, out_dir: Path, *, trials: int = 3
     artifact_temp = tempfile.TemporaryDirectory(prefix="oa-flow-wheel-")
     artifact_root = Path(artifact_temp.name).resolve()
     _extract_wheel(flow_wheel, artifact_root)
+    flow_version = _wheel_version(artifact_root)
+    release_tag = _release_tag(flow_source, flow_version, source)
     sys.path.insert(0, str(artifact_root))
 
     from openadapt_flow.execution_profiles import stamp_execution_outcome  # noqa: PLC0415
@@ -555,13 +562,7 @@ def probe(flow_source: Path, flow_wheel: Path, out_dir: Path, *, trials: int = 3
     )
     from openadapt_flow.runtime.replayer import Replayer  # noqa: PLC0415
 
-    imported = Path(sys.modules["openadapt_flow"].__file__).resolve()
-    if artifact_root not in imported.parents:
-        raise RuntimeError(f"Flow import escaped requested wheel: {imported}")
-    flow_version = str(sys.modules["openadapt_flow"].__version__)
-    release_tag = f"v{flow_version}"
-    if release_tag not in source["tags"]:
-        raise RuntimeError(f"source commit is not tagged {release_tag}: {source['tags']}")
+    _check_flow_import(artifact_root, flow_version)
 
     flow = {
         "ActionKind": ActionKind,
@@ -603,6 +604,7 @@ def probe(flow_source: Path, flow_wheel: Path, out_dir: Path, *, trials: int = 3
         "environment": {
             "platform": platform.platform(),
             "python": platform.python_version(),
+            "flow_at_rest": _at_rest_mode(),
         },
         "runtime": capture_runtime(out_dir, browser_required=False),
         "source": {
@@ -635,7 +637,7 @@ def probe(flow_source: Path, flow_wheel: Path, out_dir: Path, *, trials: int = 3
         ],
         "reproduce": (
             "python scripts/probe_remote_lease_safety.py "
-            f"--flow-source <v{flow_version}-checkout> "
+            f"--flow-source <{release_tag}-checkout> "
             f"--flow-wheel <{flow_wheel.name}> "
             "--out <new-output-directory>"
         ),

@@ -76,6 +76,12 @@ capture_runtime = _BENCH.capture_runtime
 _sha256 = _BENCH._sha256
 _tree_sha256 = _BENCH._tree_sha256
 _source_binding = _BENCH._source_binding
+_release_tag = _BENCH._release_tag
+_wheel_version = _BENCH._wheel_version
+_load_harness = _BENCH._load_harness
+_check_flow_import = _BENCH._check_flow_import
+_workflow_file = _BENCH._workflow_file
+_at_rest_mode = _BENCH._at_rest_mode
 _extract_wheel = _BENCH._extract_wheel
 _git = _BENCH._git
 
@@ -320,12 +326,14 @@ def _render_markdown(report: dict[str, Any]) -> str:
         f"- Flow commit: `{flow['commit']}` (version `{flow['version']}`; tracked-clean source)",
         f"- Release tag: `{flow['release_tag']}`",
         f"- Wheel SHA-256: `{flow['artifact']['sha256']}`",
+        f"- Benchmark harness: {_BENCH._harness_line(flow['harness'])}",
         f"- Evals base commit: `{report['source']['evals']['commit']}`",
         f"- Runner SHA-256: `{report['source']['runner_sha256']}`",
         f"- Platform: `{report['environment']['platform']}`",
         f"- Python: `{report['environment']['python']}`",
         f"- Playwright: `{report['environment']['playwright']}`",
         f"- Chromium: `{report['environment']['chromium']}`",
+        f"- Flow at-rest encryption: `{report['environment']['flow_at_rest']}`",
         "- Network/provider use: loopback bundled MockMed fault server only; "
         "no cloud VM, hosted runner, or model API",
         "",
@@ -452,16 +460,30 @@ def run_probe(
     artifact_temp = tempfile.TemporaryDirectory(prefix="oa-flow-wheel-")
     artifact_root = Path(artifact_temp.name).resolve()
     _extract_wheel(flow_wheel, artifact_root)
+    flow_version = _wheel_version(artifact_root)
+    release_tag = _release_tag(flow_source, flow_version, source)
     sys.path.insert(0, str(artifact_root))
+    dom_arm, _, harness = _load_harness(flow_source, artifact_root, release_tag, source)
+    note_for_slot = dom_arm.note_for_slot
 
     from openadapt_flow.backends.playwright_backend import (  # noqa: PLC0415
         PlaywrightBackend,
     )
-    from openadapt_flow.benchmark.dom_arm import note_for_slot  # noqa: PLC0415
     from openadapt_flow.compiler import compile_recording  # noqa: PLC0415
     from openadapt_flow.demo_driver import record_triage_demo  # noqa: PLC0415
     from openadapt_flow.ir import Workflow  # noqa: PLC0415
     from openadapt_flow.mockmed.fault_server import serve  # noqa: PLC0415
+
+    try:
+        # Since Flow 2.6 the verifier has no app-specific endpoint defaults;
+        # the fixture publishes its own read contract.
+        from openadapt_flow.mockmed.fault_server import (  # noqa: PLC0415
+            mockmed_rest_read_kwargs,
+        )
+    except ImportError:
+        read_contract: dict[str, Any] = {}
+    else:
+        read_contract = mockmed_rest_read_kwargs()
     from openadapt_flow.runtime import Replayer  # noqa: PLC0415
     from openadapt_flow.runtime.effects import (  # noqa: PLC0415
         Effect,
@@ -470,13 +492,7 @@ def run_probe(
         ValueExpr,
     )
 
-    imported = Path(sys.modules["openadapt_flow"].__file__).resolve()
-    if artifact_root not in imported.parents:
-        raise RuntimeError(f"Flow import escaped requested wheel: {imported}")
-    flow_version = str(sys.modules["openadapt_flow"].__version__)
-    release_tag = f"v{flow_version}"
-    if release_tag not in source["tags"]:
-        raise RuntimeError(f"source commit is not tagged {release_tag}: {source['tags']}")
+    _check_flow_import(artifact_root, flow_version)
 
     evals_root = Path(__file__).resolve().parents[1]
     evals_commit = _git(evals_root, "rev-parse", "HEAD")
@@ -528,7 +544,8 @@ def run_probe(
                 "record_wall_s": record_wall_s,
                 "compile_wall_s": compile_wall_s,
                 "bundle_tree_sha256": _tree_sha256(bundle),
-                "workflow_sha256": _sha256(bundle / "workflow.json"),
+                "workflow_file": _workflow_file(bundle).name,
+                "workflow_sha256": _sha256(_workflow_file(bundle)),
                 "manifest_sha256": _sha256(bundle / "manifest.json"),
             }
 
@@ -551,7 +568,7 @@ def run_probe(
                                     "consequential effect contract"
                                 )
                             saves[0].effects = _save_effects()
-                            verifier = RestRecordVerifier(base_url=url)
+                            verifier = RestRecordVerifier(base_url=url, **read_contract)
 
                         # Each trial gets a fresh system of record, mirroring
                         # the sibling benchmark's fresh-browser-per-run rule.
@@ -673,6 +690,7 @@ def run_probe(
                     "sha256": _sha256(flow_wheel),
                     "import_mode": "locally extracted published wheel",
                 },
+                "harness": harness,
             },
             "evals": {"commit": evals_commit},
             "runner_sha256": _sha256(Path(__file__).resolve()),
@@ -682,6 +700,7 @@ def run_probe(
             "python": platform.python_version(),
             "playwright": importlib.metadata.version("playwright"),
             "chromium": "Playwright-managed headless Chromium",
+            "flow_at_rest": _at_rest_mode(),
         },
         "runtime": capture_runtime(out_dir, browser_required=True),
         "setup": setup,
