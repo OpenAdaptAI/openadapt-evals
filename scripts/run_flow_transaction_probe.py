@@ -77,8 +77,9 @@ _sha256 = _BENCH._sha256
 _tree_sha256 = _BENCH._tree_sha256
 _source_binding = _BENCH._source_binding
 _release_tag = _BENCH._release_tag
-_add_harness_path = _BENCH._add_harness_path
-_check_harness_source = _BENCH._check_harness_source
+_wheel_version = _BENCH._wheel_version
+_load_harness = _BENCH._load_harness
+_check_flow_import = _BENCH._check_flow_import
 _workflow_file = _BENCH._workflow_file
 _at_rest_mode = _BENCH._at_rest_mode
 _extract_wheel = _BENCH._extract_wheel
@@ -325,6 +326,7 @@ def _render_markdown(report: dict[str, Any]) -> str:
         f"- Flow commit: `{flow['commit']}` (version `{flow['version']}`; tracked-clean source)",
         f"- Release tag: `{flow['release_tag']}`",
         f"- Wheel SHA-256: `{flow['artifact']['sha256']}`",
+        f"- Benchmark harness: {_BENCH._harness_line(flow['harness'])}",
         f"- Evals base commit: `{report['source']['evals']['commit']}`",
         f"- Runner SHA-256: `{report['source']['runner_sha256']}`",
         f"- Platform: `{report['environment']['platform']}`",
@@ -458,10 +460,12 @@ def run_probe(
     artifact_temp = tempfile.TemporaryDirectory(prefix="oa-flow-wheel-")
     artifact_root = Path(artifact_temp.name).resolve()
     _extract_wheel(flow_wheel, artifact_root)
+    flow_version = _wheel_version(artifact_root)
+    release_tag = _release_tag(flow_source, flow_version, source)
     sys.path.insert(0, str(artifact_root))
-    _add_harness_path(flow_source)
+    dom_arm, _, harness = _load_harness(flow_source, artifact_root)
+    note_for_slot = dom_arm.note_for_slot
 
-    from benchmark.harness.dom_arm import note_for_slot  # noqa: PLC0415
     from openadapt_flow.backends.playwright_backend import (  # noqa: PLC0415
         PlaywrightBackend,
     )
@@ -488,12 +492,7 @@ def run_probe(
         ValueExpr,
     )
 
-    imported = Path(sys.modules["openadapt_flow"].__file__).resolve()
-    if artifact_root not in imported.parents:
-        raise RuntimeError(f"Flow import escaped requested wheel: {imported}")
-    _check_harness_source(flow_source)
-    flow_version = str(sys.modules["openadapt_flow"].__version__)
-    release_tag = _release_tag(flow_version, source["tags"])
+    _check_flow_import(artifact_root, flow_version)
 
     evals_root = Path(__file__).resolve().parents[1]
     evals_commit = _git(evals_root, "rev-parse", "HEAD")
@@ -691,6 +690,7 @@ def run_probe(
                     "sha256": _sha256(flow_wheel),
                     "import_mode": "locally extracted published wheel",
                 },
+                "harness": harness,
             },
             "evals": {"commit": evals_commit},
             "runner_sha256": _sha256(Path(__file__).resolve()),

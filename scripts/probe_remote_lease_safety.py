@@ -67,6 +67,8 @@ capture_runtime = _BENCH.capture_runtime
 _sha256 = _BENCH._sha256
 _source_binding = _BENCH._source_binding
 _release_tag = _BENCH._release_tag
+_wheel_version = _BENCH._wheel_version
+_check_flow_import = _BENCH._check_flow_import
 _at_rest_mode = _BENCH._at_rest_mode
 _extract_wheel = _BENCH._extract_wheel
 _git = _BENCH._git
@@ -543,6 +545,8 @@ def probe(flow_source: Path, flow_wheel: Path, out_dir: Path, *, trials: int = 3
     artifact_temp = tempfile.TemporaryDirectory(prefix="oa-flow-wheel-")
     artifact_root = Path(artifact_temp.name).resolve()
     _extract_wheel(flow_wheel, artifact_root)
+    flow_version = _wheel_version(artifact_root)
+    release_tag = _release_tag(flow_source, flow_version, source)
     sys.path.insert(0, str(artifact_root))
 
     from openadapt_flow.execution_profiles import stamp_execution_outcome  # noqa: PLC0415
@@ -558,11 +562,7 @@ def probe(flow_source: Path, flow_wheel: Path, out_dir: Path, *, trials: int = 3
     )
     from openadapt_flow.runtime.replayer import Replayer  # noqa: PLC0415
 
-    imported = Path(sys.modules["openadapt_flow"].__file__).resolve()
-    if artifact_root not in imported.parents:
-        raise RuntimeError(f"Flow import escaped requested wheel: {imported}")
-    flow_version = str(sys.modules["openadapt_flow"].__version__)
-    release_tag = _release_tag(flow_version, source["tags"])
+    _check_flow_import(artifact_root, flow_version)
 
     flow = {
         "ActionKind": ActionKind,

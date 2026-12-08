@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.machinery
 import importlib.metadata
 import importlib.util
 import json
@@ -83,49 +84,209 @@ def _git(root: Path, *args: str) -> str:
     return result.stdout.strip()
 
 
+#: Flow's package directory in the OpenAdapt monorepo, as ``--show-prefix`` prints it.
+MONOREPO_FLOW_PREFIX = "packages/flow/"
+
+
 def _source_binding(root: Path) -> dict[str, Any]:
+    """Bind the Flow source checkout: commit, tags, and repository layout.
+
+    ``root`` is either the root of a standalone ``openadapt-flow`` repository
+    or exactly ``packages/flow`` in the OpenAdapt monorepo. Anything else is
+    refused, because the release tag means a different thing in each.
+    """
+
     commit = _git(root, "rev-parse", "HEAD")
     status = _git(root, "status", "--porcelain", "--untracked-files=no")
     if status:
         raise RuntimeError(f"Flow source must be tracked-clean: {root}")
+    toplevel = Path(_git(root, "rev-parse", "--show-toplevel")).resolve()
+    prefix = _git(root, "rev-parse", "--show-prefix")
+    if toplevel == root and not prefix:
+        layout = "standalone"
+    elif prefix == MONOREPO_FLOW_PREFIX and toplevel / prefix == root:
+        layout = "monorepo"
+    else:
+        raise RuntimeError(
+            "Flow source must be a standalone openadapt-flow repository root or "
+            f"exactly {MONOREPO_FLOW_PREFIX!r} in the monorepo, not {prefix!r}"
+        )
     tags = sorted(tag for tag in _git(root, "tag", "--points-at", "HEAD").splitlines() if tag)
     return {
         "commit": commit,
         "tags": tags,
         "tracked_clean": True,
+        "repo_layout": layout,
+        "package_path": prefix.rstrip("/") or ".",
     }
 
 
-def _release_tag(flow_version: str, tags: list[str]) -> str:
-    """Return the release tag on the source commit for this Flow version.
+def _release_tag(root: Path, flow_version: str, source: dict[str, Any]) -> str:
+    """Return the release tag that identifies this Flow version at ``root``.
 
-    Flow 1.x was tagged ``v<version>`` in its own repository. From the move into
-    the OpenAdapt monorepo, Flow releases are tagged ``openadapt-flow-v<version>``.
+    Flow 1.x was tagged ``v<version>`` in its own repository. In the OpenAdapt
+    monorepo a bare ``v<version>`` names another package (``v2.2.0`` is
+    ``openadapt-agent``), so there only ``openadapt-flow-v<version>`` counts,
+    and the tagged commit must hold ``packages/flow``. Either way the tag must
+    resolve to the checked-out commit.
     """
 
-    for release_tag in (f"openadapt-flow-v{flow_version}", f"v{flow_version}"):
-        if release_tag in tags:
-            return release_tag
-    raise RuntimeError(f"source commit is not tagged as Flow {flow_version}: {tags}")
+    if source["repo_layout"] == "monorepo":
+        release_tag = f"openadapt-flow-v{flow_version}"
+    else:
+        release_tag = f"v{flow_version}"
+    if release_tag not in source["tags"]:
+        raise RuntimeError(
+            f"{source['repo_layout']} Flow source commit is not tagged "
+            f"{release_tag}: {source['tags']}"
+        )
+    tagged = _git(root, "rev-parse", "--verify", "--quiet", f"refs/tags/{release_tag}^{{commit}}")
+    head = _git(root, "rev-parse", "HEAD")
+    if not tagged == head == source["commit"]:
+        raise RuntimeError(f"{release_tag} is {tagged}, not the checked-out {head}")
+    if source["repo_layout"] == "monorepo":
+        for path in (MONOREPO_FLOW_PREFIX, f"{MONOREPO_FLOW_PREFIX}openadapt_flow"):
+            entry = _git(root, "ls-tree", "--full-tree", "-d", tagged, "--", path.rstrip("/"))
+            if not entry.endswith(f"\t{path.rstrip('/')}"):
+                raise RuntimeError(f"{release_tag} does not track {path.rstrip('/')}")
+    return release_tag
 
 
-def _add_harness_path(flow_source: Path) -> None:
-    """Make ``benchmark.harness`` importable from the Flow source checkout.
+def _wheel_version(artifact_root: Path) -> str:
+    """Read the Flow version from the extracted wheel's metadata, before import."""
 
-    Flow wheels stopped shipping ``openadapt_flow.benchmark`` (Flow
-    ``bdfad47b1``); the harness now lives at ``benchmark/harness`` in the source
-    checkout. The checkout is appended so ``openadapt_flow`` still resolves to
-    the extracted wheel.
+    dist_infos = sorted(artifact_root.glob("openadapt_flow-*.dist-info"))
+    if len(dist_infos) != 1:
+        raise ValueError(f"wheel must hold exactly one openadapt_flow dist-info: {dist_infos}")
+    for line in (dist_infos[0] / "METADATA").read_text(encoding="utf-8").splitlines():
+        if line.startswith("Version:"):
+            return line.partition(":")[2].strip()
+    raise ValueError("wheel metadata has no Version")
+
+
+def _check_harness_tracked(flow_source: Path) -> dict[str, Any]:
+    """Refuse a source harness that is not exactly the tagged ``benchmark/`` tree.
+
+    Every file beneath ``<flow_source>/benchmark`` must be tracked and
+    unmodified at HEAD; an untracked or ignored file (a ``.venv``, a stale
+    copy) or any symlink is refused. Only ``__pycache__`` is tolerated, since
+    Python never imports a ``.pyc`` there without its tracked source.
     """
 
-    sys.path.append(str(flow_source))
+    package = flow_source / "benchmark"
+    if package.is_symlink() or not package.is_dir() or package.resolve() != package:
+        raise RuntimeError(f"Flow source has no real benchmark/ directory: {package}")
+    status = _git(flow_source, "status", "--porcelain", "--untracked-files=all", "--", "benchmark")
+    if status:
+        raise RuntimeError(f"benchmark/ is not clean at the tagged commit:\n{status}")
+    listed = _git(flow_source, "ls-files", "-z", "--", "benchmark")
+    tracked = {name for name in listed.split("\0") if name}
+    for directory, dirnames, filenames in os.walk(package):
+        here = Path(directory)
+        for name in dirnames:
+            if (here / name).is_symlink():
+                raise RuntimeError(f"symlink in benchmark/: {here / name}")
+        dirnames[:] = [name for name in dirnames if name != "__pycache__"]
+        for name in filenames:
+            path = here / name
+            relative = path.relative_to(flow_source).as_posix()
+            if path.is_symlink():
+                raise RuntimeError(f"symlink in benchmark/: {relative}")
+            if relative not in tracked:
+                raise RuntimeError(f"untracked or ignored file in benchmark/: {relative}")
+    if "benchmark/harness/__init__.py" not in tracked:
+        raise RuntimeError("benchmark/harness is not a tracked package in the Flow source")
+    return {
+        "origin": "release-tagged source checkout",
+        "package": "benchmark.harness",
+        "path": "benchmark/harness",
+        "git_tree": _git(flow_source, "rev-parse", "HEAD:./benchmark"),
+    }
 
 
-def _check_harness_source(flow_source: Path) -> None:
-    harness = sys.modules.get("benchmark.harness")
-    imported = Path(getattr(harness, "__file__", "") or "").resolve()
-    if flow_source not in imported.parents:
-        raise RuntimeError(f"benchmark harness import escaped the Flow source: {imported}")
+def _check_harness_loaded(root_name: str, root_dir: Path) -> None:
+    """Every imported ``root_name`` module must be its own file under ``root_dir``.
+
+    ``benchmark.harness.dom_arm`` must be ``<root_dir>/harness/dom_arm.py``
+    exactly, so nothing resolves through another directory (a ``.venv``, an
+    installed copy) even beneath the Flow source.
+    """
+
+    for name, module in list(sys.modules.items()):
+        if name != root_name and not name.startswith(f"{root_name}."):
+            continue
+        if root_name == "benchmark" and name == root_name:
+            if list(getattr(module, "__path__", [])) != [str(root_dir)]:
+                raise RuntimeError(f"benchmark resolves to {module.__path__}, not {root_dir}")
+            continue
+        path = root_dir.joinpath(*name.split(".")[len(root_name.split(".")) :])
+        imported = Path(getattr(module, "__file__", "") or "").resolve()
+        if imported not in (path.with_name(path.name + ".py"), path / "__init__.py"):
+            raise RuntimeError(f"{name} loaded from {imported}, not from {path}")
+
+
+def _load_harness(flow_source: Path, artifact_root: Path) -> tuple[Any, Any, dict[str, Any]]:
+    """Load the ``dom_arm`` and ``run_benchmark`` harness modules, with provenance.
+
+    Flow 1.x wheels ship the harness as ``openadapt_flow.benchmark``; it is
+    then loaded from the extracted wheel. Later wheels do not (Flow
+    ``bdfad47b1``), and the harness is loaded from ``<flow_source>/benchmark``
+    after :func:`_check_harness_tracked`. ``benchmark`` has no ``__init__.py``
+    there, so it is pinned in :data:`sys.modules` to exactly that directory
+    before any import: no installed or working-directory ``benchmark``
+    package can shadow it.
+    """
+
+    wheel_harness = artifact_root / "openadapt_flow" / "benchmark"
+    if wheel_harness.is_dir():
+        provenance = {
+            "origin": "published wheel",
+            "package": "openadapt_flow.benchmark",
+            "path": "openadapt_flow/benchmark",
+            "tree_sha256": _tree_sha256(wheel_harness),
+        }
+        root_name, root_dir, package_name = (
+            "openadapt_flow.benchmark",
+            wheel_harness,
+            "openadapt_flow.benchmark",
+        )
+    else:
+        shadowing = sorted(
+            name for name in sys.modules if name == "benchmark" or name.startswith("benchmark.")
+        )
+        if shadowing:
+            raise RuntimeError(f"a benchmark package is already imported: {shadowing}")
+        provenance = _check_harness_tracked(flow_source)
+        package = flow_source / "benchmark"
+        namespace = importlib.util.module_from_spec(
+            importlib.machinery.ModuleSpec("benchmark", None, is_package=True)
+        )
+        namespace.__path__ = [str(package)]
+        sys.modules["benchmark"] = namespace
+        harness_dir = package / "harness"
+        spec = importlib.util.spec_from_file_location(
+            "benchmark.harness",
+            harness_dir / "__init__.py",
+            submodule_search_locations=[str(harness_dir)],
+        )
+        assert spec is not None and spec.loader is not None
+        harness = importlib.util.module_from_spec(spec)
+        sys.modules["benchmark.harness"] = harness
+        spec.loader.exec_module(harness)
+        root_name, root_dir, package_name = "benchmark", package, "benchmark.harness"
+    dom_arm = importlib.import_module(f"{package_name}.dom_arm")
+    run_benchmark = importlib.import_module(f"{package_name}.run_benchmark")
+    _check_harness_loaded(root_name, root_dir)
+    return dom_arm, run_benchmark, provenance
+
+
+def _check_flow_import(artifact_root: Path, flow_version: str) -> None:
+    flow = sys.modules["openadapt_flow"]
+    imported = Path(flow.__file__).resolve()
+    if artifact_root not in imported.parents:
+        raise RuntimeError(f"Flow import escaped requested wheel: {imported}")
+    if str(flow.__version__) != flow_version:
+        raise RuntimeError(f"Flow {flow.__version__} imported, wheel metadata says {flow_version}")
 
 
 def _workflow_file(bundle: Path) -> Path:
@@ -140,17 +301,43 @@ def _workflow_file(bundle: Path) -> Path:
 
 
 def _at_rest_mode() -> str:
-    """Describe the Flow at-rest encryption mode in effect, without paths."""
+    """Describe whether Flow seals new bundles and recordings, without paths.
+
+    This mirrors the decision order of ``at_rest.seal_new`` (the predicate
+    ``compile`` and ``record`` use in Flow 3.x and 4.x) without calling it,
+    because it writes the plaintext ledger: strict mode seals whatever the
+    opt-outs say; otherwise ``OPENADAPT_FLOW_PLAINTEXT_AT_REST`` or (from Flow
+    4.0) ``OPENADAPT_ENCRYPT_AT_REST=0`` writes plaintext; otherwise
+    ``DEFAULT_SEALS_ARTIFACTS`` decides (False in 3.x, True in 4.x). Attributes
+    a release lacks are treated as absent. A mistyped setting raises, as it
+    does in Flow.
+    """
 
     try:
         from openadapt_flow import at_rest  # noqa: PLC0415
     except ImportError:
         return "no at-rest encryption in this Flow release"
-    if os.environ.get(at_rest.OPT_OUT_ENV) or not at_rest.encrypt_setting():
-        return "plaintext (encryption at rest turned off)"
-    mode = "strict" if at_rest.strict() else "default"
-    store = os.environ.get(at_rest.KEY_STORE_ENV) or "auto"
-    return f"sealed ({mode} mode, key store {store})"
+    store = os.environ.get(getattr(at_rest, "KEY_STORE_ENV", "OPENADAPT_FLOW_KEY_STORE")) or "auto"
+    strict = getattr(at_rest, "strict", None)
+    if callable(strict) and strict():
+        return f"sealed (strict mode, key store {store})"
+    should_seal = getattr(at_rest, "should_seal", None)
+    if callable(should_seal):
+        sealed = bool(should_seal())
+    else:
+        opt_out_env = getattr(at_rest, "OPT_OUT_ENV", "OPENADAPT_FLOW_PLAINTEXT_AT_REST")
+        encrypt_setting = getattr(at_rest, "encrypt_setting", None)
+        if (os.environ.get(opt_out_env) or "").strip() or (
+            callable(encrypt_setting) and not encrypt_setting()
+        ):
+            return "plaintext (encryption at rest turned off)"
+        default = getattr(
+            at_rest, "DEFAULT_SEALS_ARTIFACTS", getattr(at_rest, "default_seals_artifacts", False)
+        )
+        sealed = bool(default() if callable(default) else default)
+    if sealed:
+        return f"sealed (default mode, key store {store})"
+    return "plaintext (this Flow release does not seal by default)"
 
 
 def _extract_wheel(wheel: Path, destination: Path) -> None:
@@ -234,6 +421,16 @@ def _aggregate(rows: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def _harness_line(harness: dict[str, Any]) -> str:
+    """Name where the harness was loaded from and the digest that pins it."""
+
+    if "git_tree" in harness:
+        pin = f"git tree `{harness['git_tree']}`"
+    else:
+        pin = f"tree SHA-256 `{harness['tree_sha256']}`"
+    return f"`{harness['package']}` from the {harness['origin']} (`{harness['path']}`, {pin})"
+
+
 def _render_markdown(report: dict[str, Any]) -> str:
     lines = [
         "# Exact-current local Flow performance",
@@ -249,6 +446,7 @@ def _render_markdown(report: dict[str, Any]) -> str:
         f"(version `{report['source']['flow']['version']}`; tracked-clean source)",
         f"- Release tag: `{report['source']['flow']['release_tag']}`",
         f"- Wheel SHA-256: `{report['source']['flow']['artifact']['sha256']}`",
+        f"- Benchmark harness: {_harness_line(report['source']['flow']['harness'])}",
         f"- Evals base commit: `{report['source']['evals']['commit']}`",
         f"- Runner SHA-256: `{report['source']['runner_sha256']}`",
         f"- Platform: `{report['environment']['platform']}`",
@@ -424,29 +622,22 @@ def run_benchmark(
     artifact_temp = tempfile.TemporaryDirectory(prefix="oa-flow-wheel-")
     artifact_root = Path(artifact_temp.name).resolve()
     _extract_wheel(flow_wheel, artifact_root)
+    flow_version = _wheel_version(artifact_root)
+    release_tag = _release_tag(flow_source, flow_version, source)
     sys.path.insert(0, str(artifact_root))
-    _add_harness_path(flow_source)
+    dom_arm, harness_run, harness = _load_harness(flow_source, artifact_root)
+    TARGET_PATIENT = dom_arm.TARGET_PATIENT
+    condition_url = dom_arm.condition_url
+    dom_run = dom_arm.dom_run
+    note_for_slot = dom_arm.note_for_slot
+    verify_final_state = dom_arm.verify_final_state
+    _compiled_run = harness_run._compiled_run
 
-    from benchmark.harness.dom_arm import (  # noqa: PLC0415
-        TARGET_PATIENT,
-        condition_url,
-        dom_run,
-        note_for_slot,
-        verify_final_state,
-    )
-    from benchmark.harness.run_benchmark import (  # noqa: PLC0415
-        _compiled_run,
-    )
     from openadapt_flow.compiler import compile_recording  # noqa: PLC0415
     from openadapt_flow.demo_driver import record_triage_demo  # noqa: PLC0415
     from openadapt_flow.mockmed.server import serve  # noqa: PLC0415
 
-    imported = Path(sys.modules["openadapt_flow"].__file__).resolve()
-    if artifact_root not in imported.parents:
-        raise RuntimeError(f"Flow import escaped requested wheel: {imported}")
-    _check_harness_source(flow_source)
-    flow_version = str(sys.modules["openadapt_flow"].__version__)
-    release_tag = _release_tag(flow_version, source["tags"])
+    _check_flow_import(artifact_root, flow_version)
 
     evals_root = Path(__file__).resolve().parents[1]
     evals_commit = _git(evals_root, "rev-parse", "HEAD")
@@ -620,6 +811,7 @@ def run_benchmark(
                     "sha256": _sha256(flow_wheel),
                     "import_mode": "locally extracted published wheel",
                 },
+                "harness": harness,
             },
             "evals": {"commit": evals_commit},
             "runner_sha256": _sha256(Path(__file__).resolve()),
