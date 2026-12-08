@@ -85,7 +85,7 @@
     "platform": "macOS-15.7.3-arm64-arm-64bit",
     "python": "3.12.13"
   },
-  "generated_at": "2026-12-08T09:53:29.491734+00:00",
+  "generated_at": "2026-12-08T10:32:58.902661+00:00",
   "invariants": [
     {
       "applicable_count": 3,
@@ -561,7 +561,7 @@
   ],
   "runtime": {
     "dependency_snapshot_filename": "dependency-freeze.txt",
-    "dependency_snapshot_sha256": "cb57da526b68c33e9295b43fe0d385125d6ca173d53d068ec8b3d1459689f5c2",
+    "dependency_snapshot_sha256": "342fc58ea87a3ee3f9be0054e6d7a7fdf9f8490455360cc644b1961239b337f8",
     "openadapt_types_version": "0.24.3",
     "python_version": "3.12.13"
   },
@@ -569,7 +569,7 @@
   "scope": "remote frame-lease delivery safety properties (runtime contract)",
   "source": {
     "evals": {
-      "commit": "bfd14d46ce29060dba0135aeb9066f7649db4793"
+      "commit": "5538c1021a9229166850c68564ffe1a2203aef74"
     },
     "flow": {
       "artifact": {
@@ -585,7 +585,7 @@
       "tracked_clean": true,
       "version": "4.2.0"
     },
-    "runner_sha256": "50aa0d216199827e2292b599a28effa7cf43fa328c3488c33072dc262a624841"
+    "runner_sha256": "dbdf67fd55214acb165f2aede24eb7bf4403f02e8728b6d9fcaf971fd942845b"
   },
   "trials_per_cell": 3
 }

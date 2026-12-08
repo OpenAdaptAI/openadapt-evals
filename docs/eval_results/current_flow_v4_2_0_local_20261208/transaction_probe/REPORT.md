@@ -7,8 +7,9 @@ Does the terminal transaction outcome match what the system of record can actual
 - Flow commit: `7aa9bcf9b96fc2c5698d556f3cfb0fdce568b98a` (version `4.2.0`; tracked-clean source)
 - Release tag: `openadapt-flow-v4.2.0`
 - Wheel SHA-256: `fdd6636bd39402c8b36879b587c33b83d22a1015afa1c9bc730ed582995816f1`
-- Evals base commit: `bfd14d46ce29060dba0135aeb9066f7649db4793`
-- Runner SHA-256: `15ea96ff59551992f839fbf7e0e48ae363c5ac1b3cb8dc0573e50c5a3c7bf25c`
+- Benchmark harness: `benchmark.harness` from the release-tagged source checkout (`benchmark/harness`, git tree `2766ae4e5a2cd0fd11a8cc2f9f683884e0c3fb8a`)
+- Evals base commit: `5538c1021a9229166850c68564ffe1a2203aef74`
+- Runner SHA-256: `4580f9518124aaea60c00938408c25d39192ada06723ac9ba3432abebc79a7be`
 - Platform: `macOS-15.7.3-arm64-arm-64bit`
 - Python: `3.12.13`
 - Playwright: `1.65.3`

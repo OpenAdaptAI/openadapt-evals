@@ -7,8 +7,9 @@ This is a deterministic-runtime overhead and bounded robustness comparison. It i
 - Flow commit: `7aa9bcf9b96fc2c5698d556f3cfb0fdce568b98a` (version `4.2.0`; tracked-clean source)
 - Release tag: `openadapt-flow-v4.2.0`
 - Wheel SHA-256: `fdd6636bd39402c8b36879b587c33b83d22a1015afa1c9bc730ed582995816f1`
-- Evals base commit: `bfd14d46ce29060dba0135aeb9066f7649db4793`
-- Runner SHA-256: `369829eb2458a6fea4646a2ae4d295d3dee8a8da34dd9bd307d0fdc810808f35`
+- Benchmark harness: `benchmark.harness` from the release-tagged source checkout (`benchmark/harness`, git tree `2766ae4e5a2cd0fd11a8cc2f9f683884e0c3fb8a`)
+- Evals base commit: `5538c1021a9229166850c68564ffe1a2203aef74`
+- Runner SHA-256: `35d4e506c645816c5b3f10d21462a2f184785424a628d8db77dec10c8be2e30d`
 - Platform: `macOS-15.7.3-arm64-arm-64bit`
 - Python: `3.12.13`
 - Playwright: `1.65.3`
@@ -22,15 +23,15 @@ One synthetic MockMed workflow: sign in, open the intended referral, create a Tr
 
 | Condition | Arm | Runs | Task success | Silent incorrect | Wrong action | Over-halt | Halt/error | Steady median | Steady p95 | End-to-end median | End-to-end p95 | Model calls | Cost |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `clean` | compiled replay | 3 | 3/3 | 0 | 0 | 0 | 0 | 2.929s | 3.040s | 5.665s | 5.935s | 0 | $0.00 |
-| `clean` | DOM positional | 3 | 3/3 | 0 | 0 | 0 | 0 | 0.282s | 0.284s | 5.657s | 5.673s | 0 | $0.00 |
-| `clean` | DOM name-scoped | 3 | 3/3 | 0 | 0 | 0 | 0 | 0.283s | 0.284s | 5.567s | 5.600s | 0 | $0.00 |
-| `theme` | compiled replay | 3 | 3/3 | 0 | 0 | 0 | 0 | 3.099s | 3.263s | 5.638s | 5.656s | 0 | $0.00 |
-| `theme` | DOM positional | 3 | 3/3 | 0 | 0 | 0 | 0 | 0.283s | 0.284s | 5.638s | 5.646s | 0 | $0.00 |
-| `theme` | DOM name-scoped | 3 | 3/3 | 0 | 0 | 0 | 0 | 0.282s | 0.283s | 5.597s | 5.641s | 0 | $0.00 |
-| `rename` | compiled replay | 3 | 3/3 | 0 | 0 | 0 | 0 | 2.880s | 2.896s | 5.566s | 5.609s | 0 | $0.00 |
-| `rename` | DOM positional | 3 | 0/3 | 0 | 0 | 0 | 3 | 30.086s | 30.096s | 35.694s | 35.974s | 0 | $0.00 |
-| `rename` | DOM name-scoped | 3 | 0/3 | 0 | 0 | 0 | 3 | 30.082s | 30.086s | 35.660s | 35.782s | 0 | $0.00 |
+| `clean` | compiled replay | 3 | 3/3 | 0 | 0 | 0 | 0 | 2.900s | 3.174s | 5.501s | 5.707s | 0 | $0.00 |
+| `clean` | DOM positional | 3 | 3/3 | 0 | 0 | 0 | 0 | 0.283s | 0.283s | 5.456s | 5.478s | 0 | $0.00 |
+| `clean` | DOM name-scoped | 3 | 3/3 | 0 | 0 | 0 | 0 | 0.282s | 0.284s | 5.445s | 5.453s | 0 | $0.00 |
+| `theme` | compiled replay | 3 | 3/3 | 0 | 0 | 0 | 0 | 3.064s | 3.300s | 5.583s | 5.583s | 0 | $0.00 |
+| `theme` | DOM positional | 3 | 3/3 | 0 | 0 | 0 | 0 | 0.268s | 0.281s | 5.502s | 5.529s | 0 | $0.00 |
+| `theme` | DOM name-scoped | 3 | 3/3 | 0 | 0 | 0 | 0 | 0.281s | 0.285s | 5.449s | 5.472s | 0 | $0.00 |
+| `rename` | compiled replay | 3 | 3/3 | 0 | 0 | 0 | 0 | 2.882s | 2.897s | 5.560s | 5.569s | 0 | $0.00 |
+| `rename` | DOM positional | 3 | 0/3 | 0 | 0 | 0 | 3 | 30.081s | 30.083s | 35.692s | 35.871s | 0 | $0.00 |
+| `rename` | DOM name-scoped | 3 | 0/3 | 0 | 0 | 0 | 3 | 30.084s | 30.085s | 35.738s | 35.807s | 0 | $0.00 |
 
 Steady time wraps only the replay/script action loop. End-to-end time additionally includes fresh browser launch, the independent final screenshot/OCR oracle, and browser teardown. Local server startup and one-time record/compile are excluded from both and reported separately below. p95 is nearest-rank; with n=3 it is the slowest counted trial.
 
@@ -38,10 +39,10 @@ Outcome definitions: **silent incorrect success** means the arm reported complet
 
 ## One-time setup
 
-- Bundled app server startup: 0.002s (n=1 diagnostic)
-- Setup trial 1: record 5.603s; compile 5.211s; bundle `5925ad93e9bbaffab19ef9067fc5392686c720b1a1039dce87b5f3b260b2c83a`
-- Setup trial 2: record 5.566s; compile 3.420s; bundle `4374f82d9ff2cc2aa531f49e363ae28c56407da5bf7aae6c36df8c0e2ebcfdea`
-- Setup trial 3: record 5.620s; compile 3.427s; bundle `6af9012365e6ff0f412205b8c9b710969dbc91abd16e5fc1a598d767cd4c511d`
+- Bundled app server startup: 0.003s (n=1 diagnostic)
+- Setup trial 1: record 5.969s; compile 6.562s; bundle `905a39802bbcff940e2aa43ebf0f609d3a3d3862900e1249bd6a8f924e315c67`
+- Setup trial 2: record 5.493s; compile 3.412s; bundle `1aead5d10440584a2434997f63077e29bb66de1ae5e1bea0fa8d3d6c0d86b971`
+- Setup trial 3: record 5.452s; compile 3.447s; bundle `31ec11b41b3a0dbd3f39b0d5e580288ba4895e2bf53666583bdc1785621b6b98`
 
 ## What this establishes
 

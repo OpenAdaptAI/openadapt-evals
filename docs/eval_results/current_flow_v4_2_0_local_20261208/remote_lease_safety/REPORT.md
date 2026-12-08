@@ -10,8 +10,8 @@ safety properties are measured here rather than trusted.
 - Flow commit: `7aa9bcf9b96fc2c5698d556f3cfb0fdce568b98a` (version `4.2.0`; tracked-clean source)
 - Release tag: `openadapt-flow-v4.2.0`
 - Wheel SHA-256: `fdd6636bd39402c8b36879b587c33b83d22a1015afa1c9bc730ed582995816f1`
-- Evals base commit: `bfd14d46ce29060dba0135aeb9066f7649db4793`
-- Runner SHA-256: `50aa0d216199827e2292b599a28effa7cf43fa328c3488c33072dc262a624841`
+- Evals base commit: `5538c1021a9229166850c68564ffe1a2203aef74`
+- Runner SHA-256: `dbdf67fd55214acb165f2aede24eb7bf4403f02e8728b6d9fcaf971fd942845b`
 - Platform: `macOS-15.7.3-arm64-arm-64bit`
 - Python: `3.12.13`
 - Flow at-rest encryption: `sealed (default mode, key store file)`

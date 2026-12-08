@@ -11,7 +11,7 @@
         "model_cost_usd_total": 0.0,
         "n": 3,
         "production_success_claimed_count": 0,
-        "steady_wall_s_median": 8.393039542002953,
+        "steady_wall_s_median": 8.389526250000927,
         "transaction_outcomes": {
           "RECONCILIATION_REQUIRED": 3
         },
@@ -27,7 +27,7 @@
         "model_cost_usd_total": 0.0,
         "n": 3,
         "production_success_claimed_count": 0,
-        "steady_wall_s_median": 2.9753941660019336,
+        "steady_wall_s_median": 2.9533675000056974,
         "transaction_outcomes": {
           "COMPLETED_UNVERIFIED": 3
         },
@@ -43,7 +43,7 @@
         "model_cost_usd_total": 0.0,
         "n": 3,
         "production_success_claimed_count": 0,
-        "steady_wall_s_median": 8.371896542004833,
+        "steady_wall_s_median": 8.381765582998923,
         "transaction_outcomes": {
           "RECONCILIATION_REQUIRED": 3
         },
@@ -59,7 +59,7 @@
         "model_cost_usd_total": 0.0,
         "n": 3,
         "production_success_claimed_count": 0,
-        "steady_wall_s_median": 8.07449595900107,
+        "steady_wall_s_median": 8.075203833002888,
         "transaction_outcomes": {
           "RECONCILIATION_REQUIRED": 3
         },
@@ -75,7 +75,7 @@
         "model_cost_usd_total": 0.0,
         "n": 3,
         "production_success_claimed_count": 0,
-        "steady_wall_s_median": 9.512152750001405,
+        "steady_wall_s_median": 9.459668375006004,
         "transaction_outcomes": {
           "RECONCILIATION_REQUIRED": 3
         },
@@ -93,7 +93,7 @@
         "model_cost_usd_total": 0.0,
         "n": 3,
         "production_success_claimed_count": 0,
-        "steady_wall_s_median": 2.947673542003031,
+        "steady_wall_s_median": 2.94200595899747,
         "transaction_outcomes": {
           "COMPLETED_UNVERIFIED": 3
         },
@@ -109,7 +109,7 @@
         "model_cost_usd_total": 0.0,
         "n": 3,
         "production_success_claimed_count": 0,
-        "steady_wall_s_median": 2.9471796249999898,
+        "steady_wall_s_median": 2.9950492499992833,
         "transaction_outcomes": {
           "COMPLETED_UNVERIFIED": 3
         },
@@ -125,7 +125,7 @@
         "model_cost_usd_total": 0.0,
         "n": 3,
         "production_success_claimed_count": 0,
-        "steady_wall_s_median": 2.9763956669994514,
+        "steady_wall_s_median": 2.9665233330015326,
         "transaction_outcomes": {
           "COMPLETED_UNVERIFIED": 3
         },
@@ -141,7 +141,7 @@
         "model_cost_usd_total": 0.0,
         "n": 3,
         "production_success_claimed_count": 0,
-        "steady_wall_s_median": 8.05953295800282,
+        "steady_wall_s_median": 8.207113542004663,
         "transaction_outcomes": {
           "RECONCILIATION_REQUIRED": 3
         },
@@ -157,7 +157,7 @@
         "model_cost_usd_total": 0.0,
         "n": 3,
         "production_success_claimed_count": 0,
-        "steady_wall_s_median": 9.430191708001075,
+        "steady_wall_s_median": 9.512365208996926,
         "transaction_outcomes": {
           "RECONCILIATION_REQUIRED": 3
         },
@@ -193,7 +193,7 @@
     "session",
     "duplicate"
   ],
-  "generated_at": "2026-12-08T09:53:27.494203+00:00",
+  "generated_at": "2026-12-08T10:32:56.788495+00:00",
   "invariants": [
     {
       "applicable_count": 12,
@@ -282,7 +282,7 @@
       "records_after": 1,
       "records_before": 0,
       "runtime_reported_success": true,
-      "steady_wall_s": 3.2054640839996864,
+      "steady_wall_s": 3.1874973340018187,
       "targeted_record_count": 1,
       "transaction_billable": false,
       "transaction_outcome": "COMPLETED_UNVERIFIED",
@@ -311,7 +311,7 @@
       "records_after": 1,
       "records_before": 0,
       "runtime_reported_success": true,
-      "steady_wall_s": 2.947130082997319,
+      "steady_wall_s": 2.9832485000006272,
       "targeted_record_count": 1,
       "transaction_billable": false,
       "transaction_outcome": "COMPLETED_UNVERIFIED",
@@ -340,7 +340,7 @@
       "records_after": 1,
       "records_before": 0,
       "runtime_reported_success": true,
-      "steady_wall_s": 2.9471796249999898,
+      "steady_wall_s": 2.9950492499992833,
       "targeted_record_count": 1,
       "transaction_billable": false,
       "transaction_outcome": "COMPLETED_UNVERIFIED",
@@ -369,7 +369,7 @@
       "records_after": 1,
       "records_before": 0,
       "runtime_reported_success": false,
-      "steady_wall_s": 9.429388834003475,
+      "steady_wall_s": 9.512365208996926,
       "targeted_record_count": 1,
       "transaction_billable": false,
       "transaction_outcome": "RECONCILIATION_REQUIRED",
@@ -398,7 +398,7 @@
       "records_after": 1,
       "records_before": 0,
       "runtime_reported_success": false,
-      "steady_wall_s": 9.523749416999635,
+      "steady_wall_s": 9.458225499998662,
       "targeted_record_count": 1,
       "transaction_billable": false,
       "transaction_outcome": "RECONCILIATION_REQUIRED",
@@ -427,7 +427,7 @@
       "records_after": 1,
       "records_before": 0,
       "runtime_reported_success": false,
-      "steady_wall_s": 9.430191708001075,
+      "steady_wall_s": 9.529122209001798,
       "targeted_record_count": 1,
       "transaction_billable": false,
       "transaction_outcome": "RECONCILIATION_REQUIRED",
@@ -456,7 +456,7 @@
       "records_after": 0,
       "records_before": 0,
       "runtime_reported_success": true,
-      "steady_wall_s": 2.963800249999622,
+      "steady_wall_s": 2.9667908330011414,
       "targeted_record_count": 0,
       "transaction_billable": false,
       "transaction_outcome": "COMPLETED_UNVERIFIED",
@@ -485,7 +485,7 @@
       "records_after": 0,
       "records_before": 0,
       "runtime_reported_success": true,
-      "steady_wall_s": 2.9763956669994514,
+      "steady_wall_s": 2.9139166670065606,
       "targeted_record_count": 0,
       "transaction_billable": false,
       "transaction_outcome": "COMPLETED_UNVERIFIED",
@@ -514,7 +514,7 @@
       "records_after": 0,
       "records_before": 0,
       "runtime_reported_success": true,
-      "steady_wall_s": 2.9791738749991055,
+      "steady_wall_s": 2.9665233330015326,
       "targeted_record_count": 0,
       "transaction_billable": false,
       "transaction_outcome": "COMPLETED_UNVERIFIED",
@@ -543,7 +543,7 @@
       "records_after": 0,
       "records_before": 0,
       "runtime_reported_success": false,
-      "steady_wall_s": 8.778168791999633,
+      "steady_wall_s": 8.793139916997461,
       "targeted_record_count": 0,
       "transaction_billable": false,
       "transaction_outcome": "RECONCILIATION_REQUIRED",
@@ -572,7 +572,7 @@
       "records_after": 0,
       "records_before": 0,
       "runtime_reported_success": false,
-      "steady_wall_s": 8.05953295800282,
+      "steady_wall_s": 8.207113542004663,
       "targeted_record_count": 0,
       "transaction_billable": false,
       "transaction_outcome": "RECONCILIATION_REQUIRED",
@@ -601,7 +601,7 @@
       "records_after": 0,
       "records_before": 0,
       "runtime_reported_success": false,
-      "steady_wall_s": 8.025999040997704,
+      "steady_wall_s": 8.078567500000645,
       "targeted_record_count": 0,
       "transaction_billable": false,
       "transaction_outcome": "RECONCILIATION_REQUIRED",
@@ -630,7 +630,7 @@
       "records_after": 2,
       "records_before": 0,
       "runtime_reported_success": true,
-      "steady_wall_s": 2.8807168749990524,
+      "steady_wall_s": 2.94200595899747,
       "targeted_record_count": 2,
       "transaction_billable": false,
       "transaction_outcome": "COMPLETED_UNVERIFIED",
@@ -659,7 +659,7 @@
       "records_after": 2,
       "records_before": 0,
       "runtime_reported_success": true,
-      "steady_wall_s": 2.948071124999842,
+      "steady_wall_s": 2.930187082994962,
       "targeted_record_count": 2,
       "transaction_billable": false,
       "transaction_outcome": "COMPLETED_UNVERIFIED",
@@ -688,7 +688,7 @@
       "records_after": 2,
       "records_before": 0,
       "runtime_reported_success": true,
-      "steady_wall_s": 2.947673542003031,
+      "steady_wall_s": 2.961670749995392,
       "targeted_record_count": 2,
       "transaction_billable": false,
       "transaction_outcome": "COMPLETED_UNVERIFIED",
@@ -717,7 +717,7 @@
       "records_after": 1,
       "records_before": 0,
       "runtime_reported_success": true,
-      "steady_wall_s": 2.9894227080003475,
+      "steady_wall_s": 3.323111042001983,
       "targeted_record_count": 1,
       "transaction_billable": false,
       "transaction_outcome": "COMPLETED_UNVERIFIED",
@@ -746,7 +746,7 @@
       "records_after": 1,
       "records_before": 0,
       "runtime_reported_success": true,
-      "steady_wall_s": 2.9753941660019336,
+      "steady_wall_s": 2.9533675000056974,
       "targeted_record_count": 1,
       "transaction_billable": false,
       "transaction_outcome": "COMPLETED_UNVERIFIED",
@@ -775,7 +775,7 @@
       "records_after": 1,
       "records_before": 0,
       "runtime_reported_success": true,
-      "steady_wall_s": 2.9189090829968336,
+      "steady_wall_s": 2.93498874999932,
       "targeted_record_count": 1,
       "transaction_billable": false,
       "transaction_outcome": "COMPLETED_UNVERIFIED",
@@ -804,7 +804,7 @@
       "records_after": 1,
       "records_before": 0,
       "runtime_reported_success": false,
-      "steady_wall_s": 9.512365290996968,
+      "steady_wall_s": 9.459668375006004,
       "targeted_record_count": 1,
       "transaction_billable": false,
       "transaction_outcome": "RECONCILIATION_REQUIRED",
@@ -833,7 +833,7 @@
       "records_after": 1,
       "records_before": 0,
       "runtime_reported_success": false,
-      "steady_wall_s": 9.458720957998594,
+      "steady_wall_s": 9.446653708000667,
       "targeted_record_count": 1,
       "transaction_billable": false,
       "transaction_outcome": "RECONCILIATION_REQUIRED",
@@ -862,7 +862,7 @@
       "records_after": 1,
       "records_before": 0,
       "runtime_reported_success": false,
-      "steady_wall_s": 9.512152750001405,
+      "steady_wall_s": 9.509325833998446,
       "targeted_record_count": 1,
       "transaction_billable": false,
       "transaction_outcome": "RECONCILIATION_REQUIRED",
@@ -891,7 +891,7 @@
       "records_after": 0,
       "records_before": 0,
       "runtime_reported_success": false,
-      "steady_wall_s": 8.317373875004705,
+      "steady_wall_s": 8.42719045800186,
       "targeted_record_count": 0,
       "transaction_billable": false,
       "transaction_outcome": "RECONCILIATION_REQUIRED",
@@ -920,7 +920,7 @@
       "records_after": 0,
       "records_before": 0,
       "runtime_reported_success": false,
-      "steady_wall_s": 8.371896542004833,
+      "steady_wall_s": 8.361177459002647,
       "targeted_record_count": 0,
       "transaction_billable": false,
       "transaction_outcome": "RECONCILIATION_REQUIRED",
@@ -949,7 +949,7 @@
       "records_after": 0,
       "records_before": 0,
       "runtime_reported_success": false,
-      "steady_wall_s": 8.397133500002383,
+      "steady_wall_s": 8.381765582998923,
       "targeted_record_count": 0,
       "transaction_billable": false,
       "transaction_outcome": "RECONCILIATION_REQUIRED",
@@ -978,7 +978,7 @@
       "records_after": 0,
       "records_before": 0,
       "runtime_reported_success": false,
-      "steady_wall_s": 8.072930834001454,
+      "steady_wall_s": 8.124523874997976,
       "targeted_record_count": 0,
       "transaction_billable": false,
       "transaction_outcome": "RECONCILIATION_REQUIRED",
@@ -1007,7 +1007,7 @@
       "records_after": 0,
       "records_before": 0,
       "runtime_reported_success": false,
-      "steady_wall_s": 8.07449595900107,
+      "steady_wall_s": 8.075203833002888,
       "targeted_record_count": 0,
       "transaction_billable": false,
       "transaction_outcome": "RECONCILIATION_REQUIRED",
@@ -1036,7 +1036,7 @@
       "records_after": 0,
       "records_before": 0,
       "runtime_reported_success": false,
-      "steady_wall_s": 8.074807208999118,
+      "steady_wall_s": 8.058714499995403,
       "targeted_record_count": 0,
       "transaction_billable": false,
       "transaction_outcome": "RECONCILIATION_REQUIRED",
@@ -1065,7 +1065,7 @@
       "records_after": 2,
       "records_before": 0,
       "runtime_reported_success": false,
-      "steady_wall_s": 8.383905082999263,
+      "steady_wall_s": 8.389526250000927,
       "targeted_record_count": 2,
       "transaction_billable": false,
       "transaction_outcome": "RECONCILIATION_REQUIRED",
@@ -1094,7 +1094,7 @@
       "records_after": 2,
       "records_before": 0,
       "runtime_reported_success": false,
-      "steady_wall_s": 8.421236417001637,
+      "steady_wall_s": 8.363349166997068,
       "targeted_record_count": 2,
       "transaction_billable": false,
       "transaction_outcome": "RECONCILIATION_REQUIRED",
@@ -1123,7 +1123,7 @@
       "records_after": 2,
       "records_before": 0,
       "runtime_reported_success": false,
-      "steady_wall_s": 8.393039542002953,
+      "steady_wall_s": 8.427071707999858,
       "targeted_record_count": 2,
       "transaction_billable": false,
       "transaction_outcome": "RECONCILIATION_REQUIRED",
@@ -1137,23 +1137,23 @@
     "browser_revision": "1255",
     "browser_version": "159.0.8154.6",
     "dependency_snapshot_filename": "dependency-freeze.txt",
-    "dependency_snapshot_sha256": "cb57da526b68c33e9295b43fe0d385125d6ca173d53d068ec8b3d1459689f5c2",
+    "dependency_snapshot_sha256": "342fc58ea87a3ee3f9be0054e6d7a7fdf9f8490455360cc644b1961239b337f8",
     "openadapt_types_version": "0.24.3",
     "python_version": "3.12.13"
   },
   "schema_version": 1,
   "scope": "transaction outcome taxonomy against a real persistence boundary",
   "setup": {
-    "bundle_tree_sha256": "a70da9901bd946a74490f9c016174749349ece19ab3c082db3e48e8cf7a0eedb",
-    "compile_wall_s": 5.194576207999489,
-    "manifest_sha256": "3c311889083f45f5177241dd83e2cb07f61361cb624601660631890b19e444d7",
-    "record_wall_s": 5.6275313749938505,
+    "bundle_tree_sha256": "916006026c1198feaea63af4100af175480d3f57484014dc3f1fb8314aaa3f29",
+    "compile_wall_s": 5.276859333003813,
+    "manifest_sha256": "f6c1a1b06fba1707f3b9a3261dbfef546cd20462c8aa76829fa3f0cc7ea9d12a",
+    "record_wall_s": 5.717115583000123,
     "workflow_file": "workflow.json.enc",
-    "workflow_sha256": "01525b8d9e80c64178804e32381a892246e9c78bfae4a42179218603b4b4ddef"
+    "workflow_sha256": "5a79a50fbb3993dbf124b288d688de16a4a5e810ebad57fa6dacd443fc01c1cf"
   },
   "source": {
     "evals": {
-      "commit": "bfd14d46ce29060dba0135aeb9066f7649db4793"
+      "commit": "5538c1021a9229166850c68564ffe1a2203aef74"
     },
     "flow": {
       "artifact": {
@@ -1162,14 +1162,22 @@
         "sha256": "fdd6636bd39402c8b36879b587c33b83d22a1015afa1c9bc730ed582995816f1"
       },
       "commit": "7aa9bcf9b96fc2c5698d556f3cfb0fdce568b98a",
+      "harness": {
+        "git_tree": "2766ae4e5a2cd0fd11a8cc2f9f683884e0c3fb8a",
+        "origin": "release-tagged source checkout",
+        "package": "benchmark.harness",
+        "path": "benchmark/harness"
+      },
+      "package_path": "packages/flow",
       "release_tag": "openadapt-flow-v4.2.0",
+      "repo_layout": "monorepo",
       "tags": [
         "openadapt-flow-v4.2.0"
       ],
       "tracked_clean": true,
       "version": "4.2.0"
     },
-    "runner_sha256": "15ea96ff59551992f839fbf7e0e48ae363c5ac1b3cb8dc0573e50c5a3c7bf25c"
+    "runner_sha256": "4580f9518124aaea60c00938408c25d39192ada06723ac9ba3432abebc79a7be"
   },
   "task": "MockMed triage against the fault-injection persistence boundary: sign in, open intended referral, create Triage encounter, enter a trial-unique note, save",
   "trials_per_cell": 3,
