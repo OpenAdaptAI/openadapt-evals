@@ -194,6 +194,6 @@ def test_harness_and_release_are_bound_before_any_flow_import() -> None:
     body = text[text.index("def run_probe(") :]
     assert "from benchmark" not in text
     assert "sys.path.append" not in text
-    loader = body.index("_load_harness(flow_source, artifact_root)")
+    loader = body.index("_load_harness(flow_source, artifact_root, release_tag, source)")
     assert body.index("_release_tag(flow_source, flow_version, source)") < loader
     assert loader < body.index("from openadapt_flow")

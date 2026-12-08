@@ -463,7 +463,7 @@ def run_probe(
     flow_version = _wheel_version(artifact_root)
     release_tag = _release_tag(flow_source, flow_version, source)
     sys.path.insert(0, str(artifact_root))
-    dom_arm, _, harness = _load_harness(flow_source, artifact_root)
+    dom_arm, _, harness = _load_harness(flow_source, artifact_root, release_tag, source)
     note_for_slot = dom_arm.note_for_slot
 
     from openadapt_flow.backends.playwright_backend import (  # noqa: PLC0415
