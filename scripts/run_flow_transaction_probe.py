@@ -76,6 +76,11 @@ capture_runtime = _BENCH.capture_runtime
 _sha256 = _BENCH._sha256
 _tree_sha256 = _BENCH._tree_sha256
 _source_binding = _BENCH._source_binding
+_release_tag = _BENCH._release_tag
+_add_harness_path = _BENCH._add_harness_path
+_check_harness_source = _BENCH._check_harness_source
+_workflow_file = _BENCH._workflow_file
+_at_rest_mode = _BENCH._at_rest_mode
 _extract_wheel = _BENCH._extract_wheel
 _git = _BENCH._git
 
@@ -326,6 +331,7 @@ def _render_markdown(report: dict[str, Any]) -> str:
         f"- Python: `{report['environment']['python']}`",
         f"- Playwright: `{report['environment']['playwright']}`",
         f"- Chromium: `{report['environment']['chromium']}`",
+        f"- Flow at-rest encryption: `{report['environment']['flow_at_rest']}`",
         "- Network/provider use: loopback bundled MockMed fault server only; "
         "no cloud VM, hosted runner, or model API",
         "",
@@ -453,15 +459,27 @@ def run_probe(
     artifact_root = Path(artifact_temp.name).resolve()
     _extract_wheel(flow_wheel, artifact_root)
     sys.path.insert(0, str(artifact_root))
+    _add_harness_path(flow_source)
 
+    from benchmark.harness.dom_arm import note_for_slot  # noqa: PLC0415
     from openadapt_flow.backends.playwright_backend import (  # noqa: PLC0415
         PlaywrightBackend,
     )
-    from openadapt_flow.benchmark.dom_arm import note_for_slot  # noqa: PLC0415
     from openadapt_flow.compiler import compile_recording  # noqa: PLC0415
     from openadapt_flow.demo_driver import record_triage_demo  # noqa: PLC0415
     from openadapt_flow.ir import Workflow  # noqa: PLC0415
     from openadapt_flow.mockmed.fault_server import serve  # noqa: PLC0415
+
+    try:
+        # Since Flow 2.6 the verifier has no app-specific endpoint defaults;
+        # the fixture publishes its own read contract.
+        from openadapt_flow.mockmed.fault_server import (  # noqa: PLC0415
+            mockmed_rest_read_kwargs,
+        )
+    except ImportError:
+        read_contract: dict[str, Any] = {}
+    else:
+        read_contract = mockmed_rest_read_kwargs()
     from openadapt_flow.runtime import Replayer  # noqa: PLC0415
     from openadapt_flow.runtime.effects import (  # noqa: PLC0415
         Effect,
@@ -473,10 +491,9 @@ def run_probe(
     imported = Path(sys.modules["openadapt_flow"].__file__).resolve()
     if artifact_root not in imported.parents:
         raise RuntimeError(f"Flow import escaped requested wheel: {imported}")
+    _check_harness_source(flow_source)
     flow_version = str(sys.modules["openadapt_flow"].__version__)
-    release_tag = f"v{flow_version}"
-    if release_tag not in source["tags"]:
-        raise RuntimeError(f"source commit is not tagged {release_tag}: {source['tags']}")
+    release_tag = _release_tag(flow_version, source["tags"])
 
     evals_root = Path(__file__).resolve().parents[1]
     evals_commit = _git(evals_root, "rev-parse", "HEAD")
@@ -528,7 +545,8 @@ def run_probe(
                 "record_wall_s": record_wall_s,
                 "compile_wall_s": compile_wall_s,
                 "bundle_tree_sha256": _tree_sha256(bundle),
-                "workflow_sha256": _sha256(bundle / "workflow.json"),
+                "workflow_file": _workflow_file(bundle).name,
+                "workflow_sha256": _sha256(_workflow_file(bundle)),
                 "manifest_sha256": _sha256(bundle / "manifest.json"),
             }
 
@@ -551,7 +569,7 @@ def run_probe(
                                     "consequential effect contract"
                                 )
                             saves[0].effects = _save_effects()
-                            verifier = RestRecordVerifier(base_url=url)
+                            verifier = RestRecordVerifier(base_url=url, **read_contract)
 
                         # Each trial gets a fresh system of record, mirroring
                         # the sibling benchmark's fresh-browser-per-run rule.
@@ -682,6 +700,7 @@ def run_probe(
             "python": platform.python_version(),
             "playwright": importlib.metadata.version("playwright"),
             "chromium": "Playwright-managed headless Chromium",
+            "flow_at_rest": _at_rest_mode(),
         },
         "runtime": capture_runtime(out_dir, browser_required=True),
         "setup": setup,

@@ -26,6 +26,7 @@ import importlib.metadata
 import importlib.util
 import json
 import math
+import os
 import platform
 import statistics
 import subprocess
@@ -95,6 +96,63 @@ def _source_binding(root: Path) -> dict[str, Any]:
     }
 
 
+def _release_tag(flow_version: str, tags: list[str]) -> str:
+    """Return the release tag on the source commit for this Flow version.
+
+    Flow 1.x was tagged ``v<version>`` in its own repository. From the move into
+    the OpenAdapt monorepo, Flow releases are tagged ``openadapt-flow-v<version>``.
+    """
+
+    for release_tag in (f"openadapt-flow-v{flow_version}", f"v{flow_version}"):
+        if release_tag in tags:
+            return release_tag
+    raise RuntimeError(f"source commit is not tagged as Flow {flow_version}: {tags}")
+
+
+def _add_harness_path(flow_source: Path) -> None:
+    """Make ``benchmark.harness`` importable from the Flow source checkout.
+
+    Flow wheels stopped shipping ``openadapt_flow.benchmark`` (Flow
+    ``bdfad47b1``); the harness now lives at ``benchmark/harness`` in the source
+    checkout. The checkout is appended so ``openadapt_flow`` still resolves to
+    the extracted wheel.
+    """
+
+    sys.path.append(str(flow_source))
+
+
+def _check_harness_source(flow_source: Path) -> None:
+    harness = sys.modules.get("benchmark.harness")
+    imported = Path(getattr(harness, "__file__", "") or "").resolve()
+    if flow_source not in imported.parents:
+        raise RuntimeError(f"benchmark harness import escaped the Flow source: {imported}")
+
+
+def _workflow_file(bundle: Path) -> Path:
+    """Return the bundle's workflow file, plaintext or sealed.
+
+    Flow 4.0 seals compiled bundles at rest by default, so ``workflow.json``
+    is written as ``workflow.json.enc``. The digest then covers the ciphertext.
+    """
+
+    plain = bundle / "workflow.json"
+    return plain if plain.is_file() else bundle / "workflow.json.enc"
+
+
+def _at_rest_mode() -> str:
+    """Describe the Flow at-rest encryption mode in effect, without paths."""
+
+    try:
+        from openadapt_flow import at_rest  # noqa: PLC0415
+    except ImportError:
+        return "no at-rest encryption in this Flow release"
+    if os.environ.get(at_rest.OPT_OUT_ENV) or not at_rest.encrypt_setting():
+        return "plaintext (encryption at rest turned off)"
+    mode = "strict" if at_rest.strict() else "default"
+    store = os.environ.get(at_rest.KEY_STORE_ENV) or "auto"
+    return f"sealed ({mode} mode, key store {store})"
+
+
 def _extract_wheel(wheel: Path, destination: Path) -> None:
     with zipfile.ZipFile(wheel) as archive:
         for member in archive.infolist():
@@ -135,12 +193,12 @@ def _classify(row: dict[str, Any]) -> str:
     return "halt_or_error"
 
 
-def _reproduce_command(flow_version: str, wheel_filename: str) -> str:
+def _reproduce_command(release_tag: str, wheel_filename: str) -> str:
     """Return the exact-version command recorded in derived evidence."""
 
     return (
         "python scripts/run_current_flow_local_benchmark.py "
-        f"--flow-source <v{flow_version}-checkout> "
+        f"--flow-source <{release_tag}-checkout> "
         f"--flow-wheel <{wheel_filename}> "
         "--out <new-output-directory>"
     )
@@ -197,6 +255,7 @@ def _render_markdown(report: dict[str, Any]) -> str:
         f"- Python: `{report['environment']['python']}`",
         f"- Playwright: `{report['environment']['playwright']}`",
         f"- Chromium: `{report['environment']['chromium']}`",
+        f"- Flow at-rest encryption: `{report['environment']['flow_at_rest']}`",
         "- Network/provider use: loopback bundled MockMed only; no cloud VM, "
         "hosted runner, or model API",
         "",
@@ -366,15 +425,16 @@ def run_benchmark(
     artifact_root = Path(artifact_temp.name).resolve()
     _extract_wheel(flow_wheel, artifact_root)
     sys.path.insert(0, str(artifact_root))
+    _add_harness_path(flow_source)
 
-    from openadapt_flow.benchmark.dom_arm import (  # noqa: PLC0415
+    from benchmark.harness.dom_arm import (  # noqa: PLC0415
         TARGET_PATIENT,
         condition_url,
         dom_run,
         note_for_slot,
         verify_final_state,
     )
-    from openadapt_flow.benchmark.run_benchmark import (  # noqa: PLC0415
+    from benchmark.harness.run_benchmark import (  # noqa: PLC0415
         _compiled_run,
     )
     from openadapt_flow.compiler import compile_recording  # noqa: PLC0415
@@ -384,10 +444,9 @@ def run_benchmark(
     imported = Path(sys.modules["openadapt_flow"].__file__).resolve()
     if artifact_root not in imported.parents:
         raise RuntimeError(f"Flow import escaped requested wheel: {imported}")
+    _check_harness_source(flow_source)
     flow_version = str(sys.modules["openadapt_flow"].__version__)
-    release_tag = f"v{flow_version}"
-    if release_tag not in source["tags"]:
-        raise RuntimeError(f"source commit is not tagged {release_tag}: {source['tags']}")
+    release_tag = _release_tag(flow_version, source["tags"])
 
     evals_root = Path(__file__).resolve().parents[1]
     evals_commit = _git(evals_root, "rev-parse", "HEAD")
@@ -429,7 +488,8 @@ def run_benchmark(
                         "record_wall_s": record_wall_s,
                         "compile_wall_s": compile_wall_s,
                         "bundle_tree_sha256": _tree_sha256(bundle),
-                        "workflow_sha256": _sha256(bundle / "workflow.json"),
+                        "workflow_file": _workflow_file(bundle).name,
+                        "workflow_sha256": _sha256(_workflow_file(bundle)),
                         "manifest_sha256": _sha256(bundle / "manifest.json"),
                     }
                 )
@@ -569,6 +629,7 @@ def run_benchmark(
             "python": platform.python_version(),
             "playwright": importlib.metadata.version("playwright"),
             "chromium": "Playwright-managed headless Chromium",
+            "flow_at_rest": _at_rest_mode(),
         },
         "runtime": runtime,
         "setup": {
@@ -632,7 +693,7 @@ def run_benchmark(
         "observed_count": len(theme_over_halts),
         "required_trials": trials,
         "observations": theme_over_halts,
-        "reproduce": _reproduce_command(flow_version, flow_wheel.name),
+        "reproduce": _reproduce_command(release_tag, flow_wheel.name),
     }
     (out_dir / "theme_postcondition_over_halt.json").write_text(
         json.dumps(regression, indent=2, sort_keys=True) + "\n",

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import importlib.util
+import sys
+import types
 import zipfile
 from pathlib import Path
 
@@ -104,9 +106,35 @@ def test_wheel_extraction_rejects_path_traversal(tmp_path: Path) -> None:
 
 
 def test_reproduce_command_binds_the_measured_release() -> None:
-    assert MODULE._reproduce_command("1.24.0", "openadapt_flow-1.24.0-py3-none-any.whl") == (
+    assert MODULE._reproduce_command("v1.24.0", "openadapt_flow-1.24.0-py3-none-any.whl") == (
         "python scripts/run_current_flow_local_benchmark.py "
         "--flow-source <v1.24.0-checkout> "
         "--flow-wheel <openadapt_flow-1.24.0-py3-none-any.whl> "
         "--out <new-output-directory>"
     )
+
+
+def test_release_tag_accepts_the_monorepo_and_legacy_tag_forms() -> None:
+    assert MODULE._release_tag("4.2.0", ["openadapt-flow-v4.2.0"]) == "openadapt-flow-v4.2.0"
+    assert MODULE._release_tag("1.35.1", ["v1.35.1"]) == "v1.35.1"
+    with pytest.raises(RuntimeError, match="not tagged as Flow 4.2.0"):
+        MODULE._release_tag("4.2.0", ["v4.1.0", "openadapt-flow-v4.1.0", "other"])
+
+
+def test_harness_import_must_come_from_the_flow_source(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = (tmp_path / "flow").resolve()
+    harness = source / "benchmark" / "harness"
+    harness.mkdir(parents=True)
+    (harness / "__init__.py").write_text("", encoding="utf-8")
+    elsewhere = types.ModuleType("benchmark.harness")
+    elsewhere.__file__ = str(tmp_path / "evals" / "benchmark" / "harness" / "__init__.py")
+    monkeypatch.setitem(sys.modules, "benchmark.harness", elsewhere)
+    with pytest.raises(RuntimeError, match="escaped the Flow source"):
+        MODULE._check_harness_source(source)
+
+    inside = types.ModuleType("benchmark.harness")
+    inside.__file__ = str(harness / "__init__.py")
+    monkeypatch.setitem(sys.modules, "benchmark.harness", inside)
+    MODULE._check_harness_source(source)
