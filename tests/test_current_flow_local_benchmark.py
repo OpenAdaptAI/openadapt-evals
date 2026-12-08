@@ -6,6 +6,7 @@ import subprocess
 import sys
 import types
 import zipfile
+from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
@@ -145,7 +146,7 @@ HARNESS = {
 
 
 @pytest.fixture(autouse=True)
-def _isolated_imports(monkeypatch: pytest.MonkeyPatch) -> None:
+def _isolated_imports(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
     """Hermetic git, and no harness or Flow module leaks between tests."""
 
     monkeypatch.setenv("GIT_CONFIG_GLOBAL", os.devnull)
@@ -156,6 +157,11 @@ def _isolated_imports(monkeypatch: pytest.MonkeyPatch) -> None:
     for name in list(sys.modules):
         if name.split(".")[0] in {"benchmark", "openadapt_flow"}:
             monkeypatch.delitem(sys.modules, name)
+    yield
+    # monkeypatch restores what it removed; drop what the test imported.
+    for name in list(sys.modules):
+        if name.split(".")[0] in {"benchmark", "openadapt_flow"}:
+            del sys.modules[name]
 
 
 def _write(root: Path, files: dict[str, str]) -> None:
