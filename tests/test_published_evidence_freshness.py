@@ -30,7 +30,7 @@ def test_repo_manifest_is_internally_consistent() -> None:
 def test_repo_manifest_keeps_old_evidence_stale_and_names_the_exact_rerun() -> None:
     manifest = MODULE.load_manifest(MANIFEST)
     current = MODULE.current_entry(manifest)
-    for old_version in ("1.32.0", "1.33.0", "1.34.0"):
+    for old_version in ("1.32.0", "1.33.0", "1.34.0", "1.35.1"):
         old = next(
             item
             for item in manifest["evidence"]
@@ -39,10 +39,10 @@ def test_repo_manifest_keeps_old_evidence_stale_and_names_the_exact_rerun() -> N
         assert old["status"] == "superseded"
         assert "not relabeled" in old["stale_reason"].lower()
         assert "accepted_drift" not in old
-    assert current["flow_version"] == "1.35.1"
+    assert current["flow_version"] == "4.2.0"
     assert current["production_acceptance"] is False
     previous = next(
-        item for item in manifest["evidence"] if item["flow_version"] == "1.34.0"
+        item for item in manifest["evidence"] if item["flow_version"] == "1.35.1"
     )
     assert previous["superseded_by"] == current["path"]
 
@@ -50,7 +50,7 @@ def test_repo_manifest_keeps_old_evidence_stale_and_names_the_exact_rerun() -> N
 # The newest openadapt-flow release on PyPI when the current set was published,
 # with the wheel digest PyPI lists for it. Update both when a newer set
 # replaces the current one.
-PUBLISHED_AGAINST = ("1.35.1", "cfbc89acc6a2e3bcb5502a4d1fb29e985a03149a7f14c32c259254676bb3f11d")
+PUBLISHED_AGAINST = ("4.2.0", "fdd6636bd39402c8b36879b587c33b83d22a1015afa1c9bc730ed582995816f1")
 
 
 def test_current_set_is_measured_on_the_release_it_was_published_against(

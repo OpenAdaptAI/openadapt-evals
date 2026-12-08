@@ -187,3 +187,13 @@ def test_unexercised_invariant_is_reported_vacuous_not_passing() -> None:
 def test_rejects_less_than_three_counted_trials(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="at least three"):
         MODULE.run_probe(tmp_path, tmp_path / "flow.whl", tmp_path / "out", trials=2)
+
+
+def test_harness_and_release_are_bound_before_any_flow_import() -> None:
+    text = SCRIPT.read_text(encoding="utf-8")
+    body = text[text.index("def run_probe(") :]
+    assert "from benchmark" not in text
+    assert "sys.path.append" not in text
+    loader = body.index("_load_harness(flow_source, artifact_root, release_tag, source)")
+    assert body.index("_release_tag(flow_source, flow_version, source)") < loader
+    assert loader < body.index("from openadapt_flow")

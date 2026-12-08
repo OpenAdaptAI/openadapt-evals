@@ -191,13 +191,13 @@ A separate screenshot and OCR check confirmed each saved record. After the
 rename, both Playwright scripts stopped at the first renamed button and wrote
 nothing. Compiled replay completed all three runs, with no wrong writes and no
 model calls. Compiled replay is slower. In the `clean` condition it took a
-median of 6.8 seconds per run, against 0.29 seconds for the Playwright scripts.
+median of 3.0 seconds per run, against 0.28 seconds for the Playwright scripts.
 Where an application has a stable API or selectors, those are still the faster
 choice.
 
-Measured 2026-10-14 against Flow 1.35.1 on macOS with headless Chromium. The
+Measured 2026-12-08 against Flow 4.2.0 on macOS with headless Chromium. The
 full report, timings, and dependency list are in
-[`current_flow_v1_35_1_local_20261014`](https://github.com/OpenAdaptAI/openadapt-evals/tree/main/docs/eval_results/current_flow_v1_35_1_local_20261014).
+[`current_flow_v4_2_0_local_20261208`](https://github.com/OpenAdaptAI/openadapt-evals/tree/main/docs/eval_results/current_flow_v4_2_0_local_20261208).
 
 ## Check whether a reward pays for wrong writes
 
