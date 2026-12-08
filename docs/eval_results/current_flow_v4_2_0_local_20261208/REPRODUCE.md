@@ -51,8 +51,10 @@ git -C OpenAdapt checkout openadapt-flow-v4.2.0
 
 Evals commit `bfd14d46ce29060dba0135aeb9066f7649db4793` adapted the runners to
 three Flow changes. Evals commit `5538c1021a9229166850c68564ffe1a2203aef74`
-then made the source and harness binding exact. This set was measured on the
-second commit. The measured workflow, conditions, arms, trial counts, and
+then made the source and harness binding exact, and Evals commit
+`f990cf74fd9482513d85447742ea69ef1c528ceb` closed three remaining gaps in it (the release identity, the
+harness export, and the sealing rule below). This set was measured on that
+last commit. The measured workflow, conditions, arms, trial counts, and
 oracles are unchanged.
 
 - Flow releases are now tagged `openadapt-flow-v<version>` in the monorepo. A
@@ -61,15 +63,22 @@ oracles are unchanged.
   `--flow-source` to be exactly `packages/flow` and accept only the
   `openadapt-flow-v<version>` tag. They accept `v<version>` only at the root of
   a standalone `openadapt-flow` repository. In both cases the tag must resolve
-  to the checked-out, tracked-clean commit. The version is read from the wheel
-  metadata before anything is imported.
+  to the checked-out, tracked-clean commit, that commit must track
+  `openadapt_flow/__init__.py` and a `pyproject.toml` whose `[project].name` is
+  `openadapt-flow`, and `openadapt_flow/` must have no untracked or modified
+  files. An unrelated repository that only carries the tag is refused. The
+  version is read from the wheel metadata before anything is imported.
 - The wheel no longer ships `openadapt_flow.benchmark`. The DOM arms, the
   compiled-run helper, and the note generator now come from
-  `packages/flow/benchmark/harness` at the release tag. Before importing it, the
-  runners check with git that every file under `benchmark/` is tracked and
-  unmodified at that commit, with no untracked, ignored, or symlinked files.
-  They then pin `benchmark` to that exact directory so that no other
-  `benchmark` package can take its place. Each `results.json` records the
+  `packages/flow/benchmark/harness` at the release tag. The runners never import
+  it from the checkout. They export `packages/flow/benchmark` at the tagged
+  commit with `git archive` into a fresh temporary directory, check that the
+  archive holds exactly the regular files `git ls-tree` lists there, byte for
+  byte, with no links, and import from that export with bytecode writing off.
+  Nothing in the checkout, such as an ignored `.venv` or a stale `__pycache__`,
+  can be imported in its place. They also refuse a `benchmark/` that has
+  untracked or modified files. They then pin `benchmark` to the exported
+  directory so that no other `benchmark` package can take its place. Each `results.json` records the
   harness origin and its git tree (`2766ae4e5a2cd0fd11a8cc2f9f683884e0c3fb8a`)
   under `source.flow.harness`. Flow 1.x wheels that do ship
   `openadapt_flow.benchmark` still load it from the extracted wheel.
@@ -86,10 +95,13 @@ rest by default. These runs kept that default, so the timings include it.
 `setup.record_compile_trials[].workflow_file` is `workflow.json.enc`, and its
 digest covers the ciphertext. Each `results.json` records the mode under
 `environment.flow_at_rest` as `sealed (default mode, key store file)`. The runner
-works this out from Flow's own sealing rule, in Flow's order: strict mode
-seals even when encryption is turned off, then the opt-outs apply, then the
-release default. It does not call Flow functions that write the plaintext
-ledger.
+works this out by following Flow's `at_rest.seal_new` step by step: strict mode
+seals even when encryption is turned off; otherwise an active
+`plaintext_draft` block writes plaintext; otherwise `OPENADAPT_ENCRYPT_AT_REST`
+is validated (a mistyped value raises, even when
+`OPENADAPT_FLOW_PLAINTEXT_AT_REST` is set) and either opt-out writes
+plaintext; otherwise the release default applies. It does not call Flow
+functions that write the plaintext ledger.
 
 Two environment variables kept the run off the machine's own Flow keys:
 `OPENADAPT_FLOW_AT_REST_HOME` pointed at an empty temporary directory, and
@@ -100,7 +112,7 @@ delete; no retained evidence file is encrypted or needs those keys.
 
 ## Commands
 
-Run these from Evals commit `5538c1021a9229166850c68564ffe1a2203aef74`, with
+Run these from Evals commit `f990cf74fd9482513d85447742ea69ef1c528ceb`, with
 proxy variables unset so loopback traffic stays local:
 
 ```bash

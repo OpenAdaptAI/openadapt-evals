@@ -191,7 +191,7 @@ A separate screenshot and OCR check confirmed each saved record. After the
 rename, both Playwright scripts stopped at the first renamed button and wrote
 nothing. Compiled replay completed all three runs, with no wrong writes and no
 model calls. Compiled replay is slower. In the `clean` condition it took a
-median of 2.9 seconds per run, against 0.28 seconds for the Playwright scripts.
+median of 3.0 seconds per run, against 0.28 seconds for the Playwright scripts.
 Where an application has a stable API or selectors, those are still the faster
 choice.
 

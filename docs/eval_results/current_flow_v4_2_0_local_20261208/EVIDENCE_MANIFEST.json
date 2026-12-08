@@ -2,43 +2,43 @@
   "artifacts": [
     {
       "path": "docs/eval_results/current_flow_v4_2_0_local_20261208/dependency-freeze.txt",
-      "sha256": "342fc58ea87a3ee3f9be0054e6d7a7fdf9f8490455360cc644b1961239b337f8"
+      "sha256": "6660a9ba79450d8d0683f94a487177d8071e5ded1f0e3630315ae3e88d9a94c0"
     },
     {
       "path": "docs/eval_results/current_flow_v4_2_0_local_20261208/remote_lease_safety/dependency-freeze.txt",
-      "sha256": "342fc58ea87a3ee3f9be0054e6d7a7fdf9f8490455360cc644b1961239b337f8"
+      "sha256": "6660a9ba79450d8d0683f94a487177d8071e5ded1f0e3630315ae3e88d9a94c0"
     },
     {
       "path": "docs/eval_results/current_flow_v4_2_0_local_20261208/remote_lease_safety/results.json",
-      "sha256": "198754554475ad7fea55dcdc8185cdf019c028a3dfae79faf5b29cca97078f38"
+      "sha256": "ec7048c3a76b77e7194dc4c76bb86d6876139d5231956a85080a909ff88311be"
     },
     {
       "path": "docs/eval_results/current_flow_v4_2_0_local_20261208/replication/dependency-freeze.txt",
-      "sha256": "342fc58ea87a3ee3f9be0054e6d7a7fdf9f8490455360cc644b1961239b337f8"
+      "sha256": "6660a9ba79450d8d0683f94a487177d8071e5ded1f0e3630315ae3e88d9a94c0"
     },
     {
       "path": "docs/eval_results/current_flow_v4_2_0_local_20261208/replication/results.json",
-      "sha256": "8ccebbdfed392639fc633b3b0feb7e59abe9985cc9588a4766b012dfb56a41cc"
+      "sha256": "192bd63efa0c8cb413ae46704f3e4c40cc3e84c01d5d72e23f7d140030b2809c"
     },
     {
       "path": "docs/eval_results/current_flow_v4_2_0_local_20261208/replication/theme_postcondition_over_halt.json",
-      "sha256": "457bf47bd95c36cf81042fe77bb729d552b759cbe48b6462a8338c64f1977277"
+      "sha256": "858a4f794cb7849762ef5f1e98423c3dde032aaf99e7e36f6fd1d6d37d2b1684"
     },
     {
       "path": "docs/eval_results/current_flow_v4_2_0_local_20261208/results.json",
-      "sha256": "c1b6add36adaeeec6172ab1620edebed20781566b309bfa975fd07576993c65a"
+      "sha256": "a10e942481f554e18d0e1d10b90d886d42d154aff2760d490a74d4cdf0ad2b8c"
     },
     {
       "path": "docs/eval_results/current_flow_v4_2_0_local_20261208/theme_postcondition_over_halt.json",
-      "sha256": "457bf47bd95c36cf81042fe77bb729d552b759cbe48b6462a8338c64f1977277"
+      "sha256": "858a4f794cb7849762ef5f1e98423c3dde032aaf99e7e36f6fd1d6d37d2b1684"
     },
     {
       "path": "docs/eval_results/current_flow_v4_2_0_local_20261208/transaction_probe/dependency-freeze.txt",
-      "sha256": "342fc58ea87a3ee3f9be0054e6d7a7fdf9f8490455360cc644b1961239b337f8"
+      "sha256": "6660a9ba79450d8d0683f94a487177d8071e5ded1f0e3630315ae3e88d9a94c0"
     },
     {
       "path": "docs/eval_results/current_flow_v4_2_0_local_20261208/transaction_probe/results.json",
-      "sha256": "423e68b4eb0df682c4e5f638465efeee7efbe078366022fd22ae562739f3afd6"
+      "sha256": "1c90253a3fd7e45139b6776e44694412ea7bd43bb0a4e3d568ebfde7707792ef"
     }
   ],
   "campaigns": [
@@ -63,7 +63,7 @@
       "results_path": "docs/eval_results/current_flow_v4_2_0_local_20261208/remote_lease_safety/results.json",
       "runtime": {
         "dependency_snapshot_filename": "dependency-freeze.txt",
-        "dependency_snapshot_sha256": "342fc58ea87a3ee3f9be0054e6d7a7fdf9f8490455360cc644b1961239b337f8",
+        "dependency_snapshot_sha256": "6660a9ba79450d8d0683f94a487177d8071e5ded1f0e3630315ae3e88d9a94c0",
         "openadapt_types_version": "0.24.3",
         "python_version": "3.12.13"
       },
@@ -94,7 +94,7 @@
         "browser_revision": "1255",
         "browser_version": "159.0.8154.6",
         "dependency_snapshot_filename": "dependency-freeze.txt",
-        "dependency_snapshot_sha256": "342fc58ea87a3ee3f9be0054e6d7a7fdf9f8490455360cc644b1961239b337f8",
+        "dependency_snapshot_sha256": "6660a9ba79450d8d0683f94a487177d8071e5ded1f0e3630315ae3e88d9a94c0",
         "openadapt_types_version": "0.24.3",
         "python_version": "3.12.13"
       },
@@ -125,7 +125,7 @@
         "browser_revision": "1255",
         "browser_version": "159.0.8154.6",
         "dependency_snapshot_filename": "dependency-freeze.txt",
-        "dependency_snapshot_sha256": "342fc58ea87a3ee3f9be0054e6d7a7fdf9f8490455360cc644b1961239b337f8",
+        "dependency_snapshot_sha256": "6660a9ba79450d8d0683f94a487177d8071e5ded1f0e3630315ae3e88d9a94c0",
         "openadapt_types_version": "0.24.3",
         "python_version": "3.12.13"
       },
@@ -156,14 +156,14 @@
         "browser_revision": "1255",
         "browser_version": "159.0.8154.6",
         "dependency_snapshot_filename": "dependency-freeze.txt",
-        "dependency_snapshot_sha256": "342fc58ea87a3ee3f9be0054e6d7a7fdf9f8490455360cc644b1961239b337f8",
+        "dependency_snapshot_sha256": "6660a9ba79450d8d0683f94a487177d8071e5ded1f0e3630315ae3e88d9a94c0",
         "openadapt_types_version": "0.24.3",
         "python_version": "3.12.13"
       },
       "verifier_path": "scripts/run_flow_transaction_probe.py"
     }
   ],
-  "evals_commit": "5538c1021a9229166850c68564ffe1a2203aef74",
+  "evals_commit": "f990cf74fd9482513d85447742ea69ef1c528ceb",
   "flow": {
     "release_tag": "openadapt-flow-v4.2.0",
     "sdist_sha256": "3d58744f7dd1c9f64c04a74eed5d1e1ecbc0aa82f82c0e1502299db4befb57d7",
@@ -174,23 +174,23 @@
   "public_reports": [
     {
       "path": "docs/eval_results/current_flow_v4_2_0_local_20261208/REPORT.md",
-      "sha256": "1d58d01308e129db7808a594cbab4ea1b65d7c6a6440bd29c384d0838f83e3a8"
+      "sha256": "af62b414c129270040718a9116db6bb9ef656dbd8e1104b4b5fe559261cbce59"
     },
     {
       "path": "docs/eval_results/current_flow_v4_2_0_local_20261208/REPRODUCE.md",
-      "sha256": "1a93934404554e5c419f521ab179bd1fa82f89e1f1d4f1db4baa1deb5d2cf2fb"
+      "sha256": "c36c5ffb9ad49ae03190a65564d4b6c21c35ba90dba0e89154a829b56f1d04cb"
     },
     {
       "path": "docs/eval_results/current_flow_v4_2_0_local_20261208/remote_lease_safety/REPORT.md",
-      "sha256": "15b05f779ac6d124f25a621bc1dec3f1a48d5930d036ef7eea853885e6156f2d"
+      "sha256": "d5e64f9d18b0deba318eb14b9a4e8d9a00361b794a5099cf05b62e6e0ef64d19"
     },
     {
       "path": "docs/eval_results/current_flow_v4_2_0_local_20261208/replication/REPORT.md",
-      "sha256": "e57a105203d7fce0d6704604d1c1169fb2150d859017981dd9c00afe2b35c55f"
+      "sha256": "121e68a09b81f41cf57049e51bab4d589a9a3df56aa8f6d162470b6b773d67bf"
     },
     {
       "path": "docs/eval_results/current_flow_v4_2_0_local_20261208/transaction_probe/REPORT.md",
-      "sha256": "2bcb93253b22b84c546e87d425cf3a75f2b91b5b4b8a975d16aa4a112f411e35"
+      "sha256": "c6871cffffc04e2ac04b2fad5307946fbff3131ddaa4c410c70fcda7fac9e9df"
     }
   ],
   "schema_version": 3,
@@ -461,11 +461,11 @@
   "verifiers": [
     {
       "path": "scripts/run_current_flow_local_benchmark.py",
-      "sha256": "35d4e506c645816c5b3f10d21462a2f184785424a628d8db77dec10c8be2e30d"
+      "sha256": "fa5b7f05de2d9d910feb6990095e510ec57b683ce68c83e24307935a37df26de"
     },
     {
       "path": "scripts/run_flow_transaction_probe.py",
-      "sha256": "4580f9518124aaea60c00938408c25d39192ada06723ac9ba3432abebc79a7be"
+      "sha256": "88df1505725166f7d114f8bb0e53a002a00dd2c63adbe52da8bef89e78afe7d8"
     },
     {
       "path": "scripts/probe_remote_lease_safety.py",

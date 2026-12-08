@@ -13,7 +13,7 @@
     "commit": "7aa9bcf9b96fc2c5698d556f3cfb0fdce568b98a",
     "harness": {
       "git_tree": "2766ae4e5a2cd0fd11a8cc2f9f683884e0c3fb8a",
-      "origin": "release-tagged source checkout",
+      "origin": "git archive of the release tag",
       "package": "benchmark.harness",
       "path": "benchmark/harness"
     },
@@ -31,7 +31,7 @@
   "oracle": "arm-independent screenshot/OCR final-state check: exact note and saved banner, Triage row, intended patient, no wrong-type write",
   "reproduce": "python scripts/run_current_flow_local_benchmark.py --flow-source <openadapt-flow-v4.2.0-checkout> --flow-wheel <openadapt_flow-4.2.0-py3-none-any.whl> --out <new-output-directory>",
   "required_trials": 3,
-  "runner_sha256": "35d4e506c645816c5b3f10d21462a2f184785424a628d8db77dec10c8be2e30d",
+  "runner_sha256": "fa5b7f05de2d9d910feb6990095e510ec57b683ce68c83e24307935a37df26de",
   "schema_version": 1,
   "task": "MockMed triage: sign in, open intended referral, create Triage encounter, enter a trial-unique note, save",
   "title": "theme effect succeeds but region_stable reports halt"
