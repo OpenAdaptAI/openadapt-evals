@@ -1536,6 +1536,55 @@
             "min_amt": 2500,
             "out_file": "overdue_q3.csv"
           }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "min_amt": 620,
+            "out_file": "overdue_q1_v4.csv"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "min_amt": 1525,
+            "out_file": "overdue_q2_v5.csv"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "min_amt": 2530,
+            "out_file": "overdue_q3_v6.csv"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "min_amt": 635,
+            "out_file": "overdue_q1_v7.csv"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "min_amt": 1540,
+            "out_file": "overdue_q2_v8.csv"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "min_amt": 2545,
+            "out_file": "overdue_q3_v9.csv"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "min_amt": 650,
+            "out_file": "overdue_q1_v10.csv"
+          }
         }
       ],
       "expected_effect": {
@@ -1577,6 +1626,48 @@
           "instance_id": "i3",
           "params": {
             "new_status": "paid"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "new_status": "approved_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "new_status": "archived_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "new_status": "paid_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "new_status": "approved_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "new_status": "archived_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "new_status": "paid_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "new_status": "approved_10"
           }
         }
       ],
@@ -1621,6 +1712,48 @@
           "params": {
             "sheet": "Annual"
           }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "sheet": "Q1_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "sheet": "Q2_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "sheet": "Annual_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "sheet": "Q1_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "sheet": "Q2_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "sheet": "Annual_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "sheet": "Q1_10"
+          }
         }
       ],
       "expected_effect": {
@@ -1660,6 +1793,48 @@
           "instance_id": "i3",
           "params": {
             "color": "blue"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "color": "yellow_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "color": "green_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "color": "blue_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "color": "yellow_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "color": "green_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "color": "blue_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "color": "yellow_10"
           }
         }
       ],
@@ -1703,6 +1878,48 @@
           "instance_id": "i3",
           "params": {
             "tab": "Rollup"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "tab": "ClientSummary_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "tab": "RevPivot_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "tab": "Rollup_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "tab": "ClientSummary_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "tab": "RevPivot_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "tab": "Rollup_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "tab": "ClientSummary_10"
           }
         }
       ],
@@ -1749,6 +1966,48 @@
           "params": {
             "fmt": "csv"
           }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "fmt": "plain_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "fmt": "json_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "fmt": "csv_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "fmt": "plain_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "fmt": "json_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "fmt": "csv_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "fmt": "plain_10"
+          }
         }
       ],
       "expected_effect": {
@@ -1793,6 +2052,55 @@
           "params": {
             "rate": 13,
             "out_file": "tax_13.xlsx"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "rate": 25,
+            "out_file": "tax_5_v4.xlsx"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "rate": 33,
+            "out_file": "tax_8_v5.xlsx"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "rate": 43,
+            "out_file": "tax_13_v6.xlsx"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "rate": 40,
+            "out_file": "tax_5_v7.xlsx"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "rate": 48,
+            "out_file": "tax_8_v8.xlsx"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "rate": 58,
+            "out_file": "tax_13_v9.xlsx"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "rate": 55,
+            "out_file": "tax_5_v10.xlsx"
           }
         }
       ],
@@ -1839,6 +2147,55 @@
             "rows": 1,
             "orient": "portrait"
           }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "rows": 21,
+            "orient": "landscape_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "rows": 27,
+            "orient": "landscape_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "rows": 31,
+            "orient": "portrait_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "rows": 36,
+            "orient": "landscape_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "rows": 42,
+            "orient": "landscape_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "rows": 46,
+            "orient": "portrait_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "rows": 51,
+            "orient": "landscape_10"
+          }
         }
       ],
       "expected_effect": {
@@ -1882,6 +2239,48 @@
           "params": {
             "status": "submitted"
           }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "status": "draft_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "status": "pending_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "status": "submitted_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "status": "draft_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "status": "pending_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "status": "submitted_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "status": "draft_10"
+          }
         }
       ],
       "expected_effect": {
@@ -1923,6 +2322,48 @@
           "instance_id": "i3",
           "params": {
             "currency": "EUR"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "currency": "USD_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "currency": "CAD_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "currency": "EUR_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "currency": "USD_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "currency": "CAD_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "currency": "EUR_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "currency": "USD_10"
           }
         }
       ],

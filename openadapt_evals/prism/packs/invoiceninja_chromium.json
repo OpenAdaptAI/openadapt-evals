@@ -1,0 +1,2374 @@
+{
+  "app_id": "invoiceninja_chromium",
+  "domain": "enterprise_billing",
+  "launch_cmd": [
+    "chromium-browser",
+    "--no-sandbox",
+    "http://127.0.0.1:8301"
+  ],
+  "os_targets": [
+    "linux_xvfb",
+    "windows_lab",
+    "macos_lab"
+  ],
+  "data_profiles": [
+    {
+      "profile_id": "bill_p01",
+      "user": {
+        "id": "u01",
+        "name": "Maya Lin",
+        "email": "maya.lin@clinic-ops.org"
+      },
+      "scalars": {
+        "credit_limit": 750,
+        "record_count": 1,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "bills": [
+          {
+            "id": "BILL-01001",
+            "vendor": "Vendor-1-2",
+            "state": "settled",
+            "total": 275
+          }
+        ]
+      },
+      "seed_artifact": "seeds/bill/p01"
+    },
+    {
+      "profile_id": "bill_p02",
+      "user": {
+        "id": "u02",
+        "name": "Devon Patel",
+        "email": "devon.patel@northstar.io"
+      },
+      "scalars": {
+        "credit_limit": 1500,
+        "record_count": 3,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "bills": [
+          {
+            "id": "BILL-02001",
+            "vendor": "Vendor-2-2",
+            "state": "settled",
+            "total": 300
+          },
+          {
+            "id": "BILL-02002",
+            "vendor": "Vendor-2-3",
+            "state": "settled",
+            "total": 550
+          },
+          {
+            "id": "BILL-02003",
+            "vendor": "Vendor-2-4",
+            "state": "unpaid",
+            "total": 800
+          }
+        ]
+      },
+      "seed_artifact": "seeds/bill/p02"
+    },
+    {
+      "profile_id": "bill_p03",
+      "user": {
+        "id": "u03",
+        "name": "Hannah Brooks",
+        "email": "hannah.brooks@civicworks.org"
+      },
+      "scalars": {
+        "credit_limit": 2250,
+        "record_count": 5,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "bills": [
+          {
+            "id": "BILL-03001",
+            "vendor": "Vendor-3-2",
+            "state": "settled",
+            "total": 325
+          },
+          {
+            "id": "BILL-03002",
+            "vendor": "Vendor-3-3",
+            "state": "settled",
+            "total": 575
+          },
+          {
+            "id": "BILL-03003",
+            "vendor": "Vendor-3-4",
+            "state": "unpaid",
+            "total": 825
+          },
+          {
+            "id": "BILL-03004",
+            "vendor": "Vendor-3-5",
+            "state": "settled",
+            "total": 1075
+          },
+          {
+            "id": "BILL-03005",
+            "vendor": "Vendor-3-1",
+            "state": "settled",
+            "total": 1325
+          }
+        ]
+      },
+      "seed_artifact": "seeds/bill/p03"
+    },
+    {
+      "profile_id": "bill_p04",
+      "user": {
+        "id": "u04",
+        "name": "Carlos Rivera",
+        "email": "carlos.rivera@meridian.co"
+      },
+      "scalars": {
+        "credit_limit": 3000,
+        "record_count": 8,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "bills": [
+          {
+            "id": "BILL-04001",
+            "vendor": "Vendor-4-2",
+            "state": "settled",
+            "total": 350
+          },
+          {
+            "id": "BILL-04002",
+            "vendor": "Vendor-4-3",
+            "state": "settled",
+            "total": 600
+          },
+          {
+            "id": "BILL-04003",
+            "vendor": "Vendor-4-4",
+            "state": "unpaid",
+            "total": 850
+          },
+          {
+            "id": "BILL-04004",
+            "vendor": "Vendor-4-5",
+            "state": "settled",
+            "total": 1100
+          },
+          {
+            "id": "BILL-04005",
+            "vendor": "Vendor-4-1",
+            "state": "settled",
+            "total": 1350
+          },
+          {
+            "id": "BILL-04006",
+            "vendor": "Vendor-4-2",
+            "state": "unpaid",
+            "total": 1600
+          },
+          {
+            "id": "BILL-04007",
+            "vendor": "Vendor-4-3",
+            "state": "settled",
+            "total": 1850
+          },
+          {
+            "id": "BILL-04008",
+            "vendor": "Vendor-4-4",
+            "state": "settled",
+            "total": 2100
+          }
+        ]
+      },
+      "seed_artifact": "seeds/bill/p04"
+    },
+    {
+      "profile_id": "bill_p05",
+      "user": {
+        "id": "u05",
+        "name": "Nadia Okafor",
+        "email": "nadia.okafor@harborhealth.org"
+      },
+      "scalars": {
+        "credit_limit": 3750,
+        "record_count": 12,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "bills": [
+          {
+            "id": "BILL-05001",
+            "vendor": "Vendor-5-2",
+            "state": "settled",
+            "total": 375
+          },
+          {
+            "id": "BILL-05002",
+            "vendor": "Vendor-5-3",
+            "state": "settled",
+            "total": 625
+          },
+          {
+            "id": "BILL-05003",
+            "vendor": "Vendor-5-4",
+            "state": "unpaid",
+            "total": 875
+          },
+          {
+            "id": "BILL-05004",
+            "vendor": "Vendor-5-5",
+            "state": "settled",
+            "total": 1125
+          },
+          {
+            "id": "BILL-05005",
+            "vendor": "Vendor-5-1",
+            "state": "settled",
+            "total": 1375
+          },
+          {
+            "id": "BILL-05006",
+            "vendor": "Vendor-5-2",
+            "state": "unpaid",
+            "total": 1625
+          },
+          {
+            "id": "BILL-05007",
+            "vendor": "Vendor-5-3",
+            "state": "settled",
+            "total": 1875
+          },
+          {
+            "id": "BILL-05008",
+            "vendor": "Vendor-5-4",
+            "state": "settled",
+            "total": 2125
+          },
+          {
+            "id": "BILL-05009",
+            "vendor": "Vendor-5-5",
+            "state": "unpaid",
+            "total": 2375
+          },
+          {
+            "id": "BILL-05010",
+            "vendor": "Vendor-5-1",
+            "state": "settled",
+            "total": 2625
+          },
+          {
+            "id": "BILL-05011",
+            "vendor": "Vendor-5-2",
+            "state": "settled",
+            "total": 2875
+          },
+          {
+            "id": "BILL-05012",
+            "vendor": "Vendor-5-3",
+            "state": "unpaid",
+            "total": 3125
+          }
+        ]
+      },
+      "seed_artifact": "seeds/bill/p05"
+    },
+    {
+      "profile_id": "bill_p06",
+      "user": {
+        "id": "u06",
+        "name": "Liam Chen",
+        "email": "liam.chen@atlaslabs.dev"
+      },
+      "scalars": {
+        "credit_limit": 4500,
+        "record_count": 18,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "bills": [
+          {
+            "id": "BILL-06001",
+            "vendor": "Vendor-6-2",
+            "state": "settled",
+            "total": 400
+          },
+          {
+            "id": "BILL-06002",
+            "vendor": "Vendor-6-3",
+            "state": "settled",
+            "total": 650
+          },
+          {
+            "id": "BILL-06003",
+            "vendor": "Vendor-6-4",
+            "state": "unpaid",
+            "total": 900
+          },
+          {
+            "id": "BILL-06004",
+            "vendor": "Vendor-6-5",
+            "state": "settled",
+            "total": 1150
+          },
+          {
+            "id": "BILL-06005",
+            "vendor": "Vendor-6-1",
+            "state": "settled",
+            "total": 1400
+          },
+          {
+            "id": "BILL-06006",
+            "vendor": "Vendor-6-2",
+            "state": "unpaid",
+            "total": 1650
+          },
+          {
+            "id": "BILL-06007",
+            "vendor": "Vendor-6-3",
+            "state": "settled",
+            "total": 1900
+          },
+          {
+            "id": "BILL-06008",
+            "vendor": "Vendor-6-4",
+            "state": "settled",
+            "total": 2150
+          },
+          {
+            "id": "BILL-06009",
+            "vendor": "Vendor-6-5",
+            "state": "unpaid",
+            "total": 2400
+          },
+          {
+            "id": "BILL-06010",
+            "vendor": "Vendor-6-1",
+            "state": "settled",
+            "total": 2650
+          },
+          {
+            "id": "BILL-06011",
+            "vendor": "Vendor-6-2",
+            "state": "settled",
+            "total": 2900
+          },
+          {
+            "id": "BILL-06012",
+            "vendor": "Vendor-6-3",
+            "state": "unpaid",
+            "total": 3150
+          },
+          {
+            "id": "BILL-06013",
+            "vendor": "Vendor-6-4",
+            "state": "settled",
+            "total": 3400
+          },
+          {
+            "id": "BILL-06014",
+            "vendor": "Vendor-6-5",
+            "state": "settled",
+            "total": 3650
+          },
+          {
+            "id": "BILL-06015",
+            "vendor": "Vendor-6-1",
+            "state": "unpaid",
+            "total": 3900
+          },
+          {
+            "id": "BILL-06016",
+            "vendor": "Vendor-6-2",
+            "state": "settled",
+            "total": 4150
+          },
+          {
+            "id": "BILL-06017",
+            "vendor": "Vendor-6-3",
+            "state": "settled",
+            "total": 4400
+          },
+          {
+            "id": "BILL-06018",
+            "vendor": "Vendor-6-4",
+            "state": "unpaid",
+            "total": 4650
+          }
+        ]
+      },
+      "seed_artifact": "seeds/bill/p06"
+    },
+    {
+      "profile_id": "bill_p07",
+      "user": {
+        "id": "u07",
+        "name": "Sofia Rossi",
+        "email": "sofia.rossi@verbena.co"
+      },
+      "scalars": {
+        "credit_limit": 5250,
+        "record_count": 25,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "bills": [
+          {
+            "id": "BILL-07001",
+            "vendor": "Vendor-7-2",
+            "state": "settled",
+            "total": 425
+          },
+          {
+            "id": "BILL-07002",
+            "vendor": "Vendor-7-3",
+            "state": "settled",
+            "total": 675
+          },
+          {
+            "id": "BILL-07003",
+            "vendor": "Vendor-7-4",
+            "state": "unpaid",
+            "total": 925
+          },
+          {
+            "id": "BILL-07004",
+            "vendor": "Vendor-7-5",
+            "state": "settled",
+            "total": 1175
+          },
+          {
+            "id": "BILL-07005",
+            "vendor": "Vendor-7-1",
+            "state": "settled",
+            "total": 1425
+          },
+          {
+            "id": "BILL-07006",
+            "vendor": "Vendor-7-2",
+            "state": "unpaid",
+            "total": 1675
+          },
+          {
+            "id": "BILL-07007",
+            "vendor": "Vendor-7-3",
+            "state": "settled",
+            "total": 1925
+          },
+          {
+            "id": "BILL-07008",
+            "vendor": "Vendor-7-4",
+            "state": "settled",
+            "total": 2175
+          },
+          {
+            "id": "BILL-07009",
+            "vendor": "Vendor-7-5",
+            "state": "unpaid",
+            "total": 2425
+          },
+          {
+            "id": "BILL-07010",
+            "vendor": "Vendor-7-1",
+            "state": "settled",
+            "total": 2675
+          },
+          {
+            "id": "BILL-07011",
+            "vendor": "Vendor-7-2",
+            "state": "settled",
+            "total": 2925
+          },
+          {
+            "id": "BILL-07012",
+            "vendor": "Vendor-7-3",
+            "state": "unpaid",
+            "total": 3175
+          },
+          {
+            "id": "BILL-07013",
+            "vendor": "Vendor-7-4",
+            "state": "settled",
+            "total": 3425
+          },
+          {
+            "id": "BILL-07014",
+            "vendor": "Vendor-7-5",
+            "state": "settled",
+            "total": 3675
+          },
+          {
+            "id": "BILL-07015",
+            "vendor": "Vendor-7-1",
+            "state": "unpaid",
+            "total": 3925
+          },
+          {
+            "id": "BILL-07016",
+            "vendor": "Vendor-7-2",
+            "state": "settled",
+            "total": 4175
+          },
+          {
+            "id": "BILL-07017",
+            "vendor": "Vendor-7-3",
+            "state": "settled",
+            "total": 4425
+          },
+          {
+            "id": "BILL-07018",
+            "vendor": "Vendor-7-4",
+            "state": "unpaid",
+            "total": 4675
+          },
+          {
+            "id": "BILL-07019",
+            "vendor": "Vendor-7-5",
+            "state": "settled",
+            "total": 4925
+          },
+          {
+            "id": "BILL-07020",
+            "vendor": "Vendor-7-1",
+            "state": "settled",
+            "total": 5175
+          },
+          {
+            "id": "BILL-07021",
+            "vendor": "Vendor-7-2",
+            "state": "unpaid",
+            "total": 5425
+          },
+          {
+            "id": "BILL-07022",
+            "vendor": "Vendor-7-3",
+            "state": "settled",
+            "total": 5675
+          },
+          {
+            "id": "BILL-07023",
+            "vendor": "Vendor-7-4",
+            "state": "settled",
+            "total": 5925
+          },
+          {
+            "id": "BILL-07024",
+            "vendor": "Vendor-7-5",
+            "state": "unpaid",
+            "total": 6175
+          },
+          {
+            "id": "BILL-07025",
+            "vendor": "Vendor-7-1",
+            "state": "settled",
+            "total": 6425
+          }
+        ]
+      },
+      "seed_artifact": "seeds/bill/p07"
+    },
+    {
+      "profile_id": "bill_p08",
+      "user": {
+        "id": "u08",
+        "name": "Tariq Hassan",
+        "email": "tariq.hassan@cedarcorp.com"
+      },
+      "scalars": {
+        "credit_limit": 6000,
+        "record_count": 35,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "bills": [
+          {
+            "id": "BILL-08001",
+            "vendor": "Vendor-8-2",
+            "state": "settled",
+            "total": 450
+          },
+          {
+            "id": "BILL-08002",
+            "vendor": "Vendor-8-3",
+            "state": "settled",
+            "total": 700
+          },
+          {
+            "id": "BILL-08003",
+            "vendor": "Vendor-8-4",
+            "state": "unpaid",
+            "total": 950
+          },
+          {
+            "id": "BILL-08004",
+            "vendor": "Vendor-8-5",
+            "state": "settled",
+            "total": 1200
+          },
+          {
+            "id": "BILL-08005",
+            "vendor": "Vendor-8-1",
+            "state": "settled",
+            "total": 1450
+          },
+          {
+            "id": "BILL-08006",
+            "vendor": "Vendor-8-2",
+            "state": "unpaid",
+            "total": 1700
+          },
+          {
+            "id": "BILL-08007",
+            "vendor": "Vendor-8-3",
+            "state": "settled",
+            "total": 1950
+          },
+          {
+            "id": "BILL-08008",
+            "vendor": "Vendor-8-4",
+            "state": "settled",
+            "total": 2200
+          },
+          {
+            "id": "BILL-08009",
+            "vendor": "Vendor-8-5",
+            "state": "unpaid",
+            "total": 2450
+          },
+          {
+            "id": "BILL-08010",
+            "vendor": "Vendor-8-1",
+            "state": "settled",
+            "total": 2700
+          },
+          {
+            "id": "BILL-08011",
+            "vendor": "Vendor-8-2",
+            "state": "settled",
+            "total": 2950
+          },
+          {
+            "id": "BILL-08012",
+            "vendor": "Vendor-8-3",
+            "state": "unpaid",
+            "total": 3200
+          },
+          {
+            "id": "BILL-08013",
+            "vendor": "Vendor-8-4",
+            "state": "settled",
+            "total": 3450
+          },
+          {
+            "id": "BILL-08014",
+            "vendor": "Vendor-8-5",
+            "state": "settled",
+            "total": 3700
+          },
+          {
+            "id": "BILL-08015",
+            "vendor": "Vendor-8-1",
+            "state": "unpaid",
+            "total": 3950
+          },
+          {
+            "id": "BILL-08016",
+            "vendor": "Vendor-8-2",
+            "state": "settled",
+            "total": 4200
+          },
+          {
+            "id": "BILL-08017",
+            "vendor": "Vendor-8-3",
+            "state": "settled",
+            "total": 4450
+          },
+          {
+            "id": "BILL-08018",
+            "vendor": "Vendor-8-4",
+            "state": "unpaid",
+            "total": 4700
+          },
+          {
+            "id": "BILL-08019",
+            "vendor": "Vendor-8-5",
+            "state": "settled",
+            "total": 4950
+          },
+          {
+            "id": "BILL-08020",
+            "vendor": "Vendor-8-1",
+            "state": "settled",
+            "total": 5200
+          },
+          {
+            "id": "BILL-08021",
+            "vendor": "Vendor-8-2",
+            "state": "unpaid",
+            "total": 5450
+          },
+          {
+            "id": "BILL-08022",
+            "vendor": "Vendor-8-3",
+            "state": "settled",
+            "total": 5700
+          },
+          {
+            "id": "BILL-08023",
+            "vendor": "Vendor-8-4",
+            "state": "settled",
+            "total": 5950
+          },
+          {
+            "id": "BILL-08024",
+            "vendor": "Vendor-8-5",
+            "state": "unpaid",
+            "total": 6200
+          },
+          {
+            "id": "BILL-08025",
+            "vendor": "Vendor-8-1",
+            "state": "settled",
+            "total": 6450
+          },
+          {
+            "id": "BILL-08026",
+            "vendor": "Vendor-8-2",
+            "state": "settled",
+            "total": 6700
+          },
+          {
+            "id": "BILL-08027",
+            "vendor": "Vendor-8-3",
+            "state": "unpaid",
+            "total": 6950
+          },
+          {
+            "id": "BILL-08028",
+            "vendor": "Vendor-8-4",
+            "state": "settled",
+            "total": 7200
+          },
+          {
+            "id": "BILL-08029",
+            "vendor": "Vendor-8-5",
+            "state": "settled",
+            "total": 7450
+          },
+          {
+            "id": "BILL-08030",
+            "vendor": "Vendor-8-1",
+            "state": "unpaid",
+            "total": 7700
+          },
+          {
+            "id": "BILL-08031",
+            "vendor": "Vendor-8-2",
+            "state": "settled",
+            "total": 7950
+          },
+          {
+            "id": "BILL-08032",
+            "vendor": "Vendor-8-3",
+            "state": "settled",
+            "total": 8200
+          },
+          {
+            "id": "BILL-08033",
+            "vendor": "Vendor-8-4",
+            "state": "unpaid",
+            "total": 8450
+          },
+          {
+            "id": "BILL-08034",
+            "vendor": "Vendor-8-5",
+            "state": "settled",
+            "total": 8700
+          },
+          {
+            "id": "BILL-08035",
+            "vendor": "Vendor-8-1",
+            "state": "settled",
+            "total": 8950
+          }
+        ]
+      },
+      "seed_artifact": "seeds/bill/p08"
+    },
+    {
+      "profile_id": "bill_p09",
+      "user": {
+        "id": "u09",
+        "name": "Elena Novak",
+        "email": "elena.novak@oakridge.org"
+      },
+      "scalars": {
+        "credit_limit": 6750,
+        "record_count": 50,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "bills": [
+          {
+            "id": "BILL-09001",
+            "vendor": "Vendor-9-2",
+            "state": "settled",
+            "total": 475
+          },
+          {
+            "id": "BILL-09002",
+            "vendor": "Vendor-9-3",
+            "state": "settled",
+            "total": 725
+          },
+          {
+            "id": "BILL-09003",
+            "vendor": "Vendor-9-4",
+            "state": "unpaid",
+            "total": 975
+          },
+          {
+            "id": "BILL-09004",
+            "vendor": "Vendor-9-5",
+            "state": "settled",
+            "total": 1225
+          },
+          {
+            "id": "BILL-09005",
+            "vendor": "Vendor-9-1",
+            "state": "settled",
+            "total": 1475
+          },
+          {
+            "id": "BILL-09006",
+            "vendor": "Vendor-9-2",
+            "state": "unpaid",
+            "total": 1725
+          },
+          {
+            "id": "BILL-09007",
+            "vendor": "Vendor-9-3",
+            "state": "settled",
+            "total": 1975
+          },
+          {
+            "id": "BILL-09008",
+            "vendor": "Vendor-9-4",
+            "state": "settled",
+            "total": 2225
+          },
+          {
+            "id": "BILL-09009",
+            "vendor": "Vendor-9-5",
+            "state": "unpaid",
+            "total": 2475
+          },
+          {
+            "id": "BILL-09010",
+            "vendor": "Vendor-9-1",
+            "state": "settled",
+            "total": 2725
+          },
+          {
+            "id": "BILL-09011",
+            "vendor": "Vendor-9-2",
+            "state": "settled",
+            "total": 2975
+          },
+          {
+            "id": "BILL-09012",
+            "vendor": "Vendor-9-3",
+            "state": "unpaid",
+            "total": 3225
+          },
+          {
+            "id": "BILL-09013",
+            "vendor": "Vendor-9-4",
+            "state": "settled",
+            "total": 3475
+          },
+          {
+            "id": "BILL-09014",
+            "vendor": "Vendor-9-5",
+            "state": "settled",
+            "total": 3725
+          },
+          {
+            "id": "BILL-09015",
+            "vendor": "Vendor-9-1",
+            "state": "unpaid",
+            "total": 3975
+          },
+          {
+            "id": "BILL-09016",
+            "vendor": "Vendor-9-2",
+            "state": "settled",
+            "total": 4225
+          },
+          {
+            "id": "BILL-09017",
+            "vendor": "Vendor-9-3",
+            "state": "settled",
+            "total": 4475
+          },
+          {
+            "id": "BILL-09018",
+            "vendor": "Vendor-9-4",
+            "state": "unpaid",
+            "total": 4725
+          },
+          {
+            "id": "BILL-09019",
+            "vendor": "Vendor-9-5",
+            "state": "settled",
+            "total": 4975
+          },
+          {
+            "id": "BILL-09020",
+            "vendor": "Vendor-9-1",
+            "state": "settled",
+            "total": 5225
+          },
+          {
+            "id": "BILL-09021",
+            "vendor": "Vendor-9-2",
+            "state": "unpaid",
+            "total": 5475
+          },
+          {
+            "id": "BILL-09022",
+            "vendor": "Vendor-9-3",
+            "state": "settled",
+            "total": 5725
+          },
+          {
+            "id": "BILL-09023",
+            "vendor": "Vendor-9-4",
+            "state": "settled",
+            "total": 5975
+          },
+          {
+            "id": "BILL-09024",
+            "vendor": "Vendor-9-5",
+            "state": "unpaid",
+            "total": 6225
+          },
+          {
+            "id": "BILL-09025",
+            "vendor": "Vendor-9-1",
+            "state": "settled",
+            "total": 6475
+          },
+          {
+            "id": "BILL-09026",
+            "vendor": "Vendor-9-2",
+            "state": "settled",
+            "total": 6725
+          },
+          {
+            "id": "BILL-09027",
+            "vendor": "Vendor-9-3",
+            "state": "unpaid",
+            "total": 6975
+          },
+          {
+            "id": "BILL-09028",
+            "vendor": "Vendor-9-4",
+            "state": "settled",
+            "total": 7225
+          },
+          {
+            "id": "BILL-09029",
+            "vendor": "Vendor-9-5",
+            "state": "settled",
+            "total": 7475
+          },
+          {
+            "id": "BILL-09030",
+            "vendor": "Vendor-9-1",
+            "state": "unpaid",
+            "total": 7725
+          },
+          {
+            "id": "BILL-09031",
+            "vendor": "Vendor-9-2",
+            "state": "settled",
+            "total": 7975
+          },
+          {
+            "id": "BILL-09032",
+            "vendor": "Vendor-9-3",
+            "state": "settled",
+            "total": 8225
+          },
+          {
+            "id": "BILL-09033",
+            "vendor": "Vendor-9-4",
+            "state": "unpaid",
+            "total": 8475
+          },
+          {
+            "id": "BILL-09034",
+            "vendor": "Vendor-9-5",
+            "state": "settled",
+            "total": 8725
+          },
+          {
+            "id": "BILL-09035",
+            "vendor": "Vendor-9-1",
+            "state": "settled",
+            "total": 8975
+          },
+          {
+            "id": "BILL-09036",
+            "vendor": "Vendor-9-2",
+            "state": "unpaid",
+            "total": 9225
+          },
+          {
+            "id": "BILL-09037",
+            "vendor": "Vendor-9-3",
+            "state": "settled",
+            "total": 9475
+          },
+          {
+            "id": "BILL-09038",
+            "vendor": "Vendor-9-4",
+            "state": "settled",
+            "total": 9725
+          },
+          {
+            "id": "BILL-09039",
+            "vendor": "Vendor-9-5",
+            "state": "unpaid",
+            "total": 9975
+          },
+          {
+            "id": "BILL-09040",
+            "vendor": "Vendor-9-1",
+            "state": "settled",
+            "total": 10225
+          },
+          {
+            "id": "BILL-09041",
+            "vendor": "Vendor-9-2",
+            "state": "settled",
+            "total": 10475
+          },
+          {
+            "id": "BILL-09042",
+            "vendor": "Vendor-9-3",
+            "state": "unpaid",
+            "total": 10725
+          },
+          {
+            "id": "BILL-09043",
+            "vendor": "Vendor-9-4",
+            "state": "settled",
+            "total": 10975
+          },
+          {
+            "id": "BILL-09044",
+            "vendor": "Vendor-9-5",
+            "state": "settled",
+            "total": 11225
+          },
+          {
+            "id": "BILL-09045",
+            "vendor": "Vendor-9-1",
+            "state": "unpaid",
+            "total": 11475
+          },
+          {
+            "id": "BILL-09046",
+            "vendor": "Vendor-9-2",
+            "state": "settled",
+            "total": 11725
+          },
+          {
+            "id": "BILL-09047",
+            "vendor": "Vendor-9-3",
+            "state": "settled",
+            "total": 11975
+          },
+          {
+            "id": "BILL-09048",
+            "vendor": "Vendor-9-4",
+            "state": "unpaid",
+            "total": 12225
+          },
+          {
+            "id": "BILL-09049",
+            "vendor": "Vendor-9-5",
+            "state": "settled",
+            "total": 12475
+          },
+          {
+            "id": "BILL-09050",
+            "vendor": "Vendor-9-1",
+            "state": "settled",
+            "total": 12725
+          }
+        ]
+      },
+      "seed_artifact": "seeds/bill/p09"
+    },
+    {
+      "profile_id": "bill_p10",
+      "user": {
+        "id": "u10",
+        "name": "Samira Ali",
+        "email": "samira.ali@summitops.io"
+      },
+      "scalars": {
+        "credit_limit": 7500,
+        "record_count": 60,
+        "exported_flag": "yes"
+      },
+      "collections": {
+        "bills": [
+          {
+            "id": "BILL-10001",
+            "vendor": "Vendor-10-2",
+            "state": "settled",
+            "total": 500
+          },
+          {
+            "id": "BILL-10002",
+            "vendor": "Vendor-10-3",
+            "state": "settled",
+            "total": 750
+          },
+          {
+            "id": "BILL-10003",
+            "vendor": "Vendor-10-4",
+            "state": "unpaid",
+            "total": 1000
+          },
+          {
+            "id": "BILL-10004",
+            "vendor": "Vendor-10-5",
+            "state": "settled",
+            "total": 1250
+          },
+          {
+            "id": "BILL-10005",
+            "vendor": "Vendor-10-1",
+            "state": "settled",
+            "total": 1500
+          },
+          {
+            "id": "BILL-10006",
+            "vendor": "Vendor-10-2",
+            "state": "unpaid",
+            "total": 1750
+          },
+          {
+            "id": "BILL-10007",
+            "vendor": "Vendor-10-3",
+            "state": "settled",
+            "total": 2000
+          },
+          {
+            "id": "BILL-10008",
+            "vendor": "Vendor-10-4",
+            "state": "settled",
+            "total": 2250
+          },
+          {
+            "id": "BILL-10009",
+            "vendor": "Vendor-10-5",
+            "state": "unpaid",
+            "total": 2500
+          },
+          {
+            "id": "BILL-10010",
+            "vendor": "Vendor-10-1",
+            "state": "settled",
+            "total": 2750
+          },
+          {
+            "id": "BILL-10011",
+            "vendor": "Vendor-10-2",
+            "state": "settled",
+            "total": 3000
+          },
+          {
+            "id": "BILL-10012",
+            "vendor": "Vendor-10-3",
+            "state": "unpaid",
+            "total": 3250
+          },
+          {
+            "id": "BILL-10013",
+            "vendor": "Vendor-10-4",
+            "state": "settled",
+            "total": 3500
+          },
+          {
+            "id": "BILL-10014",
+            "vendor": "Vendor-10-5",
+            "state": "settled",
+            "total": 3750
+          },
+          {
+            "id": "BILL-10015",
+            "vendor": "Vendor-10-1",
+            "state": "unpaid",
+            "total": 4000
+          },
+          {
+            "id": "BILL-10016",
+            "vendor": "Vendor-10-2",
+            "state": "settled",
+            "total": 4250
+          },
+          {
+            "id": "BILL-10017",
+            "vendor": "Vendor-10-3",
+            "state": "settled",
+            "total": 4500
+          },
+          {
+            "id": "BILL-10018",
+            "vendor": "Vendor-10-4",
+            "state": "unpaid",
+            "total": 4750
+          },
+          {
+            "id": "BILL-10019",
+            "vendor": "Vendor-10-5",
+            "state": "settled",
+            "total": 5000
+          },
+          {
+            "id": "BILL-10020",
+            "vendor": "Vendor-10-1",
+            "state": "settled",
+            "total": 5250
+          },
+          {
+            "id": "BILL-10021",
+            "vendor": "Vendor-10-2",
+            "state": "unpaid",
+            "total": 5500
+          },
+          {
+            "id": "BILL-10022",
+            "vendor": "Vendor-10-3",
+            "state": "settled",
+            "total": 5750
+          },
+          {
+            "id": "BILL-10023",
+            "vendor": "Vendor-10-4",
+            "state": "settled",
+            "total": 6000
+          },
+          {
+            "id": "BILL-10024",
+            "vendor": "Vendor-10-5",
+            "state": "unpaid",
+            "total": 6250
+          },
+          {
+            "id": "BILL-10025",
+            "vendor": "Vendor-10-1",
+            "state": "settled",
+            "total": 6500
+          },
+          {
+            "id": "BILL-10026",
+            "vendor": "Vendor-10-2",
+            "state": "settled",
+            "total": 6750
+          },
+          {
+            "id": "BILL-10027",
+            "vendor": "Vendor-10-3",
+            "state": "unpaid",
+            "total": 7000
+          },
+          {
+            "id": "BILL-10028",
+            "vendor": "Vendor-10-4",
+            "state": "settled",
+            "total": 7250
+          },
+          {
+            "id": "BILL-10029",
+            "vendor": "Vendor-10-5",
+            "state": "settled",
+            "total": 7500
+          },
+          {
+            "id": "BILL-10030",
+            "vendor": "Vendor-10-1",
+            "state": "unpaid",
+            "total": 7750
+          },
+          {
+            "id": "BILL-10031",
+            "vendor": "Vendor-10-2",
+            "state": "settled",
+            "total": 8000
+          },
+          {
+            "id": "BILL-10032",
+            "vendor": "Vendor-10-3",
+            "state": "settled",
+            "total": 8250
+          },
+          {
+            "id": "BILL-10033",
+            "vendor": "Vendor-10-4",
+            "state": "unpaid",
+            "total": 8500
+          },
+          {
+            "id": "BILL-10034",
+            "vendor": "Vendor-10-5",
+            "state": "settled",
+            "total": 8750
+          },
+          {
+            "id": "BILL-10035",
+            "vendor": "Vendor-10-1",
+            "state": "settled",
+            "total": 9000
+          },
+          {
+            "id": "BILL-10036",
+            "vendor": "Vendor-10-2",
+            "state": "unpaid",
+            "total": 9250
+          },
+          {
+            "id": "BILL-10037",
+            "vendor": "Vendor-10-3",
+            "state": "settled",
+            "total": 9500
+          },
+          {
+            "id": "BILL-10038",
+            "vendor": "Vendor-10-4",
+            "state": "settled",
+            "total": 9750
+          },
+          {
+            "id": "BILL-10039",
+            "vendor": "Vendor-10-5",
+            "state": "unpaid",
+            "total": 10000
+          },
+          {
+            "id": "BILL-10040",
+            "vendor": "Vendor-10-1",
+            "state": "settled",
+            "total": 10250
+          },
+          {
+            "id": "BILL-10041",
+            "vendor": "Vendor-10-2",
+            "state": "settled",
+            "total": 10500
+          },
+          {
+            "id": "BILL-10042",
+            "vendor": "Vendor-10-3",
+            "state": "unpaid",
+            "total": 10750
+          },
+          {
+            "id": "BILL-10043",
+            "vendor": "Vendor-10-4",
+            "state": "settled",
+            "total": 11000
+          },
+          {
+            "id": "BILL-10044",
+            "vendor": "Vendor-10-5",
+            "state": "settled",
+            "total": 11250
+          },
+          {
+            "id": "BILL-10045",
+            "vendor": "Vendor-10-1",
+            "state": "unpaid",
+            "total": 11500
+          },
+          {
+            "id": "BILL-10046",
+            "vendor": "Vendor-10-2",
+            "state": "settled",
+            "total": 11750
+          },
+          {
+            "id": "BILL-10047",
+            "vendor": "Vendor-10-3",
+            "state": "settled",
+            "total": 12000
+          },
+          {
+            "id": "BILL-10048",
+            "vendor": "Vendor-10-4",
+            "state": "unpaid",
+            "total": 12250
+          },
+          {
+            "id": "BILL-10049",
+            "vendor": "Vendor-10-5",
+            "state": "settled",
+            "total": 12500
+          },
+          {
+            "id": "BILL-10050",
+            "vendor": "Vendor-10-1",
+            "state": "settled",
+            "total": 12750
+          },
+          {
+            "id": "BILL-10051",
+            "vendor": "Vendor-10-2",
+            "state": "unpaid",
+            "total": 13000
+          },
+          {
+            "id": "BILL-10052",
+            "vendor": "Vendor-10-3",
+            "state": "settled",
+            "total": 13250
+          },
+          {
+            "id": "BILL-10053",
+            "vendor": "Vendor-10-4",
+            "state": "settled",
+            "total": 13500
+          },
+          {
+            "id": "BILL-10054",
+            "vendor": "Vendor-10-5",
+            "state": "unpaid",
+            "total": 13750
+          },
+          {
+            "id": "BILL-10055",
+            "vendor": "Vendor-10-1",
+            "state": "settled",
+            "total": 14000
+          },
+          {
+            "id": "BILL-10056",
+            "vendor": "Vendor-10-2",
+            "state": "settled",
+            "total": 14250
+          },
+          {
+            "id": "BILL-10057",
+            "vendor": "Vendor-10-3",
+            "state": "unpaid",
+            "total": 14500
+          },
+          {
+            "id": "BILL-10058",
+            "vendor": "Vendor-10-4",
+            "state": "settled",
+            "total": 14750
+          },
+          {
+            "id": "BILL-10059",
+            "vendor": "Vendor-10-5",
+            "state": "settled",
+            "total": 15000
+          },
+          {
+            "id": "BILL-10060",
+            "vendor": "Vendor-10-1",
+            "state": "unpaid",
+            "total": 15250
+          }
+        ]
+      },
+      "seed_artifact": "seeds/bill/p10"
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "bill_s01_mark_bill_settled",
+      "task_type": "action",
+      "instruction_template": "Open unpaid bill {{filter:bills:state=unpaid:id}}, record payment, set state '{{param:st}}', and verify on reopen.",
+      "constraints": [
+        {
+          "kind": "data_volume",
+          "collection": "bills",
+          "where": {
+            "state": "unpaid"
+          },
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "st": "settled"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "st": "processing"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "st": "unpaid"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "st": "settled_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "st": "processing_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "st": "unpaid_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "st": "settled_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "st": "processing_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "st": "unpaid_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "st": "settled_10"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "bills",
+        "row_match": {
+          "id": "{{filter:bills:state=unpaid:id}}",
+          "state": "{{param:st}}"
+        }
+      },
+      "tags": [
+        "billing",
+        "erp",
+        "invoiceninja"
+      ]
+    },
+    {
+      "scenario_id": "bill_s02_create_vendor_invoice",
+      "task_type": "action",
+      "instruction_template": "Create an invoice for {{first:bills:vendor}} for ${{safe_amount:credit_limit:0.2}} with PO '{{param:po}}'.",
+      "constraints": [
+        {
+          "kind": "max_count",
+          "collection": "bills",
+          "max_count": 55
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "po": "PO-901"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "po": "PO-902"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "po": "PO-903"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "po": "PO-901_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "po": "PO-902_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "po": "PO-903_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "po": "PO-901_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "po": "PO-902_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "po": "PO-903_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "po": "PO-901_10"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "bills",
+        "row_match": {
+          "po": "{{param:po}}"
+        }
+      },
+      "tags": [
+        "billing",
+        "erp",
+        "invoiceninja"
+      ]
+    },
+    {
+      "scenario_id": "bill_s03_apply_discount_code",
+      "task_type": "action",
+      "instruction_template": "Apply {{param:pct}}% discount to {{position:bills:middle:id}} and save.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "bills",
+          "min_count": 3
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "pct": 5
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "pct": 10
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "pct": 15
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "pct": 25
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "pct": 35
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "pct": 45
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "pct": 40
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "pct": 50
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "pct": 60
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "pct": 55
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "discounts",
+        "row_match": {
+          "id": "{{position:bills:middle:id}}",
+          "pct": "{{param:pct}}"
+        }
+      },
+      "tags": [
+        "billing",
+        "erp",
+        "invoiceninja"
+      ]
+    },
+    {
+      "scenario_id": "bill_s04_export_billing_csv",
+      "task_type": "action",
+      "instruction_template": "Export all bills above ${{param:min_amt}} to '{{param:out}}'.",
+      "constraints": [
+        {
+          "kind": "threshold",
+          "field": "credit_limit",
+          "param_ref": "min_amt"
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "min_amt": 800,
+            "out": "bills_800.csv"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "min_amt": 2000,
+            "out": "bills_2000.csv"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "min_amt": 3500,
+            "out": "bills_3500.csv"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "min_amt": 820,
+            "out": "bills_800_v4.csv"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "min_amt": 2025,
+            "out": "bills_2000_v5.csv"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "min_amt": 3530,
+            "out": "bills_3500_v6.csv"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "min_amt": 835,
+            "out": "bills_800_v7.csv"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "min_amt": 2040,
+            "out": "bills_2000_v8.csv"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "min_amt": 3545,
+            "out": "bills_3500_v9.csv"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "min_amt": 850,
+            "out": "bills_800_v10.csv"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "exports",
+        "row_match": {
+          "filename": "{{param:out}}"
+        }
+      },
+      "tags": [
+        "billing",
+        "erp",
+        "invoiceninja"
+      ]
+    },
+    {
+      "scenario_id": "bill_s05_update_vendor_contact",
+      "task_type": "action",
+      "instruction_template": "Update billing email for {{first:bills:vendor}} to '{{user:email}}' and save.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "bills",
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "channel": "email"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "channel": "portal"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "channel": "both"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "channel": "email_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "channel": "portal_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "channel": "both_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "channel": "email_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "channel": "portal_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "channel": "both_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "channel": "email_10"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "contacts",
+        "row_match": {
+          "channel": "{{param:channel}}"
+        }
+      },
+      "tags": [
+        "billing",
+        "erp",
+        "invoiceninja"
+      ]
+    },
+    {
+      "scenario_id": "bill_s06_add_late_fee_line",
+      "task_type": "action",
+      "instruction_template": "Add a ${{param:fee}} late fee item to {{filter:bills:state=unpaid:id}}.",
+      "constraints": [
+        {
+          "kind": "data_volume",
+          "collection": "bills",
+          "where": {
+            "state": "unpaid"
+          },
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "fee": 25
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "fee": 50
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "fee": 75
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "fee": 45
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "fee": 75
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "fee": 105
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "fee": 60
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "fee": 90
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "fee": 120
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "fee": 75
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "fees",
+        "row_match": {
+          "fee": "{{param:fee}}"
+        }
+      },
+      "tags": [
+        "billing",
+        "erp",
+        "invoiceninja"
+      ]
+    },
+    {
+      "scenario_id": "bill_s07_download_invoice_pdf",
+      "task_type": "action",
+      "instruction_template": "Download PDF receipt for {{position:bills:end:id}} as '{{param:pdf}}'.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "bills",
+          "min_count": 2
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "pdf": "receipt_a.pdf"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "pdf": "receipt_b.pdf"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "pdf": "receipt_c.pdf"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "pdf": "receipt_a_v4.pdf"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "pdf": "receipt_b_v5.pdf"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "pdf": "receipt_c_v6.pdf"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "pdf": "receipt_a_v7.pdf"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "pdf": "receipt_b_v8.pdf"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "pdf": "receipt_c_v9.pdf"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "pdf": "receipt_a_v10.pdf"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "exports",
+        "row_match": {
+          "filename": "{{param:pdf}}"
+        }
+      },
+      "tags": [
+        "billing",
+        "erp",
+        "invoiceninja"
+      ]
+    },
+    {
+      "scenario_id": "bill_s08_lookup_unpaid_total",
+      "task_type": "ir",
+      "instruction_template": "Report the total amount of unpaid bill {{filter:bills:state=unpaid:id}}.",
+      "constraints": [
+        {
+          "kind": "data_volume",
+          "collection": "bills",
+          "where": {
+            "state": "unpaid"
+          },
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "fmt": "usd"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "fmt": "raw"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "fmt": "json"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "fmt": "usd_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "fmt": "raw_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "fmt": "json_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "fmt": "usd_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "fmt": "raw_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "fmt": "json_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "fmt": "usd_10"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "answers",
+        "row_match": {
+          "id": "{{filter:bills:state=unpaid:id}}"
+        }
+      },
+      "tags": [
+        "billing",
+        "erp",
+        "invoiceninja"
+      ]
+    },
+    {
+      "scenario_id": "bill_s09_archive_settled_bill",
+      "task_type": "action",
+      "instruction_template": "Archive settled bill {{filter:bills:state=settled:id}} under tag '{{param:tag}}'.",
+      "constraints": [
+        {
+          "kind": "data_volume",
+          "collection": "bills",
+          "where": {
+            "state": "settled"
+          },
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "tag": "FY26-Q1"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "tag": "FY26-Q2"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "tag": "FY26-Q3"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "tag": "FY26-Q1_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "tag": "FY26-Q2_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "tag": "FY26-Q3_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "tag": "FY26-Q1_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "tag": "FY26-Q2_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "tag": "FY26-Q3_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "tag": "FY26-Q1_10"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "archives",
+        "row_match": {
+          "tag": "{{param:tag}}"
+        }
+      },
+      "tags": [
+        "billing",
+        "erp",
+        "invoiceninja"
+      ]
+    },
+    {
+      "scenario_id": "bill_s10_set_recurring_schedule",
+      "task_type": "action",
+      "instruction_template": "Set {{first:bills:id}} to recur '{{param:freq}}' under approver {{user:name}}.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "bills",
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "freq": "monthly"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "freq": "quarterly"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "freq": "annually"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "freq": "monthly_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "freq": "quarterly_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "freq": "annually_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "freq": "monthly_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "freq": "quarterly_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "freq": "annually_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "freq": "monthly_10"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "schedules",
+        "row_match": {
+          "freq": "{{param:freq}}"
+        }
+      },
+      "tags": [
+        "billing",
+        "erp",
+        "invoiceninja"
+      ]
+    }
+  ]
+}

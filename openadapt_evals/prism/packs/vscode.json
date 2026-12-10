@@ -1,0 +1,2354 @@
+{
+  "app_id": "vscode",
+  "domain": "developer_ide",
+  "launch_cmd": [
+    "code",
+    "--no-sandbox",
+    "--disable-gpu"
+  ],
+  "os_targets": [
+    "linux_xvfb",
+    "windows_lab",
+    "macos_lab"
+  ],
+  "data_profiles": [
+    {
+      "profile_id": "code_p01",
+      "user": {
+        "id": "u01",
+        "name": "Maya Lin",
+        "email": "maya.lin@clinic-ops.org"
+      },
+      "scalars": {
+        "test_budget": 100,
+        "record_count": 1,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "modules": [
+          {
+            "id": "mod_01_01",
+            "filename": "service_01.py",
+            "status": "passing",
+            "owner": "dev-1-2"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/code/p01"
+    },
+    {
+      "profile_id": "code_p02",
+      "user": {
+        "id": "u02",
+        "name": "Devon Patel",
+        "email": "devon.patel@northstar.io"
+      },
+      "scalars": {
+        "test_budget": 200,
+        "record_count": 3,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "modules": [
+          {
+            "id": "mod_02_01",
+            "filename": "service_01.py",
+            "status": "passing",
+            "owner": "dev-2-2"
+          },
+          {
+            "id": "mod_02_02",
+            "filename": "service_02.py",
+            "status": "passing",
+            "owner": "dev-2-3"
+          },
+          {
+            "id": "mod_02_03",
+            "filename": "service_03.py",
+            "status": "failing",
+            "owner": "dev-2-1"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/code/p02"
+    },
+    {
+      "profile_id": "code_p03",
+      "user": {
+        "id": "u03",
+        "name": "Hannah Brooks",
+        "email": "hannah.brooks@civicworks.org"
+      },
+      "scalars": {
+        "test_budget": 300,
+        "record_count": 5,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "modules": [
+          {
+            "id": "mod_03_01",
+            "filename": "service_01.py",
+            "status": "passing",
+            "owner": "dev-3-2"
+          },
+          {
+            "id": "mod_03_02",
+            "filename": "service_02.py",
+            "status": "passing",
+            "owner": "dev-3-3"
+          },
+          {
+            "id": "mod_03_03",
+            "filename": "service_03.py",
+            "status": "failing",
+            "owner": "dev-3-1"
+          },
+          {
+            "id": "mod_03_04",
+            "filename": "service_04.py",
+            "status": "passing",
+            "owner": "dev-3-2"
+          },
+          {
+            "id": "mod_03_05",
+            "filename": "service_05.py",
+            "status": "passing",
+            "owner": "dev-3-3"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/code/p03"
+    },
+    {
+      "profile_id": "code_p04",
+      "user": {
+        "id": "u04",
+        "name": "Carlos Rivera",
+        "email": "carlos.rivera@meridian.co"
+      },
+      "scalars": {
+        "test_budget": 400,
+        "record_count": 8,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "modules": [
+          {
+            "id": "mod_04_01",
+            "filename": "service_01.py",
+            "status": "passing",
+            "owner": "dev-4-2"
+          },
+          {
+            "id": "mod_04_02",
+            "filename": "service_02.py",
+            "status": "passing",
+            "owner": "dev-4-3"
+          },
+          {
+            "id": "mod_04_03",
+            "filename": "service_03.py",
+            "status": "failing",
+            "owner": "dev-4-1"
+          },
+          {
+            "id": "mod_04_04",
+            "filename": "service_04.py",
+            "status": "passing",
+            "owner": "dev-4-2"
+          },
+          {
+            "id": "mod_04_05",
+            "filename": "service_05.py",
+            "status": "passing",
+            "owner": "dev-4-3"
+          },
+          {
+            "id": "mod_04_06",
+            "filename": "service_06.py",
+            "status": "failing",
+            "owner": "dev-4-1"
+          },
+          {
+            "id": "mod_04_07",
+            "filename": "service_07.py",
+            "status": "passing",
+            "owner": "dev-4-2"
+          },
+          {
+            "id": "mod_04_08",
+            "filename": "service_08.py",
+            "status": "passing",
+            "owner": "dev-4-3"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/code/p04"
+    },
+    {
+      "profile_id": "code_p05",
+      "user": {
+        "id": "u05",
+        "name": "Nadia Okafor",
+        "email": "nadia.okafor@harborhealth.org"
+      },
+      "scalars": {
+        "test_budget": 500,
+        "record_count": 12,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "modules": [
+          {
+            "id": "mod_05_01",
+            "filename": "service_01.py",
+            "status": "passing",
+            "owner": "dev-5-2"
+          },
+          {
+            "id": "mod_05_02",
+            "filename": "service_02.py",
+            "status": "passing",
+            "owner": "dev-5-3"
+          },
+          {
+            "id": "mod_05_03",
+            "filename": "service_03.py",
+            "status": "failing",
+            "owner": "dev-5-1"
+          },
+          {
+            "id": "mod_05_04",
+            "filename": "service_04.py",
+            "status": "passing",
+            "owner": "dev-5-2"
+          },
+          {
+            "id": "mod_05_05",
+            "filename": "service_05.py",
+            "status": "passing",
+            "owner": "dev-5-3"
+          },
+          {
+            "id": "mod_05_06",
+            "filename": "service_06.py",
+            "status": "failing",
+            "owner": "dev-5-1"
+          },
+          {
+            "id": "mod_05_07",
+            "filename": "service_07.py",
+            "status": "passing",
+            "owner": "dev-5-2"
+          },
+          {
+            "id": "mod_05_08",
+            "filename": "service_08.py",
+            "status": "passing",
+            "owner": "dev-5-3"
+          },
+          {
+            "id": "mod_05_09",
+            "filename": "service_09.py",
+            "status": "failing",
+            "owner": "dev-5-1"
+          },
+          {
+            "id": "mod_05_10",
+            "filename": "service_10.py",
+            "status": "passing",
+            "owner": "dev-5-2"
+          },
+          {
+            "id": "mod_05_11",
+            "filename": "service_11.py",
+            "status": "passing",
+            "owner": "dev-5-3"
+          },
+          {
+            "id": "mod_05_12",
+            "filename": "service_12.py",
+            "status": "failing",
+            "owner": "dev-5-1"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/code/p05"
+    },
+    {
+      "profile_id": "code_p06",
+      "user": {
+        "id": "u06",
+        "name": "Liam Chen",
+        "email": "liam.chen@atlaslabs.dev"
+      },
+      "scalars": {
+        "test_budget": 600,
+        "record_count": 18,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "modules": [
+          {
+            "id": "mod_06_01",
+            "filename": "service_01.py",
+            "status": "passing",
+            "owner": "dev-6-2"
+          },
+          {
+            "id": "mod_06_02",
+            "filename": "service_02.py",
+            "status": "passing",
+            "owner": "dev-6-3"
+          },
+          {
+            "id": "mod_06_03",
+            "filename": "service_03.py",
+            "status": "failing",
+            "owner": "dev-6-1"
+          },
+          {
+            "id": "mod_06_04",
+            "filename": "service_04.py",
+            "status": "passing",
+            "owner": "dev-6-2"
+          },
+          {
+            "id": "mod_06_05",
+            "filename": "service_05.py",
+            "status": "passing",
+            "owner": "dev-6-3"
+          },
+          {
+            "id": "mod_06_06",
+            "filename": "service_06.py",
+            "status": "failing",
+            "owner": "dev-6-1"
+          },
+          {
+            "id": "mod_06_07",
+            "filename": "service_07.py",
+            "status": "passing",
+            "owner": "dev-6-2"
+          },
+          {
+            "id": "mod_06_08",
+            "filename": "service_08.py",
+            "status": "passing",
+            "owner": "dev-6-3"
+          },
+          {
+            "id": "mod_06_09",
+            "filename": "service_09.py",
+            "status": "failing",
+            "owner": "dev-6-1"
+          },
+          {
+            "id": "mod_06_10",
+            "filename": "service_10.py",
+            "status": "passing",
+            "owner": "dev-6-2"
+          },
+          {
+            "id": "mod_06_11",
+            "filename": "service_11.py",
+            "status": "passing",
+            "owner": "dev-6-3"
+          },
+          {
+            "id": "mod_06_12",
+            "filename": "service_12.py",
+            "status": "failing",
+            "owner": "dev-6-1"
+          },
+          {
+            "id": "mod_06_13",
+            "filename": "service_13.py",
+            "status": "passing",
+            "owner": "dev-6-2"
+          },
+          {
+            "id": "mod_06_14",
+            "filename": "service_14.py",
+            "status": "passing",
+            "owner": "dev-6-3"
+          },
+          {
+            "id": "mod_06_15",
+            "filename": "service_15.py",
+            "status": "failing",
+            "owner": "dev-6-1"
+          },
+          {
+            "id": "mod_06_16",
+            "filename": "service_16.py",
+            "status": "passing",
+            "owner": "dev-6-2"
+          },
+          {
+            "id": "mod_06_17",
+            "filename": "service_17.py",
+            "status": "passing",
+            "owner": "dev-6-3"
+          },
+          {
+            "id": "mod_06_18",
+            "filename": "service_18.py",
+            "status": "failing",
+            "owner": "dev-6-1"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/code/p06"
+    },
+    {
+      "profile_id": "code_p07",
+      "user": {
+        "id": "u07",
+        "name": "Sofia Rossi",
+        "email": "sofia.rossi@verbena.co"
+      },
+      "scalars": {
+        "test_budget": 700,
+        "record_count": 25,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "modules": [
+          {
+            "id": "mod_07_01",
+            "filename": "service_01.py",
+            "status": "passing",
+            "owner": "dev-7-2"
+          },
+          {
+            "id": "mod_07_02",
+            "filename": "service_02.py",
+            "status": "passing",
+            "owner": "dev-7-3"
+          },
+          {
+            "id": "mod_07_03",
+            "filename": "service_03.py",
+            "status": "failing",
+            "owner": "dev-7-1"
+          },
+          {
+            "id": "mod_07_04",
+            "filename": "service_04.py",
+            "status": "passing",
+            "owner": "dev-7-2"
+          },
+          {
+            "id": "mod_07_05",
+            "filename": "service_05.py",
+            "status": "passing",
+            "owner": "dev-7-3"
+          },
+          {
+            "id": "mod_07_06",
+            "filename": "service_06.py",
+            "status": "failing",
+            "owner": "dev-7-1"
+          },
+          {
+            "id": "mod_07_07",
+            "filename": "service_07.py",
+            "status": "passing",
+            "owner": "dev-7-2"
+          },
+          {
+            "id": "mod_07_08",
+            "filename": "service_08.py",
+            "status": "passing",
+            "owner": "dev-7-3"
+          },
+          {
+            "id": "mod_07_09",
+            "filename": "service_09.py",
+            "status": "failing",
+            "owner": "dev-7-1"
+          },
+          {
+            "id": "mod_07_10",
+            "filename": "service_10.py",
+            "status": "passing",
+            "owner": "dev-7-2"
+          },
+          {
+            "id": "mod_07_11",
+            "filename": "service_11.py",
+            "status": "passing",
+            "owner": "dev-7-3"
+          },
+          {
+            "id": "mod_07_12",
+            "filename": "service_12.py",
+            "status": "failing",
+            "owner": "dev-7-1"
+          },
+          {
+            "id": "mod_07_13",
+            "filename": "service_13.py",
+            "status": "passing",
+            "owner": "dev-7-2"
+          },
+          {
+            "id": "mod_07_14",
+            "filename": "service_14.py",
+            "status": "passing",
+            "owner": "dev-7-3"
+          },
+          {
+            "id": "mod_07_15",
+            "filename": "service_15.py",
+            "status": "failing",
+            "owner": "dev-7-1"
+          },
+          {
+            "id": "mod_07_16",
+            "filename": "service_16.py",
+            "status": "passing",
+            "owner": "dev-7-2"
+          },
+          {
+            "id": "mod_07_17",
+            "filename": "service_17.py",
+            "status": "passing",
+            "owner": "dev-7-3"
+          },
+          {
+            "id": "mod_07_18",
+            "filename": "service_18.py",
+            "status": "failing",
+            "owner": "dev-7-1"
+          },
+          {
+            "id": "mod_07_19",
+            "filename": "service_19.py",
+            "status": "passing",
+            "owner": "dev-7-2"
+          },
+          {
+            "id": "mod_07_20",
+            "filename": "service_20.py",
+            "status": "passing",
+            "owner": "dev-7-3"
+          },
+          {
+            "id": "mod_07_21",
+            "filename": "service_21.py",
+            "status": "failing",
+            "owner": "dev-7-1"
+          },
+          {
+            "id": "mod_07_22",
+            "filename": "service_22.py",
+            "status": "passing",
+            "owner": "dev-7-2"
+          },
+          {
+            "id": "mod_07_23",
+            "filename": "service_23.py",
+            "status": "passing",
+            "owner": "dev-7-3"
+          },
+          {
+            "id": "mod_07_24",
+            "filename": "service_24.py",
+            "status": "failing",
+            "owner": "dev-7-1"
+          },
+          {
+            "id": "mod_07_25",
+            "filename": "service_25.py",
+            "status": "passing",
+            "owner": "dev-7-2"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/code/p07"
+    },
+    {
+      "profile_id": "code_p08",
+      "user": {
+        "id": "u08",
+        "name": "Tariq Hassan",
+        "email": "tariq.hassan@cedarcorp.com"
+      },
+      "scalars": {
+        "test_budget": 800,
+        "record_count": 35,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "modules": [
+          {
+            "id": "mod_08_01",
+            "filename": "service_01.py",
+            "status": "passing",
+            "owner": "dev-8-2"
+          },
+          {
+            "id": "mod_08_02",
+            "filename": "service_02.py",
+            "status": "passing",
+            "owner": "dev-8-3"
+          },
+          {
+            "id": "mod_08_03",
+            "filename": "service_03.py",
+            "status": "failing",
+            "owner": "dev-8-1"
+          },
+          {
+            "id": "mod_08_04",
+            "filename": "service_04.py",
+            "status": "passing",
+            "owner": "dev-8-2"
+          },
+          {
+            "id": "mod_08_05",
+            "filename": "service_05.py",
+            "status": "passing",
+            "owner": "dev-8-3"
+          },
+          {
+            "id": "mod_08_06",
+            "filename": "service_06.py",
+            "status": "failing",
+            "owner": "dev-8-1"
+          },
+          {
+            "id": "mod_08_07",
+            "filename": "service_07.py",
+            "status": "passing",
+            "owner": "dev-8-2"
+          },
+          {
+            "id": "mod_08_08",
+            "filename": "service_08.py",
+            "status": "passing",
+            "owner": "dev-8-3"
+          },
+          {
+            "id": "mod_08_09",
+            "filename": "service_09.py",
+            "status": "failing",
+            "owner": "dev-8-1"
+          },
+          {
+            "id": "mod_08_10",
+            "filename": "service_10.py",
+            "status": "passing",
+            "owner": "dev-8-2"
+          },
+          {
+            "id": "mod_08_11",
+            "filename": "service_11.py",
+            "status": "passing",
+            "owner": "dev-8-3"
+          },
+          {
+            "id": "mod_08_12",
+            "filename": "service_12.py",
+            "status": "failing",
+            "owner": "dev-8-1"
+          },
+          {
+            "id": "mod_08_13",
+            "filename": "service_13.py",
+            "status": "passing",
+            "owner": "dev-8-2"
+          },
+          {
+            "id": "mod_08_14",
+            "filename": "service_14.py",
+            "status": "passing",
+            "owner": "dev-8-3"
+          },
+          {
+            "id": "mod_08_15",
+            "filename": "service_15.py",
+            "status": "failing",
+            "owner": "dev-8-1"
+          },
+          {
+            "id": "mod_08_16",
+            "filename": "service_16.py",
+            "status": "passing",
+            "owner": "dev-8-2"
+          },
+          {
+            "id": "mod_08_17",
+            "filename": "service_17.py",
+            "status": "passing",
+            "owner": "dev-8-3"
+          },
+          {
+            "id": "mod_08_18",
+            "filename": "service_18.py",
+            "status": "failing",
+            "owner": "dev-8-1"
+          },
+          {
+            "id": "mod_08_19",
+            "filename": "service_19.py",
+            "status": "passing",
+            "owner": "dev-8-2"
+          },
+          {
+            "id": "mod_08_20",
+            "filename": "service_20.py",
+            "status": "passing",
+            "owner": "dev-8-3"
+          },
+          {
+            "id": "mod_08_21",
+            "filename": "service_21.py",
+            "status": "failing",
+            "owner": "dev-8-1"
+          },
+          {
+            "id": "mod_08_22",
+            "filename": "service_22.py",
+            "status": "passing",
+            "owner": "dev-8-2"
+          },
+          {
+            "id": "mod_08_23",
+            "filename": "service_23.py",
+            "status": "passing",
+            "owner": "dev-8-3"
+          },
+          {
+            "id": "mod_08_24",
+            "filename": "service_24.py",
+            "status": "failing",
+            "owner": "dev-8-1"
+          },
+          {
+            "id": "mod_08_25",
+            "filename": "service_25.py",
+            "status": "passing",
+            "owner": "dev-8-2"
+          },
+          {
+            "id": "mod_08_26",
+            "filename": "service_26.py",
+            "status": "passing",
+            "owner": "dev-8-3"
+          },
+          {
+            "id": "mod_08_27",
+            "filename": "service_27.py",
+            "status": "failing",
+            "owner": "dev-8-1"
+          },
+          {
+            "id": "mod_08_28",
+            "filename": "service_28.py",
+            "status": "passing",
+            "owner": "dev-8-2"
+          },
+          {
+            "id": "mod_08_29",
+            "filename": "service_29.py",
+            "status": "passing",
+            "owner": "dev-8-3"
+          },
+          {
+            "id": "mod_08_30",
+            "filename": "service_30.py",
+            "status": "failing",
+            "owner": "dev-8-1"
+          },
+          {
+            "id": "mod_08_31",
+            "filename": "service_31.py",
+            "status": "passing",
+            "owner": "dev-8-2"
+          },
+          {
+            "id": "mod_08_32",
+            "filename": "service_32.py",
+            "status": "passing",
+            "owner": "dev-8-3"
+          },
+          {
+            "id": "mod_08_33",
+            "filename": "service_33.py",
+            "status": "failing",
+            "owner": "dev-8-1"
+          },
+          {
+            "id": "mod_08_34",
+            "filename": "service_34.py",
+            "status": "passing",
+            "owner": "dev-8-2"
+          },
+          {
+            "id": "mod_08_35",
+            "filename": "service_35.py",
+            "status": "passing",
+            "owner": "dev-8-3"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/code/p08"
+    },
+    {
+      "profile_id": "code_p09",
+      "user": {
+        "id": "u09",
+        "name": "Elena Novak",
+        "email": "elena.novak@oakridge.org"
+      },
+      "scalars": {
+        "test_budget": 900,
+        "record_count": 50,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "modules": [
+          {
+            "id": "mod_09_01",
+            "filename": "service_01.py",
+            "status": "passing",
+            "owner": "dev-9-2"
+          },
+          {
+            "id": "mod_09_02",
+            "filename": "service_02.py",
+            "status": "passing",
+            "owner": "dev-9-3"
+          },
+          {
+            "id": "mod_09_03",
+            "filename": "service_03.py",
+            "status": "failing",
+            "owner": "dev-9-1"
+          },
+          {
+            "id": "mod_09_04",
+            "filename": "service_04.py",
+            "status": "passing",
+            "owner": "dev-9-2"
+          },
+          {
+            "id": "mod_09_05",
+            "filename": "service_05.py",
+            "status": "passing",
+            "owner": "dev-9-3"
+          },
+          {
+            "id": "mod_09_06",
+            "filename": "service_06.py",
+            "status": "failing",
+            "owner": "dev-9-1"
+          },
+          {
+            "id": "mod_09_07",
+            "filename": "service_07.py",
+            "status": "passing",
+            "owner": "dev-9-2"
+          },
+          {
+            "id": "mod_09_08",
+            "filename": "service_08.py",
+            "status": "passing",
+            "owner": "dev-9-3"
+          },
+          {
+            "id": "mod_09_09",
+            "filename": "service_09.py",
+            "status": "failing",
+            "owner": "dev-9-1"
+          },
+          {
+            "id": "mod_09_10",
+            "filename": "service_10.py",
+            "status": "passing",
+            "owner": "dev-9-2"
+          },
+          {
+            "id": "mod_09_11",
+            "filename": "service_11.py",
+            "status": "passing",
+            "owner": "dev-9-3"
+          },
+          {
+            "id": "mod_09_12",
+            "filename": "service_12.py",
+            "status": "failing",
+            "owner": "dev-9-1"
+          },
+          {
+            "id": "mod_09_13",
+            "filename": "service_13.py",
+            "status": "passing",
+            "owner": "dev-9-2"
+          },
+          {
+            "id": "mod_09_14",
+            "filename": "service_14.py",
+            "status": "passing",
+            "owner": "dev-9-3"
+          },
+          {
+            "id": "mod_09_15",
+            "filename": "service_15.py",
+            "status": "failing",
+            "owner": "dev-9-1"
+          },
+          {
+            "id": "mod_09_16",
+            "filename": "service_16.py",
+            "status": "passing",
+            "owner": "dev-9-2"
+          },
+          {
+            "id": "mod_09_17",
+            "filename": "service_17.py",
+            "status": "passing",
+            "owner": "dev-9-3"
+          },
+          {
+            "id": "mod_09_18",
+            "filename": "service_18.py",
+            "status": "failing",
+            "owner": "dev-9-1"
+          },
+          {
+            "id": "mod_09_19",
+            "filename": "service_19.py",
+            "status": "passing",
+            "owner": "dev-9-2"
+          },
+          {
+            "id": "mod_09_20",
+            "filename": "service_20.py",
+            "status": "passing",
+            "owner": "dev-9-3"
+          },
+          {
+            "id": "mod_09_21",
+            "filename": "service_21.py",
+            "status": "failing",
+            "owner": "dev-9-1"
+          },
+          {
+            "id": "mod_09_22",
+            "filename": "service_22.py",
+            "status": "passing",
+            "owner": "dev-9-2"
+          },
+          {
+            "id": "mod_09_23",
+            "filename": "service_23.py",
+            "status": "passing",
+            "owner": "dev-9-3"
+          },
+          {
+            "id": "mod_09_24",
+            "filename": "service_24.py",
+            "status": "failing",
+            "owner": "dev-9-1"
+          },
+          {
+            "id": "mod_09_25",
+            "filename": "service_25.py",
+            "status": "passing",
+            "owner": "dev-9-2"
+          },
+          {
+            "id": "mod_09_26",
+            "filename": "service_26.py",
+            "status": "passing",
+            "owner": "dev-9-3"
+          },
+          {
+            "id": "mod_09_27",
+            "filename": "service_27.py",
+            "status": "failing",
+            "owner": "dev-9-1"
+          },
+          {
+            "id": "mod_09_28",
+            "filename": "service_28.py",
+            "status": "passing",
+            "owner": "dev-9-2"
+          },
+          {
+            "id": "mod_09_29",
+            "filename": "service_29.py",
+            "status": "passing",
+            "owner": "dev-9-3"
+          },
+          {
+            "id": "mod_09_30",
+            "filename": "service_30.py",
+            "status": "failing",
+            "owner": "dev-9-1"
+          },
+          {
+            "id": "mod_09_31",
+            "filename": "service_31.py",
+            "status": "passing",
+            "owner": "dev-9-2"
+          },
+          {
+            "id": "mod_09_32",
+            "filename": "service_32.py",
+            "status": "passing",
+            "owner": "dev-9-3"
+          },
+          {
+            "id": "mod_09_33",
+            "filename": "service_33.py",
+            "status": "failing",
+            "owner": "dev-9-1"
+          },
+          {
+            "id": "mod_09_34",
+            "filename": "service_34.py",
+            "status": "passing",
+            "owner": "dev-9-2"
+          },
+          {
+            "id": "mod_09_35",
+            "filename": "service_35.py",
+            "status": "passing",
+            "owner": "dev-9-3"
+          },
+          {
+            "id": "mod_09_36",
+            "filename": "service_36.py",
+            "status": "failing",
+            "owner": "dev-9-1"
+          },
+          {
+            "id": "mod_09_37",
+            "filename": "service_37.py",
+            "status": "passing",
+            "owner": "dev-9-2"
+          },
+          {
+            "id": "mod_09_38",
+            "filename": "service_38.py",
+            "status": "passing",
+            "owner": "dev-9-3"
+          },
+          {
+            "id": "mod_09_39",
+            "filename": "service_39.py",
+            "status": "failing",
+            "owner": "dev-9-1"
+          },
+          {
+            "id": "mod_09_40",
+            "filename": "service_40.py",
+            "status": "passing",
+            "owner": "dev-9-2"
+          },
+          {
+            "id": "mod_09_41",
+            "filename": "service_41.py",
+            "status": "passing",
+            "owner": "dev-9-3"
+          },
+          {
+            "id": "mod_09_42",
+            "filename": "service_42.py",
+            "status": "failing",
+            "owner": "dev-9-1"
+          },
+          {
+            "id": "mod_09_43",
+            "filename": "service_43.py",
+            "status": "passing",
+            "owner": "dev-9-2"
+          },
+          {
+            "id": "mod_09_44",
+            "filename": "service_44.py",
+            "status": "passing",
+            "owner": "dev-9-3"
+          },
+          {
+            "id": "mod_09_45",
+            "filename": "service_45.py",
+            "status": "failing",
+            "owner": "dev-9-1"
+          },
+          {
+            "id": "mod_09_46",
+            "filename": "service_46.py",
+            "status": "passing",
+            "owner": "dev-9-2"
+          },
+          {
+            "id": "mod_09_47",
+            "filename": "service_47.py",
+            "status": "passing",
+            "owner": "dev-9-3"
+          },
+          {
+            "id": "mod_09_48",
+            "filename": "service_48.py",
+            "status": "failing",
+            "owner": "dev-9-1"
+          },
+          {
+            "id": "mod_09_49",
+            "filename": "service_49.py",
+            "status": "passing",
+            "owner": "dev-9-2"
+          },
+          {
+            "id": "mod_09_50",
+            "filename": "service_50.py",
+            "status": "passing",
+            "owner": "dev-9-3"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/code/p09"
+    },
+    {
+      "profile_id": "code_p10",
+      "user": {
+        "id": "u10",
+        "name": "Samira Ali",
+        "email": "samira.ali@summitops.io"
+      },
+      "scalars": {
+        "test_budget": 1000,
+        "record_count": 60,
+        "exported_flag": "yes"
+      },
+      "collections": {
+        "modules": [
+          {
+            "id": "mod_10_01",
+            "filename": "service_01.py",
+            "status": "passing",
+            "owner": "dev-10-2"
+          },
+          {
+            "id": "mod_10_02",
+            "filename": "service_02.py",
+            "status": "passing",
+            "owner": "dev-10-3"
+          },
+          {
+            "id": "mod_10_03",
+            "filename": "service_03.py",
+            "status": "failing",
+            "owner": "dev-10-1"
+          },
+          {
+            "id": "mod_10_04",
+            "filename": "service_04.py",
+            "status": "passing",
+            "owner": "dev-10-2"
+          },
+          {
+            "id": "mod_10_05",
+            "filename": "service_05.py",
+            "status": "passing",
+            "owner": "dev-10-3"
+          },
+          {
+            "id": "mod_10_06",
+            "filename": "service_06.py",
+            "status": "failing",
+            "owner": "dev-10-1"
+          },
+          {
+            "id": "mod_10_07",
+            "filename": "service_07.py",
+            "status": "passing",
+            "owner": "dev-10-2"
+          },
+          {
+            "id": "mod_10_08",
+            "filename": "service_08.py",
+            "status": "passing",
+            "owner": "dev-10-3"
+          },
+          {
+            "id": "mod_10_09",
+            "filename": "service_09.py",
+            "status": "failing",
+            "owner": "dev-10-1"
+          },
+          {
+            "id": "mod_10_10",
+            "filename": "service_10.py",
+            "status": "passing",
+            "owner": "dev-10-2"
+          },
+          {
+            "id": "mod_10_11",
+            "filename": "service_11.py",
+            "status": "passing",
+            "owner": "dev-10-3"
+          },
+          {
+            "id": "mod_10_12",
+            "filename": "service_12.py",
+            "status": "failing",
+            "owner": "dev-10-1"
+          },
+          {
+            "id": "mod_10_13",
+            "filename": "service_13.py",
+            "status": "passing",
+            "owner": "dev-10-2"
+          },
+          {
+            "id": "mod_10_14",
+            "filename": "service_14.py",
+            "status": "passing",
+            "owner": "dev-10-3"
+          },
+          {
+            "id": "mod_10_15",
+            "filename": "service_15.py",
+            "status": "failing",
+            "owner": "dev-10-1"
+          },
+          {
+            "id": "mod_10_16",
+            "filename": "service_16.py",
+            "status": "passing",
+            "owner": "dev-10-2"
+          },
+          {
+            "id": "mod_10_17",
+            "filename": "service_17.py",
+            "status": "passing",
+            "owner": "dev-10-3"
+          },
+          {
+            "id": "mod_10_18",
+            "filename": "service_18.py",
+            "status": "failing",
+            "owner": "dev-10-1"
+          },
+          {
+            "id": "mod_10_19",
+            "filename": "service_19.py",
+            "status": "passing",
+            "owner": "dev-10-2"
+          },
+          {
+            "id": "mod_10_20",
+            "filename": "service_20.py",
+            "status": "passing",
+            "owner": "dev-10-3"
+          },
+          {
+            "id": "mod_10_21",
+            "filename": "service_21.py",
+            "status": "failing",
+            "owner": "dev-10-1"
+          },
+          {
+            "id": "mod_10_22",
+            "filename": "service_22.py",
+            "status": "passing",
+            "owner": "dev-10-2"
+          },
+          {
+            "id": "mod_10_23",
+            "filename": "service_23.py",
+            "status": "passing",
+            "owner": "dev-10-3"
+          },
+          {
+            "id": "mod_10_24",
+            "filename": "service_24.py",
+            "status": "failing",
+            "owner": "dev-10-1"
+          },
+          {
+            "id": "mod_10_25",
+            "filename": "service_25.py",
+            "status": "passing",
+            "owner": "dev-10-2"
+          },
+          {
+            "id": "mod_10_26",
+            "filename": "service_26.py",
+            "status": "passing",
+            "owner": "dev-10-3"
+          },
+          {
+            "id": "mod_10_27",
+            "filename": "service_27.py",
+            "status": "failing",
+            "owner": "dev-10-1"
+          },
+          {
+            "id": "mod_10_28",
+            "filename": "service_28.py",
+            "status": "passing",
+            "owner": "dev-10-2"
+          },
+          {
+            "id": "mod_10_29",
+            "filename": "service_29.py",
+            "status": "passing",
+            "owner": "dev-10-3"
+          },
+          {
+            "id": "mod_10_30",
+            "filename": "service_30.py",
+            "status": "failing",
+            "owner": "dev-10-1"
+          },
+          {
+            "id": "mod_10_31",
+            "filename": "service_31.py",
+            "status": "passing",
+            "owner": "dev-10-2"
+          },
+          {
+            "id": "mod_10_32",
+            "filename": "service_32.py",
+            "status": "passing",
+            "owner": "dev-10-3"
+          },
+          {
+            "id": "mod_10_33",
+            "filename": "service_33.py",
+            "status": "failing",
+            "owner": "dev-10-1"
+          },
+          {
+            "id": "mod_10_34",
+            "filename": "service_34.py",
+            "status": "passing",
+            "owner": "dev-10-2"
+          },
+          {
+            "id": "mod_10_35",
+            "filename": "service_35.py",
+            "status": "passing",
+            "owner": "dev-10-3"
+          },
+          {
+            "id": "mod_10_36",
+            "filename": "service_36.py",
+            "status": "failing",
+            "owner": "dev-10-1"
+          },
+          {
+            "id": "mod_10_37",
+            "filename": "service_37.py",
+            "status": "passing",
+            "owner": "dev-10-2"
+          },
+          {
+            "id": "mod_10_38",
+            "filename": "service_38.py",
+            "status": "passing",
+            "owner": "dev-10-3"
+          },
+          {
+            "id": "mod_10_39",
+            "filename": "service_39.py",
+            "status": "failing",
+            "owner": "dev-10-1"
+          },
+          {
+            "id": "mod_10_40",
+            "filename": "service_40.py",
+            "status": "passing",
+            "owner": "dev-10-2"
+          },
+          {
+            "id": "mod_10_41",
+            "filename": "service_41.py",
+            "status": "passing",
+            "owner": "dev-10-3"
+          },
+          {
+            "id": "mod_10_42",
+            "filename": "service_42.py",
+            "status": "failing",
+            "owner": "dev-10-1"
+          },
+          {
+            "id": "mod_10_43",
+            "filename": "service_43.py",
+            "status": "passing",
+            "owner": "dev-10-2"
+          },
+          {
+            "id": "mod_10_44",
+            "filename": "service_44.py",
+            "status": "passing",
+            "owner": "dev-10-3"
+          },
+          {
+            "id": "mod_10_45",
+            "filename": "service_45.py",
+            "status": "failing",
+            "owner": "dev-10-1"
+          },
+          {
+            "id": "mod_10_46",
+            "filename": "service_46.py",
+            "status": "passing",
+            "owner": "dev-10-2"
+          },
+          {
+            "id": "mod_10_47",
+            "filename": "service_47.py",
+            "status": "passing",
+            "owner": "dev-10-3"
+          },
+          {
+            "id": "mod_10_48",
+            "filename": "service_48.py",
+            "status": "failing",
+            "owner": "dev-10-1"
+          },
+          {
+            "id": "mod_10_49",
+            "filename": "service_49.py",
+            "status": "passing",
+            "owner": "dev-10-2"
+          },
+          {
+            "id": "mod_10_50",
+            "filename": "service_50.py",
+            "status": "passing",
+            "owner": "dev-10-3"
+          },
+          {
+            "id": "mod_10_51",
+            "filename": "service_51.py",
+            "status": "failing",
+            "owner": "dev-10-1"
+          },
+          {
+            "id": "mod_10_52",
+            "filename": "service_52.py",
+            "status": "passing",
+            "owner": "dev-10-2"
+          },
+          {
+            "id": "mod_10_53",
+            "filename": "service_53.py",
+            "status": "passing",
+            "owner": "dev-10-3"
+          },
+          {
+            "id": "mod_10_54",
+            "filename": "service_54.py",
+            "status": "failing",
+            "owner": "dev-10-1"
+          },
+          {
+            "id": "mod_10_55",
+            "filename": "service_55.py",
+            "status": "passing",
+            "owner": "dev-10-2"
+          },
+          {
+            "id": "mod_10_56",
+            "filename": "service_56.py",
+            "status": "passing",
+            "owner": "dev-10-3"
+          },
+          {
+            "id": "mod_10_57",
+            "filename": "service_57.py",
+            "status": "failing",
+            "owner": "dev-10-1"
+          },
+          {
+            "id": "mod_10_58",
+            "filename": "service_58.py",
+            "status": "passing",
+            "owner": "dev-10-2"
+          },
+          {
+            "id": "mod_10_59",
+            "filename": "service_59.py",
+            "status": "passing",
+            "owner": "dev-10-3"
+          },
+          {
+            "id": "mod_10_60",
+            "filename": "service_60.py",
+            "status": "failing",
+            "owner": "dev-10-1"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/code/p10"
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "code_s01_fix_failing_module",
+      "task_type": "action",
+      "instruction_template": "Open {{filter:modules:status=failing:filename}}, fix the status flag to '{{param:state}}', and save.",
+      "constraints": [
+        {
+          "kind": "data_volume",
+          "collection": "modules",
+          "where": {
+            "status": "failing"
+          },
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "state": "passing"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "state": "verified"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "state": "failing"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "state": "passing_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "state": "verified_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "state": "failing_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "state": "passing_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "state": "verified_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "state": "failing_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "state": "passing_10"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "modules",
+        "row_match": {
+          "filename": "{{filter:modules:status=failing:filename}}",
+          "status": "{{param:state}}"
+        }
+      },
+      "tags": [
+        "ide",
+        "vscode"
+      ]
+    },
+    {
+      "scenario_id": "code_s02_search_replace_workspace",
+      "task_type": "action",
+      "instruction_template": "Use workspace Find & Replace to rename '{{param:old}}' to '{{param:new}}' across all files.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "modules",
+          "min_count": 2
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "old": "v1_api",
+            "new": "v2_api"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "old": "legacy_fn",
+            "new": "core_fn"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "old": "tmp_dir",
+            "new": "work_dir"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "old": "v1_api_4",
+            "new": "v2_api_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "old": "legacy_fn_5",
+            "new": "core_fn_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "old": "tmp_dir_6",
+            "new": "work_dir_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "old": "v1_api_7",
+            "new": "v2_api_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "old": "legacy_fn_8",
+            "new": "core_fn_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "old": "tmp_dir_9",
+            "new": "work_dir_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "old": "v1_api_10",
+            "new": "v2_api_10"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "refactors",
+        "row_match": {
+          "new": "{{param:new}}"
+        }
+      },
+      "tags": [
+        "ide",
+        "vscode"
+      ]
+    },
+    {
+      "scenario_id": "code_s03_create_launch_config",
+      "task_type": "action",
+      "instruction_template": "Add a VS Code launch configuration named '{{param:cfg}}' targeting {{first:modules:filename}}.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "modules",
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "cfg": "Debug Service"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "cfg": "Run Worker"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "cfg": "Profile Suite"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "cfg": "Debug Service_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "cfg": "Run Worker_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "cfg": "Profile Suite_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "cfg": "Debug Service_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "cfg": "Run Worker_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "cfg": "Profile Suite_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "cfg": "Debug Service_10"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "configs",
+        "row_match": {
+          "name": "{{param:cfg}}"
+        }
+      },
+      "tags": [
+        "ide",
+        "vscode"
+      ]
+    },
+    {
+      "scenario_id": "code_s04_set_editor_tab_size",
+      "task_type": "action",
+      "instruction_template": "Set workspace editor.tabSize to {{param:spaces}} in .vscode/settings.json.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "modules",
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "spaces": 2
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "spaces": 4
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "spaces": 8
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "spaces": 22
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "spaces": 29
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "spaces": 38
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "spaces": 37
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "spaces": 44
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "spaces": 53
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "spaces": 52
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "settings",
+        "row_match": {
+          "tabSize": "{{param:spaces}}"
+        }
+      },
+      "tags": [
+        "ide",
+        "vscode"
+      ]
+    },
+    {
+      "scenario_id": "code_s05_toggle_word_wrap",
+      "task_type": "action",
+      "instruction_template": "Enable word wrap '{{param:mode}}' and save workspace settings.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "modules",
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "mode": "on"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "mode": "wordWrapColumn"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "mode": "bounded"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "mode": "on_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "mode": "wordWrapColumn_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "mode": "bounded_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "mode": "on_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "mode": "wordWrapColumn_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "mode": "bounded_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "mode": "on_10"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "settings",
+        "row_match": {
+          "wordWrap": "{{param:mode}}"
+        }
+      },
+      "tags": [
+        "ide",
+        "vscode"
+      ]
+    },
+    {
+      "scenario_id": "code_s06_run_terminal_pytest",
+      "task_type": "action",
+      "instruction_template": "Open the integrated terminal and run checks for {{position:modules:middle:filename}}, logging to {{param:log}}.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "modules",
+          "min_count": 3
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "log": "check_1.log"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "log": "check_2.log"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "log": "check_3.log"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "log": "check_1_v4.log"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "log": "check_2_v5.log"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "log": "check_3_v6.log"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "log": "check_1_v7.log"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "log": "check_2_v8.log"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "log": "check_3_v9.log"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "log": "check_1_v10.log"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "logs",
+        "row_match": {
+          "file": "{{param:log}}"
+        }
+      },
+      "tags": [
+        "ide",
+        "vscode"
+      ]
+    },
+    {
+      "scenario_id": "code_s07_add_readme_owner",
+      "task_type": "action",
+      "instruction_template": "Add maintainer '{{user:name}} <{{user:email}}>' to README.md under section '{{param:sec}}'.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "modules",
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "sec": "Maintainers"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "sec": "Owners"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "sec": "Contacts"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "sec": "Maintainers_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "sec": "Owners_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "sec": "Contacts_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "sec": "Maintainers_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "sec": "Owners_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "sec": "Contacts_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "sec": "Maintainers_10"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "docs",
+        "row_match": {
+          "sec": "{{param:sec}}"
+        }
+      },
+      "tags": [
+        "ide",
+        "vscode"
+      ]
+    },
+    {
+      "scenario_id": "code_s08_count_failing_modules",
+      "task_type": "ir",
+      "instruction_template": "Report how many modules in the workspace currently have status failing.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "modules",
+          "min_count": 3
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "fmt": "int"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "fmt": "json"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "fmt": "md"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "fmt": "int_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "fmt": "json_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "fmt": "md_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "fmt": "int_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "fmt": "json_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "fmt": "md_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "fmt": "int_10"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "answers",
+        "row_match": {
+          "fmt": "{{param:fmt}}"
+        }
+      },
+      "tags": [
+        "ide",
+        "vscode"
+      ]
+    },
+    {
+      "scenario_id": "code_s09_create_new_test_file",
+      "task_type": "action",
+      "instruction_template": "Create test file '{{param:fname}}' referencing {{position:modules:end:filename}}.",
+      "constraints": [
+        {
+          "kind": "max_count",
+          "collection": "modules",
+          "max_count": 55
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "fname": "test_smoke.py"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "fname": "test_edge.py"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "fname": "test_regress.py"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "fname": "test_smoke_v4.py"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "fname": "test_edge_v5.py"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "fname": "test_regress_v6.py"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "fname": "test_smoke_v7.py"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "fname": "test_edge_v8.py"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "fname": "test_regress_v9.py"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "fname": "test_smoke_v10.py"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "tests",
+        "row_match": {
+          "fname": "{{param:fname}}"
+        }
+      },
+      "tags": [
+        "ide",
+        "vscode"
+      ]
+    },
+    {
+      "scenario_id": "code_s10_split_editor_compare",
+      "task_type": "action",
+      "instruction_template": "Open {{first:modules:filename}} and {{position:modules:end:filename}} in split editor mode and copy '{{param:key}}'.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "modules",
+          "min_count": 2
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "key": "VERSION"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "key": "TIMEOUT"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "key": "RETRIES"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "key": "VERSION_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "key": "TIMEOUT_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "key": "RETRIES_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "key": "VERSION_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "key": "TIMEOUT_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "key": "RETRIES_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "key": "VERSION_10"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "syncs",
+        "row_match": {
+          "key": "{{param:key}}"
+        }
+      },
+      "tags": [
+        "ide",
+        "vscode"
+      ]
+    }
+  ]
+}

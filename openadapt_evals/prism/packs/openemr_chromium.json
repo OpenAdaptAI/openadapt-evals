@@ -1742,6 +1742,48 @@
           "params": {
             "phone": "555-801-4403"
           }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "phone": "555-801-2201_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "phone": "555-801-3302_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "phone": "555-801-4403_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "phone": "555-801-2201_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "phone": "555-801-3302_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "phone": "555-801-4403_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "phone": "555-801-2201_10"
+          }
         }
       ],
       "expected_effect": {
@@ -1788,6 +1830,48 @@
           "instance_id": "i3",
           "params": {
             "allergy": "Penicillin"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "allergy": "Sulfa_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "allergy": "Latex_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "allergy": "Penicillin_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "allergy": "Sulfa_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "allergy": "Latex_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "allergy": "Penicillin_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "allergy": "Sulfa_10"
           }
         }
       ],
@@ -1836,6 +1920,55 @@
             "visit_type": "Lab Review",
             "slot": "16:00"
           }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "visit_type": "Follow-up_4",
+            "slot": "10:00_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "visit_type": "Annual Exam_5",
+            "slot": "14:30_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "visit_type": "Lab Review_6",
+            "slot": "16:00_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "visit_type": "Follow-up_7",
+            "slot": "10:00_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "visit_type": "Annual Exam_8",
+            "slot": "14:30_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "visit_type": "Lab Review_9",
+            "slot": "16:00_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "visit_type": "Follow-up_10",
+            "slot": "10:00_10"
+          }
         }
       ],
       "expected_effect": {
@@ -1879,6 +2012,48 @@
           "instance_id": "i3",
           "params": {
             "cc": "Post-op review"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "cc": "Routine BP check_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "cc": "Medication refill_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "cc": "Post-op review_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "cc": "Routine BP check_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "cc": "Medication refill_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "cc": "Post-op review_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "cc": "Routine BP check_10"
           }
         }
       ],
@@ -1927,6 +2102,48 @@
           "params": {
             "status": "inactive"
           }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "status": "active_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "status": "archived_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "status": "inactive_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "status": "active_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "status": "archived_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "status": "inactive_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "status": "active_10"
+          }
         }
       ],
       "expected_effect": {
@@ -1973,6 +2190,55 @@
           "params": {
             "bp": "130/84",
             "pulse": 76
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "bp": "118/76_4",
+            "pulse": 88
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "bp": "124/80_5",
+            "pulse": 97
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "bp": "130/84_6",
+            "pulse": 106
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "bp": "118/76_7",
+            "pulse": 103
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "bp": "124/80_8",
+            "pulse": 112
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "bp": "130/84_9",
+            "pulse": 121
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "bp": "118/76_10",
+            "pulse": 118
           }
         }
       ],
@@ -2021,6 +2287,55 @@
             "med": "Atorvastatin",
             "dose": "20mg"
           }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "med": "Lisinopril_4",
+            "dose": "10mg_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "med": "Metformin_5",
+            "dose": "500mg_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "med": "Atorvastatin_6",
+            "dose": "20mg_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "med": "Lisinopril_7",
+            "dose": "10mg_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "med": "Metformin_8",
+            "dose": "500mg_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "med": "Atorvastatin_9",
+            "dose": "20mg_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "med": "Lisinopril_10",
+            "dose": "10mg_10"
+          }
         }
       ],
       "expected_effect": {
@@ -2064,6 +2379,48 @@
           "instance_id": "i3",
           "params": {
             "fmt": "raw"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "fmt": "digits_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "fmt": "dashed_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "fmt": "raw_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "fmt": "digits_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "fmt": "dashed_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "fmt": "raw_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "fmt": "digits_10"
           }
         }
       ],
@@ -2111,6 +2468,55 @@
             "full_name": "Owen Gallagher",
             "dob": "1977-11-05"
           }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "full_name": "Jordan Alvarez_4",
+            "dob": "1984-03-14_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "full_name": "Priya Nair_5",
+            "dob": "1991-09-22_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "full_name": "Owen Gallagher_6",
+            "dob": "1977-11-05_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "full_name": "Jordan Alvarez_7",
+            "dob": "1984-03-14_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "full_name": "Priya Nair_8",
+            "dob": "1991-09-22_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "full_name": "Owen Gallagher_9",
+            "dob": "1977-11-05_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "full_name": "Jordan Alvarez_10",
+            "dob": "1984-03-14_10"
+          }
         }
       ],
       "expected_effect": {
@@ -2153,6 +2559,48 @@
           "instance_id": "i3",
           "params": {
             "grp": "GRP-9182"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "grp": "GRP-4401_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "grp": "GRP-7720_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "grp": "GRP-9182_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "grp": "GRP-4401_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "grp": "GRP-7720_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "grp": "GRP-9182_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "grp": "GRP-4401_10"
           }
         }
       ],

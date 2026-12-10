@@ -1528,6 +1528,55 @@
             "old": "Internal",
             "new": "External"
           }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "old": "Draft_4",
+            "new": "Approved_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "old": "Q1_5",
+            "new": "Q2_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "old": "Internal_6",
+            "new": "External_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "old": "Draft_7",
+            "new": "Approved_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "old": "Q1_8",
+            "new": "Q2_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "old": "Internal_9",
+            "new": "External_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "old": "Draft_10",
+            "new": "Approved_10"
+          }
         }
       ],
       "expected_effect": {
@@ -1570,6 +1619,48 @@
           "params": {
             "pdf_name": "brief_2026.pdf"
           }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "pdf_name": "handbook_v1_v4.pdf"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "pdf_name": "policy_final_v5.pdf"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "pdf_name": "brief_2026_v6.pdf"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "pdf_name": "handbook_v1_v7.pdf"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "pdf_name": "policy_final_v8.pdf"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "pdf_name": "brief_2026_v9.pdf"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "pdf_name": "handbook_v1_v10.pdf"
+          }
         }
       ],
       "expected_effect": {
@@ -1611,6 +1702,48 @@
           "instance_id": "i3",
           "params": {
             "target_state": "final"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "target_state": "reviewed_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "target_state": "published_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "target_state": "final_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "target_state": "reviewed_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "target_state": "published_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "target_state": "final_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "target_state": "reviewed_10"
           }
         }
       ],
@@ -1658,6 +1791,55 @@
             "rows": 2,
             "cols": 4
           }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "rows": 23,
+            "cols": 23
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "rows": 29,
+            "cols": 27
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "rows": 32,
+            "cols": 34
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "rows": 38,
+            "cols": 38
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "rows": 44,
+            "cols": 42
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "rows": 47,
+            "cols": 49
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "rows": 53,
+            "cols": 53
+          }
         }
       ],
       "expected_effect": {
@@ -1701,6 +1883,48 @@
           "params": {
             "margin": "0.5"
           }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "margin": "1_v4.0"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "margin": "0_v5.75"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "margin": "0_v6.5"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "margin": "1_v7.0"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "margin": "0_v8.75"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "margin": "0_v9.5"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "margin": "1_v10.0"
+          }
         }
       ],
       "expected_effect": {
@@ -1742,6 +1966,48 @@
           "instance_id": "i3",
           "params": {
             "title": "Index"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "title": "Contents_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "title": "Overview_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "title": "Index_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "title": "Contents_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "title": "Overview_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "title": "Index_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "title": "Contents_10"
           }
         }
       ],
@@ -1788,6 +2054,48 @@
           "params": {
             "note": "Check citations"
           }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "note": "Verify numbers_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "note": "Needs legal signoff_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "note": "Check citations_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "note": "Verify numbers_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "note": "Needs legal signoff_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "note": "Check citations_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "note": "Verify numbers_10"
+          }
         }
       ],
       "expected_effect": {
@@ -1831,6 +2139,48 @@
           "params": {
             "clause": "Reviewed by operations."
           }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "clause": "Effective immediately_v4."
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "clause": "Subject to annual audit_v5."
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "clause": "Reviewed by operations_v6."
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "clause": "Effective immediately_v7."
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "clause": "Subject to annual audit_v8."
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "clause": "Reviewed by operations_v9."
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "clause": "Effective immediately_v10."
+          }
         }
       ],
       "expected_effect": {
@@ -1873,6 +2223,48 @@
           "params": {
             "label": "open_drafts"
           }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "label": "draft_count_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "label": "pending_sections_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "label": "open_drafts_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "label": "draft_count_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "label": "pending_sections_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "label": "open_drafts_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "label": "draft_count_10"
+          }
         }
       ],
       "expected_effect": {
@@ -1914,6 +2306,48 @@
           "instance_id": "i3",
           "params": {
             "align": "left"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "align": "right_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "align": "center_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "align": "left_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "align": "right_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "align": "center_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "align": "left_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "align": "right_10"
           }
         }
       ],

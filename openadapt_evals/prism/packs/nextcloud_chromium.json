@@ -1,0 +1,2361 @@
+{
+  "app_id": "nextcloud_chromium",
+  "domain": "enterprise_files",
+  "launch_cmd": [
+    "chromium-browser",
+    "--no-sandbox",
+    "http://127.0.0.1:8302"
+  ],
+  "os_targets": [
+    "linux_xvfb",
+    "windows_lab",
+    "macos_lab"
+  ],
+  "data_profiles": [
+    {
+      "profile_id": "nc_p01",
+      "user": {
+        "id": "u01",
+        "name": "Maya Lin",
+        "email": "maya.lin@clinic-ops.org"
+      },
+      "scalars": {
+        "storage_gb": 50,
+        "record_count": 1,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "shared_files": [
+          {
+            "id": "NC-01001",
+            "name": "deck_01_001.pdf",
+            "access": "private",
+            "tag": "general"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/nc/p01"
+    },
+    {
+      "profile_id": "nc_p02",
+      "user": {
+        "id": "u02",
+        "name": "Devon Patel",
+        "email": "devon.patel@northstar.io"
+      },
+      "scalars": {
+        "storage_gb": 100,
+        "record_count": 3,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "shared_files": [
+          {
+            "id": "NC-02001",
+            "name": "deck_02_001.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-02002",
+            "name": "deck_02_002.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-02003",
+            "name": "deck_02_003.pdf",
+            "access": "private",
+            "tag": "general"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/nc/p02"
+    },
+    {
+      "profile_id": "nc_p03",
+      "user": {
+        "id": "u03",
+        "name": "Hannah Brooks",
+        "email": "hannah.brooks@civicworks.org"
+      },
+      "scalars": {
+        "storage_gb": 150,
+        "record_count": 5,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "shared_files": [
+          {
+            "id": "NC-03001",
+            "name": "deck_03_001.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-03002",
+            "name": "deck_03_002.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-03003",
+            "name": "deck_03_003.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-03004",
+            "name": "deck_03_004.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-03005",
+            "name": "deck_03_005.pdf",
+            "access": "private",
+            "tag": "general"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/nc/p03"
+    },
+    {
+      "profile_id": "nc_p04",
+      "user": {
+        "id": "u04",
+        "name": "Carlos Rivera",
+        "email": "carlos.rivera@meridian.co"
+      },
+      "scalars": {
+        "storage_gb": 200,
+        "record_count": 8,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "shared_files": [
+          {
+            "id": "NC-04001",
+            "name": "deck_04_001.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-04002",
+            "name": "deck_04_002.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-04003",
+            "name": "deck_04_003.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-04004",
+            "name": "deck_04_004.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-04005",
+            "name": "deck_04_005.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-04006",
+            "name": "deck_04_006.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-04007",
+            "name": "deck_04_007.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-04008",
+            "name": "deck_04_008.pdf",
+            "access": "team",
+            "tag": "confidential"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/nc/p04"
+    },
+    {
+      "profile_id": "nc_p05",
+      "user": {
+        "id": "u05",
+        "name": "Nadia Okafor",
+        "email": "nadia.okafor@harborhealth.org"
+      },
+      "scalars": {
+        "storage_gb": 250,
+        "record_count": 12,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "shared_files": [
+          {
+            "id": "NC-05001",
+            "name": "deck_05_001.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-05002",
+            "name": "deck_05_002.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-05003",
+            "name": "deck_05_003.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-05004",
+            "name": "deck_05_004.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-05005",
+            "name": "deck_05_005.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-05006",
+            "name": "deck_05_006.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-05007",
+            "name": "deck_05_007.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-05008",
+            "name": "deck_05_008.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-05009",
+            "name": "deck_05_009.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-05010",
+            "name": "deck_05_010.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-05011",
+            "name": "deck_05_011.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-05012",
+            "name": "deck_05_012.pdf",
+            "access": "team",
+            "tag": "confidential"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/nc/p05"
+    },
+    {
+      "profile_id": "nc_p06",
+      "user": {
+        "id": "u06",
+        "name": "Liam Chen",
+        "email": "liam.chen@atlaslabs.dev"
+      },
+      "scalars": {
+        "storage_gb": 300,
+        "record_count": 18,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "shared_files": [
+          {
+            "id": "NC-06001",
+            "name": "deck_06_001.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-06002",
+            "name": "deck_06_002.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-06003",
+            "name": "deck_06_003.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-06004",
+            "name": "deck_06_004.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-06005",
+            "name": "deck_06_005.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-06006",
+            "name": "deck_06_006.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-06007",
+            "name": "deck_06_007.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-06008",
+            "name": "deck_06_008.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-06009",
+            "name": "deck_06_009.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-06010",
+            "name": "deck_06_010.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-06011",
+            "name": "deck_06_011.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-06012",
+            "name": "deck_06_012.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-06013",
+            "name": "deck_06_013.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-06014",
+            "name": "deck_06_014.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-06015",
+            "name": "deck_06_015.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-06016",
+            "name": "deck_06_016.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-06017",
+            "name": "deck_06_017.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-06018",
+            "name": "deck_06_018.pdf",
+            "access": "team",
+            "tag": "general"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/nc/p06"
+    },
+    {
+      "profile_id": "nc_p07",
+      "user": {
+        "id": "u07",
+        "name": "Sofia Rossi",
+        "email": "sofia.rossi@verbena.co"
+      },
+      "scalars": {
+        "storage_gb": 350,
+        "record_count": 25,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "shared_files": [
+          {
+            "id": "NC-07001",
+            "name": "deck_07_001.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-07002",
+            "name": "deck_07_002.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-07003",
+            "name": "deck_07_003.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-07004",
+            "name": "deck_07_004.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-07005",
+            "name": "deck_07_005.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-07006",
+            "name": "deck_07_006.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-07007",
+            "name": "deck_07_007.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-07008",
+            "name": "deck_07_008.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-07009",
+            "name": "deck_07_009.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-07010",
+            "name": "deck_07_010.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-07011",
+            "name": "deck_07_011.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-07012",
+            "name": "deck_07_012.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-07013",
+            "name": "deck_07_013.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-07014",
+            "name": "deck_07_014.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-07015",
+            "name": "deck_07_015.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-07016",
+            "name": "deck_07_016.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-07017",
+            "name": "deck_07_017.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-07018",
+            "name": "deck_07_018.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-07019",
+            "name": "deck_07_019.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-07020",
+            "name": "deck_07_020.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-07021",
+            "name": "deck_07_021.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-07022",
+            "name": "deck_07_022.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-07023",
+            "name": "deck_07_023.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-07024",
+            "name": "deck_07_024.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-07025",
+            "name": "deck_07_025.pdf",
+            "access": "private",
+            "tag": "general"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/nc/p07"
+    },
+    {
+      "profile_id": "nc_p08",
+      "user": {
+        "id": "u08",
+        "name": "Tariq Hassan",
+        "email": "tariq.hassan@cedarcorp.com"
+      },
+      "scalars": {
+        "storage_gb": 400,
+        "record_count": 35,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "shared_files": [
+          {
+            "id": "NC-08001",
+            "name": "deck_08_001.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-08002",
+            "name": "deck_08_002.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-08003",
+            "name": "deck_08_003.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-08004",
+            "name": "deck_08_004.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-08005",
+            "name": "deck_08_005.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-08006",
+            "name": "deck_08_006.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-08007",
+            "name": "deck_08_007.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-08008",
+            "name": "deck_08_008.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-08009",
+            "name": "deck_08_009.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-08010",
+            "name": "deck_08_010.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-08011",
+            "name": "deck_08_011.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-08012",
+            "name": "deck_08_012.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-08013",
+            "name": "deck_08_013.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-08014",
+            "name": "deck_08_014.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-08015",
+            "name": "deck_08_015.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-08016",
+            "name": "deck_08_016.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-08017",
+            "name": "deck_08_017.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-08018",
+            "name": "deck_08_018.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-08019",
+            "name": "deck_08_019.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-08020",
+            "name": "deck_08_020.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-08021",
+            "name": "deck_08_021.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-08022",
+            "name": "deck_08_022.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-08023",
+            "name": "deck_08_023.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-08024",
+            "name": "deck_08_024.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-08025",
+            "name": "deck_08_025.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-08026",
+            "name": "deck_08_026.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-08027",
+            "name": "deck_08_027.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-08028",
+            "name": "deck_08_028.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-08029",
+            "name": "deck_08_029.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-08030",
+            "name": "deck_08_030.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-08031",
+            "name": "deck_08_031.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-08032",
+            "name": "deck_08_032.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-08033",
+            "name": "deck_08_033.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-08034",
+            "name": "deck_08_034.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-08035",
+            "name": "deck_08_035.pdf",
+            "access": "private",
+            "tag": "general"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/nc/p08"
+    },
+    {
+      "profile_id": "nc_p09",
+      "user": {
+        "id": "u09",
+        "name": "Elena Novak",
+        "email": "elena.novak@oakridge.org"
+      },
+      "scalars": {
+        "storage_gb": 450,
+        "record_count": 50,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "shared_files": [
+          {
+            "id": "NC-09001",
+            "name": "deck_09_001.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09002",
+            "name": "deck_09_002.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09003",
+            "name": "deck_09_003.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09004",
+            "name": "deck_09_004.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-09005",
+            "name": "deck_09_005.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09006",
+            "name": "deck_09_006.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09007",
+            "name": "deck_09_007.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09008",
+            "name": "deck_09_008.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-09009",
+            "name": "deck_09_009.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09010",
+            "name": "deck_09_010.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09011",
+            "name": "deck_09_011.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09012",
+            "name": "deck_09_012.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-09013",
+            "name": "deck_09_013.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09014",
+            "name": "deck_09_014.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09015",
+            "name": "deck_09_015.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09016",
+            "name": "deck_09_016.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-09017",
+            "name": "deck_09_017.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09018",
+            "name": "deck_09_018.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09019",
+            "name": "deck_09_019.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09020",
+            "name": "deck_09_020.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-09021",
+            "name": "deck_09_021.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09022",
+            "name": "deck_09_022.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09023",
+            "name": "deck_09_023.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09024",
+            "name": "deck_09_024.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-09025",
+            "name": "deck_09_025.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09026",
+            "name": "deck_09_026.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09027",
+            "name": "deck_09_027.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09028",
+            "name": "deck_09_028.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-09029",
+            "name": "deck_09_029.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09030",
+            "name": "deck_09_030.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09031",
+            "name": "deck_09_031.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09032",
+            "name": "deck_09_032.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-09033",
+            "name": "deck_09_033.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09034",
+            "name": "deck_09_034.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09035",
+            "name": "deck_09_035.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09036",
+            "name": "deck_09_036.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-09037",
+            "name": "deck_09_037.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09038",
+            "name": "deck_09_038.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09039",
+            "name": "deck_09_039.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09040",
+            "name": "deck_09_040.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-09041",
+            "name": "deck_09_041.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09042",
+            "name": "deck_09_042.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09043",
+            "name": "deck_09_043.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09044",
+            "name": "deck_09_044.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-09045",
+            "name": "deck_09_045.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09046",
+            "name": "deck_09_046.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09047",
+            "name": "deck_09_047.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09048",
+            "name": "deck_09_048.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-09049",
+            "name": "deck_09_049.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-09050",
+            "name": "deck_09_050.pdf",
+            "access": "team",
+            "tag": "general"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/nc/p09"
+    },
+    {
+      "profile_id": "nc_p10",
+      "user": {
+        "id": "u10",
+        "name": "Samira Ali",
+        "email": "samira.ali@summitops.io"
+      },
+      "scalars": {
+        "storage_gb": 500,
+        "record_count": 60,
+        "exported_flag": "yes"
+      },
+      "collections": {
+        "shared_files": [
+          {
+            "id": "NC-10001",
+            "name": "deck_10_001.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10002",
+            "name": "deck_10_002.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10003",
+            "name": "deck_10_003.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10004",
+            "name": "deck_10_004.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-10005",
+            "name": "deck_10_005.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10006",
+            "name": "deck_10_006.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10007",
+            "name": "deck_10_007.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10008",
+            "name": "deck_10_008.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-10009",
+            "name": "deck_10_009.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10010",
+            "name": "deck_10_010.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10011",
+            "name": "deck_10_011.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10012",
+            "name": "deck_10_012.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-10013",
+            "name": "deck_10_013.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10014",
+            "name": "deck_10_014.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10015",
+            "name": "deck_10_015.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10016",
+            "name": "deck_10_016.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-10017",
+            "name": "deck_10_017.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10018",
+            "name": "deck_10_018.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10019",
+            "name": "deck_10_019.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10020",
+            "name": "deck_10_020.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-10021",
+            "name": "deck_10_021.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10022",
+            "name": "deck_10_022.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10023",
+            "name": "deck_10_023.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10024",
+            "name": "deck_10_024.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-10025",
+            "name": "deck_10_025.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10026",
+            "name": "deck_10_026.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10027",
+            "name": "deck_10_027.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10028",
+            "name": "deck_10_028.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-10029",
+            "name": "deck_10_029.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10030",
+            "name": "deck_10_030.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10031",
+            "name": "deck_10_031.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10032",
+            "name": "deck_10_032.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-10033",
+            "name": "deck_10_033.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10034",
+            "name": "deck_10_034.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10035",
+            "name": "deck_10_035.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10036",
+            "name": "deck_10_036.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-10037",
+            "name": "deck_10_037.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10038",
+            "name": "deck_10_038.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10039",
+            "name": "deck_10_039.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10040",
+            "name": "deck_10_040.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-10041",
+            "name": "deck_10_041.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10042",
+            "name": "deck_10_042.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10043",
+            "name": "deck_10_043.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10044",
+            "name": "deck_10_044.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-10045",
+            "name": "deck_10_045.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10046",
+            "name": "deck_10_046.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10047",
+            "name": "deck_10_047.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10048",
+            "name": "deck_10_048.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-10049",
+            "name": "deck_10_049.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10050",
+            "name": "deck_10_050.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10051",
+            "name": "deck_10_051.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10052",
+            "name": "deck_10_052.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-10053",
+            "name": "deck_10_053.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10054",
+            "name": "deck_10_054.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10055",
+            "name": "deck_10_055.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10056",
+            "name": "deck_10_056.pdf",
+            "access": "team",
+            "tag": "confidential"
+          },
+          {
+            "id": "NC-10057",
+            "name": "deck_10_057.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10058",
+            "name": "deck_10_058.pdf",
+            "access": "team",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10059",
+            "name": "deck_10_059.pdf",
+            "access": "private",
+            "tag": "general"
+          },
+          {
+            "id": "NC-10060",
+            "name": "deck_10_060.pdf",
+            "access": "team",
+            "tag": "confidential"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/nc/p10"
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "nc_s01_share_file_readonly",
+      "task_type": "action",
+      "instruction_template": "Share {{filter:shared_files:access=private:name}} with '{{param:grantee}}' as read-only and verify on reload.",
+      "constraints": [
+        {
+          "kind": "data_volume",
+          "collection": "shared_files",
+          "where": {
+            "access": "private"
+          },
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "grantee": "audit@org.io"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "grantee": "finance@org.io"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "grantee": "legal@org.io"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "grantee": "audit@org_v4.io"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "grantee": "finance@org_v5.io"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "grantee": "legal@org_v6.io"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "grantee": "audit@org_v7.io"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "grantee": "finance@org_v8.io"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "grantee": "legal@org_v9.io"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "grantee": "audit@org_v10.io"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "shares",
+        "row_match": {
+          "grantee": "{{param:grantee}}"
+        }
+      },
+      "tags": [
+        "collaboration",
+        "enterprise",
+        "nextcloud"
+      ]
+    },
+    {
+      "scenario_id": "nc_s02_add_file_tag",
+      "task_type": "action",
+      "instruction_template": "Add tag '{{param:tag}}' to {{position:shared_files:middle:name}} and confirm it persists.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "shared_files",
+          "min_count": 3
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "tag": "Approved"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "tag": "Board"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "tag": "confidential"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "tag": "Approved_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "tag": "Board_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "tag": "confidential_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "tag": "Approved_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "tag": "Board_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "tag": "confidential_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "tag": "Approved_10"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "shared_files",
+        "row_match": {
+          "name": "{{position:shared_files:middle:name}}",
+          "tag": "{{param:tag}}"
+        }
+      },
+      "tags": [
+        "collaboration",
+        "enterprise",
+        "nextcloud"
+      ]
+    },
+    {
+      "scenario_id": "nc_s03_create_team_folder",
+      "task_type": "action",
+      "instruction_template": "Create team folder '{{param:folder}}' owned by {{user:name}}.",
+      "constraints": [
+        {
+          "kind": "max_count",
+          "collection": "shared_files",
+          "max_count": 55
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "folder": "Q4-Launch"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "folder": "Security"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "folder": "Onboarding"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "folder": "Q4-Launch_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "folder": "Security_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "folder": "Onboarding_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "folder": "Q4-Launch_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "folder": "Security_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "folder": "Onboarding_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "folder": "Q4-Launch_10"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "folders",
+        "row_match": {
+          "name": "{{param:folder}}"
+        }
+      },
+      "tags": [
+        "collaboration",
+        "enterprise",
+        "nextcloud"
+      ]
+    },
+    {
+      "scenario_id": "nc_s04_move_confidential_file",
+      "task_type": "action",
+      "instruction_template": "Move {{filter:shared_files:tag=confidential:name}} into vault folder '{{param:vault}}'.",
+      "constraints": [
+        {
+          "kind": "data_volume",
+          "collection": "shared_files",
+          "where": {
+            "tag": "confidential"
+          },
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "vault": "Restricted"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "vault": "Compliance"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "vault": "Executive"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "vault": "Restricted_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "vault": "Compliance_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "vault": "Executive_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "vault": "Restricted_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "vault": "Compliance_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "vault": "Executive_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "vault": "Restricted_10"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "moves",
+        "row_match": {
+          "vault": "{{param:vault}}"
+        }
+      },
+      "tags": [
+        "collaboration",
+        "enterprise",
+        "nextcloud"
+      ]
+    },
+    {
+      "scenario_id": "nc_s05_add_comment_on_file",
+      "task_type": "action",
+      "instruction_template": "Post comment '{{param:msg}}' on {{first:shared_files:name}}.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "shared_files",
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "msg": "Ready for review"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "msg": "Updated figures"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "msg": "Signed off"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "msg": "Ready for review_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "msg": "Updated figures_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "msg": "Signed off_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "msg": "Ready for review_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "msg": "Updated figures_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "msg": "Signed off_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "msg": "Ready for review_10"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "comments",
+        "row_match": {
+          "msg": "{{param:msg}}"
+        }
+      },
+      "tags": [
+        "collaboration",
+        "enterprise",
+        "nextcloud"
+      ]
+    },
+    {
+      "scenario_id": "nc_s06_favorite_middle_file",
+      "task_type": "action",
+      "instruction_template": "Star {{position:shared_files:middle:name}} as a favorite for {{user:name}}.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "shared_files",
+          "min_count": 3
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "bucket": "fav"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "bucket": "pin"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "bucket": "top"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "bucket": "fav_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "bucket": "pin_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "bucket": "top_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "bucket": "fav_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "bucket": "pin_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "bucket": "top_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "bucket": "fav_10"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "favorites",
+        "row_match": {
+          "bucket": "{{param:bucket}}"
+        }
+      },
+      "tags": [
+        "collaboration",
+        "enterprise",
+        "nextcloud"
+      ]
+    },
+    {
+      "scenario_id": "nc_s07_set_link_expiration",
+      "task_type": "action",
+      "instruction_template": "Create a public link for {{position:shared_files:end:name}} expiring in {{param:days}} days.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "shared_files",
+          "min_count": 2
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "days": 7
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "days": 14
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "days": 30
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "days": 27
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "days": 39
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "days": 60
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "days": 42
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "days": 54
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "days": 75
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "days": 57
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "links",
+        "row_match": {
+          "days": "{{param:days}}"
+        }
+      },
+      "tags": [
+        "collaboration",
+        "enterprise",
+        "nextcloud"
+      ]
+    },
+    {
+      "scenario_id": "nc_s08_count_confidential_files",
+      "task_type": "ir",
+      "instruction_template": "Filter by tag 'confidential' and report the exact file count.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "shared_files",
+          "min_count": 4
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "fmt": "int"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "fmt": "text"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "fmt": "json"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "fmt": "int_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "fmt": "text_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "fmt": "json_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "fmt": "int_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "fmt": "text_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "fmt": "json_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "fmt": "int_10"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "answers",
+        "row_match": {
+          "fmt": "{{param:fmt}}"
+        }
+      },
+      "tags": [
+        "collaboration",
+        "enterprise",
+        "nextcloud"
+      ]
+    },
+    {
+      "scenario_id": "nc_s09_rename_shared_file",
+      "task_type": "action",
+      "instruction_template": "Rename {{first:shared_files:name}} to '{{param:new_name}}' and verify after reload.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "shared_files",
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "new_name": "final_deck_v1.pdf"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "new_name": "final_deck_v2.pdf"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "new_name": "final_deck_v3.pdf"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "new_name": "final_deck_v1_v4.pdf"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "new_name": "final_deck_v2_v5.pdf"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "new_name": "final_deck_v3_v6.pdf"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "new_name": "final_deck_v1_v7.pdf"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "new_name": "final_deck_v2_v8.pdf"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "new_name": "final_deck_v3_v9.pdf"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "new_name": "final_deck_v1_v10.pdf"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "shared_files",
+        "row_match": {
+          "name": "{{param:new_name}}"
+        }
+      },
+      "tags": [
+        "collaboration",
+        "enterprise",
+        "nextcloud"
+      ]
+    },
+    {
+      "scenario_id": "nc_s10_revoke_team_access",
+      "task_type": "action",
+      "instruction_template": "Change access on {{filter:shared_files:access=team:name}} to '{{param:acc}}' and confirm.",
+      "constraints": [
+        {
+          "kind": "data_volume",
+          "collection": "shared_files",
+          "where": {
+            "access": "team"
+          },
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "acc": "private"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "acc": "archived"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "acc": "team"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "acc": "private_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "acc": "archived_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "acc": "team_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "acc": "private_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "acc": "archived_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "acc": "team_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "acc": "private_10"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "shared_files",
+        "row_match": {
+          "name": "{{filter:shared_files:access=team:name}}",
+          "access": "{{param:acc}}"
+        }
+      },
+      "tags": [
+        "collaboration",
+        "enterprise",
+        "nextcloud"
+      ]
+    }
+  ]
+}

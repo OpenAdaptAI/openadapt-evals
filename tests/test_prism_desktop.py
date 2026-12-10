@@ -51,6 +51,8 @@ from openadapt_evals.prism.stats import (
     variability_mad,
     wilson_interval,
 )
+from openadapt_evals.prism.runner import run_prism_sweep
+from openadapt_evals.prism.seeders import materialize_profile_artifacts
 from openadapt_evals.prism.verifier import (
     evaluate_dual_verification,
     to_meta_metrics_row,
@@ -60,7 +62,16 @@ from openadapt_evals.prism.verifier import (
 PACKS_DIR = Path(__file__).resolve().parent.parent / "openadapt_evals" / "prism" / "packs"
 ENGINE_FILES = [
     Path(__file__).resolve().parent.parent / "openadapt_evals" / "prism" / name
-    for name in ("stats.py", "replay.py", "schema.py", "integrity.py", "colab_runtime.py", "verifier.py")
+    for name in (
+        "stats.py",
+        "replay.py",
+        "schema.py",
+        "integrity.py",
+        "colab_runtime.py",
+        "verifier.py",
+        "seeders.py",
+        "runner.py",
+    )
 ]
 
 
@@ -176,22 +187,20 @@ class TestStatsAndReplay:
 
 
 class TestIntegrityAndPacks:
-    def test_five_real_app_packs_compile_with_active_integrity_filtering(self) -> None:
+    def test_ten_real_app_packs_compile_one_million_candidates(self) -> None:
         packs = _load_packs()
-        assert len(packs) == 5
+        assert len(packs) == 10
         report = compile_verified_space(packs)
 
-        # 5 apps * 10 scenarios * 3 instances * 10 profiles * 10 displays * 10 states = 150,000 candidates
-        assert report.total_candidates == 150_000
-        assert report.verified_count > 100_000
-        # Offline integrity checks actively reject infeasible & trivial configs
+        # 10 apps * 10 scenarios * 10 instances * 10 profiles * 10 displays * 10 states = 1,000,000
+        assert report.total_candidates == 1_000_000
+        assert report.verified_count > 850_000
         assert report.rejected_infeasible > 0
         assert report.rejected_trivial > 0
         assert report.rejected_incoherent == 0
 
-        # Sampled configs have zero unresolved placeholders
         sampled = sample_configurations(report.verified_configs, per_scenario=2, seed=42)
-        assert len(sampled) == 100
+        assert len(sampled) == 200
         for cfg in sampled:
             assert "{{" not in cfg.instruction
             assert "}}" not in cfg.instruction
@@ -223,11 +232,65 @@ class TestIntegrityAndPacks:
         assert non_triv is False
 
     def test_generality_gate_no_per_app_code_in_engine(self) -> None:
-        forbidden = ("libreoffice", "thunderbird", "gimp", "openemr")
+        forbidden = (
+            "libreoffice",
+            "thunderbird",
+            "gimp",
+            "inkscape",
+            "vscode",
+            "nautilus",
+            "openemr",
+            "invoiceninja",
+            "nextcloud",
+        )
         for path in ENGINE_FILES:
             src = path.read_text(encoding="utf-8").lower()
             for app_name in forbidden:
                 assert app_name not in src, f"Per-app name '{app_name}' found in {path.name}"
+
+    def test_real_artifact_seeders_and_full_sweep(self, tmp_path: Path) -> None:
+        import sqlite3
+        import zipfile
+
+        packs = _load_packs()
+        for pack in packs:
+            out_dir = tmp_path / pack.app_id
+            files = materialize_profile_artifacts(
+                pack.data_profiles[2], out_dir, domain=pack.domain
+            )
+            assert any(p.name == "prism_profile_manifest.json" for p in files)
+            if pack.domain == "office_spreadsheet":
+                ods = next(p for p in files if p.suffix == ".ods")
+                assert zipfile.is_zipfile(ods)
+            elif pack.domain == "office_document":
+                odt = next(p for p in files if p.suffix == ".odt")
+                assert zipfile.is_zipfile(odt)
+            elif pack.domain == "creative_image":
+                png = next(p for p in files if p.suffix == ".png")
+                assert png.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+            elif pack.domain == "enterprise_ehr":
+                db = next(p for p in files if p.suffix == ".sqlite")
+                conn = sqlite3.connect(str(db))
+                try:
+                    n = conn.execute("SELECT COUNT(*) FROM patients").fetchone()[0]
+                    assert n == 5
+                finally:
+                    conn.close()
+
+        # Run end-to-end PRISM sweep on 2 packs with 10 configs/scenario to verify replay collapse
+        summary = run_prism_sweep(
+            packs[:2],
+            configs_per_scenario=10,
+            rollouts_per_config=1,
+            bootstrap_replicates=100,
+            work_root=tmp_path / "sweep",
+        )
+        assert summary.bootstrap_success.suite_mean == pytest.approx(1.0)
+        assert summary.bootstrap_vcr.suite_mean == pytest.approx(1.0)
+        assert summary.bootstrap_ser.suite_mean == pytest.approx(0.0)
+        assert summary.replay_audit is not None
+        assert summary.replay_audit.static_ci.point == pytest.approx(1.0)
+        assert summary.replay_audit.resists_blind_replay is True
 
 
 class TestColabRuntimeAndDualVerifier:

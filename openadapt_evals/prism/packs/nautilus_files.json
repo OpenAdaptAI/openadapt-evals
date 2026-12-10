@@ -1,0 +1,2345 @@
+{
+  "app_id": "nautilus_files",
+  "domain": "os_file_manager",
+  "launch_cmd": [
+    "nautilus",
+    "--no-desktop"
+  ],
+  "os_targets": [
+    "linux_xvfb",
+    "windows_lab",
+    "macos_lab"
+  ],
+  "data_profiles": [
+    {
+      "profile_id": "files_p01",
+      "user": {
+        "id": "u01",
+        "name": "Maya Lin",
+        "email": "maya.lin@clinic-ops.org"
+      },
+      "scalars": {
+        "disk_quota_mb": 300,
+        "record_count": 1,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "documents": [
+          {
+            "id": "DOC-01001",
+            "filename": "report_01_001.txt",
+            "category": "ops",
+            "archived": "no"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/files/p01"
+    },
+    {
+      "profile_id": "files_p02",
+      "user": {
+        "id": "u02",
+        "name": "Devon Patel",
+        "email": "devon.patel@northstar.io"
+      },
+      "scalars": {
+        "disk_quota_mb": 600,
+        "record_count": 3,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "documents": [
+          {
+            "id": "DOC-02001",
+            "filename": "report_02_001.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-02002",
+            "filename": "report_02_002.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-02003",
+            "filename": "report_02_003.txt",
+            "category": "tax",
+            "archived": "no"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/files/p02"
+    },
+    {
+      "profile_id": "files_p03",
+      "user": {
+        "id": "u03",
+        "name": "Hannah Brooks",
+        "email": "hannah.brooks@civicworks.org"
+      },
+      "scalars": {
+        "disk_quota_mb": 900,
+        "record_count": 5,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "documents": [
+          {
+            "id": "DOC-03001",
+            "filename": "report_03_001.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-03002",
+            "filename": "report_03_002.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-03003",
+            "filename": "report_03_003.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-03004",
+            "filename": "report_03_004.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-03005",
+            "filename": "report_03_005.txt",
+            "category": "ops",
+            "archived": "yes"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/files/p03"
+    },
+    {
+      "profile_id": "files_p04",
+      "user": {
+        "id": "u04",
+        "name": "Carlos Rivera",
+        "email": "carlos.rivera@meridian.co"
+      },
+      "scalars": {
+        "disk_quota_mb": 1200,
+        "record_count": 8,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "documents": [
+          {
+            "id": "DOC-04001",
+            "filename": "report_04_001.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-04002",
+            "filename": "report_04_002.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-04003",
+            "filename": "report_04_003.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-04004",
+            "filename": "report_04_004.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-04005",
+            "filename": "report_04_005.txt",
+            "category": "ops",
+            "archived": "yes"
+          },
+          {
+            "id": "DOC-04006",
+            "filename": "report_04_006.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-04007",
+            "filename": "report_04_007.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-04008",
+            "filename": "report_04_008.txt",
+            "category": "ops",
+            "archived": "no"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/files/p04"
+    },
+    {
+      "profile_id": "files_p05",
+      "user": {
+        "id": "u05",
+        "name": "Nadia Okafor",
+        "email": "nadia.okafor@harborhealth.org"
+      },
+      "scalars": {
+        "disk_quota_mb": 1500,
+        "record_count": 12,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "documents": [
+          {
+            "id": "DOC-05001",
+            "filename": "report_05_001.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-05002",
+            "filename": "report_05_002.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-05003",
+            "filename": "report_05_003.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-05004",
+            "filename": "report_05_004.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-05005",
+            "filename": "report_05_005.txt",
+            "category": "ops",
+            "archived": "yes"
+          },
+          {
+            "id": "DOC-05006",
+            "filename": "report_05_006.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-05007",
+            "filename": "report_05_007.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-05008",
+            "filename": "report_05_008.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-05009",
+            "filename": "report_05_009.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-05010",
+            "filename": "report_05_010.txt",
+            "category": "ops",
+            "archived": "yes"
+          },
+          {
+            "id": "DOC-05011",
+            "filename": "report_05_011.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-05012",
+            "filename": "report_05_012.txt",
+            "category": "tax",
+            "archived": "no"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/files/p05"
+    },
+    {
+      "profile_id": "files_p06",
+      "user": {
+        "id": "u06",
+        "name": "Liam Chen",
+        "email": "liam.chen@atlaslabs.dev"
+      },
+      "scalars": {
+        "disk_quota_mb": 1800,
+        "record_count": 18,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "documents": [
+          {
+            "id": "DOC-06001",
+            "filename": "report_06_001.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-06002",
+            "filename": "report_06_002.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-06003",
+            "filename": "report_06_003.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-06004",
+            "filename": "report_06_004.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-06005",
+            "filename": "report_06_005.txt",
+            "category": "ops",
+            "archived": "yes"
+          },
+          {
+            "id": "DOC-06006",
+            "filename": "report_06_006.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-06007",
+            "filename": "report_06_007.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-06008",
+            "filename": "report_06_008.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-06009",
+            "filename": "report_06_009.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-06010",
+            "filename": "report_06_010.txt",
+            "category": "ops",
+            "archived": "yes"
+          },
+          {
+            "id": "DOC-06011",
+            "filename": "report_06_011.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-06012",
+            "filename": "report_06_012.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-06013",
+            "filename": "report_06_013.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-06014",
+            "filename": "report_06_014.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-06015",
+            "filename": "report_06_015.txt",
+            "category": "tax",
+            "archived": "yes"
+          },
+          {
+            "id": "DOC-06016",
+            "filename": "report_06_016.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-06017",
+            "filename": "report_06_017.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-06018",
+            "filename": "report_06_018.txt",
+            "category": "tax",
+            "archived": "no"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/files/p06"
+    },
+    {
+      "profile_id": "files_p07",
+      "user": {
+        "id": "u07",
+        "name": "Sofia Rossi",
+        "email": "sofia.rossi@verbena.co"
+      },
+      "scalars": {
+        "disk_quota_mb": 2100,
+        "record_count": 25,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "documents": [
+          {
+            "id": "DOC-07001",
+            "filename": "report_07_001.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-07002",
+            "filename": "report_07_002.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-07003",
+            "filename": "report_07_003.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-07004",
+            "filename": "report_07_004.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-07005",
+            "filename": "report_07_005.txt",
+            "category": "ops",
+            "archived": "yes"
+          },
+          {
+            "id": "DOC-07006",
+            "filename": "report_07_006.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-07007",
+            "filename": "report_07_007.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-07008",
+            "filename": "report_07_008.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-07009",
+            "filename": "report_07_009.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-07010",
+            "filename": "report_07_010.txt",
+            "category": "ops",
+            "archived": "yes"
+          },
+          {
+            "id": "DOC-07011",
+            "filename": "report_07_011.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-07012",
+            "filename": "report_07_012.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-07013",
+            "filename": "report_07_013.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-07014",
+            "filename": "report_07_014.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-07015",
+            "filename": "report_07_015.txt",
+            "category": "tax",
+            "archived": "yes"
+          },
+          {
+            "id": "DOC-07016",
+            "filename": "report_07_016.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-07017",
+            "filename": "report_07_017.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-07018",
+            "filename": "report_07_018.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-07019",
+            "filename": "report_07_019.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-07020",
+            "filename": "report_07_020.txt",
+            "category": "ops",
+            "archived": "yes"
+          },
+          {
+            "id": "DOC-07021",
+            "filename": "report_07_021.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-07022",
+            "filename": "report_07_022.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-07023",
+            "filename": "report_07_023.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-07024",
+            "filename": "report_07_024.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-07025",
+            "filename": "report_07_025.txt",
+            "category": "ops",
+            "archived": "yes"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/files/p07"
+    },
+    {
+      "profile_id": "files_p08",
+      "user": {
+        "id": "u08",
+        "name": "Tariq Hassan",
+        "email": "tariq.hassan@cedarcorp.com"
+      },
+      "scalars": {
+        "disk_quota_mb": 2400,
+        "record_count": 35,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "documents": [
+          {
+            "id": "DOC-08001",
+            "filename": "report_08_001.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-08002",
+            "filename": "report_08_002.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-08003",
+            "filename": "report_08_003.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-08004",
+            "filename": "report_08_004.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-08005",
+            "filename": "report_08_005.txt",
+            "category": "ops",
+            "archived": "yes"
+          },
+          {
+            "id": "DOC-08006",
+            "filename": "report_08_006.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-08007",
+            "filename": "report_08_007.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-08008",
+            "filename": "report_08_008.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-08009",
+            "filename": "report_08_009.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-08010",
+            "filename": "report_08_010.txt",
+            "category": "ops",
+            "archived": "yes"
+          },
+          {
+            "id": "DOC-08011",
+            "filename": "report_08_011.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-08012",
+            "filename": "report_08_012.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-08013",
+            "filename": "report_08_013.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-08014",
+            "filename": "report_08_014.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-08015",
+            "filename": "report_08_015.txt",
+            "category": "tax",
+            "archived": "yes"
+          },
+          {
+            "id": "DOC-08016",
+            "filename": "report_08_016.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-08017",
+            "filename": "report_08_017.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-08018",
+            "filename": "report_08_018.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-08019",
+            "filename": "report_08_019.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-08020",
+            "filename": "report_08_020.txt",
+            "category": "ops",
+            "archived": "yes"
+          },
+          {
+            "id": "DOC-08021",
+            "filename": "report_08_021.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-08022",
+            "filename": "report_08_022.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-08023",
+            "filename": "report_08_023.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-08024",
+            "filename": "report_08_024.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-08025",
+            "filename": "report_08_025.txt",
+            "category": "ops",
+            "archived": "yes"
+          },
+          {
+            "id": "DOC-08026",
+            "filename": "report_08_026.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-08027",
+            "filename": "report_08_027.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-08028",
+            "filename": "report_08_028.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-08029",
+            "filename": "report_08_029.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-08030",
+            "filename": "report_08_030.txt",
+            "category": "tax",
+            "archived": "yes"
+          },
+          {
+            "id": "DOC-08031",
+            "filename": "report_08_031.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-08032",
+            "filename": "report_08_032.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-08033",
+            "filename": "report_08_033.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-08034",
+            "filename": "report_08_034.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-08035",
+            "filename": "report_08_035.txt",
+            "category": "ops",
+            "archived": "yes"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/files/p08"
+    },
+    {
+      "profile_id": "files_p09",
+      "user": {
+        "id": "u09",
+        "name": "Elena Novak",
+        "email": "elena.novak@oakridge.org"
+      },
+      "scalars": {
+        "disk_quota_mb": 2700,
+        "record_count": 50,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "documents": [
+          {
+            "id": "DOC-09001",
+            "filename": "report_09_001.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09002",
+            "filename": "report_09_002.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09003",
+            "filename": "report_09_003.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09004",
+            "filename": "report_09_004.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09005",
+            "filename": "report_09_005.txt",
+            "category": "ops",
+            "archived": "yes"
+          },
+          {
+            "id": "DOC-09006",
+            "filename": "report_09_006.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09007",
+            "filename": "report_09_007.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09008",
+            "filename": "report_09_008.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09009",
+            "filename": "report_09_009.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09010",
+            "filename": "report_09_010.txt",
+            "category": "ops",
+            "archived": "yes"
+          },
+          {
+            "id": "DOC-09011",
+            "filename": "report_09_011.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09012",
+            "filename": "report_09_012.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09013",
+            "filename": "report_09_013.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09014",
+            "filename": "report_09_014.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09015",
+            "filename": "report_09_015.txt",
+            "category": "tax",
+            "archived": "yes"
+          },
+          {
+            "id": "DOC-09016",
+            "filename": "report_09_016.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09017",
+            "filename": "report_09_017.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09018",
+            "filename": "report_09_018.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09019",
+            "filename": "report_09_019.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09020",
+            "filename": "report_09_020.txt",
+            "category": "ops",
+            "archived": "yes"
+          },
+          {
+            "id": "DOC-09021",
+            "filename": "report_09_021.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09022",
+            "filename": "report_09_022.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09023",
+            "filename": "report_09_023.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09024",
+            "filename": "report_09_024.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09025",
+            "filename": "report_09_025.txt",
+            "category": "ops",
+            "archived": "yes"
+          },
+          {
+            "id": "DOC-09026",
+            "filename": "report_09_026.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09027",
+            "filename": "report_09_027.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09028",
+            "filename": "report_09_028.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09029",
+            "filename": "report_09_029.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09030",
+            "filename": "report_09_030.txt",
+            "category": "tax",
+            "archived": "yes"
+          },
+          {
+            "id": "DOC-09031",
+            "filename": "report_09_031.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09032",
+            "filename": "report_09_032.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09033",
+            "filename": "report_09_033.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09034",
+            "filename": "report_09_034.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09035",
+            "filename": "report_09_035.txt",
+            "category": "ops",
+            "archived": "yes"
+          },
+          {
+            "id": "DOC-09036",
+            "filename": "report_09_036.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09037",
+            "filename": "report_09_037.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09038",
+            "filename": "report_09_038.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09039",
+            "filename": "report_09_039.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09040",
+            "filename": "report_09_040.txt",
+            "category": "ops",
+            "archived": "yes"
+          },
+          {
+            "id": "DOC-09041",
+            "filename": "report_09_041.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09042",
+            "filename": "report_09_042.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09043",
+            "filename": "report_09_043.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09044",
+            "filename": "report_09_044.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09045",
+            "filename": "report_09_045.txt",
+            "category": "tax",
+            "archived": "yes"
+          },
+          {
+            "id": "DOC-09046",
+            "filename": "report_09_046.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09047",
+            "filename": "report_09_047.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09048",
+            "filename": "report_09_048.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09049",
+            "filename": "report_09_049.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-09050",
+            "filename": "report_09_050.txt",
+            "category": "ops",
+            "archived": "yes"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/files/p09"
+    },
+    {
+      "profile_id": "files_p10",
+      "user": {
+        "id": "u10",
+        "name": "Samira Ali",
+        "email": "samira.ali@summitops.io"
+      },
+      "scalars": {
+        "disk_quota_mb": 3000,
+        "record_count": 60,
+        "exported_flag": "yes"
+      },
+      "collections": {
+        "documents": [
+          {
+            "id": "DOC-10001",
+            "filename": "report_10_001.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10002",
+            "filename": "report_10_002.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10003",
+            "filename": "report_10_003.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10004",
+            "filename": "report_10_004.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10005",
+            "filename": "report_10_005.txt",
+            "category": "ops",
+            "archived": "yes"
+          },
+          {
+            "id": "DOC-10006",
+            "filename": "report_10_006.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10007",
+            "filename": "report_10_007.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10008",
+            "filename": "report_10_008.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10009",
+            "filename": "report_10_009.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10010",
+            "filename": "report_10_010.txt",
+            "category": "ops",
+            "archived": "yes"
+          },
+          {
+            "id": "DOC-10011",
+            "filename": "report_10_011.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10012",
+            "filename": "report_10_012.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10013",
+            "filename": "report_10_013.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10014",
+            "filename": "report_10_014.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10015",
+            "filename": "report_10_015.txt",
+            "category": "tax",
+            "archived": "yes"
+          },
+          {
+            "id": "DOC-10016",
+            "filename": "report_10_016.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10017",
+            "filename": "report_10_017.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10018",
+            "filename": "report_10_018.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10019",
+            "filename": "report_10_019.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10020",
+            "filename": "report_10_020.txt",
+            "category": "ops",
+            "archived": "yes"
+          },
+          {
+            "id": "DOC-10021",
+            "filename": "report_10_021.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10022",
+            "filename": "report_10_022.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10023",
+            "filename": "report_10_023.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10024",
+            "filename": "report_10_024.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10025",
+            "filename": "report_10_025.txt",
+            "category": "ops",
+            "archived": "yes"
+          },
+          {
+            "id": "DOC-10026",
+            "filename": "report_10_026.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10027",
+            "filename": "report_10_027.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10028",
+            "filename": "report_10_028.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10029",
+            "filename": "report_10_029.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10030",
+            "filename": "report_10_030.txt",
+            "category": "tax",
+            "archived": "yes"
+          },
+          {
+            "id": "DOC-10031",
+            "filename": "report_10_031.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10032",
+            "filename": "report_10_032.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10033",
+            "filename": "report_10_033.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10034",
+            "filename": "report_10_034.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10035",
+            "filename": "report_10_035.txt",
+            "category": "ops",
+            "archived": "yes"
+          },
+          {
+            "id": "DOC-10036",
+            "filename": "report_10_036.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10037",
+            "filename": "report_10_037.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10038",
+            "filename": "report_10_038.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10039",
+            "filename": "report_10_039.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10040",
+            "filename": "report_10_040.txt",
+            "category": "ops",
+            "archived": "yes"
+          },
+          {
+            "id": "DOC-10041",
+            "filename": "report_10_041.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10042",
+            "filename": "report_10_042.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10043",
+            "filename": "report_10_043.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10044",
+            "filename": "report_10_044.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10045",
+            "filename": "report_10_045.txt",
+            "category": "tax",
+            "archived": "yes"
+          },
+          {
+            "id": "DOC-10046",
+            "filename": "report_10_046.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10047",
+            "filename": "report_10_047.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10048",
+            "filename": "report_10_048.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10049",
+            "filename": "report_10_049.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10050",
+            "filename": "report_10_050.txt",
+            "category": "ops",
+            "archived": "yes"
+          },
+          {
+            "id": "DOC-10051",
+            "filename": "report_10_051.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10052",
+            "filename": "report_10_052.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10053",
+            "filename": "report_10_053.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10054",
+            "filename": "report_10_054.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10055",
+            "filename": "report_10_055.txt",
+            "category": "ops",
+            "archived": "yes"
+          },
+          {
+            "id": "DOC-10056",
+            "filename": "report_10_056.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10057",
+            "filename": "report_10_057.txt",
+            "category": "tax",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10058",
+            "filename": "report_10_058.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10059",
+            "filename": "report_10_059.txt",
+            "category": "ops",
+            "archived": "no"
+          },
+          {
+            "id": "DOC-10060",
+            "filename": "report_10_060.txt",
+            "category": "tax",
+            "archived": "yes"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/files/p10"
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "files_s01_move_tax_to_folder",
+      "task_type": "action",
+      "instruction_template": "Create folder '{{param:dir}}' and move {{filter:documents:category=tax:filename}} into it.",
+      "constraints": [
+        {
+          "kind": "data_volume",
+          "collection": "documents",
+          "where": {
+            "category": "tax"
+          },
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "dir": "Tax2026"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "dir": "Filing"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "dir": "AuditTax"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "dir": "Tax2026_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "dir": "Filing_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "dir": "AuditTax_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "dir": "Tax2026_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "dir": "Filing_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "dir": "AuditTax_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "dir": "Tax2026_10"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "folders",
+        "row_match": {
+          "dir": "{{param:dir}}"
+        }
+      },
+      "tags": [
+        "os",
+        "files"
+      ]
+    },
+    {
+      "scenario_id": "files_s02_rename_middle_file",
+      "task_type": "action",
+      "instruction_template": "Rename {{position:documents:middle:filename}} to '{{param:new_name}}'.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "documents",
+          "min_count": 3
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "new_name": "final_summary.txt"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "new_name": "signed_copy.txt"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "new_name": "verified_log.txt"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "new_name": "final_summary_v4.txt"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "new_name": "signed_copy_v5.txt"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "new_name": "verified_log_v6.txt"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "new_name": "final_summary_v7.txt"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "new_name": "signed_copy_v8.txt"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "new_name": "verified_log_v9.txt"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "new_name": "final_summary_v10.txt"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "documents",
+        "row_match": {
+          "filename": "{{param:new_name}}"
+        }
+      },
+      "tags": [
+        "os",
+        "files"
+      ]
+    },
+    {
+      "scenario_id": "files_s03_compress_archive_zip",
+      "task_type": "action",
+      "instruction_template": "Compress {{first:documents:filename}} and {{position:documents:end:filename}} into '{{param:zip_name}}'.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "documents",
+          "min_count": 2
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "zip_name": "bundle_q1.zip"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "zip_name": "bundle_q2.zip"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "zip_name": "bundle_q3.zip"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "zip_name": "bundle_q1_v4.zip"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "zip_name": "bundle_q2_v5.zip"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "zip_name": "bundle_q3_v6.zip"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "zip_name": "bundle_q1_v7.zip"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "zip_name": "bundle_q2_v8.zip"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "zip_name": "bundle_q3_v9.zip"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "zip_name": "bundle_q1_v10.zip"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "archives",
+        "row_match": {
+          "name": "{{param:zip_name}}"
+        }
+      },
+      "tags": [
+        "os",
+        "files"
+      ]
+    },
+    {
+      "scenario_id": "files_s04_copy_to_backup",
+      "task_type": "action",
+      "instruction_template": "Copy {{first:documents:filename}} into backup directory '{{param:bdir}}' preserving timestamp.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "documents",
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "bdir": "BackupDaily"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "bdir": "BackupWeekly"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "bdir": "BackupOffsite"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "bdir": "BackupDaily_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "bdir": "BackupWeekly_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "bdir": "BackupOffsite_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "bdir": "BackupDaily_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "bdir": "BackupWeekly_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "bdir": "BackupOffsite_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "bdir": "BackupDaily_10"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "backups",
+        "row_match": {
+          "dir": "{{param:bdir}}"
+        }
+      },
+      "tags": [
+        "os",
+        "files"
+      ]
+    },
+    {
+      "scenario_id": "files_s05_set_readonly_perm",
+      "task_type": "action",
+      "instruction_template": "Set permissions of {{position:documents:middle:filename}} to read-only ({{param:mode}}).",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "documents",
+          "min_count": 3
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "mode": "0444"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "mode": "0400"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "mode": "0644"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "mode": "0444_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "mode": "0400_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "mode": "0644_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "mode": "0444_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "mode": "0400_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "mode": "0644_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "mode": "0444_10"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "perms",
+        "row_match": {
+          "mode": "{{param:mode}}"
+        }
+      },
+      "tags": [
+        "os",
+        "files"
+      ]
+    },
+    {
+      "scenario_id": "files_s06_search_category_count",
+      "task_type": "ir",
+      "instruction_template": "Search the workspace and report how many documents belong to category '{{param:cat}}'.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "documents",
+          "min_count": 3
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "cat": "tax"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "cat": "ops"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "cat": "all"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "cat": "tax_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "cat": "ops_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "cat": "all_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "cat": "tax_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "cat": "ops_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "cat": "all_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "cat": "tax_10"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "answers",
+        "row_match": {
+          "cat": "{{param:cat}}"
+        }
+      },
+      "tags": [
+        "os",
+        "files"
+      ]
+    },
+    {
+      "scenario_id": "files_s07_bookmark_directory",
+      "task_type": "action",
+      "instruction_template": "Bookmark the directory containing {{first:documents:filename}} as '{{param:bm}}'.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "documents",
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "bm": "ActiveDocs"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "bm": "WorkQueue"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "bm": "ClientFiles"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "bm": "ActiveDocs_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "bm": "WorkQueue_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "bm": "ClientFiles_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "bm": "ActiveDocs_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "bm": "WorkQueue_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "bm": "ClientFiles_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "bm": "ActiveDocs_10"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "bookmarks",
+        "row_match": {
+          "name": "{{param:bm}}"
+        }
+      },
+      "tags": [
+        "os",
+        "files"
+      ]
+    },
+    {
+      "scenario_id": "files_s08_sort_by_size",
+      "task_type": "action",
+      "instruction_template": "Switch file manager to list view sorted by {{param:col}} and report the top file.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "documents",
+          "min_count": 2
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "col": "size"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "col": "modified"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "col": "name"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "col": "size_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "col": "modified_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "col": "name_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "col": "size_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "col": "modified_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "col": "name_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "col": "size_10"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "views",
+        "row_match": {
+          "col": "{{param:col}}"
+        }
+      },
+      "tags": [
+        "os",
+        "files"
+      ]
+    },
+    {
+      "scenario_id": "files_s09_create_manifest_note",
+      "task_type": "action",
+      "instruction_template": "Create '{{param:note}}' listing {{user:name}} and total file count.",
+      "constraints": [
+        {
+          "kind": "max_count",
+          "collection": "documents",
+          "max_count": 55
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "note": "INDEX.txt"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "note": "MANIFEST.txt"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "note": "SUMMARY.txt"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "note": "INDEX_v4.txt"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "note": "MANIFEST_v5.txt"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "note": "SUMMARY_v6.txt"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "note": "INDEX_v7.txt"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "note": "MANIFEST_v8.txt"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "note": "SUMMARY_v9.txt"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "note": "INDEX_v10.txt"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "notes",
+        "row_match": {
+          "note": "{{param:note}}"
+        }
+      },
+      "tags": [
+        "os",
+        "files"
+      ]
+    },
+    {
+      "scenario_id": "files_s10_unarchive_flagged",
+      "task_type": "action",
+      "instruction_template": "Move archived file {{filter:documents:archived=yes:filename}} to '{{param:dest}}' and verify.",
+      "constraints": [
+        {
+          "kind": "data_volume",
+          "collection": "documents",
+          "where": {
+            "archived": "yes"
+          },
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "dest": "Restored"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "dest": "Active"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "dest": "Review"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "dest": "Restored_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "dest": "Active_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "dest": "Review_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "dest": "Restored_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "dest": "Active_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "dest": "Review_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "dest": "Restored_10"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "restores",
+        "row_match": {
+          "dest": "{{param:dest}}"
+        }
+      },
+      "tags": [
+        "os",
+        "files"
+      ]
+    }
+  ]
+}

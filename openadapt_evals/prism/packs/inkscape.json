@@ -1,0 +1,2570 @@
+{
+  "app_id": "inkscape",
+  "domain": "creative_vector",
+  "launch_cmd": [
+    "inkscape"
+  ],
+  "os_targets": [
+    "linux_xvfb",
+    "windows_lab",
+    "macos_lab"
+  ],
+  "data_profiles": [
+    {
+      "profile_id": "ink_p01",
+      "user": {
+        "id": "u01",
+        "name": "Maya Lin",
+        "email": "maya.lin@clinic-ops.org"
+      },
+      "scalars": {
+        "artboard_px": 800,
+        "record_count": 1,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "diagrams": [
+          {
+            "id": "VEC-0101.svg",
+            "title": "Diagram 1-1",
+            "width": 664,
+            "height": 448,
+            "layer_state": "hidden"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/ink/p01"
+    },
+    {
+      "profile_id": "ink_p02",
+      "user": {
+        "id": "u02",
+        "name": "Devon Patel",
+        "email": "devon.patel@northstar.io"
+      },
+      "scalars": {
+        "artboard_px": 1600,
+        "record_count": 3,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "diagrams": [
+          {
+            "id": "VEC-0201.svg",
+            "title": "Diagram 2-1",
+            "width": 664,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0202.svg",
+            "title": "Diagram 2-2",
+            "width": 728,
+            "height": 496,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0203.svg",
+            "title": "Diagram 2-3",
+            "width": 792,
+            "height": 400,
+            "layer_state": "hidden"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/ink/p02"
+    },
+    {
+      "profile_id": "ink_p03",
+      "user": {
+        "id": "u03",
+        "name": "Hannah Brooks",
+        "email": "hannah.brooks@civicworks.org"
+      },
+      "scalars": {
+        "artboard_px": 2400,
+        "record_count": 5,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "diagrams": [
+          {
+            "id": "VEC-0301.svg",
+            "title": "Diagram 3-1",
+            "width": 664,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0302.svg",
+            "title": "Diagram 3-2",
+            "width": 728,
+            "height": 496,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0303.svg",
+            "title": "Diagram 3-3",
+            "width": 792,
+            "height": 400,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0304.svg",
+            "title": "Diagram 3-4",
+            "width": 600,
+            "height": 448,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0305.svg",
+            "title": "Diagram 3-5",
+            "width": 664,
+            "height": 496,
+            "layer_state": "hidden"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/ink/p03"
+    },
+    {
+      "profile_id": "ink_p04",
+      "user": {
+        "id": "u04",
+        "name": "Carlos Rivera",
+        "email": "carlos.rivera@meridian.co"
+      },
+      "scalars": {
+        "artboard_px": 3200,
+        "record_count": 8,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "diagrams": [
+          {
+            "id": "VEC-0401.svg",
+            "title": "Diagram 4-1",
+            "width": 664,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0402.svg",
+            "title": "Diagram 4-2",
+            "width": 728,
+            "height": 496,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0403.svg",
+            "title": "Diagram 4-3",
+            "width": 792,
+            "height": 400,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0404.svg",
+            "title": "Diagram 4-4",
+            "width": 600,
+            "height": 448,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0405.svg",
+            "title": "Diagram 4-5",
+            "width": 664,
+            "height": 496,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0406.svg",
+            "title": "Diagram 4-6",
+            "width": 728,
+            "height": 400,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0407.svg",
+            "title": "Diagram 4-7",
+            "width": 792,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0408.svg",
+            "title": "Diagram 4-8",
+            "width": 600,
+            "height": 496,
+            "layer_state": "visible"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/ink/p04"
+    },
+    {
+      "profile_id": "ink_p05",
+      "user": {
+        "id": "u05",
+        "name": "Nadia Okafor",
+        "email": "nadia.okafor@harborhealth.org"
+      },
+      "scalars": {
+        "artboard_px": 4000,
+        "record_count": 12,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "diagrams": [
+          {
+            "id": "VEC-0501.svg",
+            "title": "Diagram 5-1",
+            "width": 664,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0502.svg",
+            "title": "Diagram 5-2",
+            "width": 728,
+            "height": 496,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0503.svg",
+            "title": "Diagram 5-3",
+            "width": 792,
+            "height": 400,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0504.svg",
+            "title": "Diagram 5-4",
+            "width": 600,
+            "height": 448,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0505.svg",
+            "title": "Diagram 5-5",
+            "width": 664,
+            "height": 496,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0506.svg",
+            "title": "Diagram 5-6",
+            "width": 728,
+            "height": 400,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0507.svg",
+            "title": "Diagram 5-7",
+            "width": 792,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0508.svg",
+            "title": "Diagram 5-8",
+            "width": 600,
+            "height": 496,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0509.svg",
+            "title": "Diagram 5-9",
+            "width": 664,
+            "height": 400,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0510.svg",
+            "title": "Diagram 5-10",
+            "width": 728,
+            "height": 448,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0511.svg",
+            "title": "Diagram 5-11",
+            "width": 792,
+            "height": 496,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0512.svg",
+            "title": "Diagram 5-12",
+            "width": 600,
+            "height": 400,
+            "layer_state": "visible"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/ink/p05"
+    },
+    {
+      "profile_id": "ink_p06",
+      "user": {
+        "id": "u06",
+        "name": "Liam Chen",
+        "email": "liam.chen@atlaslabs.dev"
+      },
+      "scalars": {
+        "artboard_px": 4800,
+        "record_count": 18,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "diagrams": [
+          {
+            "id": "VEC-0601.svg",
+            "title": "Diagram 6-1",
+            "width": 664,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0602.svg",
+            "title": "Diagram 6-2",
+            "width": 728,
+            "height": 496,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0603.svg",
+            "title": "Diagram 6-3",
+            "width": 792,
+            "height": 400,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0604.svg",
+            "title": "Diagram 6-4",
+            "width": 600,
+            "height": 448,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0605.svg",
+            "title": "Diagram 6-5",
+            "width": 664,
+            "height": 496,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0606.svg",
+            "title": "Diagram 6-6",
+            "width": 728,
+            "height": 400,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0607.svg",
+            "title": "Diagram 6-7",
+            "width": 792,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0608.svg",
+            "title": "Diagram 6-8",
+            "width": 600,
+            "height": 496,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0609.svg",
+            "title": "Diagram 6-9",
+            "width": 664,
+            "height": 400,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0610.svg",
+            "title": "Diagram 6-10",
+            "width": 728,
+            "height": 448,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0611.svg",
+            "title": "Diagram 6-11",
+            "width": 792,
+            "height": 496,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0612.svg",
+            "title": "Diagram 6-12",
+            "width": 600,
+            "height": 400,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0613.svg",
+            "title": "Diagram 6-13",
+            "width": 664,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0614.svg",
+            "title": "Diagram 6-14",
+            "width": 728,
+            "height": 496,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0615.svg",
+            "title": "Diagram 6-15",
+            "width": 792,
+            "height": 400,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0616.svg",
+            "title": "Diagram 6-16",
+            "width": 600,
+            "height": 448,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0617.svg",
+            "title": "Diagram 6-17",
+            "width": 664,
+            "height": 496,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0618.svg",
+            "title": "Diagram 6-18",
+            "width": 728,
+            "height": 400,
+            "layer_state": "visible"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/ink/p06"
+    },
+    {
+      "profile_id": "ink_p07",
+      "user": {
+        "id": "u07",
+        "name": "Sofia Rossi",
+        "email": "sofia.rossi@verbena.co"
+      },
+      "scalars": {
+        "artboard_px": 5600,
+        "record_count": 25,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "diagrams": [
+          {
+            "id": "VEC-0701.svg",
+            "title": "Diagram 7-1",
+            "width": 664,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0702.svg",
+            "title": "Diagram 7-2",
+            "width": 728,
+            "height": 496,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0703.svg",
+            "title": "Diagram 7-3",
+            "width": 792,
+            "height": 400,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0704.svg",
+            "title": "Diagram 7-4",
+            "width": 600,
+            "height": 448,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0705.svg",
+            "title": "Diagram 7-5",
+            "width": 664,
+            "height": 496,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0706.svg",
+            "title": "Diagram 7-6",
+            "width": 728,
+            "height": 400,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0707.svg",
+            "title": "Diagram 7-7",
+            "width": 792,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0708.svg",
+            "title": "Diagram 7-8",
+            "width": 600,
+            "height": 496,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0709.svg",
+            "title": "Diagram 7-9",
+            "width": 664,
+            "height": 400,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0710.svg",
+            "title": "Diagram 7-10",
+            "width": 728,
+            "height": 448,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0711.svg",
+            "title": "Diagram 7-11",
+            "width": 792,
+            "height": 496,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0712.svg",
+            "title": "Diagram 7-12",
+            "width": 600,
+            "height": 400,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0713.svg",
+            "title": "Diagram 7-13",
+            "width": 664,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0714.svg",
+            "title": "Diagram 7-14",
+            "width": 728,
+            "height": 496,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0715.svg",
+            "title": "Diagram 7-15",
+            "width": 792,
+            "height": 400,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0716.svg",
+            "title": "Diagram 7-16",
+            "width": 600,
+            "height": 448,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0717.svg",
+            "title": "Diagram 7-17",
+            "width": 664,
+            "height": 496,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0718.svg",
+            "title": "Diagram 7-18",
+            "width": 728,
+            "height": 400,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0719.svg",
+            "title": "Diagram 7-19",
+            "width": 792,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0720.svg",
+            "title": "Diagram 7-20",
+            "width": 600,
+            "height": 496,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0721.svg",
+            "title": "Diagram 7-21",
+            "width": 664,
+            "height": 400,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0722.svg",
+            "title": "Diagram 7-22",
+            "width": 728,
+            "height": 448,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0723.svg",
+            "title": "Diagram 7-23",
+            "width": 792,
+            "height": 496,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0724.svg",
+            "title": "Diagram 7-24",
+            "width": 600,
+            "height": 400,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0725.svg",
+            "title": "Diagram 7-25",
+            "width": 664,
+            "height": 448,
+            "layer_state": "hidden"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/ink/p07"
+    },
+    {
+      "profile_id": "ink_p08",
+      "user": {
+        "id": "u08",
+        "name": "Tariq Hassan",
+        "email": "tariq.hassan@cedarcorp.com"
+      },
+      "scalars": {
+        "artboard_px": 6400,
+        "record_count": 35,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "diagrams": [
+          {
+            "id": "VEC-0801.svg",
+            "title": "Diagram 8-1",
+            "width": 664,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0802.svg",
+            "title": "Diagram 8-2",
+            "width": 728,
+            "height": 496,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0803.svg",
+            "title": "Diagram 8-3",
+            "width": 792,
+            "height": 400,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0804.svg",
+            "title": "Diagram 8-4",
+            "width": 600,
+            "height": 448,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0805.svg",
+            "title": "Diagram 8-5",
+            "width": 664,
+            "height": 496,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0806.svg",
+            "title": "Diagram 8-6",
+            "width": 728,
+            "height": 400,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0807.svg",
+            "title": "Diagram 8-7",
+            "width": 792,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0808.svg",
+            "title": "Diagram 8-8",
+            "width": 600,
+            "height": 496,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0809.svg",
+            "title": "Diagram 8-9",
+            "width": 664,
+            "height": 400,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0810.svg",
+            "title": "Diagram 8-10",
+            "width": 728,
+            "height": 448,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0811.svg",
+            "title": "Diagram 8-11",
+            "width": 792,
+            "height": 496,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0812.svg",
+            "title": "Diagram 8-12",
+            "width": 600,
+            "height": 400,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0813.svg",
+            "title": "Diagram 8-13",
+            "width": 664,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0814.svg",
+            "title": "Diagram 8-14",
+            "width": 728,
+            "height": 496,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0815.svg",
+            "title": "Diagram 8-15",
+            "width": 792,
+            "height": 400,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0816.svg",
+            "title": "Diagram 8-16",
+            "width": 600,
+            "height": 448,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0817.svg",
+            "title": "Diagram 8-17",
+            "width": 664,
+            "height": 496,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0818.svg",
+            "title": "Diagram 8-18",
+            "width": 728,
+            "height": 400,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0819.svg",
+            "title": "Diagram 8-19",
+            "width": 792,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0820.svg",
+            "title": "Diagram 8-20",
+            "width": 600,
+            "height": 496,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0821.svg",
+            "title": "Diagram 8-21",
+            "width": 664,
+            "height": 400,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0822.svg",
+            "title": "Diagram 8-22",
+            "width": 728,
+            "height": 448,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0823.svg",
+            "title": "Diagram 8-23",
+            "width": 792,
+            "height": 496,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0824.svg",
+            "title": "Diagram 8-24",
+            "width": 600,
+            "height": 400,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0825.svg",
+            "title": "Diagram 8-25",
+            "width": 664,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0826.svg",
+            "title": "Diagram 8-26",
+            "width": 728,
+            "height": 496,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0827.svg",
+            "title": "Diagram 8-27",
+            "width": 792,
+            "height": 400,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0828.svg",
+            "title": "Diagram 8-28",
+            "width": 600,
+            "height": 448,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0829.svg",
+            "title": "Diagram 8-29",
+            "width": 664,
+            "height": 496,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0830.svg",
+            "title": "Diagram 8-30",
+            "width": 728,
+            "height": 400,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0831.svg",
+            "title": "Diagram 8-31",
+            "width": 792,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0832.svg",
+            "title": "Diagram 8-32",
+            "width": 600,
+            "height": 496,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0833.svg",
+            "title": "Diagram 8-33",
+            "width": 664,
+            "height": 400,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0834.svg",
+            "title": "Diagram 8-34",
+            "width": 728,
+            "height": 448,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0835.svg",
+            "title": "Diagram 8-35",
+            "width": 792,
+            "height": 496,
+            "layer_state": "hidden"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/ink/p08"
+    },
+    {
+      "profile_id": "ink_p09",
+      "user": {
+        "id": "u09",
+        "name": "Elena Novak",
+        "email": "elena.novak@oakridge.org"
+      },
+      "scalars": {
+        "artboard_px": 7200,
+        "record_count": 50,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "diagrams": [
+          {
+            "id": "VEC-0901.svg",
+            "title": "Diagram 9-1",
+            "width": 664,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0902.svg",
+            "title": "Diagram 9-2",
+            "width": 728,
+            "height": 496,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0903.svg",
+            "title": "Diagram 9-3",
+            "width": 792,
+            "height": 400,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0904.svg",
+            "title": "Diagram 9-4",
+            "width": 600,
+            "height": 448,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0905.svg",
+            "title": "Diagram 9-5",
+            "width": 664,
+            "height": 496,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0906.svg",
+            "title": "Diagram 9-6",
+            "width": 728,
+            "height": 400,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0907.svg",
+            "title": "Diagram 9-7",
+            "width": 792,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0908.svg",
+            "title": "Diagram 9-8",
+            "width": 600,
+            "height": 496,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0909.svg",
+            "title": "Diagram 9-9",
+            "width": 664,
+            "height": 400,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0910.svg",
+            "title": "Diagram 9-10",
+            "width": 728,
+            "height": 448,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0911.svg",
+            "title": "Diagram 9-11",
+            "width": 792,
+            "height": 496,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0912.svg",
+            "title": "Diagram 9-12",
+            "width": 600,
+            "height": 400,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0913.svg",
+            "title": "Diagram 9-13",
+            "width": 664,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0914.svg",
+            "title": "Diagram 9-14",
+            "width": 728,
+            "height": 496,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0915.svg",
+            "title": "Diagram 9-15",
+            "width": 792,
+            "height": 400,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0916.svg",
+            "title": "Diagram 9-16",
+            "width": 600,
+            "height": 448,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0917.svg",
+            "title": "Diagram 9-17",
+            "width": 664,
+            "height": 496,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0918.svg",
+            "title": "Diagram 9-18",
+            "width": 728,
+            "height": 400,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0919.svg",
+            "title": "Diagram 9-19",
+            "width": 792,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0920.svg",
+            "title": "Diagram 9-20",
+            "width": 600,
+            "height": 496,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0921.svg",
+            "title": "Diagram 9-21",
+            "width": 664,
+            "height": 400,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0922.svg",
+            "title": "Diagram 9-22",
+            "width": 728,
+            "height": 448,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0923.svg",
+            "title": "Diagram 9-23",
+            "width": 792,
+            "height": 496,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0924.svg",
+            "title": "Diagram 9-24",
+            "width": 600,
+            "height": 400,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0925.svg",
+            "title": "Diagram 9-25",
+            "width": 664,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0926.svg",
+            "title": "Diagram 9-26",
+            "width": 728,
+            "height": 496,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0927.svg",
+            "title": "Diagram 9-27",
+            "width": 792,
+            "height": 400,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0928.svg",
+            "title": "Diagram 9-28",
+            "width": 600,
+            "height": 448,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0929.svg",
+            "title": "Diagram 9-29",
+            "width": 664,
+            "height": 496,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0930.svg",
+            "title": "Diagram 9-30",
+            "width": 728,
+            "height": 400,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0931.svg",
+            "title": "Diagram 9-31",
+            "width": 792,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0932.svg",
+            "title": "Diagram 9-32",
+            "width": 600,
+            "height": 496,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0933.svg",
+            "title": "Diagram 9-33",
+            "width": 664,
+            "height": 400,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0934.svg",
+            "title": "Diagram 9-34",
+            "width": 728,
+            "height": 448,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0935.svg",
+            "title": "Diagram 9-35",
+            "width": 792,
+            "height": 496,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0936.svg",
+            "title": "Diagram 9-36",
+            "width": 600,
+            "height": 400,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0937.svg",
+            "title": "Diagram 9-37",
+            "width": 664,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0938.svg",
+            "title": "Diagram 9-38",
+            "width": 728,
+            "height": 496,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0939.svg",
+            "title": "Diagram 9-39",
+            "width": 792,
+            "height": 400,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0940.svg",
+            "title": "Diagram 9-40",
+            "width": 600,
+            "height": 448,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0941.svg",
+            "title": "Diagram 9-41",
+            "width": 664,
+            "height": 496,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0942.svg",
+            "title": "Diagram 9-42",
+            "width": 728,
+            "height": 400,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0943.svg",
+            "title": "Diagram 9-43",
+            "width": 792,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0944.svg",
+            "title": "Diagram 9-44",
+            "width": 600,
+            "height": 496,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0945.svg",
+            "title": "Diagram 9-45",
+            "width": 664,
+            "height": 400,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0946.svg",
+            "title": "Diagram 9-46",
+            "width": 728,
+            "height": 448,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0947.svg",
+            "title": "Diagram 9-47",
+            "width": 792,
+            "height": 496,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0948.svg",
+            "title": "Diagram 9-48",
+            "width": 600,
+            "height": 400,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-0949.svg",
+            "title": "Diagram 9-49",
+            "width": 664,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-0950.svg",
+            "title": "Diagram 9-50",
+            "width": 728,
+            "height": 496,
+            "layer_state": "visible"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/ink/p09"
+    },
+    {
+      "profile_id": "ink_p10",
+      "user": {
+        "id": "u10",
+        "name": "Samira Ali",
+        "email": "samira.ali@summitops.io"
+      },
+      "scalars": {
+        "artboard_px": 8000,
+        "record_count": 60,
+        "exported_flag": "yes"
+      },
+      "collections": {
+        "diagrams": [
+          {
+            "id": "VEC-1001.svg",
+            "title": "Diagram 10-1",
+            "width": 664,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-1002.svg",
+            "title": "Diagram 10-2",
+            "width": 728,
+            "height": 496,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-1003.svg",
+            "title": "Diagram 10-3",
+            "width": 792,
+            "height": 400,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-1004.svg",
+            "title": "Diagram 10-4",
+            "width": 600,
+            "height": 448,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-1005.svg",
+            "title": "Diagram 10-5",
+            "width": 664,
+            "height": 496,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-1006.svg",
+            "title": "Diagram 10-6",
+            "width": 728,
+            "height": 400,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-1007.svg",
+            "title": "Diagram 10-7",
+            "width": 792,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-1008.svg",
+            "title": "Diagram 10-8",
+            "width": 600,
+            "height": 496,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-1009.svg",
+            "title": "Diagram 10-9",
+            "width": 664,
+            "height": 400,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-1010.svg",
+            "title": "Diagram 10-10",
+            "width": 728,
+            "height": 448,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-1011.svg",
+            "title": "Diagram 10-11",
+            "width": 792,
+            "height": 496,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-1012.svg",
+            "title": "Diagram 10-12",
+            "width": 600,
+            "height": 400,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-1013.svg",
+            "title": "Diagram 10-13",
+            "width": 664,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-1014.svg",
+            "title": "Diagram 10-14",
+            "width": 728,
+            "height": 496,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-1015.svg",
+            "title": "Diagram 10-15",
+            "width": 792,
+            "height": 400,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-1016.svg",
+            "title": "Diagram 10-16",
+            "width": 600,
+            "height": 448,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-1017.svg",
+            "title": "Diagram 10-17",
+            "width": 664,
+            "height": 496,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-1018.svg",
+            "title": "Diagram 10-18",
+            "width": 728,
+            "height": 400,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-1019.svg",
+            "title": "Diagram 10-19",
+            "width": 792,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-1020.svg",
+            "title": "Diagram 10-20",
+            "width": 600,
+            "height": 496,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-1021.svg",
+            "title": "Diagram 10-21",
+            "width": 664,
+            "height": 400,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-1022.svg",
+            "title": "Diagram 10-22",
+            "width": 728,
+            "height": 448,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-1023.svg",
+            "title": "Diagram 10-23",
+            "width": 792,
+            "height": 496,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-1024.svg",
+            "title": "Diagram 10-24",
+            "width": 600,
+            "height": 400,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-1025.svg",
+            "title": "Diagram 10-25",
+            "width": 664,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-1026.svg",
+            "title": "Diagram 10-26",
+            "width": 728,
+            "height": 496,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-1027.svg",
+            "title": "Diagram 10-27",
+            "width": 792,
+            "height": 400,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-1028.svg",
+            "title": "Diagram 10-28",
+            "width": 600,
+            "height": 448,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-1029.svg",
+            "title": "Diagram 10-29",
+            "width": 664,
+            "height": 496,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-1030.svg",
+            "title": "Diagram 10-30",
+            "width": 728,
+            "height": 400,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-1031.svg",
+            "title": "Diagram 10-31",
+            "width": 792,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-1032.svg",
+            "title": "Diagram 10-32",
+            "width": 600,
+            "height": 496,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-1033.svg",
+            "title": "Diagram 10-33",
+            "width": 664,
+            "height": 400,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-1034.svg",
+            "title": "Diagram 10-34",
+            "width": 728,
+            "height": 448,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-1035.svg",
+            "title": "Diagram 10-35",
+            "width": 792,
+            "height": 496,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-1036.svg",
+            "title": "Diagram 10-36",
+            "width": 600,
+            "height": 400,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-1037.svg",
+            "title": "Diagram 10-37",
+            "width": 664,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-1038.svg",
+            "title": "Diagram 10-38",
+            "width": 728,
+            "height": 496,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-1039.svg",
+            "title": "Diagram 10-39",
+            "width": 792,
+            "height": 400,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-1040.svg",
+            "title": "Diagram 10-40",
+            "width": 600,
+            "height": 448,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-1041.svg",
+            "title": "Diagram 10-41",
+            "width": 664,
+            "height": 496,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-1042.svg",
+            "title": "Diagram 10-42",
+            "width": 728,
+            "height": 400,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-1043.svg",
+            "title": "Diagram 10-43",
+            "width": 792,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-1044.svg",
+            "title": "Diagram 10-44",
+            "width": 600,
+            "height": 496,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-1045.svg",
+            "title": "Diagram 10-45",
+            "width": 664,
+            "height": 400,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-1046.svg",
+            "title": "Diagram 10-46",
+            "width": 728,
+            "height": 448,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-1047.svg",
+            "title": "Diagram 10-47",
+            "width": 792,
+            "height": 496,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-1048.svg",
+            "title": "Diagram 10-48",
+            "width": 600,
+            "height": 400,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-1049.svg",
+            "title": "Diagram 10-49",
+            "width": 664,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-1050.svg",
+            "title": "Diagram 10-50",
+            "width": 728,
+            "height": 496,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-1051.svg",
+            "title": "Diagram 10-51",
+            "width": 792,
+            "height": 400,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-1052.svg",
+            "title": "Diagram 10-52",
+            "width": 600,
+            "height": 448,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-1053.svg",
+            "title": "Diagram 10-53",
+            "width": 664,
+            "height": 496,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-1054.svg",
+            "title": "Diagram 10-54",
+            "width": 728,
+            "height": 400,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-1055.svg",
+            "title": "Diagram 10-55",
+            "width": 792,
+            "height": 448,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-1056.svg",
+            "title": "Diagram 10-56",
+            "width": 600,
+            "height": 496,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-1057.svg",
+            "title": "Diagram 10-57",
+            "width": 664,
+            "height": 400,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-1058.svg",
+            "title": "Diagram 10-58",
+            "width": 728,
+            "height": 448,
+            "layer_state": "visible"
+          },
+          {
+            "id": "VEC-1059.svg",
+            "title": "Diagram 10-59",
+            "width": 792,
+            "height": 496,
+            "layer_state": "hidden"
+          },
+          {
+            "id": "VEC-1060.svg",
+            "title": "Diagram 10-60",
+            "width": 600,
+            "height": 400,
+            "layer_state": "visible"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/ink/p10"
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "ink_s01_export_png_dpi",
+      "task_type": "action",
+      "instruction_template": "Open {{first:diagrams:id}} and export PNG at {{param:dpi}} DPI to {{param:out}}.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "diagrams",
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "dpi": 150,
+            "out": "diagram_150.png"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "dpi": 300,
+            "out": "diagram_300.png"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "dpi": 96,
+            "out": "diagram_96.png"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "dpi": 170,
+            "out": "diagram_150_v4.png"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "dpi": 325,
+            "out": "diagram_300_v5.png"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "dpi": 126,
+            "out": "diagram_96_v6.png"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "dpi": 185,
+            "out": "diagram_150_v7.png"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "dpi": 340,
+            "out": "diagram_300_v8.png"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "dpi": 141,
+            "out": "diagram_96_v9.png"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "dpi": 200,
+            "out": "diagram_150_v10.png"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "exports",
+        "row_match": {
+          "filename": "{{param:out}}"
+        }
+      },
+      "tags": [
+        "vector",
+        "inkscape"
+      ]
+    },
+    {
+      "scenario_id": "ink_s02_resize_page_to_drawing",
+      "task_type": "action",
+      "instruction_template": "Resize page bounds to drawing in {{position:diagrams:middle:id}} with {{param:pad}}px margin.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "diagrams",
+          "min_count": 3
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "pad": 10
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "pad": 20
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "pad": 32
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "pad": 30
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "pad": 45
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "pad": 62
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "pad": 45
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "pad": 60
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "pad": 77
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "pad": 60
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "pages",
+        "row_match": {
+          "id": "{{position:diagrams:middle:id}}",
+          "pad": "{{param:pad}}"
+        }
+      },
+      "tags": [
+        "vector",
+        "inkscape"
+      ]
+    },
+    {
+      "scenario_id": "ink_s03_toggle_hidden_layer",
+      "task_type": "action",
+      "instruction_template": "Toggle layer visibility on {{filter:diagrams:layer_state=hidden:id}} to {{param:state}} and save.",
+      "constraints": [
+        {
+          "kind": "data_volume",
+          "collection": "diagrams",
+          "where": {
+            "layer_state": "hidden"
+          },
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "state": "visible"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "state": "locked"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "state": "hidden"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "state": "visible_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "state": "locked_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "state": "hidden_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "state": "visible_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "state": "locked_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "state": "hidden_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "state": "visible_10"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "diagrams",
+        "row_match": {
+          "id": "{{filter:diagrams:layer_state=hidden:id}}",
+          "layer_state": "{{param:state}}"
+        }
+      },
+      "tags": [
+        "vector",
+        "inkscape"
+      ]
+    },
+    {
+      "scenario_id": "ink_s04_update_title_text",
+      "task_type": "action",
+      "instruction_template": "Replace the title text in {{first:diagrams:id}} with '{{user:name}} - {{param:label}}'.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "diagrams",
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "label": "Architecture"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "label": "Flowchart"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "label": "Roadmap"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "label": "Architecture_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "label": "Flowchart_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "label": "Roadmap_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "label": "Architecture_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "label": "Flowchart_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "label": "Roadmap_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "label": "Architecture_10"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "labels",
+        "row_match": {
+          "label": "{{param:label}}"
+        }
+      },
+      "tags": [
+        "vector",
+        "inkscape"
+      ]
+    },
+    {
+      "scenario_id": "ink_s05_export_plain_svg",
+      "task_type": "action",
+      "instruction_template": "Save {{position:diagrams:end:id}} as Plain SVG named {{param:out}}.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "diagrams",
+          "min_count": 2
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "out": "clean_a.svg"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "out": "clean_b.svg"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "out": "clean_c.svg"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "out": "clean_a_v4.svg"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "out": "clean_b_v5.svg"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "out": "clean_c_v6.svg"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "out": "clean_a_v7.svg"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "out": "clean_b_v8.svg"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "out": "clean_c_v9.svg"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "out": "clean_a_v10.svg"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "exports",
+        "row_match": {
+          "filename": "{{param:out}}"
+        }
+      },
+      "tags": [
+        "vector",
+        "inkscape"
+      ]
+    },
+    {
+      "scenario_id": "ink_s06_align_objects_center",
+      "task_type": "action",
+      "instruction_template": "Center-align all objects in {{position:diagrams:middle:id}} along {{param:axis}}.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "diagrams",
+          "min_count": 3
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "axis": "horizontal"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "axis": "vertical"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "axis": "both"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "axis": "horizontal_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "axis": "vertical_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "axis": "both_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "axis": "horizontal_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "axis": "vertical_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "axis": "both_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "axis": "horizontal_10"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "aligns",
+        "row_match": {
+          "axis": "{{param:axis}}"
+        }
+      },
+      "tags": [
+        "vector",
+        "inkscape"
+      ]
+    },
+    {
+      "scenario_id": "ink_s07_export_pdf_vector",
+      "task_type": "action",
+      "instruction_template": "Export {{first:diagrams:id}} to PDF {{param:out}} with text converted to paths.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "diagrams",
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "out": "print_v1.pdf"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "out": "print_v2.pdf"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "out": "print_v3.pdf"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "out": "print_v1_v4.pdf"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "out": "print_v2_v5.pdf"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "out": "print_v3_v6.pdf"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "out": "print_v1_v7.pdf"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "out": "print_v2_v8.pdf"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "out": "print_v3_v9.pdf"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "out": "print_v1_v10.pdf"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "exports",
+        "row_match": {
+          "filename": "{{param:out}}"
+        }
+      },
+      "tags": [
+        "vector",
+        "inkscape"
+      ]
+    },
+    {
+      "scenario_id": "ink_s08_set_stroke_width",
+      "task_type": "action",
+      "instruction_template": "Set stroke width on primary rect in {{first:diagrams:id}} to {{param:px}}px.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "diagrams",
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "px": 2
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "px": 4
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "px": 6
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "px": 22
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "px": 29
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "px": 36
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "px": 37
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "px": 44
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "px": 51
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "px": 52
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "strokes",
+        "row_match": {
+          "px": "{{param:px}}"
+        }
+      },
+      "tags": [
+        "vector",
+        "inkscape"
+      ]
+    },
+    {
+      "scenario_id": "ink_s09_report_canvas_width",
+      "task_type": "ir",
+      "instruction_template": "Report the document width in pixels for {{position:diagrams:middle:id}}.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "diagrams",
+          "min_count": 3
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "unit": "px"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "unit": "mm"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "unit": "in"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "unit": "px_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "unit": "mm_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "unit": "in_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "unit": "px_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "unit": "mm_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "unit": "in_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "unit": "px_10"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "answers",
+        "row_match": {
+          "id": "{{position:diagrams:middle:id}}"
+        }
+      },
+      "tags": [
+        "vector",
+        "inkscape"
+      ]
+    },
+    {
+      "scenario_id": "ink_s10_group_and_duplicate",
+      "task_type": "action",
+      "instruction_template": "Group all shapes in {{position:diagrams:end:id}} and duplicate with offset {{param:dx}}px.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "diagrams",
+          "min_count": 2
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "dx": 20
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "dx": 40
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "dx": 60
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "dx": 40
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "dx": 65
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "dx": 90
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "dx": 55
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "dx": 80
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "dx": 105
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "dx": 70
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "groups",
+        "row_match": {
+          "dx": "{{param:dx}}"
+        }
+      },
+      "tags": [
+        "vector",
+        "inkscape"
+      ]
+    }
+  ]
+}

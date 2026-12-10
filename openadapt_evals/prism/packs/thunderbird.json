@@ -1743,6 +1743,48 @@
           "params": {
             "folder": "Archive"
           }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "folder": "Escalations_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "folder": "ActionRequired_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "folder": "Archive_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "folder": "Escalations_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "folder": "ActionRequired_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "folder": "Archive_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "folder": "Escalations_10"
+          }
         }
       ],
       "expected_effect": {
@@ -1785,6 +1827,48 @@
           "instance_id": "i3",
           "params": {
             "body": "Thanks, updated in the tracker."
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "body": "Confirmed, will handle today_v4."
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "body": "Received, forwarding to billing_v5."
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "body": "Thanks, updated in the tracker_v6."
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "body": "Confirmed, will handle today_v7."
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "body": "Received, forwarding to billing_v8."
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "body": "Thanks, updated in the tracker_v9."
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "body": "Confirmed, will handle today_v10."
           }
         }
       ],
@@ -1829,6 +1913,48 @@
           "params": {
             "tag": "FollowUp"
           }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "tag": "VIP_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "tag": "Billing_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "tag": "FollowUp_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "tag": "VIP_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "tag": "Billing_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "tag": "FollowUp_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "tag": "VIP_10"
+          }
         }
       ],
       "expected_effect": {
@@ -1871,6 +1997,48 @@
           "instance_id": "i3",
           "params": {
             "subj": "Renewal Schedule"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "subj": "Weekly Sync Notes_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "subj": "Audit Checklist_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "subj": "Renewal Schedule_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "subj": "Weekly Sync Notes_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "subj": "Audit Checklist_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "subj": "Renewal Schedule_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "subj": "Weekly Sync Notes_10"
           }
         }
       ],
@@ -1917,6 +2085,48 @@
           "params": {
             "read_state": "flagged"
           }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "read_state": "unread_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "read_state": "read_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "read_state": "flagged_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "read_state": "unread_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "read_state": "read_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "read_state": "flagged_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "read_state": "unread_10"
+          }
         }
       ],
       "expected_effect": {
@@ -1960,6 +2170,48 @@
           "params": {
             "scope": "archive"
           }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "scope": "all_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "scope": "inbox_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "scope": "archive_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "scope": "all_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "scope": "inbox_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "scope": "archive_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "scope": "all_10"
+          }
         }
       ],
       "expected_effect": {
@@ -1977,7 +2229,7 @@
     {
       "scenario_id": "mail_s07_set_signature_block",
       "task_type": "action",
-      "instruction_template": "Update the account signature for {{user:email}} to '{{user:name}} \u2014 {{param:role}}'.",
+      "instruction_template": "Update the account signature for {{user:email}} to '{{user:name}} - {{param:role}}'.",
       "constraints": [
         {
           "kind": "entity_exists",
@@ -2002,6 +2254,48 @@
           "instance_id": "i3",
           "params": {
             "role": "Care Coordinator"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "role": "Operations_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "role": "Billing Lead_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "role": "Care Coordinator_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "role": "Operations_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "role": "Billing Lead_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "role": "Care Coordinator_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "role": "Operations_10"
           }
         }
       ],
@@ -2047,6 +2341,48 @@
           "instance_id": "i3",
           "params": {
             "n": 3
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "n": 21
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "n": 27
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "n": 33
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "n": 36
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "n": 42
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "n": 48
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "n": 51
           }
         }
       ],
@@ -2096,6 +2432,55 @@
             "dest": "lead@company.org",
             "prefix": "URGENT"
           }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "dest": "ops@company_v4.org",
+            "prefix": "FYI_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "dest": "audit@company_v5.org",
+            "prefix": "REVIEW_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "dest": "lead@company_v6.org",
+            "prefix": "URGENT_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "dest": "ops@company_v7.org",
+            "prefix": "FYI_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "dest": "audit@company_v8.org",
+            "prefix": "REVIEW_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "dest": "lead@company_v9.org",
+            "prefix": "URGENT_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "dest": "ops@company_v10.org",
+            "prefix": "FYI_10"
+          }
         }
       ],
       "expected_effect": {
@@ -2138,6 +2523,48 @@
           "instance_id": "i3",
           "params": {
             "sub": "Vendors"
+          }
+        },
+        {
+          "instance_id": "i4",
+          "params": {
+            "sub": "Q4-Close_4"
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "sub": "Receipts_5"
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "sub": "Vendors_6"
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
+            "sub": "Q4-Close_7"
+          }
+        },
+        {
+          "instance_id": "i8",
+          "params": {
+            "sub": "Receipts_8"
+          }
+        },
+        {
+          "instance_id": "i9",
+          "params": {
+            "sub": "Vendors_9"
+          }
+        },
+        {
+          "instance_id": "i10",
+          "params": {
+            "sub": "Q4-Close_10"
           }
         }
       ],
