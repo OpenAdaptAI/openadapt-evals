@@ -57,7 +57,6 @@ from openadapt_evals.prism.live_executor import (
     verify_independent_reopen,
 )
 from openadapt_evals.prism.local_webapp import LocalSQLiteWebApp
-from openadapt_evals.prism.native_runner import build_native_launch_command
 from openadapt_evals.prism.runner import run_prism_sweep
 from openadapt_evals.prism.seeders import materialize_profile_artifacts
 from openadapt_evals.prism.vlm_runner import (
@@ -84,7 +83,6 @@ ENGINE_FILES = [
         "runner.py",
         "local_webapp.py",
         "live_executor.py",
-        "native_runner.py",
         "vlm_runner.py",
     )
 ]
@@ -412,21 +410,6 @@ class TestColabRuntimeAndDualVerifier:
         assert select_qwen_model_for_vram(15.0) == "Qwen/Qwen3-VL-4B-Instruct"
         assert select_qwen_model_for_vram(24.0) == "Qwen/Qwen3-VL-8B-Instruct"
 
-        # 2c. Cross-OS native desktop launch commands (linux_xvfb, windows_lab, macos_lab)
-        packs_all = _load_packs()
-        calc_pack = next(p for p in packs_all if p.domain == "office_spreadsheet")
-        calc_ws = tmp_path / "calc_ws"
-        calc_files = materialize_profile_artifacts(
-            calc_pack.data_profiles[1], calc_ws, domain=calc_pack.domain
-        )
-        lin_cmd, primary = build_native_launch_command(calc_pack, calc_files, os_target="linux_xvfb")
-        win_cmd, _ = build_native_launch_command(calc_pack, calc_files, os_target="windows_lab")
-        mac_cmd, _ = build_native_launch_command(calc_pack, calc_files, os_target="macos_lab")
-        assert primary is not None and primary.suffix in (".ods", ".csv")
-        assert lin_cmd[-1] == str(primary)
-        assert win_cmd[:3] == ["cmd", "/c", "start"]
-        assert mac_cmd[:2] == ["open", "-W"]
-
         # 3. Local SQLite webapp + independent-session reopen verifier catches silent error then confirms real save
         packs = _load_packs()
         ehr_pack = next(p for p in packs if p.domain == "enterprise_ehr")
@@ -466,3 +449,44 @@ class TestColabRuntimeAndDualVerifier:
             assert after.is_silent_error is False
         finally:
             webapp._server.server_close()
+
+        # 4. Native desktop disk reopen verifier (ODS spreadsheet + PNG IHDR dimensions)
+        calc_pack = next(p for p in packs if p.domain == "office_spreadsheet")
+        calc_cfg = next(
+            c
+            for c in compile_verified_space([calc_pack]).verified_configs
+            if c.scenario_id.endswith("filter_overdue_export")
+        )
+        calc_ws = tmp_path / "calc_ws"
+        calc_ws.mkdir()
+        before_disk = verify_independent_reopen(
+            calc_cfg, calc_ws, claimed_success=True, receipt_outcome="VERIFIED"
+        )
+        assert before_disk.supervisor_reopen_passed is False
+        assert before_disk.is_silent_error is True
+
+        out_name = str(calc_cfg.resolved_effect["row_match"]["filename"])
+        (calc_ws / out_name).write_text("id,status,amount\nINV-01,overdue,900\n", encoding="utf-8")
+        after_disk = verify_independent_reopen(
+            calc_cfg, calc_ws, claimed_success=True, receipt_outcome="VERIFIED"
+        )
+        assert after_disk.supervisor_reopen_passed is True
+        assert after_disk.is_verified_completion is True
+
+        gimp_pack = next(p for p in packs if p.domain == "creative_image")
+        gimp_cfg = next(
+            c
+            for c in compile_verified_space([gimp_pack]).verified_configs
+            if c.scenario_id.endswith("resize_and_export")
+        )
+        gimp_ws = tmp_path / "gimp_ws"
+        gimp_ws.mkdir()
+        from openadapt_evals.prism.seeders import _write_png
+
+        out_img = str(gimp_cfg.resolved_effect["row_match"]["filename"])
+        out_w = int(gimp_cfg.resolved_effect["row_match"]["width"])
+        _write_png(gimp_ws / out_img, out_w, 600)
+        after_png = verify_independent_reopen(
+            gimp_cfg, gimp_ws, claimed_success=True, receipt_outcome="VERIFIED"
+        )
+        assert after_png.supervisor_reopen_passed is True

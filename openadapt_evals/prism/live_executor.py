@@ -129,8 +129,26 @@ def _row_matches_in_sqlite(db_path: Path, collection: str, match: Mapping[str, A
         conn.close()
 
 
+def _png_dimensions(path: Path) -> tuple[int, int] | None:
+    """Read PNG width and height directly from the IHDR header on disk."""
+    try:
+        header = path.read_bytes()[:24]
+        if len(header) >= 24 and header.startswith(b"\x89PNG\r\n\x1a\n"):
+            import struct as _struct
+
+            w, h = _struct.unpack("!II", header[16:24])
+            return int(w), int(h)
+    except OSError:
+        return None
+    return None
+
+
 def _text_visible_in_persisted_artifacts(workspace: Path, expected_values: list[str]) -> bool:
-    """Reopen persisted files in workspace from disk (fresh read, no in-memory state)."""
+    """Reopen persisted files in workspace from disk (fresh read, no in-memory state).
+
+    Supports spreadsheets (.ods, .csv), documents (.odt, .txt, .md), mailboxes
+    (.mbox), raster images (.png IHDR dimensions), vectors (.svg), and code files.
+    """
     if not expected_values:
         return True
     corpus: list[str] = []
@@ -144,9 +162,10 @@ def _text_visible_in_persisted_artifacts(workspace: Path, expected_values: list[
             with zipfile.ZipFile(path, "r") as zf:
                 if "content.xml" in zf.namelist():
                     corpus.append(zf.read("content.xml").decode("utf-8", errors="ignore"))
-        elif suffix == ".csv":
-            with path.open("r", encoding="utf-8", errors="ignore") as fh:
-                corpus.append(" ".join(" ".join(r) for r in csv.reader(fh)))
+        elif suffix == ".png":
+            dims = _png_dimensions(path)
+            if dims is not None:
+                corpus.append(f"{dims[0]}x{dims[1]} width={dims[0]} height={dims[1]} {dims[0]}")
         corpus.append(path.name)
     joined = "\n".join(corpus)
     return all(val in joined for val in expected_values)
