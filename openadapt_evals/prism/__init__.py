@@ -31,6 +31,7 @@ from openadapt_evals.prism.schema import (
     ResolvedConfig,
     ScenarioInstance,
     ScenarioTemplate,
+    load_all_packs,
 )
 from openadapt_evals.prism.stats import (
     AxisSensitivity,

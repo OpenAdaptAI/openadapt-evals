@@ -26,17 +26,8 @@ from openadapt_evals.prism.colab_runtime import (
     stage_worker_sandbox,
 )
 from openadapt_evals.prism.integrity import compile_verified_space, sample_configurations
-from openadapt_evals.prism.schema import AppPack
-
-
-def load_all_packs(packs_dir: Path) -> list[AppPack]:
-    shared_axes = packs_dir / "desktop_axes.json"
-    packs: list[AppPack] = []
-    for path in sorted(packs_dir.glob("*.json")):
-        if path.name == "desktop_axes.json":
-            continue
-        packs.append(AppPack.from_json(path, shared_axes_path=shared_axes))
-    return packs
+from openadapt_evals.prism.schema import AppPack, load_all_packs
+from openadapt_evals.prism.seeders import materialize_profile_artifacts
 
 
 def _run_slot(
@@ -44,13 +35,16 @@ def _run_slot(
     base_display: int,
     work_root: Path,
     pack: AppPack,
+    profile_id: str,
     cfg_display_id: str,
     cfg_state_id: str,
     *,
     dry_run: bool,
+    launch_app: bool = False,
 ) -> dict[str, Any]:
     disp = next(d for d in pack.display_themes if d.config_id == cfg_display_id)
     state = next(s for s in pack.desktop_states if s.state_id == cfg_state_id)
+    profile = next(p for p in pack.data_profiles if p.profile_id == profile_id)
     spec = DesktopWorkerSpec(
         worker_id=worker_id,
         display_num=base_display + worker_id,
@@ -72,16 +66,26 @@ def _run_slot(
 
     session = XvfbDesktopSession(spec)
     try:
-        reset_ms = session.start()
-        shot_path = work_root / "screenshots" / f"worker_{worker_id:02d}_{disp.config_id}.png"
+        launch_cmd: tuple[str, ...] = ()
+        if launch_app and pack.launch_cmd and shutil.which(pack.launch_cmd[0]):
+            launch_cmd = pack.launch_cmd
+        reset_ms = session.start(launch_cmd=launch_cmd)
+        materialize_profile_artifacts(
+            profile, spec.home_dir / "workspace", domain=pack.domain
+        )
+        if launch_cmd:
+            time.sleep(2.5)
+        shot_path = work_root / "screenshots" / f"worker_{worker_id:02d}_{pack.app_id}_{disp.config_id}.png"
         captured = False
         if shutil.which("scrot") or shutil.which("import"):
             session.capture_screenshot(shot_path)
             captured = shot_path.exists()
         return {
             "worker_id": worker_id,
+            "app_id": pack.app_id,
             "display": spec.display,
             "mode": "live_xvfb",
+            "app_launched": bool(launch_cmd),
             "reset_ms": round(reset_ms, 2),
             "resolution": f"{disp.width}x{disp.height}@{disp.dpi}dpi",
             "theme": disp.gtk_theme,
@@ -109,6 +113,12 @@ def main() -> None:
         help="Root directory for isolated worker sandboxes",
     )
     parser.add_argument("--dry-run", action="store_true", help="Stage sandboxes without booting Xvfb")
+    parser.add_argument(
+        "--launch-apps",
+        type=int,
+        default=4,
+        help="Number of initial worker slots to launch their real GUI application",
+    )
     args = parser.parse_args()
 
     t0 = time.perf_counter()
@@ -116,7 +126,21 @@ def main() -> None:
     pack_by_id = {p.app_id: p for p in packs}
     report = compile_verified_space(packs)
     sampled = sample_configurations(report.verified_configs, per_scenario=2, seed=42)
-    selected = sampled[: args.workers]
+    # Spread selected workers across distinct apps first
+    by_app: dict[str, list[Any]] = {}
+    for cfg in sampled:
+        by_app.setdefault(cfg.app_id, []).append(cfg)
+    selected: list[Any] = []
+    round_idx = 0
+    while len(selected) < args.workers:
+        added = False
+        for app_id in sorted(by_app.keys()):
+            if round_idx < len(by_app[app_id]) and len(selected) < args.workers:
+                selected.append(by_app[app_id][round_idx])
+                added = True
+        if not added:
+            break
+        round_idx += 1
 
     results: list[dict[str, Any]] = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
@@ -127,9 +151,11 @@ def main() -> None:
                 args.base_display,
                 args.work_root,
                 pack_by_id[cfg.app_id],
+                cfg.profile_id,
                 cfg.display_theme_id,
                 cfg.desktop_state_id,
                 dry_run=args.dry_run,
+                launch_app=(idx < args.launch_apps),
             )
             for idx, cfg in enumerate(selected)
         ]

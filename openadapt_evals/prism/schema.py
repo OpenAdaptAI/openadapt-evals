@@ -228,3 +228,16 @@ class ResolvedConfig:
     instruction: str
     resolved_effect: Mapping[str, Any]
     axes: Mapping[str, str]
+
+
+def load_all_packs(packs_dir: Path | str) -> list[AppPack]:
+    """Load every declarative AppPack JSON in ``packs_dir`` with shared desktop axes."""
+    pdir = Path(packs_dir)
+    shared_axes = pdir / "desktop_axes.json"
+    shared_arg = shared_axes if shared_axes.exists() else None
+    packs: list[AppPack] = []
+    for path in sorted(pdir.glob("*.json")):
+        if path.name == "desktop_axes.json":
+            continue
+        packs.append(AppPack.from_json(path, shared_axes_path=shared_arg))
+    return packs
