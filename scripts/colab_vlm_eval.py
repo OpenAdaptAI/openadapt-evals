@@ -183,13 +183,23 @@ def main() -> None:
 
             import subprocess as _sp
 
+            chrome_profile = spec.sandbox_root / "chrome_profile"
+            chrome_profile.mkdir(parents=True, exist_ok=True)
+            (chrome_profile / "First Run").write_text("", encoding="utf-8")
+
             browser_cmd = [
                 browser_bin,
                 "--no-sandbox",
                 "--disable-gpu",
                 "--disable-dev-shm-usage",
+                "--no-first-run",
+                "--no-default-browser-check",
+                "--disable-fre",
+                "--disable-sync",
+                "--disable-extensions",
+                f"--user-data-dir={chrome_profile}",
                 f"--window-size={disp.width},{disp.height}",
-                url,
+                f"--app={url}",
             ]
             proc = _sp.Popen(
                 browser_cmd,
