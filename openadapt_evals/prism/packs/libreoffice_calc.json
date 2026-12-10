@@ -1540,50 +1540,50 @@
         {
           "instance_id": "i4",
           "params": {
-            "min_amt": 620,
-            "out_file": "overdue_q1_v4.csv"
+            "min_amt": 605,
+            "out_file": "overdue_q1_r4.csv"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "min_amt": 1525,
-            "out_file": "overdue_q2_v5.csv"
+            "min_amt": 1510,
+            "out_file": "overdue_q2_r5.csv"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "min_amt": 2530,
-            "out_file": "overdue_q3_v6.csv"
+            "min_amt": 2515,
+            "out_file": "overdue_q3_r6.csv"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "min_amt": 635,
-            "out_file": "overdue_q1_v7.csv"
+            "min_amt": 620,
+            "out_file": "overdue_q1_r7.csv"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "min_amt": 1540,
-            "out_file": "overdue_q2_v8.csv"
+            "min_amt": 1525,
+            "out_file": "overdue_q2_r8.csv"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "min_amt": 2545,
-            "out_file": "overdue_q3_v9.csv"
+            "min_amt": 2530,
+            "out_file": "overdue_q3_r9.csv"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "min_amt": 650,
-            "out_file": "overdue_q1_v10.csv"
+            "min_amt": 635,
+            "out_file": "overdue_q1_r10.csv"
           }
         }
       ],
@@ -1631,43 +1631,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "new_status": "approved_4"
+            "new_status": "approved"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "new_status": "archived_5"
+            "new_status": "archived"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "new_status": "paid_6"
+            "new_status": "paid"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "new_status": "approved_7"
+            "new_status": "approved"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "new_status": "archived_8"
+            "new_status": "archived"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "new_status": "paid_9"
+            "new_status": "paid"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "new_status": "approved_10"
+            "new_status": "approved"
           }
         }
       ],
@@ -1716,43 +1716,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "sheet": "Q1_4"
+            "sheet": "Q1"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "sheet": "Q2_5"
+            "sheet": "Q2"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "sheet": "Annual_6"
+            "sheet": "Annual"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "sheet": "Q1_7"
+            "sheet": "Q1"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "sheet": "Q2_8"
+            "sheet": "Q2"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "sheet": "Annual_9"
+            "sheet": "Annual"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "sheet": "Q1_10"
+            "sheet": "Q1"
           }
         }
       ],
@@ -1798,43 +1798,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "color": "yellow_4"
+            "color": "orange"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "color": "green_5"
+            "color": "purple"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "color": "blue_6"
+            "color": "cyan"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "color": "yellow_7"
+            "color": "teal"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "color": "green_8"
+            "color": "amber"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "color": "blue_9"
+            "color": "coral"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "color": "yellow_10"
+            "color": "indigo"
           }
         }
       ],
@@ -1883,43 +1883,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "tab": "ClientSummary_4"
+            "tab": "ClientSummary"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "tab": "RevPivot_5"
+            "tab": "RevPivot"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "tab": "Rollup_6"
+            "tab": "Rollup"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "tab": "ClientSummary_7"
+            "tab": "ClientSummary"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "tab": "RevPivot_8"
+            "tab": "RevPivot"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "tab": "Rollup_9"
+            "tab": "Rollup"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "tab": "ClientSummary_10"
+            "tab": "ClientSummary"
           }
         }
       ],
@@ -1970,43 +1970,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "fmt": "plain_4"
+            "fmt": "text"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "fmt": "json_5"
+            "fmt": "int"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "fmt": "csv_6"
+            "fmt": "md"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "fmt": "plain_7"
+            "fmt": "raw"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "fmt": "json_8"
+            "fmt": "usd"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "fmt": "csv_9"
+            "fmt": "digits"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "fmt": "plain_10"
+            "fmt": "dashed"
           }
         }
       ],
@@ -2057,50 +2057,50 @@
         {
           "instance_id": "i4",
           "params": {
-            "rate": 25,
-            "out_file": "tax_5_v4.xlsx"
+            "rate": 10,
+            "out_file": "tax_5_r4.xlsx"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "rate": 33,
-            "out_file": "tax_8_v5.xlsx"
+            "rate": 18,
+            "out_file": "tax_8_r5.xlsx"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "rate": 43,
-            "out_file": "tax_13_v6.xlsx"
+            "rate": 28,
+            "out_file": "tax_13_r6.xlsx"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "rate": 40,
-            "out_file": "tax_5_v7.xlsx"
+            "rate": 25,
+            "out_file": "tax_5_r7.xlsx"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "rate": 48,
-            "out_file": "tax_8_v8.xlsx"
+            "rate": 33,
+            "out_file": "tax_8_r8.xlsx"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "rate": 58,
-            "out_file": "tax_13_v9.xlsx"
+            "rate": 43,
+            "out_file": "tax_13_r9.xlsx"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "rate": 55,
-            "out_file": "tax_5_v10.xlsx"
+            "rate": 40,
+            "out_file": "tax_5_r10.xlsx"
           }
         }
       ],
@@ -2151,50 +2151,50 @@
         {
           "instance_id": "i4",
           "params": {
-            "rows": 21,
-            "orient": "landscape_4"
+            "rows": 6,
+            "orient": "portrait"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "rows": 27,
-            "orient": "landscape_5"
+            "rows": 12,
+            "orient": "landscape"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "rows": 31,
-            "orient": "portrait_6"
+            "rows": 16,
+            "orient": "portrait"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "rows": 36,
-            "orient": "landscape_7"
+            "rows": 21,
+            "orient": "landscape"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "rows": 42,
-            "orient": "landscape_8"
+            "rows": 27,
+            "orient": "portrait"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "rows": 46,
-            "orient": "portrait_9"
+            "rows": 31,
+            "orient": "landscape"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "rows": 51,
-            "orient": "landscape_10"
+            "rows": 36,
+            "orient": "portrait"
           }
         }
       ],
@@ -2243,43 +2243,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "status": "draft_4"
+            "status": "draft"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "status": "pending_5"
+            "status": "pending"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "status": "submitted_6"
+            "status": "submitted"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "status": "draft_7"
+            "status": "draft"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "status": "pending_8"
+            "status": "pending"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "status": "submitted_9"
+            "status": "submitted"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "status": "draft_10"
+            "status": "draft"
           }
         }
       ],
@@ -2327,43 +2327,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "currency": "USD_4"
+            "currency": "GBP"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "currency": "CAD_5"
+            "currency": "AUD"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "currency": "EUR_6"
+            "currency": "CHF"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "currency": "USD_7"
+            "currency": "JPY"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "currency": "CAD_8"
+            "currency": "NZD"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "currency": "EUR_9"
+            "currency": "SEK"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "currency": "USD_10"
+            "currency": "NOK"
           }
         }
       ],

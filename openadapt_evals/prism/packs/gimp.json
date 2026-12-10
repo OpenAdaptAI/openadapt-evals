@@ -1531,50 +1531,50 @@
         {
           "instance_id": "i4",
           "params": {
-            "w": 820,
-            "out": "resized_800_v4.png"
+            "w": 805,
+            "out": "resized_800_r4.png"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "w": 1049,
-            "out": "resized_1024_v5.jpg"
+            "w": 1034,
+            "out": "resized_1024_r5.jpg"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "w": 542,
-            "out": "thumb_512_v6.webp"
+            "w": 527,
+            "out": "thumb_512_r6.webp"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "w": 835,
-            "out": "resized_800_v7.png"
+            "w": 820,
+            "out": "resized_800_r7.png"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "w": 1064,
-            "out": "resized_1024_v8.jpg"
+            "w": 1049,
+            "out": "resized_1024_r8.jpg"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "w": 557,
-            "out": "thumb_512_v9.webp"
+            "w": 542,
+            "out": "thumb_512_r9.webp"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "w": 850,
-            "out": "resized_800_v10.png"
+            "w": 835,
+            "out": "resized_800_r10.png"
           }
         }
       ],
@@ -1626,43 +1626,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "mode": "Indexed_4"
+            "mode": "RGB"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "mode": "Grayscale_5"
+            "mode": "Grayscale"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "mode": "RGB_6"
+            "mode": "Indexed"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "mode": "Indexed_7"
+            "mode": "RGB"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "mode": "Grayscale_8"
+            "mode": "Grayscale"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "mode": "RGB_9"
+            "mode": "Indexed"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "mode": "Indexed_10"
+            "mode": "RGB"
           }
         }
       ],
@@ -1711,43 +1711,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "deg": 110
+            "deg": 95
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "deg": 205
+            "deg": 190
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "deg": 300
+            "deg": 285
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "deg": 125
+            "deg": 110
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "deg": 220
+            "deg": 205
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "deg": 315
+            "deg": 300
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "deg": 140
+            "deg": 125
           }
         }
       ],
@@ -1796,43 +1796,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "corner": "bottom-right_4"
+            "corner": "bottom-right"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "corner": "top-left_5"
+            "corner": "top-left"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "corner": "bottom-left_6"
+            "corner": "bottom-left"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "corner": "bottom-right_7"
+            "corner": "bottom-right"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "corner": "top-left_8"
+            "corner": "top-left"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "corner": "bottom-left_9"
+            "corner": "bottom-left"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "corner": "bottom-right_10"
+            "corner": "bottom-right"
           }
         }
       ],
@@ -1880,43 +1880,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "size": 276
+            "size": 261
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "size": 425
+            "size": 410
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "size": 542
+            "size": 527
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "size": 291
+            "size": 276
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "size": 440
+            "size": 425
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "size": 557
+            "size": 542
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "size": 306
+            "size": 291
           }
         }
       ],
@@ -1968,50 +1968,50 @@
         {
           "instance_id": "i4",
           "params": {
-            "delta": "+15_4",
-            "out": "bright_15_v4.png"
+            "delta": "+15",
+            "out": "bright_15_r4.png"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "delta": "-10_5",
-            "out": "dark_10_v5.png"
+            "delta": "-10",
+            "out": "dark_10_r5.png"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "delta": "+25_6",
-            "out": "bright_25_v6.png"
+            "delta": "+25",
+            "out": "bright_25_r6.png"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "delta": "+15_7",
-            "out": "bright_15_v7.png"
+            "delta": "+15",
+            "out": "bright_15_r7.png"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "delta": "-10_8",
-            "out": "dark_10_v8.png"
+            "delta": "-10",
+            "out": "dark_10_r8.png"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "delta": "+25_9",
-            "out": "bright_25_v9.png"
+            "delta": "+25",
+            "out": "bright_25_r9.png"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "delta": "+15_10",
-            "out": "bright_15_v10.png"
+            "delta": "+15",
+            "out": "bright_15_r10.png"
           }
         }
       ],
@@ -2059,43 +2059,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "radius": 23
+            "radius": 8
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "radius": 31
+            "radius": 16
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "radius": 40
+            "radius": 25
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "radius": 38
+            "radius": 23
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "radius": 46
+            "radius": 31
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "radius": 55
+            "radius": 40
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "radius": 53
+            "radius": 38
           }
         }
       ],
@@ -2143,43 +2143,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "fmt": "int_4"
+            "fmt": "text"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "fmt": "text_5"
+            "fmt": "int"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "fmt": "json_6"
+            "fmt": "md"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "fmt": "int_7"
+            "fmt": "raw"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "fmt": "text_8"
+            "fmt": "usd"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "fmt": "json_9"
+            "fmt": "digits"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "fmt": "int_10"
+            "fmt": "dashed"
           }
         }
       ],
@@ -2230,50 +2230,50 @@
         {
           "instance_id": "i4",
           "params": {
-            "axis": "horizontal_4",
-            "out": "flip_h_v4.png"
+            "axis": "horizontal",
+            "out": "flip_h_r4.png"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "axis": "vertical_5",
-            "out": "flip_v_v5.png"
+            "axis": "vertical",
+            "out": "flip_v_r5.png"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "axis": "both_6",
-            "out": "flip_hv_v6.png"
+            "axis": "both",
+            "out": "flip_hv_r6.png"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "axis": "horizontal_7",
-            "out": "flip_h_v7.png"
+            "axis": "horizontal",
+            "out": "flip_h_r7.png"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "axis": "vertical_8",
-            "out": "flip_v_v8.png"
+            "axis": "vertical",
+            "out": "flip_v_r8.png"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "axis": "both_9",
-            "out": "flip_hv_v9.png"
+            "axis": "both",
+            "out": "flip_hv_r9.png"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "axis": "horizontal_10",
-            "out": "flip_h_v10.png"
+            "axis": "horizontal",
+            "out": "flip_h_r10.png"
           }
         }
       ],
@@ -2321,43 +2321,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "q": 95
+            "q": 80
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "q": 110
+            "q": 95
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "q": 125
+            "q": 110
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "q": 110
+            "q": 95
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "q": 125
+            "q": 110
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "q": 140
+            "q": 125
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "q": 125
+            "q": 110
           }
         }
       ],

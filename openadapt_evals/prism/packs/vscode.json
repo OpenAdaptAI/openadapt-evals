@@ -1532,43 +1532,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "state": "passing_4"
+            "state": "passing"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "state": "verified_5"
+            "state": "verified"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "state": "failing_6"
+            "state": "failing"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "state": "passing_7"
+            "state": "passing"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "state": "verified_8"
+            "state": "verified"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "state": "failing_9"
+            "state": "failing"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "state": "passing_10"
+            "state": "passing"
           }
         }
       ],
@@ -1620,50 +1620,50 @@
         {
           "instance_id": "i4",
           "params": {
-            "old": "v1_api_4",
-            "new": "v2_api_4"
+            "old": "v1_api",
+            "new": "v2_api"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "old": "legacy_fn_5",
-            "new": "core_fn_5"
+            "old": "legacy_fn",
+            "new": "core_fn"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "old": "tmp_dir_6",
-            "new": "work_dir_6"
+            "old": "tmp_dir",
+            "new": "work_dir"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "old": "v1_api_7",
-            "new": "v2_api_7"
+            "old": "v1_api",
+            "new": "v2_api"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "old": "legacy_fn_8",
-            "new": "core_fn_8"
+            "old": "legacy_fn",
+            "new": "core_fn"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "old": "tmp_dir_9",
-            "new": "work_dir_9"
+            "old": "tmp_dir",
+            "new": "work_dir"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "old": "v1_api_10",
-            "new": "v2_api_10"
+            "old": "v1_api",
+            "new": "v2_api"
           }
         }
       ],
@@ -1711,43 +1711,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "cfg": "Debug Service_4"
+            "cfg": "Debug Service"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "cfg": "Run Worker_5"
+            "cfg": "Run Worker"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "cfg": "Profile Suite_6"
+            "cfg": "Profile Suite"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "cfg": "Debug Service_7"
+            "cfg": "Debug Service"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "cfg": "Run Worker_8"
+            "cfg": "Run Worker"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "cfg": "Profile Suite_9"
+            "cfg": "Profile Suite"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "cfg": "Debug Service_10"
+            "cfg": "Debug Service"
           }
         }
       ],
@@ -1795,43 +1795,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "spaces": 22
+            "spaces": 7
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "spaces": 29
+            "spaces": 14
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "spaces": 38
+            "spaces": 23
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "spaces": 37
+            "spaces": 22
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "spaces": 44
+            "spaces": 29
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "spaces": 53
+            "spaces": 38
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "spaces": 52
+            "spaces": 37
           }
         }
       ],
@@ -1879,43 +1879,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "mode": "on_4"
+            "mode": "RGB"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "mode": "wordWrapColumn_5"
+            "mode": "Grayscale"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "mode": "bounded_6"
+            "mode": "Indexed"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "mode": "on_7"
+            "mode": "RGB"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "mode": "wordWrapColumn_8"
+            "mode": "Grayscale"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "mode": "bounded_9"
+            "mode": "Indexed"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "mode": "on_10"
+            "mode": "RGB"
           }
         }
       ],
@@ -1963,43 +1963,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "log": "check_1_v4.log"
+            "log": "check_1_r4.log"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "log": "check_2_v5.log"
+            "log": "check_2_r5.log"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "log": "check_3_v6.log"
+            "log": "check_3_r6.log"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "log": "check_1_v7.log"
+            "log": "check_1_r7.log"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "log": "check_2_v8.log"
+            "log": "check_2_r8.log"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "log": "check_3_v9.log"
+            "log": "check_3_r9.log"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "log": "check_1_v10.log"
+            "log": "check_1_r10.log"
           }
         }
       ],
@@ -2047,43 +2047,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "sec": "Maintainers_4"
+            "sec": "Maintainers"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "sec": "Owners_5"
+            "sec": "Owners"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "sec": "Contacts_6"
+            "sec": "Contacts"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "sec": "Maintainers_7"
+            "sec": "Maintainers"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "sec": "Owners_8"
+            "sec": "Owners"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "sec": "Contacts_9"
+            "sec": "Contacts"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "sec": "Maintainers_10"
+            "sec": "Maintainers"
           }
         }
       ],
@@ -2131,43 +2131,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "fmt": "int_4"
+            "fmt": "text"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "fmt": "json_5"
+            "fmt": "int"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "fmt": "md_6"
+            "fmt": "md"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "fmt": "int_7"
+            "fmt": "raw"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "fmt": "json_8"
+            "fmt": "usd"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "fmt": "md_9"
+            "fmt": "digits"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "fmt": "int_10"
+            "fmt": "dashed"
           }
         }
       ],
@@ -2215,43 +2215,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "fname": "test_smoke_v4.py"
+            "fname": "test_smoke_r4.py"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "fname": "test_edge_v5.py"
+            "fname": "test_edge_r5.py"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "fname": "test_regress_v6.py"
+            "fname": "test_regress_r6.py"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "fname": "test_smoke_v7.py"
+            "fname": "test_smoke_r7.py"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "fname": "test_edge_v8.py"
+            "fname": "test_edge_r8.py"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "fname": "test_regress_v9.py"
+            "fname": "test_regress_r9.py"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "fname": "test_smoke_v10.py"
+            "fname": "test_smoke_r10.py"
           }
         }
       ],
@@ -2299,43 +2299,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "key": "VERSION_4"
+            "key": "VERSION"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "key": "TIMEOUT_5"
+            "key": "TIMEOUT"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "key": "RETRIES_6"
+            "key": "RETRIES"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "key": "VERSION_7"
+            "key": "VERSION"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "key": "TIMEOUT_8"
+            "key": "TIMEOUT"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "key": "RETRIES_9"
+            "key": "RETRIES"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "key": "VERSION_10"
+            "key": "VERSION"
           }
         }
       ],

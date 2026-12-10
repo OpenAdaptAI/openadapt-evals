@@ -97,6 +97,7 @@ class BootstrapSummary:
     alpha: float
     trim: float = 0.0
     metric: str = "success"
+    degenerate_ci_warning: str = ""
 
 
 def _trimmed_mean(values: Sequence[float], trim: float) -> float:
@@ -189,23 +190,36 @@ def hierarchical_bootstrap(
 
     apps = sorted(tree.keys())
 
-    # Point estimates: per-app mean over all rollouts in app, then suite mean across apps.
+    # Point estimates: true unweighted nested hierarchy
+    # rollout mean -> config mean -> scenario mean -> app mean -> suite mean.
     app_point: dict[str, float] = {}
     app_scenarios: dict[str, list[list[list[float]]]] = {}
+    min_scens = None
+    min_rolls = None
     for app in apps:
-        all_vals: list[float] = []
+        scen_means: list[float] = []
         scen_list: list[list[list[float]]] = []
         for scen in sorted(tree[app].keys()):
+            cfg_means: list[float] = []
             cfg_list: list[list[float]] = []
             for cfg_key in sorted(tree[app][scen].keys()):
                 vals = tree[app][scen][cfg_key]
                 cfg_list.append(vals)
-                all_vals.extend(vals)
+                cfg_means.append(sum(vals) / len(vals))
+                min_rolls = len(vals) if min_rolls is None else min(min_rolls, len(vals))
             scen_list.append(cfg_list)
-        app_point[app] = sum(all_vals) / len(all_vals)
+            scen_means.append(sum(cfg_means) / len(cfg_means))
+        app_point[app] = sum(scen_means) / len(scen_means)
         app_scenarios[app] = scen_list
+        min_scens = len(scen_list) if min_scens is None else min(min_scens, len(scen_list))
 
     suite_point = _trimmed_mean([app_point[a] for a in apps], trim)
+
+    warnings: list[str] = []
+    if min_scens is not None and min_scens < 2:
+        warnings.append("min_scenarios_per_app<2 (scenario resampling has zero variance)")
+    if min_rolls is not None and min_rolls < 3:
+        warnings.append(f"min_rollouts_per_config={min_rolls}<3 (under-powered for bootstrap CIs)")
 
     rng = random.Random(seed)
     suite_reps: list[float] = []
@@ -216,21 +230,23 @@ def hierarchical_bootstrap(
         for app in apps:
             scens = app_scenarios[app]
             n_scens = len(scens)
-            app_total = 0.0
-            app_count = 0
+            rep_scen_means: list[float] = []
             # (1) Resample scenarios
             for _ in range(n_scens):
                 cfgs = scens[rng.randrange(n_scens)]
                 n_cfgs = len(cfgs)
+                rep_cfg_means: list[float] = []
                 # (2) Resample configurations within scenario
                 for _ in range(n_cfgs):
                     rolls = cfgs[rng.randrange(n_cfgs)]
                     n_rolls = len(rolls)
                     # (3) Resample rollouts within configuration
+                    r_sum = 0.0
                     for _ in range(n_rolls):
-                        app_total += rolls[rng.randrange(n_rolls)]
-                        app_count += 1
-            mean_a = app_total / app_count if app_count else 0.0
+                        r_sum += rolls[rng.randrange(n_rolls)]
+                    rep_cfg_means.append(r_sum / n_rolls)
+                rep_scen_means.append(sum(rep_cfg_means) / len(rep_cfg_means))
+            mean_a = sum(rep_scen_means) / len(rep_scen_means)
             app_reps[app].append(mean_a)
             rep_app_means.append(mean_a)
         suite_reps.append(_trimmed_mean(rep_app_means, trim))
@@ -257,6 +273,7 @@ def hierarchical_bootstrap(
         alpha=alpha,
         trim=trim,
         metric=metric,
+        degenerate_ci_warning="; ".join(warnings),
     )
 
 
@@ -269,6 +286,9 @@ class AxisSensitivity:
     p90_abs_delta: float
     matched_pairs: int
     per_app_mad: dict[str, float] = field(default_factory=dict)
+    null_noise_mad: float = 0.0
+    excess_mad: float = 0.0
+    min_rollouts_per_config: int = 0
 
 
 def variability_mad(
@@ -304,20 +324,25 @@ def variability_mad(
         cfg_buckets[key].append(val)
 
     cfg_means = {k: sum(v) / len(v) for k, v in cfg_buckets.items()}
+    cfg_counts = {k: len(v) for k, v in cfg_buckets.items()}
 
     results: dict[str, AxisSensitivity] = {}
     for axis in target_axes:
-        # Group by (app, scenario, other_axes) -> list[(axis_val, mean)]
-        groups: dict[tuple[str, str, tuple[tuple[str, str], ...]], list[tuple[str, float]]] = (
+        # Group by (app, scenario, other_axes) -> list[(axis_val, mean, n_rollouts)]
+        groups: dict[tuple[str, str, tuple[tuple[str, str], ...]], list[tuple[str, float, int]]] = (
             defaultdict(list)
         )
         for (app, scenario, full_cfg), mean_val in cfg_means.items():
             cfg_dict = dict(full_cfg)
             axis_val = cfg_dict.get(axis, "")
             other = tuple((k, v) for k, v in full_cfg if k != axis)
-            groups[(app, scenario, other)].append((axis_val, mean_val))
+            groups[(app, scenario, other)].append(
+                (axis_val, mean_val, cfg_counts[(app, scenario, full_cfg)])
+            )
 
         all_deltas: list[float] = []
+        null_noise_terms: list[float] = []
+        min_r: int | None = None
         app_deltas: dict[str, list[float]] = defaultdict(list)
         for (app, _scenario, _other), entries in groups.items():
             if len(entries) < 2:
@@ -327,9 +352,20 @@ def variability_mad(
                 for j in range(i + 1, len(entries)):
                     if entries[i][0] == entries[j][0]:
                         continue
-                    delta = abs(entries[i][1] - entries[j][1])
+                    p1, r1 = entries[i][1], entries[i][2]
+                    p2, r2 = entries[j][1], entries[j][2]
+                    delta = abs(p1 - p2)
                     all_deltas.append(delta)
                     app_deltas[app].append(delta)
+                    r_pair = min(r1, r2)
+                    min_r = r_pair if min_r is None else min(min_r, r_pair)
+                    # Expected |X_bar - Y_bar| under H0: p1 == p2 == p_pool
+                    p_pool = (p1 * r1 + p2 * r2) / (r1 + r2)
+                    if r1 == 1 and r2 == 1:
+                        null_noise_terms.append(2.0 * p_pool * (1.0 - p_pool))
+                    else:
+                        se = math.sqrt(p_pool * (1.0 - p_pool) * (1.0 / r1 + 1.0 / r2))
+                        null_noise_terms.append(se * math.sqrt(2.0 / math.pi))
 
         if not all_deltas:
             results[axis] = AxisSensitivity(
@@ -338,15 +374,20 @@ def variability_mad(
             continue
 
         all_deltas.sort()
+        mad_val = sum(all_deltas) / len(all_deltas)
+        null_val = sum(null_noise_terms) / len(null_noise_terms) if null_noise_terms else 0.0
         per_app_mad = {
             app: sum(ds) / len(ds) for app, ds in sorted(app_deltas.items()) if ds
         }
         results[axis] = AxisSensitivity(
             axis=axis,
-            mad=sum(all_deltas) / len(all_deltas),
+            mad=mad_val,
             p90_abs_delta=_quantile(all_deltas, 0.90),
             matched_pairs=len(all_deltas),
             per_app_mad=per_app_mad,
+            null_noise_mad=null_val,
+            excess_mad=max(0.0, mad_val - null_val),
+            min_rollouts_per_config=min_r or 0,
         )
 
     return results

@@ -1747,43 +1747,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "folder": "Escalations_4"
+            "folder": "Escalations"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "folder": "ActionRequired_5"
+            "folder": "ActionRequired"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "folder": "Archive_6"
+            "folder": "Archive"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "folder": "Escalations_7"
+            "folder": "Escalations"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "folder": "ActionRequired_8"
+            "folder": "ActionRequired"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "folder": "Archive_9"
+            "folder": "Archive"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "folder": "Escalations_10"
+            "folder": "Escalations"
           }
         }
       ],
@@ -1832,43 +1832,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "body": "Confirmed, will handle today_v4."
+            "body": "Confirmed, will handle today_r4."
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "body": "Received, forwarding to billing_v5."
+            "body": "Received, forwarding to billing_r5."
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "body": "Thanks, updated in the tracker_v6."
+            "body": "Thanks, updated in the tracker_r6."
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "body": "Confirmed, will handle today_v7."
+            "body": "Confirmed, will handle today_r7."
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "body": "Received, forwarding to billing_v8."
+            "body": "Received, forwarding to billing_r8."
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "body": "Thanks, updated in the tracker_v9."
+            "body": "Thanks, updated in the tracker_r9."
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "body": "Confirmed, will handle today_v10."
+            "body": "Confirmed, will handle today_r10."
           }
         }
       ],
@@ -1917,43 +1917,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "tag": "VIP_4"
+            "tag": "VIP"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "tag": "Billing_5"
+            "tag": "Billing"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "tag": "FollowUp_6"
+            "tag": "FollowUp"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "tag": "VIP_7"
+            "tag": "VIP"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "tag": "Billing_8"
+            "tag": "Billing"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "tag": "FollowUp_9"
+            "tag": "FollowUp"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "tag": "VIP_10"
+            "tag": "VIP"
           }
         }
       ],
@@ -2002,43 +2002,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "subj": "Weekly Sync Notes_4"
+            "subj": "Weekly Sync Notes"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "subj": "Audit Checklist_5"
+            "subj": "Audit Checklist"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "subj": "Renewal Schedule_6"
+            "subj": "Renewal Schedule"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "subj": "Weekly Sync Notes_7"
+            "subj": "Weekly Sync Notes"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "subj": "Audit Checklist_8"
+            "subj": "Audit Checklist"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "subj": "Renewal Schedule_9"
+            "subj": "Renewal Schedule"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "subj": "Weekly Sync Notes_10"
+            "subj": "Weekly Sync Notes"
           }
         }
       ],
@@ -2089,43 +2089,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "read_state": "unread_4"
+            "read_state": "unread"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "read_state": "read_5"
+            "read_state": "read"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "read_state": "flagged_6"
+            "read_state": "flagged"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "read_state": "unread_7"
+            "read_state": "unread"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "read_state": "read_8"
+            "read_state": "read"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "read_state": "flagged_9"
+            "read_state": "flagged"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "read_state": "unread_10"
+            "read_state": "unread"
           }
         }
       ],
@@ -2174,43 +2174,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "scope": "all_4"
+            "scope": "all"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "scope": "inbox_5"
+            "scope": "inbox"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "scope": "archive_6"
+            "scope": "archive"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "scope": "all_7"
+            "scope": "all"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "scope": "inbox_8"
+            "scope": "inbox"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "scope": "archive_9"
+            "scope": "archive"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "scope": "all_10"
+            "scope": "all"
           }
         }
       ],
@@ -2259,43 +2259,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "role": "Operations_4"
+            "role": "Operations"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "role": "Billing Lead_5"
+            "role": "Billing Lead"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "role": "Care Coordinator_6"
+            "role": "Care Coordinator"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "role": "Operations_7"
+            "role": "Operations"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "role": "Billing Lead_8"
+            "role": "Billing Lead"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "role": "Care Coordinator_9"
+            "role": "Care Coordinator"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "role": "Operations_10"
+            "role": "Operations"
           }
         }
       ],
@@ -2346,43 +2346,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "n": 21
+            "n": 6
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "n": 27
+            "n": 12
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "n": 33
+            "n": 18
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "n": 36
+            "n": 21
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "n": 42
+            "n": 27
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "n": 48
+            "n": 33
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "n": 51
+            "n": 36
           }
         }
       ],
@@ -2436,50 +2436,50 @@
         {
           "instance_id": "i4",
           "params": {
-            "dest": "ops@company_v4.org",
-            "prefix": "FYI_4"
+            "dest": "billing@company.org",
+            "prefix": "FYI"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "dest": "audit@company_v5.org",
-            "prefix": "REVIEW_5"
+            "dest": "legal@company.org",
+            "prefix": "REVIEW"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "dest": "lead@company_v6.org",
-            "prefix": "URGENT_6"
+            "dest": "support@company.org",
+            "prefix": "URGENT"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "dest": "ops@company_v7.org",
-            "prefix": "FYI_7"
+            "dest": "care@company.org",
+            "prefix": "FYI"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "dest": "audit@company_v8.org",
-            "prefix": "REVIEW_8"
+            "dest": "risk@company.org",
+            "prefix": "REVIEW"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "dest": "lead@company_v9.org",
-            "prefix": "URGENT_9"
+            "dest": "it@company.org",
+            "prefix": "URGENT"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "dest": "ops@company_v10.org",
-            "prefix": "FYI_10"
+            "dest": "exec@company.org",
+            "prefix": "FYI"
           }
         }
       ],
@@ -2528,43 +2528,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "sub": "Q4-Close_4"
+            "sub": "Q4-Close"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "sub": "Receipts_5"
+            "sub": "Receipts"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "sub": "Vendors_6"
+            "sub": "Vendors"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "sub": "Q4-Close_7"
+            "sub": "Q4-Close"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "sub": "Receipts_8"
+            "sub": "Receipts"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "sub": "Vendors_9"
+            "sub": "Vendors"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "sub": "Q4-Close_10"
+            "sub": "Q4-Close"
           }
         }
       ],

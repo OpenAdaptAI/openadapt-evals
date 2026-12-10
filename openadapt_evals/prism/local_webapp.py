@@ -22,12 +22,35 @@ from typing import Any
 class LocalSQLiteWebApp:
     """Thread-backed local HTTP server over a worker's seeded SQLite database."""
 
-    def __init__(self, db_path: Path, *, title: str = "Enterprise Record System", port: int = 0) -> None:
+    def __init__(
+        self,
+        db_path: Path,
+        *,
+        title: str = "Local SQLite Sandbox",
+        port: int = 0,
+        color_scheme: str = "light",
+        font_scale: float = 1.0,
+    ) -> None:
         self.db_path = db_path
         self.title = title
+        self.color_scheme = color_scheme
+        self.font_scale = font_scale
         self._server = ThreadingHTTPServer(("127.0.0.1", port), self._make_handler())
         self.port: int = self._server.server_address[1]
         self._thread: threading.Thread | None = None
+
+    def _style_block(self) -> str:
+        dark = self.color_scheme.lower() == "dark"
+        bg = "#121417" if dark else "#ffffff"
+        fg = "#e8eaed" if dark else "#1a1a1a"
+        border = "#3c4043" if dark else "#dadce0"
+        px = max(12, int(round(16 * self.font_scale)))
+        return (
+            f"<style>body{{background:{bg};color:{fg};font-family:sans-serif;font-size:{px}px;padding:16px;}}"
+            f"table,th,td{{border:1px solid {border};border-collapse:collapse;padding:6px 10px;}}"
+            f"input,button{{font-size:{px}px;padding:4px 8px;margin:4px 0;background:{bg};color:{fg};border:1px solid {border};}}"
+            f"a{{color:{'#8ab4f8' if dark else '#1a73e8'};}}</style>"
+        )
 
     @property
     def base_url(self) -> str:
@@ -105,7 +128,7 @@ class LocalSQLiteWebApp:
             if k != "id"
         )
         return (
-            f"<html><body><h1>{html.escape(self.title)} — {html.escape(record_id)}</h1>"
+            f"<html><head>{self._style_block()}</head><body><h1>{html.escape(self.title)} — {html.escape(record_id)}</h1>"
             f'<form method="POST" action="/record?table={urllib.parse.quote(table)}&id={urllib.parse.quote(record_id)}">'
             f"{inputs}<button type='submit'>Save</button></form>"
             f'<p><a href="/?table={urllib.parse.quote(table)}">Back to list</a></p></body></html>'
@@ -139,7 +162,8 @@ class LocalSQLiteWebApp:
                     return
                 table = qs.get("table", [tables[0]])[0]
                 if table not in tables:
-                    table = tables[0]
+                    self._send_html(f"<h1>Table not found: {html.escape(table)}</h1>", status=404)
+                    return
 
                 if parsed.path == "/record":
                     rid = qs.get("id", [""])[0]

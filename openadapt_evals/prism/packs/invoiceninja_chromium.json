@@ -1532,43 +1532,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "st": "settled_4"
+            "st": "settled"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "st": "processing_5"
+            "st": "processing"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "st": "unpaid_6"
+            "st": "unpaid"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "st": "settled_7"
+            "st": "settled"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "st": "processing_8"
+            "st": "processing"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "st": "unpaid_9"
+            "st": "unpaid"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "st": "settled_10"
+            "st": "settled"
           }
         }
       ],
@@ -1618,43 +1618,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "po": "PO-901_4"
+            "po": "PO-904"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "po": "PO-902_5"
+            "po": "PO-905"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "po": "PO-903_6"
+            "po": "PO-906"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "po": "PO-901_7"
+            "po": "PO-907"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "po": "PO-902_8"
+            "po": "PO-908"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "po": "PO-903_9"
+            "po": "PO-909"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "po": "PO-901_10"
+            "po": "PO-910"
           }
         }
       ],
@@ -1703,43 +1703,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "pct": 25
+            "pct": 10
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "pct": 35
+            "pct": 20
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "pct": 45
+            "pct": 30
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "pct": 40
+            "pct": 25
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "pct": 50
+            "pct": 35
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "pct": 60
+            "pct": 45
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "pct": 55
+            "pct": 40
           }
         }
       ],
@@ -1792,50 +1792,50 @@
         {
           "instance_id": "i4",
           "params": {
-            "min_amt": 820,
-            "out": "bills_800_v4.csv"
+            "min_amt": 805,
+            "out": "bills_800_r4.csv"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "min_amt": 2025,
-            "out": "bills_2000_v5.csv"
+            "min_amt": 2010,
+            "out": "bills_2000_r5.csv"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "min_amt": 3530,
-            "out": "bills_3500_v6.csv"
+            "min_amt": 3515,
+            "out": "bills_3500_r6.csv"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "min_amt": 835,
-            "out": "bills_800_v7.csv"
+            "min_amt": 820,
+            "out": "bills_800_r7.csv"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "min_amt": 2040,
-            "out": "bills_2000_v8.csv"
+            "min_amt": 2025,
+            "out": "bills_2000_r8.csv"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "min_amt": 3545,
-            "out": "bills_3500_v9.csv"
+            "min_amt": 3530,
+            "out": "bills_3500_r9.csv"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "min_amt": 850,
-            "out": "bills_800_v10.csv"
+            "min_amt": 835,
+            "out": "bills_800_r10.csv"
           }
         }
       ],
@@ -1884,43 +1884,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "channel": "email_4"
+            "channel": "email"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "channel": "portal_5"
+            "channel": "portal"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "channel": "both_6"
+            "channel": "both"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "channel": "email_7"
+            "channel": "email"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "channel": "portal_8"
+            "channel": "portal"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "channel": "both_9"
+            "channel": "both"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "channel": "email_10"
+            "channel": "email"
           }
         }
       ],
@@ -1972,43 +1972,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "fee": 45
+            "fee": 30
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "fee": 75
+            "fee": 60
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "fee": 105
+            "fee": 90
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "fee": 60
+            "fee": 45
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "fee": 90
+            "fee": 75
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "fee": 120
+            "fee": 105
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "fee": 75
+            "fee": 60
           }
         }
       ],
@@ -2057,43 +2057,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "pdf": "receipt_a_v4.pdf"
+            "pdf": "receipt_a_r4.pdf"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "pdf": "receipt_b_v5.pdf"
+            "pdf": "receipt_b_r5.pdf"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "pdf": "receipt_c_v6.pdf"
+            "pdf": "receipt_c_r6.pdf"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "pdf": "receipt_a_v7.pdf"
+            "pdf": "receipt_a_r7.pdf"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "pdf": "receipt_b_v8.pdf"
+            "pdf": "receipt_b_r8.pdf"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "pdf": "receipt_c_v9.pdf"
+            "pdf": "receipt_c_r9.pdf"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "pdf": "receipt_a_v10.pdf"
+            "pdf": "receipt_a_r10.pdf"
           }
         }
       ],
@@ -2145,43 +2145,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "fmt": "usd_4"
+            "fmt": "text"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "fmt": "raw_5"
+            "fmt": "int"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "fmt": "json_6"
+            "fmt": "md"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "fmt": "usd_7"
+            "fmt": "raw"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "fmt": "raw_8"
+            "fmt": "usd"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "fmt": "json_9"
+            "fmt": "digits"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "fmt": "usd_10"
+            "fmt": "dashed"
           }
         }
       ],
@@ -2233,43 +2233,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "tag": "FY26-Q1_4"
+            "tag": "FY26-Q1"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "tag": "FY26-Q2_5"
+            "tag": "FY26-Q2"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "tag": "FY26-Q3_6"
+            "tag": "FY26-Q3"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "tag": "FY26-Q1_7"
+            "tag": "FY26-Q1"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "tag": "FY26-Q2_8"
+            "tag": "FY26-Q2"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "tag": "FY26-Q3_9"
+            "tag": "FY26-Q3"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "tag": "FY26-Q1_10"
+            "tag": "FY26-Q1"
           }
         }
       ],
@@ -2318,43 +2318,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "freq": "monthly_4"
+            "freq": "quarterly"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "freq": "quarterly_5"
+            "freq": "semiannually"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "freq": "annually_6"
+            "freq": "annually"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "freq": "monthly_7"
+            "freq": "weekly"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "freq": "quarterly_8"
+            "freq": "biweekly"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "freq": "annually_9"
+            "freq": "monthly"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "freq": "monthly_10"
+            "freq": "quarterly"
           }
         }
       ],

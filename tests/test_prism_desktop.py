@@ -490,3 +490,72 @@ class TestColabRuntimeAndDualVerifier:
             gimp_cfg, gimp_ws, claimed_success=True, receipt_outcome="VERIFIED"
         )
         assert after_png.supervisor_reopen_passed is True
+
+    def test_audit_regressions_all_six_fixes(self, tmp_path: Path) -> None:
+        from openadapt_evals.prism.vlm_runner import rescale_coord
+
+        # 1. rescale_coord must scale y on <=1000px displays (720p & 900p)
+        assert rescale_coord(500, 720) == 360
+        assert rescale_coord(500, 900) == 450
+        assert rescale_coord(500, 1080) == 540
+        assert rescale_coord(420, 720, coord_space="pixels") == 420
+
+        # 2. Zero _4.._10 suffix corruption in typed pack parameters
+        packs = _load_packs()
+        for pack in packs:
+            for scen in pack.scenarios:
+                for inst in scen.instances:
+                    for key in ("dob", "bp", "grantee", "color", "orient", "mode", "phone"):
+                        if key in inst.params:
+                            val = str(inst.params[key])
+                            assert not val.endswith(("_4", "_5", "_6", "_7", "_8", "_9", "_10")), (
+                                f"Corrupted param {key}={val} in {pack.app_id}/{scen.scenario_id}"
+                            )
+
+        # 3. Exact HTML input check rejects substring false positive ("active" in "inactive")
+        ehr_pack = next(p for p in packs if p.domain == "enterprise_ehr")
+        toggle_cfg = next(
+            c
+            for c in compile_verified_space([ehr_pack]).verified_configs
+            if c.scenario_id.endswith("toggle_patient_status")
+            and c.resolved_effect["row_match"]["status"] == "active"
+        )
+        fake_html = (
+            f'<html><body><h1>Sandbox — {toggle_cfg.resolved_effect["row_match"]["id"]}</h1>'
+            '<input name="status" value="inactive" /></body></html>'
+        )
+        ver_sub = verify_independent_reopen(
+            toggle_cfg,
+            tmp_path,
+            claimed_success=True,
+            receipt_outcome="VERIFIED",
+            page_fetcher=lambda _u: fake_html,
+        )
+        assert ver_sub.supervisor_reopen_passed is False
+        assert ver_sub.is_silent_error is True
+
+        # 4. Directory creation verification works
+        files_pack = next(p for p in packs if p.domain == "os_file_manager")
+        dir_cfg = next(
+            c
+            for c in compile_verified_space([files_pack]).verified_configs
+            if c.scenario_id.endswith("move_tax_to_folder")
+        )
+        fws = tmp_path / "files_ws"
+        fws.mkdir()
+        assert verify_independent_reopen(dir_cfg, fws, claimed_success=True).supervisor_reopen_passed is False
+        (fws / str(dir_cfg.resolved_effect["row_match"]["dir"])).mkdir()
+        assert verify_independent_reopen(dir_cfg, fws, claimed_success=True).supervisor_reopen_passed is True
+
+        # 5. Stats: degenerate CI warning on R=1 + null_noise_mad catches R=1 coin-flip variance
+        r1_records = [
+            RolloutRecord("app1", "s1", {"theme": "light"}, 0, True),
+            RolloutRecord("app1", "s1", {"theme": "dark"}, 0, False),
+        ]
+        boot = hierarchical_bootstrap(r1_records, n_replicates=100, seed=0)
+        assert "min_scenarios_per_app<2" in boot.degenerate_ci_warning
+        assert "min_rollouts_per_config=1<3" in boot.degenerate_ci_warning
+        mads = variability_mad(r1_records)
+        assert mads["theme"].min_rollouts_per_config == 1
+        assert mads["theme"].null_noise_mad == pytest.approx(0.5)
+        assert mads["theme"].excess_mad == pytest.approx(0.5)

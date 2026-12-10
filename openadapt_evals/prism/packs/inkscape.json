@@ -1747,50 +1747,50 @@
         {
           "instance_id": "i4",
           "params": {
-            "dpi": 170,
-            "out": "diagram_150_v4.png"
+            "dpi": 155,
+            "out": "diagram_150_r4.png"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "dpi": 325,
-            "out": "diagram_300_v5.png"
+            "dpi": 310,
+            "out": "diagram_300_r5.png"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "dpi": 126,
-            "out": "diagram_96_v6.png"
+            "dpi": 111,
+            "out": "diagram_96_r6.png"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "dpi": 185,
-            "out": "diagram_150_v7.png"
+            "dpi": 170,
+            "out": "diagram_150_r7.png"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "dpi": 340,
-            "out": "diagram_300_v8.png"
+            "dpi": 325,
+            "out": "diagram_300_r8.png"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "dpi": 141,
-            "out": "diagram_96_v9.png"
+            "dpi": 126,
+            "out": "diagram_96_r9.png"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "dpi": 200,
-            "out": "diagram_150_v10.png"
+            "dpi": 185,
+            "out": "diagram_150_r10.png"
           }
         }
       ],
@@ -1838,43 +1838,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "pad": 30
+            "pad": 15
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "pad": 45
+            "pad": 30
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "pad": 62
+            "pad": 47
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "pad": 45
+            "pad": 30
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "pad": 60
+            "pad": 45
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "pad": 77
+            "pad": 62
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "pad": 60
+            "pad": 45
           }
         }
       ],
@@ -1926,43 +1926,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "state": "visible_4"
+            "state": "visible"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "state": "locked_5"
+            "state": "locked"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "state": "hidden_6"
+            "state": "hidden"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "state": "visible_7"
+            "state": "visible"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "state": "locked_8"
+            "state": "locked"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "state": "hidden_9"
+            "state": "hidden"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "state": "visible_10"
+            "state": "visible"
           }
         }
       ],
@@ -2011,43 +2011,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "label": "Architecture_4"
+            "label": "Architecture"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "label": "Flowchart_5"
+            "label": "Flowchart"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "label": "Roadmap_6"
+            "label": "Roadmap"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "label": "Architecture_7"
+            "label": "Architecture"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "label": "Flowchart_8"
+            "label": "Flowchart"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "label": "Roadmap_9"
+            "label": "Roadmap"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "label": "Architecture_10"
+            "label": "Architecture"
           }
         }
       ],
@@ -2095,43 +2095,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "out": "clean_a_v4.svg"
+            "out": "clean_a_r4.svg"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "out": "clean_b_v5.svg"
+            "out": "clean_b_r5.svg"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "out": "clean_c_v6.svg"
+            "out": "clean_c_r6.svg"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "out": "clean_a_v7.svg"
+            "out": "clean_a_r7.svg"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "out": "clean_b_v8.svg"
+            "out": "clean_b_r8.svg"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "out": "clean_c_v9.svg"
+            "out": "clean_c_r9.svg"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "out": "clean_a_v10.svg"
+            "out": "clean_a_r10.svg"
           }
         }
       ],
@@ -2179,43 +2179,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "axis": "horizontal_4"
+            "axis": "horizontal"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "axis": "vertical_5"
+            "axis": "vertical"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "axis": "both_6"
+            "axis": "both"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "axis": "horizontal_7"
+            "axis": "horizontal"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "axis": "vertical_8"
+            "axis": "vertical"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "axis": "both_9"
+            "axis": "both"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "axis": "horizontal_10"
+            "axis": "horizontal"
           }
         }
       ],
@@ -2263,43 +2263,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "out": "print_v1_v4.pdf"
+            "out": "print_v1_r4.pdf"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "out": "print_v2_v5.pdf"
+            "out": "print_v2_r5.pdf"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "out": "print_v3_v6.pdf"
+            "out": "print_v3_r6.pdf"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "out": "print_v1_v7.pdf"
+            "out": "print_v1_r7.pdf"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "out": "print_v2_v8.pdf"
+            "out": "print_v2_r8.pdf"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "out": "print_v3_v9.pdf"
+            "out": "print_v3_r9.pdf"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "out": "print_v1_v10.pdf"
+            "out": "print_v1_r10.pdf"
           }
         }
       ],
@@ -2347,43 +2347,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "px": 22
+            "px": 7
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "px": 29
+            "px": 14
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "px": 36
+            "px": 21
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "px": 37
+            "px": 22
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "px": 44
+            "px": 29
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "px": 51
+            "px": 36
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "px": 52
+            "px": 37
           }
         }
       ],
@@ -2431,43 +2431,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "unit": "px_4"
+            "unit": "px"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "unit": "mm_5"
+            "unit": "mm"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "unit": "in_6"
+            "unit": "in"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "unit": "px_7"
+            "unit": "px"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "unit": "mm_8"
+            "unit": "mm"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "unit": "in_9"
+            "unit": "in"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "unit": "px_10"
+            "unit": "px"
           }
         }
       ],
@@ -2515,43 +2515,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "dx": 40
+            "dx": 25
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "dx": 65
+            "dx": 50
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "dx": 90
+            "dx": 75
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "dx": 55
+            "dx": 40
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "dx": 80
+            "dx": 65
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "dx": 105
+            "dx": 90
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "dx": 70
+            "dx": 55
           }
         }
       ],

@@ -216,7 +216,12 @@ def main() -> None:
             session.start(launch_cmd=())
             ws = spec.home_dir / "workspace"
             materialize_profile_artifacts(profile, ws, domain=pack.domain)
-            webapp = LocalSQLiteWebApp(ws / "app_state.sqlite", title=pack.app_id)
+            webapp = LocalSQLiteWebApp(
+                ws / "app_state.sqlite",
+                title=f"Local Sandbox ({pack.app_id})",
+                color_scheme=disp.color_scheme,
+                font_scale=disp.font_scale,
+            )
             url = webapp.start()
 
             import subprocess as _sp
@@ -225,6 +230,7 @@ def main() -> None:
             chrome_profile.mkdir(parents=True, exist_ok=True)
             (chrome_profile / "First Run").write_text("", encoding="utf-8")
 
+            scale_factor = round(disp.dpi / 96.0, 2)
             browser_cmd = [
                 browser_bin,
                 "--no-sandbox",
@@ -235,6 +241,7 @@ def main() -> None:
                 "--disable-fre",
                 "--disable-sync",
                 "--disable-extensions",
+                f"--force-device-scale-factor={scale_factor}",
                 f"--user-data-dir={chrome_profile}",
                 f"--window-size={disp.width},{disp.height}",
                 f"--app={url}",
@@ -247,6 +254,7 @@ def main() -> None:
             )
             session._procs.append(proc)
             session.wait_for_visible_window(timeout_s=12.0)
+            session.apply_desktop_state()
 
             driver = X11ActionDriver(session.env)
             history: list[str] = []
@@ -307,9 +315,9 @@ def main() -> None:
             }
         )
 
-    boot_sr = hierarchical_bootstrap(records, n_replicates=300, seed=42, metric="success")
-    boot_vcr = hierarchical_bootstrap(records, n_replicates=300, seed=42, metric="verified_completion")
-    boot_ser = hierarchical_bootstrap(records, n_replicates=300, seed=42, metric="silent_error")
+    boot_sr = hierarchical_bootstrap(records, n_replicates=1000, seed=42, metric="success")
+    boot_vcr = hierarchical_bootstrap(records, n_replicates=1000, seed=42, metric="verified_completion")
+    boot_ser = hierarchical_bootstrap(records, n_replicates=1000, seed=42, metric="silent_error")
     mads = variability_mad(records)
 
     blind_replay_summary: dict[str, Any] | None = None
@@ -441,9 +449,16 @@ def main() -> None:
             "ci95": [round(boot_ser.ci_lower, 4), round(boot_ser.ci_upper, 4)],
         },
         "axis_mad": {
-            ax: {"mad": round(s.mad, 4), "pairs": s.matched_pairs}
+            ax: {
+                "mad": round(s.mad, 4),
+                "null_noise_mad": round(s.null_noise_mad, 4),
+                "excess_mad": round(s.excess_mad, 4),
+                "pairs": s.matched_pairs,
+                "min_rollouts": s.min_rollouts_per_config,
+            }
             for ax, s in mads.items()
         },
+        "ci_warnings": boot_sr.degenerate_ci_warning,
         "live_blind_replay": blind_replay_summary,
         "episodes": episode_logs,
     }

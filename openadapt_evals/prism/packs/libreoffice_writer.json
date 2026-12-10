@@ -1532,50 +1532,50 @@
         {
           "instance_id": "i4",
           "params": {
-            "old": "Draft_4",
-            "new": "Approved_4"
+            "old": "Draft",
+            "new": "Approved"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "old": "Q1_5",
-            "new": "Q2_5"
+            "old": "Q1",
+            "new": "Q2"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "old": "Internal_6",
-            "new": "External_6"
+            "old": "Internal",
+            "new": "External"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "old": "Draft_7",
-            "new": "Approved_7"
+            "old": "Draft",
+            "new": "Approved"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "old": "Q1_8",
-            "new": "Q2_8"
+            "old": "Q1",
+            "new": "Q2"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "old": "Internal_9",
-            "new": "External_9"
+            "old": "Internal",
+            "new": "External"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "old": "Draft_10",
-            "new": "Approved_10"
+            "old": "Draft",
+            "new": "Approved"
           }
         }
       ],
@@ -1623,43 +1623,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "pdf_name": "handbook_v1_v4.pdf"
+            "pdf_name": "handbook_v1_r4.pdf"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "pdf_name": "policy_final_v5.pdf"
+            "pdf_name": "policy_final_r5.pdf"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "pdf_name": "brief_2026_v6.pdf"
+            "pdf_name": "brief_2026_r6.pdf"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "pdf_name": "handbook_v1_v7.pdf"
+            "pdf_name": "handbook_v1_r7.pdf"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "pdf_name": "policy_final_v8.pdf"
+            "pdf_name": "policy_final_r8.pdf"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "pdf_name": "brief_2026_v9.pdf"
+            "pdf_name": "brief_2026_r9.pdf"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "pdf_name": "handbook_v1_v10.pdf"
+            "pdf_name": "handbook_v1_r10.pdf"
           }
         }
       ],
@@ -1707,43 +1707,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "target_state": "reviewed_4"
+            "target_state": "reviewed"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "target_state": "published_5"
+            "target_state": "published"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "target_state": "final_6"
+            "target_state": "final"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "target_state": "reviewed_7"
+            "target_state": "reviewed"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "target_state": "published_8"
+            "target_state": "published"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "target_state": "final_9"
+            "target_state": "final"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "target_state": "reviewed_10"
+            "target_state": "reviewed"
           }
         }
       ],
@@ -1795,50 +1795,50 @@
         {
           "instance_id": "i4",
           "params": {
+            "rows": 8,
+            "cols": 8
+          }
+        },
+        {
+          "instance_id": "i5",
+          "params": {
+            "rows": 14,
+            "cols": 12
+          }
+        },
+        {
+          "instance_id": "i6",
+          "params": {
+            "rows": 17,
+            "cols": 19
+          }
+        },
+        {
+          "instance_id": "i7",
+          "params": {
             "rows": 23,
             "cols": 23
           }
         },
         {
-          "instance_id": "i5",
+          "instance_id": "i8",
           "params": {
             "rows": 29,
             "cols": 27
           }
         },
         {
-          "instance_id": "i6",
+          "instance_id": "i9",
           "params": {
             "rows": 32,
             "cols": 34
           }
         },
         {
-          "instance_id": "i7",
+          "instance_id": "i10",
           "params": {
             "rows": 38,
             "cols": 38
-          }
-        },
-        {
-          "instance_id": "i8",
-          "params": {
-            "rows": 44,
-            "cols": 42
-          }
-        },
-        {
-          "instance_id": "i9",
-          "params": {
-            "rows": 47,
-            "cols": 49
-          }
-        },
-        {
-          "instance_id": "i10",
-          "params": {
-            "rows": 53,
-            "cols": 53
           }
         }
       ],
@@ -1887,43 +1887,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "margin": "1_v4.0"
+            "margin": "1.25"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "margin": "0_v5.75"
+            "margin": "1.5"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "margin": "0_v6.5"
+            "margin": "0.5"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "margin": "1_v7.0"
+            "margin": "0.75"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "margin": "0_v8.75"
+            "margin": "1.0"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "margin": "0_v9.5"
+            "margin": "1.25"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "margin": "1_v10.0"
+            "margin": "1.5"
           }
         }
       ],
@@ -1971,43 +1971,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "title": "Contents_4"
+            "title": "Contents"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "title": "Overview_5"
+            "title": "Overview"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "title": "Index_6"
+            "title": "Index"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "title": "Contents_7"
+            "title": "Contents"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "title": "Overview_8"
+            "title": "Overview"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "title": "Index_9"
+            "title": "Index"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "title": "Contents_10"
+            "title": "Contents"
           }
         }
       ],
@@ -2058,43 +2058,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "note": "Verify numbers_4"
+            "note": "Verify numbers"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "note": "Needs legal signoff_5"
+            "note": "Needs legal signoff"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "note": "Check citations_6"
+            "note": "Check citations"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "note": "Verify numbers_7"
+            "note": "Verify numbers"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "note": "Needs legal signoff_8"
+            "note": "Needs legal signoff"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "note": "Check citations_9"
+            "note": "Check citations"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "note": "Verify numbers_10"
+            "note": "Verify numbers"
           }
         }
       ],
@@ -2143,43 +2143,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "clause": "Effective immediately_v4."
+            "clause": "Effective immediately_r4."
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "clause": "Subject to annual audit_v5."
+            "clause": "Subject to annual audit_r5."
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "clause": "Reviewed by operations_v6."
+            "clause": "Reviewed by operations_r6."
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "clause": "Effective immediately_v7."
+            "clause": "Effective immediately_r7."
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "clause": "Subject to annual audit_v8."
+            "clause": "Subject to annual audit_r8."
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "clause": "Reviewed by operations_v9."
+            "clause": "Reviewed by operations_r9."
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "clause": "Effective immediately_v10."
+            "clause": "Effective immediately_r10."
           }
         }
       ],
@@ -2227,43 +2227,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "label": "draft_count_4"
+            "label": "draft_count"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "label": "pending_sections_5"
+            "label": "pending_sections"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "label": "open_drafts_6"
+            "label": "open_drafts"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "label": "draft_count_7"
+            "label": "draft_count"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "label": "pending_sections_8"
+            "label": "pending_sections"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "label": "open_drafts_9"
+            "label": "open_drafts"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "label": "draft_count_10"
+            "label": "draft_count"
           }
         }
       ],
@@ -2311,43 +2311,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "align": "right_4"
+            "align": "left"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "align": "center_5"
+            "align": "center"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "align": "left_6"
+            "align": "right"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "align": "right_7"
+            "align": "left"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "align": "center_8"
+            "align": "center"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "align": "left_9"
+            "align": "right"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "align": "right_10"
+            "align": "left"
           }
         }
       ],

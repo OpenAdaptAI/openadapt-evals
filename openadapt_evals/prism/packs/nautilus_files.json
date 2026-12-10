@@ -1531,43 +1531,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "dir": "Tax2026_4"
+            "dir": "Tax2026"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "dir": "Filing_5"
+            "dir": "Filing"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "dir": "AuditTax_6"
+            "dir": "AuditTax"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "dir": "Tax2026_7"
+            "dir": "Tax2026"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "dir": "Filing_8"
+            "dir": "Filing"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "dir": "AuditTax_9"
+            "dir": "AuditTax"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "dir": "Tax2026_10"
+            "dir": "Tax2026"
           }
         }
       ],
@@ -1615,43 +1615,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "new_name": "final_summary_v4.txt"
+            "new_name": "final_summary_r4.txt"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "new_name": "signed_copy_v5.txt"
+            "new_name": "signed_copy_r5.txt"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "new_name": "verified_log_v6.txt"
+            "new_name": "verified_log_r6.txt"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "new_name": "final_summary_v7.txt"
+            "new_name": "final_summary_r7.txt"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "new_name": "signed_copy_v8.txt"
+            "new_name": "signed_copy_r8.txt"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "new_name": "verified_log_v9.txt"
+            "new_name": "verified_log_r9.txt"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "new_name": "final_summary_v10.txt"
+            "new_name": "final_summary_r10.txt"
           }
         }
       ],
@@ -1699,43 +1699,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "zip_name": "bundle_q1_v4.zip"
+            "zip_name": "bundle_q1_r4.zip"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "zip_name": "bundle_q2_v5.zip"
+            "zip_name": "bundle_q2_r5.zip"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "zip_name": "bundle_q3_v6.zip"
+            "zip_name": "bundle_q3_r6.zip"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "zip_name": "bundle_q1_v7.zip"
+            "zip_name": "bundle_q1_r7.zip"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "zip_name": "bundle_q2_v8.zip"
+            "zip_name": "bundle_q2_r8.zip"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "zip_name": "bundle_q3_v9.zip"
+            "zip_name": "bundle_q3_r9.zip"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "zip_name": "bundle_q1_v10.zip"
+            "zip_name": "bundle_q1_r10.zip"
           }
         }
       ],
@@ -1783,43 +1783,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "bdir": "BackupDaily_4"
+            "bdir": "BackupDaily"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "bdir": "BackupWeekly_5"
+            "bdir": "BackupWeekly"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "bdir": "BackupOffsite_6"
+            "bdir": "BackupOffsite"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "bdir": "BackupDaily_7"
+            "bdir": "BackupDaily"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "bdir": "BackupWeekly_8"
+            "bdir": "BackupWeekly"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "bdir": "BackupOffsite_9"
+            "bdir": "BackupOffsite"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "bdir": "BackupDaily_10"
+            "bdir": "BackupDaily"
           }
         }
       ],
@@ -1867,43 +1867,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "mode": "0444_4"
+            "mode": "RGB"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "mode": "0400_5"
+            "mode": "Grayscale"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "mode": "0644_6"
+            "mode": "Indexed"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "mode": "0444_7"
+            "mode": "RGB"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "mode": "0400_8"
+            "mode": "Grayscale"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "mode": "0644_9"
+            "mode": "Indexed"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "mode": "0444_10"
+            "mode": "RGB"
           }
         }
       ],
@@ -1951,43 +1951,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "cat": "tax_4"
+            "cat": "tax"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "cat": "ops_5"
+            "cat": "ops"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "cat": "all_6"
+            "cat": "all"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "cat": "tax_7"
+            "cat": "tax"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "cat": "ops_8"
+            "cat": "ops"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "cat": "all_9"
+            "cat": "all"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "cat": "tax_10"
+            "cat": "tax"
           }
         }
       ],
@@ -2035,43 +2035,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "bm": "ActiveDocs_4"
+            "bm": "ActiveDocs"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "bm": "WorkQueue_5"
+            "bm": "WorkQueue"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "bm": "ClientFiles_6"
+            "bm": "ClientFiles"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "bm": "ActiveDocs_7"
+            "bm": "ActiveDocs"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "bm": "WorkQueue_8"
+            "bm": "WorkQueue"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "bm": "ClientFiles_9"
+            "bm": "ClientFiles"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "bm": "ActiveDocs_10"
+            "bm": "ActiveDocs"
           }
         }
       ],
@@ -2119,43 +2119,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "col": "size_4"
+            "col": "size"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "col": "modified_5"
+            "col": "modified"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "col": "name_6"
+            "col": "name"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "col": "size_7"
+            "col": "size"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "col": "modified_8"
+            "col": "modified"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "col": "name_9"
+            "col": "name"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "col": "size_10"
+            "col": "size"
           }
         }
       ],
@@ -2203,43 +2203,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "note": "INDEX_v4.txt"
+            "note": "INDEX_r4.txt"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "note": "MANIFEST_v5.txt"
+            "note": "MANIFEST_r5.txt"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "note": "SUMMARY_v6.txt"
+            "note": "SUMMARY_r6.txt"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "note": "INDEX_v7.txt"
+            "note": "INDEX_r7.txt"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "note": "MANIFEST_v8.txt"
+            "note": "MANIFEST_r8.txt"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "note": "SUMMARY_v9.txt"
+            "note": "SUMMARY_r9.txt"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "note": "INDEX_v10.txt"
+            "note": "INDEX_r10.txt"
           }
         }
       ],
@@ -2290,43 +2290,43 @@
         {
           "instance_id": "i4",
           "params": {
-            "dest": "Restored_4"
+            "dest": "billing@company.org"
           }
         },
         {
           "instance_id": "i5",
           "params": {
-            "dest": "Active_5"
+            "dest": "legal@company.org"
           }
         },
         {
           "instance_id": "i6",
           "params": {
-            "dest": "Review_6"
+            "dest": "support@company.org"
           }
         },
         {
           "instance_id": "i7",
           "params": {
-            "dest": "Restored_7"
+            "dest": "care@company.org"
           }
         },
         {
           "instance_id": "i8",
           "params": {
-            "dest": "Active_8"
+            "dest": "risk@company.org"
           }
         },
         {
           "instance_id": "i9",
           "params": {
-            "dest": "Review_9"
+            "dest": "it@company.org"
           }
         },
         {
           "instance_id": "i10",
           "params": {
-            "dest": "Restored_10"
+            "dest": "exec@company.org"
           }
         }
       ],

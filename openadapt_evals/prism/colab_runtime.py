@@ -270,18 +270,58 @@ class XvfbDesktopSession:
             )
             self._procs.append(app_proc)
             self.wait_for_visible_window(timeout_s=12.0)
-            if shutil.which("wmctrl"):
-                for cmd in build_window_geometry_commands(self.spec):
-                    subprocess.run(
+            self.apply_desktop_state()
+
+        return self.last_reset_ms
+
+    def apply_desktop_state(self) -> None:
+        """Apply DesktopStateConfig: window geometry, background windows, and banner."""
+        if shutil.which("wmctrl"):
+            for cmd in build_window_geometry_commands(self.spec):
+                subprocess.run(
+                    cmd,
+                    env=self.env,
+                    check=False,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                )
+            time.sleep(0.3)
+
+        # Spawn real background clutter windows if configured
+        for bg_name in self.spec.desktop_state.background_windows:
+            bg_bin = shutil.which("xterm") or shutil.which("xmessage")
+            if bg_bin:
+                cmd = (
+                    [bg_bin, "-title", f"bg-{bg_name}", "-geometry", "60x18+40+40"]
+                    if bg_bin.endswith("xterm")
+                    else [bg_bin, "-title", f"bg-{bg_name}", f"Background: {bg_name}"]
+                )
+                self._procs.append(
+                    subprocess.Popen(
                         cmd,
                         env=self.env,
-                        check=False,
                         stdout=subprocess.DEVNULL,
                         stderr=subprocess.DEVNULL,
                     )
-                time.sleep(0.4)
+                )
 
-        return self.last_reset_ms
+        # Spawn a real visible notification banner overlay if configured
+        if self.spec.desktop_state.notification_banner:
+            msg_bin = shutil.which("xmessage")
+            if msg_bin:
+                self._procs.append(
+                    subprocess.Popen(
+                        [
+                            msg_bin,
+                            "-geometry",
+                            f"+{max(0, self.spec.display_theme.width - 340)}+24",
+                            "System update available — restart later",
+                        ],
+                        env=self.env,
+                        stdout=subprocess.DEVNULL,
+                        stderr=subprocess.DEVNULL,
+                    )
+                )
 
     def wait_for_visible_window(self, *, timeout_s: float = 12.0, poll_s: float = 0.4) -> bool:
         """Poll X11 until at least one visible application window is mapped."""

@@ -39,12 +39,25 @@ _HOTKEY_RE = re.compile(r'hotkey\s*\(\s*["\'](.+?)["\']\s*\)', re.I)
 _DONE_RE = re.compile(r"done\s*\(", re.I)
 
 
-def rescale_coord(val: float, max_dim: int, *, normalized_scale: float = 1000.0) -> int:
-    """Convert normalized [0..1] or [0..1000] VLM coordinates to screen pixels."""
+def rescale_coord(
+    val: float,
+    max_dim: int,
+    *,
+    normalized_scale: float = 1000.0,
+    coord_space: str = "normalized_1000",
+) -> int:
+    """Convert VLM coordinates to screen pixels safely across ALL resolutions.
+
+    Fixes asymmetric scaling on screens with height <= 1000 (e.g. 1280x720,
+    1440x900) by unconditionally rescaling [0..1000] coordinates when
+    ``coord_space == "normalized_1000"``.
+    """
+    if coord_space == "pixels":
+        return max(0, min(int(round(val)), max_dim - 1))
     if 0.0 <= val <= 1.0:
-        return int(round(val * max_dim))
-    if val <= normalized_scale and max_dim > normalized_scale:
-        return int(round((val / normalized_scale) * max_dim))
+        return max(0, min(int(round(val * max_dim)), max_dim - 1))
+    if 0.0 <= val <= normalized_scale:
+        return max(0, min(int(round((val / normalized_scale) * max_dim)), max_dim - 1))
     return max(0, min(int(round(val)), max_dim - 1))
 
 
@@ -154,13 +167,18 @@ SYSTEM_PROMPT = (
     "You are a desktop GUI agent. Given the task instruction and current screenshot, "
     "respond with a single JSON object: "
     '{"action": "click|double_click|type|hotkey|scroll|done", "x": 0..1000, "y": 0..1000, '
-    '"text": "...", "keys": "ctrl+s", "claimed_success": true|false}.'
+    '"text": "...", "keys": "ctrl+s", "claimed_success": true|false}. '
+    "When you believe the task is finished, emit "
+    '{"action": "done", "claimed_success": true}. '
+    "If you cannot complete the task, emit "
+    '{"action": "done", "claimed_success": false}.'
 )
 
 READBACK_ADDENDUM = (
-    " As soon as you click Save and see the updated value on the reloaded page, "
-    "immediately emit {\"action\": \"done\", \"claimed_success\": true}. "
-    "If you cannot confirm the change persisted, emit {\"action\": \"done\", \"claimed_success\": false}."
+    " Before emitting done, reopen or reload the saved record/file in a fresh view "
+    "and verify the updated value is visibly persisted on screen. Only set "
+    "claimed_success=true if you positively confirm the saved value after reload; "
+    "otherwise set claimed_success=false."
 )
 
 

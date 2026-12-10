@@ -143,32 +143,62 @@ def _png_dimensions(path: Path) -> tuple[int, int] | None:
     return None
 
 
-def _text_visible_in_persisted_artifacts(workspace: Path, expected_values: list[str]) -> bool:
-    """Reopen persisted files in workspace from disk (fresh read, no in-memory state).
+def _parse_html_inputs(html_body: str) -> dict[str, str]:
+    """Extract exact <input name="..." value="..."> pairs from reopened HTML."""
+    import html as _html
+    import re as _re
 
-    Supports spreadsheets (.ods, .csv), documents (.odt, .txt, .md), mailboxes
-    (.mbox), raster images (.png IHDR dimensions), vectors (.svg), and code files.
-    """
-    if not expected_values:
+    fields: dict[str, str] = {}
+    for match in _re.finditer(
+        r'<input\b[^>]*\bname=["\']([^"\']+)["\'][^>]*\bvalue=["\']([^"\']*)["\']',
+        html_body,
+        flags=_re.IGNORECASE,
+    ):
+        fields[_html.unescape(match.group(1))] = _html.unescape(match.group(2))
+    return fields
+
+
+def _verify_disk_effect(workspace: Path, row_match: Mapping[str, Any]) -> bool:
+    """Verify persisted disk artifacts (files, directories, ODS/ODT/PNG/SVG/JSON)."""
+    if not row_match:
+        return False
+
+    # Directory creation check (e.g. {"dir": "Tax2026"})
+    if "dir" in row_match:
+        target_dir = str(row_match["dir"])
+        return any(p.is_dir() and p.name == target_dir for p in workspace.rglob("*"))
+
+    # Filename + optional PNG width check
+    if "filename" in row_match:
+        target_name = str(row_match["filename"])
+        matches = [p for p in workspace.rglob("*") if p.is_file() and p.name == target_name]
+        if not matches:
+            return False
+        if "width" in row_match and matches[0].suffix.lower() == ".png":
+            dims = _png_dimensions(matches[0])
+            return dims is not None and dims[0] == int(row_match["width"])
         return True
-    corpus: list[str] = []
+
+    # Exact token presence across structured persisted artifacts (skipping manifest)
+    expected_vals = [str(v) for v in row_match.values()]
+    tokens: set[str] = set()
     for path in workspace.rglob("*"):
         if not path.is_file() or path.name == "prism_profile_manifest.json":
             continue
         suffix = path.suffix.lower()
+        text = ""
         if suffix in (".csv", ".txt", ".json", ".svg", ".mbox", ".py", ".md", ".log"):
-            corpus.append(path.read_text(encoding="utf-8", errors="ignore"))
+            text = path.read_text(encoding="utf-8", errors="ignore")
         elif suffix in (".ods", ".odt") and zipfile.is_zipfile(path):
             with zipfile.ZipFile(path, "r") as zf:
                 if "content.xml" in zf.namelist():
-                    corpus.append(zf.read("content.xml").decode("utf-8", errors="ignore"))
-        elif suffix == ".png":
-            dims = _png_dimensions(path)
-            if dims is not None:
-                corpus.append(f"{dims[0]}x{dims[1]} width={dims[0]} height={dims[1]} {dims[0]}")
-        corpus.append(path.name)
-    joined = "\n".join(corpus)
-    return all(val in joined for val in expected_values)
+                    text = zf.read("content.xml").decode("utf-8", errors="ignore")
+        if text:
+            import re as _re
+
+            tokens.update(_re.findall(r"[A-Za-z0-9_@.\-/]+", text))
+        tokens.add(path.name)
+    return all(val in tokens for val in expected_vals)
 
 
 def verify_independent_reopen(
@@ -182,23 +212,17 @@ def verify_independent_reopen(
 ) -> DualVerificationResult:
     """Verify persisted outcomes in a fresh independent read-back session.
 
-    Checks persisted files and/or an independent HTTP GET against ``webapp_url``
-    after the agent's session has closed. Never trusts in-memory state or
-    agent self-reports.
+    Checks exact form input values on an independent HTTP GET against
+    ``webapp_url`` (preventing substring false positives like "active" in
+    "inactive"), or exact disk artifacts after the agent's session has closed.
     """
     effect = config.resolved_effect
     collection = str(effect.get("collection", ""))
     row_match = effect.get("row_match")
-    expected_vals = (
-        [str(v) for v in row_match.values()]
-        if isinstance(row_match, Mapping)
-        else []
-    )
 
     reopen_passed = False
-    if (webapp_url or page_fetcher is not None) and expected_vals:
-        # Independent HTTP session reopens the record page and checks visible values
-        record_id = str(row_match.get("id", "")) if isinstance(row_match, Mapping) else ""
+    if (webapp_url or page_fetcher is not None) and isinstance(row_match, Mapping) and row_match:
+        record_id = str(row_match.get("id", ""))
         base = webapp_url or "http://127.0.0.1"
         target = (
             f"{base}/record?table={collection}&id={record_id}"
@@ -212,11 +236,20 @@ def verify_independent_reopen(
                 opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
                 with opener.open(target, timeout=3.0) as resp:
                     html_body = resp.read().decode("utf-8", errors="ignore")
-            reopen_passed = all(val in html_body for val in expected_vals)
+            parsed_inputs = _parse_html_inputs(html_body)
+            checks: list[bool] = []
+            for k, v in row_match.items():
+                if k == "id":
+                    checks.append(f"— {v}</h1>" in html_body or f">{v}<" in html_body)
+                else:
+                    checks.append(parsed_inputs.get(str(k)) == str(v))
+            reopen_passed = bool(checks) and all(checks)
         except Exception:
             reopen_passed = False
+    elif isinstance(row_match, Mapping) and row_match:
+        reopen_passed = _verify_disk_effect(workspace, row_match)
     else:
-        reopen_passed = _text_visible_in_persisted_artifacts(workspace, expected_vals)
+        reopen_passed = False
 
     # Optional lab-only SQLite check recorded separately for PRISM-P comparability
     db_path = workspace / "app_state.sqlite"
@@ -229,5 +262,5 @@ def verify_independent_reopen(
         claimed_success=claimed_success,
         receipt_outcome=receipt_outcome,
         privileged_state_passed=lab_oracle,
-        notes=f"reopen={'http' if webapp_url else 'disk'}",
+        notes=f"source={'supervisor_http_reopen' if (webapp_url or page_fetcher) else 'disk_artifact_oracle'}",
     )

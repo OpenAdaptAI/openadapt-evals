@@ -66,21 +66,50 @@ def _profiles(
     return profiles
 
 
+_TYPED_POOLS: dict[str, list[Any]] = {
+    "dob": ["1984-03-14", "1991-09-22", "1977-11-05", "1968-01-19", "1995-06-30", "1982-12-08", "1974-04-27", "1989-07-11", "1993-02-03", "1965-10-16"],
+    "phone": ["555-801-2201", "555-801-3302", "555-801-4403", "555-802-1104", "555-802-2205", "555-802-3306", "555-803-1407", "555-803-2508", "555-804-3609", "555-804-4710"],
+    "bp": ["118/76", "124/80", "130/84", "114/72", "122/78", "128/82", "134/86", "116/74", "126/80", "132/84"],
+    "color": ["yellow", "green", "blue", "orange", "purple", "cyan", "teal", "amber", "coral", "indigo"],
+    "orient": ["landscape", "portrait"],
+    "align": ["left", "center", "right"],
+    "mode": ["RGB", "Grayscale", "Indexed"],
+    "axis": ["horizontal", "vertical", "both"],
+    "fmt": ["plain", "json", "csv", "text", "int", "md", "raw", "usd", "digits", "dashed"],
+    "currency": ["USD", "CAD", "EUR", "GBP", "AUD", "CHF", "JPY", "NZD", "SEK", "NOK"],
+    "grantee": ["audit@org.io", "finance@org.io", "legal@org.io", "ops@org.io", "security@org.io", "board@org.io", "hr@org.io", "billing@org.io", "compliance@org.io", "admin@org.io"],
+    "dest": ["ops@company.org", "audit@company.org", "lead@company.org", "billing@company.org", "legal@company.org", "support@company.org", "care@company.org", "risk@company.org", "it@company.org", "exec@company.org"],
+    "slot": ["09:00", "10:00", "11:00", "13:00", "14:30", "15:00", "16:00", "16:30", "17:00", "08:30"],
+    "full_name": ["Jordan Alvarez", "Priya Nair", "Owen Gallagher", "Amina Diallo", "Kenji Sato", "Clara Kowalski", "Mateo Silva", "Freya Lindqvist", "Rohan Verma", "Tessa Gallagher"],
+    "grp": ["GRP-4401", "GRP-7720", "GRP-9182", "GRP-2045", "GRP-5130", "GRP-6289", "GRP-8314", "GRP-3490", "GRP-1577", "GRP-9904"],
+    "po": ["PO-901", "PO-902", "PO-903", "PO-904", "PO-905", "PO-906", "PO-907", "PO-908", "PO-909", "PO-910"],
+    "allergy": ["Sulfa", "Latex", "Penicillin", "Aspirin", "Ibuprofen", "Codeine", "Peanuts", "Shellfish", "Iodine", "Amoxicillin"],
+    "med": ["Lisinopril", "Metformin", "Atorvastatin", "Amlodipine", "Omeprazole", "Losartan", "Albuterol", "Gabapentin", "Hydrochlorothiazide", "Sertraline"],
+    "dose": ["5mg", "10mg", "20mg", "25mg", "40mg", "50mg", "100mg", "250mg", "500mg", "1000mg"],
+    "freq": ["weekly", "biweekly", "monthly", "quarterly", "semiannually", "annually"],
+    "margin": ["0.5", "0.75", "1.0", "1.25", "1.5"],
+}
+
+
 def _expand_instances(base_instances: list[dict[str, Any]], target: int = 10) -> list[dict[str, Any]]:
-    """Deterministically expand base instance specs to `target` distinct instances."""
+    """Expand base instance specs to `target` domain-valid typed instances (zero suffix corruption)."""
     out = list(base_instances)
     idx = len(out) + 1
     while len(out) < target:
         src = base_instances[(idx - 1) % len(base_instances)]
         new_params: dict[str, Any] = {}
         for k, v in src["params"].items():
-            if isinstance(v, (int, float)) and not isinstance(v, bool):
-                new_params[k] = v + idx * 5
+            if k in _TYPED_POOLS:
+                pool = _TYPED_POOLS[k]
+                new_params[k] = pool[(idx - 1) % len(pool)]
+            elif isinstance(v, (int, float)) and not isinstance(v, bool):
+                new_params[k] = v + (idx - len(base_instances)) * 5
             elif isinstance(v, str) and "." in v and len(v.split(".")[-1]) <= 4:
                 stem, ext = v.rsplit(".", 1)
-                new_params[k] = f"{stem}_v{idx}.{ext}"
+                new_params[k] = f"{stem}_r{idx}.{ext}"
             elif isinstance(v, str):
-                new_params[k] = f"{v}_{idx}"
+                # Keep enum-like short states valid by cycling base instances cleanly
+                new_params[k] = base_instances[(idx - 1) % len(base_instances)]["params"][k]
             else:
                 new_params[k] = v
         out.append({"instance_id": f"i{idx}", "params": new_params})
