@@ -16,6 +16,7 @@ from openadapt_evals.prism.integrity import (
     check_non_trivial,
     compile_verified_space,
     resolve_placeholders,
+    sample_configurations,
 )
 from openadapt_evals.prism.replay import (
     BlindReplayPolicy,
