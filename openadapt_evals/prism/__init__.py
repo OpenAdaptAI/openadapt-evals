@@ -49,6 +49,11 @@ from openadapt_evals.prism.live_executor import (
     verify_independent_reopen,
 )
 from openadapt_evals.prism.local_webapp import LocalSQLiteWebApp
+from openadapt_evals.prism.native_runner import (
+    NativeEpisodeResult,
+    build_native_launch_command,
+    run_native_desktop_episode,
+)
 from openadapt_evals.prism.runner import (
     SweepSummary,
     reference_solver_executor,
