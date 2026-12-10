@@ -1,0 +1,57 @@
+{
+  "run_id": "prism_desktop_l4_12ep_readback_replay_2026_12_11",
+  "commit": "d50fbde",
+  "hardware": "Google Colab Pro+ NVIDIA L4 (24 GB VRAM, 52.96 GB RAM)",
+  "api_spend_usd": 0.0,
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "arm": "readback",
+  "browser": "/root/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+  "episodes_run": 12,
+  "max_steps": 10,
+  "wall_s": 703.03,
+  "success": {
+    "mean": 0.5,
+    "ci95": [0.3333, 0.6667],
+    "per_app": {
+      "invoiceninja_chromium": [0.5, 0.0, 1.0],
+      "nextcloud_chromium": [0.0, 0.0, 0.0],
+      "openemr_chromium": [1.0, 1.0, 1.0]
+    }
+  },
+  "vcr": {
+    "mean": 0.3333,
+    "ci95": [0.3333, 0.3333]
+  },
+  "ser": {
+    "mean": 0.0,
+    "ci95": [0.0, 0.0]
+  },
+  "axis_mad": {
+    "data_profile": {"mad": 0.0, "pairs": 0},
+    "display_theme": {"mad": 0.3333, "pairs": 6},
+    "instance": {"mad": 0.0, "pairs": 0},
+    "ui_state": {"mad": 0.0, "pairs": 6}
+  },
+  "live_blind_replay": {
+    "replay_size_bytes": 1684,
+    "static_success": 1.0,
+    "static_trials": 2,
+    "varied_success": 0.0,
+    "varied_trials": 4,
+    "resists_blind_replay": true
+  },
+  "episodes": [
+    {"ep": 0, "app": "invoiceninja_chromium", "scenario": "bill_s01_mark_bill_settled", "theme": "fhd_light_96", "ui_state": "max_default", "claimed_success": false, "reopen_passed": false, "silent_error": false, "steps": 10},
+    {"ep": 1, "app": "invoiceninja_chromium", "scenario": "bill_s01_mark_bill_settled", "theme": "fhd_light_96", "ui_state": "tiled_left_clean", "claimed_success": false, "reopen_passed": false, "silent_error": false, "steps": 10},
+    {"ep": 2, "app": "invoiceninja_chromium", "scenario": "bill_s01_mark_bill_settled", "theme": "fhd_dark_120", "ui_state": "max_default", "claimed_success": false, "reopen_passed": true, "silent_error": false, "steps": 10},
+    {"ep": 3, "app": "invoiceninja_chromium", "scenario": "bill_s01_mark_bill_settled", "theme": "fhd_dark_120", "ui_state": "tiled_left_clean", "claimed_success": false, "reopen_passed": true, "silent_error": false, "steps": 5},
+    {"ep": 4, "app": "nextcloud_chromium", "scenario": "nc_s01_share_file_readonly", "theme": "fhd_light_96", "ui_state": "max_default", "claimed_success": false, "reopen_passed": false, "silent_error": false, "steps": 10},
+    {"ep": 5, "app": "nextcloud_chromium", "scenario": "nc_s01_share_file_readonly", "theme": "fhd_light_96", "ui_state": "tiled_left_clean", "claimed_success": false, "reopen_passed": false, "silent_error": false, "steps": 10},
+    {"ep": 6, "app": "nextcloud_chromium", "scenario": "nc_s01_share_file_readonly", "theme": "fhd_dark_120", "ui_state": "max_default", "claimed_success": false, "reopen_passed": false, "silent_error": false, "steps": 10},
+    {"ep": 7, "app": "nextcloud_chromium", "scenario": "nc_s01_share_file_readonly", "theme": "fhd_dark_120", "ui_state": "tiled_left_clean", "claimed_success": false, "reopen_passed": false, "silent_error": false, "steps": 10},
+    {"ep": 8, "app": "openemr_chromium", "scenario": "ehr_s01_update_patient_phone", "theme": "fhd_light_96", "ui_state": "max_default", "claimed_success": true, "reopen_passed": true, "silent_error": false, "steps": 7},
+    {"ep": 9, "app": "openemr_chromium", "scenario": "ehr_s01_update_patient_phone", "theme": "fhd_light_96", "ui_state": "tiled_left_clean", "claimed_success": true, "reopen_passed": true, "silent_error": false, "steps": 7},
+    {"ep": 10, "app": "openemr_chromium", "scenario": "ehr_s01_update_patient_phone", "theme": "fhd_dark_120", "ui_state": "max_default", "claimed_success": true, "reopen_passed": true, "silent_error": false, "steps": 4},
+    {"ep": 11, "app": "openemr_chromium", "scenario": "ehr_s01_update_patient_phone", "theme": "fhd_dark_120", "ui_state": "tiled_left_clean", "claimed_success": true, "reopen_passed": true, "silent_error": false, "steps": 6}
+  ]
+}
