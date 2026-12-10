@@ -90,6 +90,17 @@ class X11ActionDriver:
             return True
         if action.kind == "done":
             return True
+        # If a VLM emits type(x, y, text), click the field and clear it before typing
+        if action.kind == "type" and action.x is not None and action.y is not None and action.text:
+            for sub in (
+                ["xdotool", "mousemove", "--sync", str(action.x), str(action.y), "click", "1"],
+                ["xdotool", "key", "--clearmodifiers", "ctrl+a"],
+                ["xdotool", "key", "--clearmodifiers", "BackSpace"],
+                ["xdotool", "type", "--clearmodifiers", "--delay", "12", action.text],
+            ):
+                self.executed.append(sub)
+                self._runner(sub, self.env)
+            return True
         cmd = self.build_command(action)
         if cmd is None:
             return False

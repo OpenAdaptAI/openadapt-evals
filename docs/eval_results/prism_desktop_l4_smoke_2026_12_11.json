@@ -1,0 +1,115 @@
+{
+  "run_id": "prism_desktop_l4_smoke_2026_12_11",
+  "commit": "27fbdf8",
+  "hardware": "Google Colab Pro+ NVIDIA L4 (24 GB VRAM, 52.96 GB RAM)",
+  "api_spend_usd": 0.0,
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "browser": "/root/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+  "episodes_run": 4,
+  "max_steps": 8,
+  "wall_s": 171.74,
+  "success": {
+    "mean": 0.25,
+    "ci95": [0.0, 0.6312]
+  },
+  "vcr": {
+    "mean": 0.0,
+    "ci95": [0.0, 0.0]
+  },
+  "ser": {
+    "mean": 0.0,
+    "ci95": [0.0, 0.0]
+  },
+  "axis_mad": {
+    "data_profile": {"mad": 0.0, "pairs": 0},
+    "display_theme": {"mad": 0.5, "pairs": 2},
+    "instance": {"mad": 0.0, "pairs": 0},
+    "ui_state": {"mad": 0.5, "pairs": 2}
+  },
+  "episodes": [
+    {
+      "ep": 0,
+      "app": "invoiceninja_chromium",
+      "scenario": "bill_s01_mark_bill_settled",
+      "theme": "fhd_light_96",
+      "ui_state": "max_default",
+      "claimed_success": false,
+      "reopen_passed": false,
+      "silent_error": false,
+      "steps": 8,
+      "actions": [
+        "s0:wait(None,None,)",
+        "s1:wait(None,None,)",
+        "s2:click(60,324,)",
+        "s3:click(33,272,)",
+        "s4:type(90,242,settled)",
+        "s5:wait(None,None,)",
+        "s6:wait(None,None,)",
+        "s7:wait(None,None,)"
+      ]
+    },
+    {
+      "ep": 1,
+      "app": "invoiceninja_chromium",
+      "scenario": "bill_s01_mark_bill_settled",
+      "theme": "fhd_light_96",
+      "ui_state": "tiled_left_clean",
+      "claimed_success": false,
+      "reopen_passed": false,
+      "silent_error": false,
+      "steps": 8,
+      "actions": [
+        "s0:wait(None,None,)",
+        "s1:wait(None,None,)",
+        "s2:wait(None,None,)",
+        "s3:wait(None,None,)",
+        "s4:click(60,324,)",
+        "s5:click(33,272,)",
+        "s6:wait(None,None,)",
+        "s7:wait(None,None,)"
+      ]
+    },
+    {
+      "ep": 2,
+      "app": "invoiceninja_chromium",
+      "scenario": "bill_s01_mark_bill_settled",
+      "theme": "fhd_dark_120",
+      "ui_state": "max_default",
+      "claimed_success": false,
+      "reopen_passed": false,
+      "silent_error": false,
+      "steps": 8,
+      "actions": [
+        "s0:click(60,329,)",
+        "s1:click(25,76,)",
+        "s2:click(27,82,)",
+        "s3:click(27,82,)",
+        "s4:click(27,234,)",
+        "s5:type(84,241,settled)",
+        "s6:click(25,295,)",
+        "s7:wait(None,None,)"
+      ]
+    },
+    {
+      "ep": 3,
+      "app": "invoiceninja_chromium",
+      "scenario": "bill_s01_mark_bill_settled",
+      "theme": "fhd_dark_120",
+      "ui_state": "tiled_left_clean",
+      "claimed_success": false,
+      "reopen_passed": true,
+      "silent_error": false,
+      "steps": 8,
+      "actions": [
+        "s0:wait(None,None,)",
+        "s1:wait(None,None,)",
+        "s2:click(60,329,)",
+        "s3:click(33,76,)",
+        "s4:click(33,82,)",
+        "s5:click(27,256,)",
+        "s6:type(109,256,settled)",
+        "s7:click(33,288,)"
+      ]
+    }
+  ]
+}

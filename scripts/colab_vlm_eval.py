@@ -44,6 +44,7 @@ from openadapt_evals.prism.stats import (
 )
 from openadapt_evals.prism.verifier import to_rollout_record
 from openadapt_evals.prism.vlm_runner import (
+    READBACK_ADDENDUM,
     SYSTEM_PROMPT,
     parse_vlm_action,
     select_qwen_model_for_vram,
@@ -84,13 +85,15 @@ def _infer_action(
     history: list[str],
     screen_width: int,
     screen_height: int,
+    readback_prompt: bool = False,
 ) -> tuple[GUIAction, str]:
     import torch
     from PIL import Image as PILImage
 
     img = PILImage.open(screenshot_path).convert("RGB")
+    sys_msg = SYSTEM_PROMPT + (READBACK_ADDENDUM if readback_prompt else "")
     msgs = [
-        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "system", "content": sys_msg},
         {
             "role": "user",
             "content": [
@@ -124,8 +127,15 @@ def main() -> None:
     parser.add_argument("--packs-dir", type=Path, default=Path("openadapt_evals/prism/packs"))
     parser.add_argument("--work-root", type=Path, default=Path("/tmp/prism_qwen3_eval"))
     parser.add_argument("--model", type=str, default=None, help="Override HF model ID (default: auto Qwen3-VL)")
-    parser.add_argument("--max-steps", type=int, default=5, help="Max GUI steps per episode")
-    parser.add_argument("--episodes", type=int, default=8, help="Matched-pair episodes across axes")
+    parser.add_argument("--max-steps", type=int, default=10, help="Max GUI steps per episode")
+    parser.add_argument("--episodes", type=int, default=12, help="Matched-pair episodes across apps and axes")
+    parser.add_argument(
+        "--arm",
+        choices=("unwrapped", "readback"),
+        default="unwrapped",
+        help="Prompting arm: unwrapped baseline vs careful-operator readback",
+    )
+    parser.add_argument("--out", type=Path, default=None, help="Optional path to save JSON results")
     args = parser.parse_args()
 
     t0 = time.perf_counter()
@@ -140,16 +150,32 @@ def main() -> None:
     ]
     report = compile_verified_space(packs)
 
-    # Pick matched-pair configs varying display_theme (light vs dark) and ui_state (max vs tiled_left)
+    # Build balanced matched-pair grid across all 3 enterprise apps x 2 profiles x 2 themes x 2 UI states
     target_themes = ("fhd_light_96", "fhd_dark_120")
     target_states = ("max_default", "tiled_left_clean")
-    selected = [
-        c
-        for c in report.verified_configs
-        if c.display_theme_id in target_themes
-        and c.desktop_state_id in target_states
-        and c.instance_id == "i1"
-    ][: args.episodes]
+    by_app: dict[str, list[Any]] = {}
+    for c in report.verified_configs:
+        if (
+            c.display_theme_id in target_themes
+            and c.desktop_state_id in target_states
+            and c.instance_id == "i1"
+            and c.profile_id.endswith(("_p03", "_p06"))
+        ):
+            by_app.setdefault(c.app_id, []).append(c)
+
+    # Interleave 4 matched configs (2 themes x 2 states) per app round-robin
+    selected: list[Any] = []
+    app_names = sorted(by_app.keys())
+    per_app_quota = max(4, (args.episodes + len(app_names) - 1) // max(1, len(app_names)))
+    for app_id in app_names:
+        # Take first scenario's matched 2x2 grid for clean axis MAD estimation
+        pool = by_app[app_id]
+        if not pool:
+            continue
+        first_scen = pool[0].scenario_id
+        scen_pool = [c for c in pool if c.scenario_id == first_scen]
+        selected.extend(scen_pool[:per_app_quota])
+    selected = selected[: args.episodes]
 
     model_id, processor, model = _load_qwen_model(args.model)
 
@@ -224,6 +250,7 @@ def main() -> None:
                     history=history,
                     screen_width=disp.width,
                     screen_height=disp.height,
+                    readback_prompt=(args.arm == "readback"),
                 )
                 actions_log.append(f"s{step}:{act.kind}({act.x},{act.y},{act.text or act.keys})")
                 history.append(actions_log[-1])
@@ -271,12 +298,17 @@ def main() -> None:
 
     out = {
         "model": model_id,
+        "arm": args.arm,
         "browser": browser_bin,
         "episodes_run": len(records),
         "wall_s": round(time.perf_counter() - t0, 2),
         "success": {
             "mean": round(boot_sr.suite_mean, 4),
             "ci95": [round(boot_sr.ci_lower, 4), round(boot_sr.ci_upper, 4)],
+            "per_app": {
+                k: [round(v[0], 4), round(v[1], 4), round(v[2], 4)]
+                for k, v in boot_sr.per_app.items()
+            },
         },
         "vcr": {
             "mean": round(boot_vcr.suite_mean, 4),
@@ -292,7 +324,11 @@ def main() -> None:
         },
         "episodes": episode_logs,
     }
-    print(json.dumps(out, indent=2))
+    text = json.dumps(out, indent=2)
+    if args.out is not None:
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(text + "\n", encoding="utf-8")
+    print(text)
 
 
 if __name__ == "__main__":
