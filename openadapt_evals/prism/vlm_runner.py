@@ -48,13 +48,25 @@ def rescale_coord(val: float, max_dim: int, *, normalized_scale: float = 1000.0)
     return max(0, min(int(round(val)), max_dim - 1))
 
 
+def select_qwen_model_for_vram(vram_gb: float) -> str:
+    """Choose the latest Qwen3-VL Instruct checkpoint that fits available GPU VRAM."""
+    if vram_gb >= 22.0:
+        return "Qwen/Qwen3-VL-8B-Instruct"
+    return "Qwen/Qwen3-VL-4B-Instruct"
+
+
 def parse_vlm_action(
     raw_text: str,
     *,
     screen_width: int,
     screen_height: int,
 ) -> GUIAction:
-    """Parse JSON or function-call VLM output into a pixel-scaled GUIAction."""
+    """Parse JSON or function-call VLM output into a pixel-scaled GUIAction.
+
+    Handles both OpenAdapt JSON and native Qwen3-VL / Qwen2.5-VL computer-use
+    schemas (e.g. ``left_click`` + ``coordinate: [x, y]``, ``terminate`` +
+    ``status: "success"``, ``keys: ["ctrl", "s"]``).
+    """
     stripped = raw_text.strip()
     # Try JSON first (extract first {...} block if wrapped in markdown fences)
     brace_start = stripped.find("{")
@@ -62,17 +74,47 @@ def parse_vlm_action(
     if brace_start != -1 and brace_end > brace_start:
         try:
             obj = json.loads(stripped[brace_start : brace_end + 1])
-            kind = str(obj.get("action", obj.get("kind", "wait"))).lower()
+            raw_kind = str(obj.get("action", obj.get("kind", "wait"))).lower()
+            kind_map = {
+                "left_click": "click",
+                "single_click": "click",
+                "mouse_click": "click",
+                "write": "type",
+                "key": "hotkey",
+                "press": "hotkey",
+                "terminate": "done",
+                "finish": "done",
+                "answer": "done",
+            }
+            kind = kind_map.get(raw_kind, raw_kind)
+
             x_raw = obj.get("x")
             y_raw = obj.get("y")
+            coord = obj.get("coordinate") or obj.get("point")
+            if (x_raw is None or y_raw is None) and isinstance(coord, list) and len(coord) >= 2:
+                x_raw, y_raw = coord[0], coord[1]
+
+            raw_keys = obj.get("keys", "")
+            if isinstance(raw_keys, list):
+                keys_str = "+".join(str(k) for k in raw_keys)
+            else:
+                keys_str = str(raw_keys)
+
+            status_ok = str(obj.get("status", "")).lower() in ("success", "completed", "done")
+            claimed = bool(
+                obj.get("claimed_success")
+                if "claimed_success" in obj
+                else (status_ok or kind == "done")
+            )
+
             return GUIAction(
                 kind=kind,
                 x=rescale_coord(float(x_raw), screen_width) if x_raw is not None else None,
                 y=rescale_coord(float(y_raw), screen_height) if y_raw is not None else None,
                 text=str(obj.get("text", "")),
-                keys=str(obj.get("keys", "")),
+                keys=keys_str,
                 delta=int(obj.get("delta", 0)),
-                claimed_success=bool(obj.get("claimed_success", kind == "done")),
+                claimed_success=claimed,
             )
         except (ValueError, TypeError):
             pass
@@ -101,7 +143,7 @@ class LocalVLMConfig:
     """Connection config for a co-located local vLLM / OpenAI-compatible VLM."""
 
     endpoint_url: str = "http://127.0.0.1:8000/v1/chat/completions"
-    model: str = "Qwen/Qwen2.5-VL-7B-Instruct"
+    model: str = "Qwen/Qwen3-VL-4B-Instruct"
     max_steps: int = 12
     temperature: float = 0.0
     timeout_s: float = 30.0

@@ -59,7 +59,10 @@ from openadapt_evals.prism.live_executor import (
 from openadapt_evals.prism.local_webapp import LocalSQLiteWebApp
 from openadapt_evals.prism.runner import run_prism_sweep
 from openadapt_evals.prism.seeders import materialize_profile_artifacts
-from openadapt_evals.prism.vlm_runner import parse_vlm_action
+from openadapt_evals.prism.vlm_runner import (
+    parse_vlm_action,
+    select_qwen_model_for_vram,
+)
 from openadapt_evals.prism.verifier import (
     evaluate_dual_verification,
     to_meta_metrics_row,
@@ -379,6 +382,33 @@ class TestColabRuntimeAndDualVerifier:
 
         act_fn = parse_vlm_action('hotkey("ctrl+s")', screen_width=1920, screen_height=1080)
         assert act_fn.kind == "hotkey" and act_fn.keys == "ctrl+s"
+
+        # 2b. Qwen3-VL native computer-use output shapes + VRAM auto-selector
+        act_qwen_click = parse_vlm_action(
+            '```json\n{"action": "left_click", "coordinate": [500, 250]}\n```',
+            screen_width=1920,
+            screen_height=1080,
+        )
+        assert act_qwen_click.kind == "click"
+        assert act_qwen_click.x == 960
+        assert act_qwen_click.y == 270
+
+        act_qwen_term = parse_vlm_action(
+            '{"action": "terminate", "status": "success"}',
+            screen_width=1920,
+            screen_height=1080,
+        )
+        assert act_qwen_term.kind == "done" and act_qwen_term.claimed_success is True
+
+        act_qwen_keys = parse_vlm_action(
+            '{"action": "key", "keys": ["ctrl", "s"]}',
+            screen_width=1920,
+            screen_height=1080,
+        )
+        assert act_qwen_keys.kind == "hotkey" and act_qwen_keys.keys == "ctrl+s"
+
+        assert select_qwen_model_for_vram(15.0) == "Qwen/Qwen3-VL-4B-Instruct"
+        assert select_qwen_model_for_vram(24.0) == "Qwen/Qwen3-VL-8B-Instruct"
 
         # 3. Local SQLite webapp + independent-session reopen verifier catches silent error then confirms real save
         packs = _load_packs()

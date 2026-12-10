@@ -59,6 +59,7 @@ from openadapt_evals.prism.vlm_runner import (
     LocalVLMConfig,
     parse_vlm_action,
     run_live_vlm_episode,
+    select_qwen_model_for_vram,
 )
 from openadapt_evals.prism.verifier import (
     DualVerificationResult,

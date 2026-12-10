@@ -140,6 +140,24 @@ def stage_worker_sandbox(
     return (time.perf_counter() - t0) * 1000.0
 
 
+def resolve_browser_binary() -> str | None:
+    """Locate a real non-snap Chromium/Chrome binary (prefers Playwright Chromium)."""
+    search_roots = [
+        Path.home() / ".cache" / "ms-playwright",
+        Path("/root/.cache/ms-playwright"),
+    ]
+    for root in search_roots:
+        if root.exists():
+            for candidate in sorted(root.glob("chromium-*/chrome-linux/chrome"), reverse=True):
+                if candidate.is_file() and os.access(candidate, os.X_OK):
+                    return str(candidate)
+    for name in ("google-chrome", "google-chrome-stable", "chromium"):
+        found = shutil.which(name)
+        if found:
+            return found
+    return shutil.which("chromium-browser")
+
+
 def build_xvfb_command(spec: DesktopWorkerSpec) -> list[str]:
     """Build the Xvfb command line for this worker's resolution and DPI."""
     screen = f"{spec.display_theme.width}x{spec.display_theme.height}x24"
