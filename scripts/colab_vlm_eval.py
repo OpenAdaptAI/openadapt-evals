@@ -35,6 +35,11 @@ from openadapt_evals.prism.live_executor import (
     verify_independent_reopen,
 )
 from openadapt_evals.prism.local_webapp import LocalSQLiteWebApp
+from openadapt_evals.prism.replay import (
+    BlindReplayPolicy,
+    RecordedTrajectory,
+    run_replay_audit,
+)
 from openadapt_evals.prism.schema import load_all_packs
 from openadapt_evals.prism.seeders import materialize_profile_artifacts
 from openadapt_evals.prism.stats import (
@@ -136,6 +141,11 @@ def main() -> None:
         help="Prompting arm: unwrapped baseline vs careful-operator readback",
     )
     parser.add_argument("--out", type=Path, default=None, help="Optional path to save JSON results")
+    parser.add_argument(
+        "--run-blind-replay",
+        action="store_true",
+        help="Replay winning VLM trajectories blindly on static vs varied PRISM configs",
+    )
     args = parser.parse_args()
 
     t0 = time.perf_counter()
@@ -182,6 +192,7 @@ def main() -> None:
     pack_by_id = {p.app_id: p for p in packs}
     records: list[RolloutRecord] = []
     episode_logs: list[dict[str, Any]] = []
+    winning_trajs: dict[str, tuple[Any, list[GUIAction]]] = {}
 
     for idx, cfg in enumerate(selected):
         pack = pack_by_id[cfg.app_id]
@@ -199,6 +210,7 @@ def main() -> None:
         session = XvfbDesktopSession(spec)
         webapp: LocalSQLiteWebApp | None = None
         actions_log: list[str] = []
+        raw_actions: list[GUIAction] = []
         claimed_success = False
         try:
             session.start(launch_cmd=())
@@ -253,6 +265,7 @@ def main() -> None:
                     readback_prompt=(args.arm == "readback"),
                 )
                 actions_log.append(f"s{step}:{act.kind}({act.x},{act.y},{act.text or act.keys})")
+                raw_actions.append(act)
                 history.append(actions_log[-1])
                 driver.execute(act)
                 time.sleep(0.5)
@@ -275,6 +288,9 @@ def main() -> None:
         finally:
             webapp.stop()
 
+        if ver.supervisor_reopen_passed and cfg.scenario_id not in winning_trajs:
+            winning_trajs[cfg.scenario_id] = (cfg, list(raw_actions))
+
         records.append(to_rollout_record(cfg, ver, rollout_idx=0))
         episode_logs.append(
             {
@@ -295,6 +311,112 @@ def main() -> None:
     boot_vcr = hierarchical_bootstrap(records, n_replicates=300, seed=42, metric="verified_completion")
     boot_ser = hierarchical_bootstrap(records, n_replicates=300, seed=42, metric="silent_error")
     mads = variability_mad(records)
+
+    blind_replay_summary: dict[str, Any] | None = None
+    if args.run_blind_replay and winning_trajs:
+        import subprocess as _sp
+
+        policy = BlindReplayPolicy(
+            {
+                sid: RecordedTrajectory(sid, tuple(acts))
+                for sid, (_cfg, acts) in winning_trajs.items()
+            }
+        )
+        static_pairs = [(sid, cfg) for sid, (cfg, _acts) in winning_trajs.items()]
+        # Varied pairs: different data_profile, display_theme, or ui_state for each winning scenario
+        varied_pairs: list[tuple[str, Any]] = []
+        for sid, (anchor_cfg, _acts) in winning_trajs.items():
+            alts = [
+                c
+                for c in report.verified_configs
+                if c.scenario_id == sid
+                and c.profile_id != anchor_cfg.profile_id
+                and c.display_theme_id != anchor_cfg.display_theme_id
+            ][:2]
+            for alt in alts:
+                varied_pairs.append((sid, alt))
+
+        replay_counter = [0]
+
+        def _exec_live_blind_replay(target_cfg: Any, actions: tuple[Any, ...]) -> bool:
+            ridx = replay_counter[0]
+            replay_counter[0] += 1
+            pack = pack_by_id[target_cfg.app_id]
+            prof = next(p for p in pack.data_profiles if p.profile_id == target_cfg.profile_id)
+            disp = next(d for d in pack.display_themes if d.config_id == target_cfg.display_theme_id)
+            st = next(s for s in pack.desktop_states if s.state_id == target_cfg.desktop_state_id)
+            rspec = DesktopWorkerSpec(
+                worker_id=ridx,
+                display_num=80 + (ridx % 20),
+                sandbox_root=args.work_root / f"replay_{ridx:02d}",
+                display_theme=disp,
+                desktop_state=st,
+            )
+            rsess = XvfbDesktopSession(rspec)
+            rweb: LocalSQLiteWebApp | None = None
+            try:
+                rsess.start(launch_cmd=())
+                ws = rspec.home_dir / "workspace"
+                materialize_profile_artifacts(prof, ws, domain=pack.domain)
+                rweb = LocalSQLiteWebApp(ws / "app_state.sqlite", title=pack.app_id)
+                url = rweb.start()
+                cprof = rspec.sandbox_root / "chrome_profile"
+                cprof.mkdir(parents=True, exist_ok=True)
+                (cprof / "First Run").write_text("", encoding="utf-8")
+                proc = _sp.Popen(
+                    [
+                        browser_bin,
+                        "--no-sandbox",
+                        "--disable-gpu",
+                        "--disable-dev-shm-usage",
+                        "--no-first-run",
+                        "--no-default-browser-check",
+                        "--disable-fre",
+                        "--disable-sync",
+                        "--disable-extensions",
+                        f"--user-data-dir={cprof}",
+                        f"--window-size={disp.width},{disp.height}",
+                        f"--app={url}",
+                    ],
+                    env=rsess.env,
+                    stdout=_sp.DEVNULL,
+                    stderr=_sp.DEVNULL,
+                )
+                rsess._procs.append(proc)
+                rsess.wait_for_visible_window(timeout_s=10.0)
+                rdrv = X11ActionDriver(rsess.env)
+                for act in actions:
+                    rdrv.execute(act)
+                    time.sleep(0.4)
+            finally:
+                rsess.stop()
+            assert rweb is not None
+            try:
+                rver = verify_independent_reopen(
+                    target_cfg,
+                    rspec.home_dir / "workspace",
+                    claimed_success=True,
+                    receipt_outcome="VERIFIED",
+                    webapp_url=rweb.base_url,
+                )
+                return bool(rver.supervisor_reopen_passed)
+            finally:
+                rweb.stop()
+
+        rep = run_replay_audit(
+            policy,
+            static_configs=static_pairs,
+            varied_configs=varied_pairs,
+            execute_fn=_exec_live_blind_replay,
+        )
+        blind_replay_summary = {
+            "replay_size_bytes": rep.replay_size_bytes,
+            "static_success": round(rep.static_ci.point, 4),
+            "static_trials": rep.static_ci.trials,
+            "varied_success": round(rep.varied_ci.point, 4),
+            "varied_trials": rep.varied_ci.trials,
+            "resists_blind_replay": rep.resists_blind_replay,
+        }
 
     out = {
         "model": model_id,
@@ -322,6 +444,7 @@ def main() -> None:
             ax: {"mad": round(s.mad, 4), "pairs": s.matched_pairs}
             for ax, s in mads.items()
         },
+        "live_blind_replay": blind_replay_summary,
         "episodes": episode_logs,
     }
     text = json.dumps(out, indent=2)

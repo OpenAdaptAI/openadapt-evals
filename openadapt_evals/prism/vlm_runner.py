@@ -158,8 +158,9 @@ SYSTEM_PROMPT = (
 )
 
 READBACK_ADDENDUM = (
-    " Before returning done, save your work, reopen the record or file to verify "
-    "your change persisted, and set claimed_success=false if you cannot confirm it."
+    " As soon as you click Save and see the updated value on the reloaded page, "
+    "immediately emit {\"action\": \"done\", \"claimed_success\": true}. "
+    "If you cannot confirm the change persisted, emit {\"action\": \"done\", \"claimed_success\": false}."
 )
 
 
