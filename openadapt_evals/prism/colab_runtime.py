@@ -251,7 +251,7 @@ class XvfbDesktopSession:
                 stderr=subprocess.DEVNULL,
             )
             self._procs.append(app_proc)
-            time.sleep(0.5)
+            self.wait_for_visible_window(timeout_s=12.0)
             if shutil.which("wmctrl"):
                 for cmd in build_window_geometry_commands(self.spec):
                     subprocess.run(
@@ -261,8 +261,29 @@ class XvfbDesktopSession:
                         stdout=subprocess.DEVNULL,
                         stderr=subprocess.DEVNULL,
                     )
+                time.sleep(0.4)
 
         return self.last_reset_ms
+
+    def wait_for_visible_window(self, *, timeout_s: float = 12.0, poll_s: float = 0.4) -> bool:
+        """Poll X11 until at least one visible application window is mapped."""
+        if not shutil.which("xdotool"):
+            time.sleep(min(timeout_s, 1.0))
+            return False
+        deadline = time.monotonic() + timeout_s
+        while time.monotonic() < deadline:
+            res = subprocess.run(
+                ["xdotool", "search", "--onlyvisible", "--name", "."],
+                env=self.env,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            if res.returncode == 0 and res.stdout.strip():
+                time.sleep(0.8)  # allow initial paint to complete
+                return True
+            time.sleep(poll_s)
+        return False
 
     def capture_screenshot(self, output_path: Path) -> Path:
         """Capture the worker's virtual framebuffer to PNG via scrot or import."""

@@ -66,15 +66,35 @@ def _run_slot(
 
     session = XvfbDesktopSession(spec)
     try:
+        # Stage sandbox + real seeded artifacts before launching the target app
         launch_cmd: tuple[str, ...] = ()
         if launch_app and pack.launch_cmd and shutil.which(pack.launch_cmd[0]):
             launch_cmd = pack.launch_cmd
-        reset_ms = session.start(launch_cmd=launch_cmd)
-        materialize_profile_artifacts(
+        reset_ms = session.start(launch_cmd=())
+        artifacts = materialize_profile_artifacts(
             profile, spec.home_dir / "workspace", domain=pack.domain
         )
         if launch_cmd:
-            time.sleep(2.5)
+            # Attach first real seeded artifact if appropriate (non-manifest file)
+            data_files = [
+                p
+                for p in artifacts
+                if p.name != "prism_profile_manifest.json"
+                and p.suffix in (".ods", ".odt", ".png", ".svg")
+            ]
+            cmd = list(launch_cmd)
+            if data_files:
+                cmd.append(str(data_files[0]))
+            import subprocess as _sp
+
+            proc = _sp.Popen(
+                cmd,
+                env=session.env,
+                stdout=_sp.DEVNULL,
+                stderr=_sp.DEVNULL,
+            )
+            session._procs.append(proc)
+            session.wait_for_visible_window(timeout_s=12.0)
         shot_path = work_root / "screenshots" / f"worker_{worker_id:02d}_{pack.app_id}_{disp.config_id}.png"
         captured = False
         if shutil.which("scrot") or shutil.which("import"):
