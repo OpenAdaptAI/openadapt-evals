@@ -51,8 +51,15 @@ from openadapt_evals.prism.stats import (
     variability_mad,
     wilson_interval,
 )
+from openadapt_evals.prism.live_executor import (
+    GUIAction,
+    X11ActionDriver,
+    verify_independent_reopen,
+)
+from openadapt_evals.prism.local_webapp import LocalSQLiteWebApp
 from openadapt_evals.prism.runner import run_prism_sweep
 from openadapt_evals.prism.seeders import materialize_profile_artifacts
+from openadapt_evals.prism.vlm_runner import parse_vlm_action
 from openadapt_evals.prism.verifier import (
     evaluate_dual_verification,
     to_meta_metrics_row,
@@ -71,6 +78,9 @@ ENGINE_FILES = [
         "verifier.py",
         "seeders.py",
         "runner.py",
+        "local_webapp.py",
+        "live_executor.py",
+        "vlm_runner.py",
     )
 ]
 
@@ -340,3 +350,72 @@ class TestColabRuntimeAndDualVerifier:
         rec = to_rollout_record(cfg, silent, rollout_idx=0)
         assert rec.silent_error is True
         assert rec.verified_completion is False
+
+    def test_live_x11_driver_local_webapp_reopen_and_vlm_parser(self, tmp_path: Path) -> None:
+        import urllib.parse
+        import urllib.request
+
+        # 1. X11ActionDriver builds exact xdotool commands
+        captured: list[list[str]] = []
+        driver = X11ActionDriver(
+            {"DISPLAY": ":10"},
+            command_runner=lambda cmd, _env: captured.append(cmd),
+        )
+        assert driver.execute(GUIAction("click", x=420, y=310)) is True
+        assert driver.execute(GUIAction("type", text="555-801-2201")) is True
+        assert driver.execute(GUIAction("hotkey", keys="ctrl+s")) is True
+        assert captured[0] == ["xdotool", "mousemove", "--sync", "420", "310", "click", "1"]
+        assert captured[2] == ["xdotool", "key", "--clearmodifiers", "ctrl+s"]
+
+        # 2. VLM action parser rescales 0..1000 coords to 2560x1440
+        act = parse_vlm_action(
+            '```json\n{"action": "click", "x": 500, "y": 250}\n```',
+            screen_width=2560,
+            screen_height=1440,
+        )
+        assert act.kind == "click"
+        assert act.x == 1280
+        assert act.y == 360
+
+        act_fn = parse_vlm_action('hotkey("ctrl+s")', screen_width=1920, screen_height=1080)
+        assert act_fn.kind == "hotkey" and act_fn.keys == "ctrl+s"
+
+        # 3. Local SQLite webapp + independent-session reopen verifier catches silent error then confirms real save
+        packs = _load_packs()
+        ehr_pack = next(p for p in packs if p.domain == "enterprise_ehr")
+        cfg = next(
+            c
+            for c in compile_verified_space([ehr_pack]).verified_configs
+            if c.scenario_id.endswith("update_patient_phone")
+        )
+        profile = next(p for p in ehr_pack.data_profiles if p.profile_id == cfg.profile_id)
+        ws = tmp_path / "ehr_ws"
+        materialize_profile_artifacts(profile, ws, domain=ehr_pack.domain)
+
+        webapp = LocalSQLiteWebApp(ws / "app_state.sqlite", title="EHR")
+        rid = str(cfg.resolved_effect["row_match"]["id"])
+        new_phone = str(cfg.resolved_effect["row_match"]["phone"])
+
+        def _reopen_page(_url: str) -> str:
+            return webapp.render_record_html("patients", rid) or ""
+
+        try:
+            # Before any save: agent claims success -> caught as silent error!
+            before = verify_independent_reopen(
+                cfg, ws, claimed_success=True, receipt_outcome="VERIFIED", page_fetcher=_reopen_page
+            )
+            assert before.supervisor_reopen_passed is False
+            assert before.is_silent_error is True
+
+            # Real SQLite form save persists -> fresh independent reopen confirms!
+            assert webapp.submit_update("patients", rid, {"phone": new_phone}) is True
+
+            after = verify_independent_reopen(
+                cfg, ws, claimed_success=True, receipt_outcome="VERIFIED", page_fetcher=_reopen_page
+            )
+            assert after.supervisor_reopen_passed is True
+            assert after.privileged_state_passed is True
+            assert after.is_verified_completion is True
+            assert after.is_silent_error is False
+        finally:
+            webapp._server.server_close()

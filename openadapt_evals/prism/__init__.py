@@ -41,12 +41,23 @@ from openadapt_evals.prism.stats import (
     variability_mad,
     wilson_interval,
 )
+from openadapt_evals.prism.live_executor import (
+    GUIAction,
+    X11ActionDriver,
+    verify_independent_reopen,
+)
+from openadapt_evals.prism.local_webapp import LocalSQLiteWebApp
 from openadapt_evals.prism.runner import (
     SweepSummary,
     reference_solver_executor,
     run_prism_sweep,
 )
 from openadapt_evals.prism.seeders import materialize_profile_artifacts
+from openadapt_evals.prism.vlm_runner import (
+    LocalVLMConfig,
+    parse_vlm_action,
+    run_live_vlm_episode,
+)
 from openadapt_evals.prism.verifier import (
     DualVerificationResult,
     evaluate_dual_verification,
