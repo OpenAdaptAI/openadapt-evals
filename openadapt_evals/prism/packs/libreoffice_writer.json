@@ -1,0 +1,1933 @@
+{
+  "app_id": "libreoffice_writer",
+  "domain": "office_document",
+  "launch_cmd": [
+    "libreoffice",
+    "--writer",
+    "--norestore"
+  ],
+  "os_targets": [
+    "linux_xvfb",
+    "windows_lab",
+    "macos_lab"
+  ],
+  "data_profiles": [
+    {
+      "profile_id": "writer_p01",
+      "user": {
+        "id": "u01",
+        "name": "Maya Lin",
+        "email": "maya.lin@clinic-ops.org"
+      },
+      "scalars": {
+        "word_budget": 400,
+        "record_count": 1,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "sections": [
+          {
+            "id": "SEC-01-01",
+            "heading": "Policy Section 1",
+            "owner": "Owner-1-2",
+            "state": "draft"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/writer/p01"
+    },
+    {
+      "profile_id": "writer_p02",
+      "user": {
+        "id": "u02",
+        "name": "Devon Patel",
+        "email": "devon.patel@northstar.io"
+      },
+      "scalars": {
+        "word_budget": 800,
+        "record_count": 3,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "sections": [
+          {
+            "id": "SEC-02-01",
+            "heading": "Policy Section 1",
+            "owner": "Owner-2-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-02-02",
+            "heading": "Policy Section 2",
+            "owner": "Owner-2-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-02-03",
+            "heading": "Policy Section 3",
+            "owner": "Owner-2-4",
+            "state": "draft"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/writer/p02"
+    },
+    {
+      "profile_id": "writer_p03",
+      "user": {
+        "id": "u03",
+        "name": "Hannah Brooks",
+        "email": "hannah.brooks@civicworks.org"
+      },
+      "scalars": {
+        "word_budget": 1200,
+        "record_count": 5,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "sections": [
+          {
+            "id": "SEC-03-01",
+            "heading": "Policy Section 1",
+            "owner": "Owner-3-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-03-02",
+            "heading": "Policy Section 2",
+            "owner": "Owner-3-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-03-03",
+            "heading": "Policy Section 3",
+            "owner": "Owner-3-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-03-04",
+            "heading": "Policy Section 4",
+            "owner": "Owner-3-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-03-05",
+            "heading": "Policy Section 5",
+            "owner": "Owner-3-2",
+            "state": "draft"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/writer/p03"
+    },
+    {
+      "profile_id": "writer_p04",
+      "user": {
+        "id": "u04",
+        "name": "Carlos Rivera",
+        "email": "carlos.rivera@meridian.co"
+      },
+      "scalars": {
+        "word_budget": 1600,
+        "record_count": 8,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "sections": [
+          {
+            "id": "SEC-04-01",
+            "heading": "Policy Section 1",
+            "owner": "Owner-4-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-04-02",
+            "heading": "Policy Section 2",
+            "owner": "Owner-4-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-04-03",
+            "heading": "Policy Section 3",
+            "owner": "Owner-4-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-04-04",
+            "heading": "Policy Section 4",
+            "owner": "Owner-4-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-04-05",
+            "heading": "Policy Section 5",
+            "owner": "Owner-4-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-04-06",
+            "heading": "Policy Section 6",
+            "owner": "Owner-4-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-04-07",
+            "heading": "Policy Section 7",
+            "owner": "Owner-4-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-04-08",
+            "heading": "Policy Section 8",
+            "owner": "Owner-4-1",
+            "state": "final"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/writer/p04"
+    },
+    {
+      "profile_id": "writer_p05",
+      "user": {
+        "id": "u05",
+        "name": "Nadia Okafor",
+        "email": "nadia.okafor@harborhealth.org"
+      },
+      "scalars": {
+        "word_budget": 2000,
+        "record_count": 12,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "sections": [
+          {
+            "id": "SEC-05-01",
+            "heading": "Policy Section 1",
+            "owner": "Owner-5-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-05-02",
+            "heading": "Policy Section 2",
+            "owner": "Owner-5-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-05-03",
+            "heading": "Policy Section 3",
+            "owner": "Owner-5-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-05-04",
+            "heading": "Policy Section 4",
+            "owner": "Owner-5-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-05-05",
+            "heading": "Policy Section 5",
+            "owner": "Owner-5-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-05-06",
+            "heading": "Policy Section 6",
+            "owner": "Owner-5-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-05-07",
+            "heading": "Policy Section 7",
+            "owner": "Owner-5-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-05-08",
+            "heading": "Policy Section 8",
+            "owner": "Owner-5-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-05-09",
+            "heading": "Policy Section 9",
+            "owner": "Owner-5-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-05-10",
+            "heading": "Policy Section 10",
+            "owner": "Owner-5-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-05-11",
+            "heading": "Policy Section 11",
+            "owner": "Owner-5-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-05-12",
+            "heading": "Policy Section 12",
+            "owner": "Owner-5-1",
+            "state": "final"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/writer/p05"
+    },
+    {
+      "profile_id": "writer_p06",
+      "user": {
+        "id": "u06",
+        "name": "Liam Chen",
+        "email": "liam.chen@atlaslabs.dev"
+      },
+      "scalars": {
+        "word_budget": 2400,
+        "record_count": 18,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "sections": [
+          {
+            "id": "SEC-06-01",
+            "heading": "Policy Section 1",
+            "owner": "Owner-6-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-06-02",
+            "heading": "Policy Section 2",
+            "owner": "Owner-6-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-06-03",
+            "heading": "Policy Section 3",
+            "owner": "Owner-6-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-06-04",
+            "heading": "Policy Section 4",
+            "owner": "Owner-6-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-06-05",
+            "heading": "Policy Section 5",
+            "owner": "Owner-6-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-06-06",
+            "heading": "Policy Section 6",
+            "owner": "Owner-6-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-06-07",
+            "heading": "Policy Section 7",
+            "owner": "Owner-6-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-06-08",
+            "heading": "Policy Section 8",
+            "owner": "Owner-6-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-06-09",
+            "heading": "Policy Section 9",
+            "owner": "Owner-6-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-06-10",
+            "heading": "Policy Section 10",
+            "owner": "Owner-6-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-06-11",
+            "heading": "Policy Section 11",
+            "owner": "Owner-6-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-06-12",
+            "heading": "Policy Section 12",
+            "owner": "Owner-6-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-06-13",
+            "heading": "Policy Section 13",
+            "owner": "Owner-6-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-06-14",
+            "heading": "Policy Section 14",
+            "owner": "Owner-6-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-06-15",
+            "heading": "Policy Section 15",
+            "owner": "Owner-6-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-06-16",
+            "heading": "Policy Section 16",
+            "owner": "Owner-6-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-06-17",
+            "heading": "Policy Section 17",
+            "owner": "Owner-6-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-06-18",
+            "heading": "Policy Section 18",
+            "owner": "Owner-6-3",
+            "state": "final"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/writer/p06"
+    },
+    {
+      "profile_id": "writer_p07",
+      "user": {
+        "id": "u07",
+        "name": "Sofia Rossi",
+        "email": "sofia.rossi@verbena.co"
+      },
+      "scalars": {
+        "word_budget": 2800,
+        "record_count": 25,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "sections": [
+          {
+            "id": "SEC-07-01",
+            "heading": "Policy Section 1",
+            "owner": "Owner-7-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-07-02",
+            "heading": "Policy Section 2",
+            "owner": "Owner-7-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-07-03",
+            "heading": "Policy Section 3",
+            "owner": "Owner-7-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-07-04",
+            "heading": "Policy Section 4",
+            "owner": "Owner-7-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-07-05",
+            "heading": "Policy Section 5",
+            "owner": "Owner-7-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-07-06",
+            "heading": "Policy Section 6",
+            "owner": "Owner-7-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-07-07",
+            "heading": "Policy Section 7",
+            "owner": "Owner-7-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-07-08",
+            "heading": "Policy Section 8",
+            "owner": "Owner-7-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-07-09",
+            "heading": "Policy Section 9",
+            "owner": "Owner-7-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-07-10",
+            "heading": "Policy Section 10",
+            "owner": "Owner-7-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-07-11",
+            "heading": "Policy Section 11",
+            "owner": "Owner-7-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-07-12",
+            "heading": "Policy Section 12",
+            "owner": "Owner-7-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-07-13",
+            "heading": "Policy Section 13",
+            "owner": "Owner-7-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-07-14",
+            "heading": "Policy Section 14",
+            "owner": "Owner-7-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-07-15",
+            "heading": "Policy Section 15",
+            "owner": "Owner-7-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-07-16",
+            "heading": "Policy Section 16",
+            "owner": "Owner-7-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-07-17",
+            "heading": "Policy Section 17",
+            "owner": "Owner-7-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-07-18",
+            "heading": "Policy Section 18",
+            "owner": "Owner-7-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-07-19",
+            "heading": "Policy Section 19",
+            "owner": "Owner-7-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-07-20",
+            "heading": "Policy Section 20",
+            "owner": "Owner-7-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-07-21",
+            "heading": "Policy Section 21",
+            "owner": "Owner-7-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-07-22",
+            "heading": "Policy Section 22",
+            "owner": "Owner-7-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-07-23",
+            "heading": "Policy Section 23",
+            "owner": "Owner-7-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-07-24",
+            "heading": "Policy Section 24",
+            "owner": "Owner-7-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-07-25",
+            "heading": "Policy Section 25",
+            "owner": "Owner-7-2",
+            "state": "draft"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/writer/p07"
+    },
+    {
+      "profile_id": "writer_p08",
+      "user": {
+        "id": "u08",
+        "name": "Tariq Hassan",
+        "email": "tariq.hassan@cedarcorp.com"
+      },
+      "scalars": {
+        "word_budget": 3200,
+        "record_count": 35,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "sections": [
+          {
+            "id": "SEC-08-01",
+            "heading": "Policy Section 1",
+            "owner": "Owner-8-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-08-02",
+            "heading": "Policy Section 2",
+            "owner": "Owner-8-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-08-03",
+            "heading": "Policy Section 3",
+            "owner": "Owner-8-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-08-04",
+            "heading": "Policy Section 4",
+            "owner": "Owner-8-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-08-05",
+            "heading": "Policy Section 5",
+            "owner": "Owner-8-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-08-06",
+            "heading": "Policy Section 6",
+            "owner": "Owner-8-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-08-07",
+            "heading": "Policy Section 7",
+            "owner": "Owner-8-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-08-08",
+            "heading": "Policy Section 8",
+            "owner": "Owner-8-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-08-09",
+            "heading": "Policy Section 9",
+            "owner": "Owner-8-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-08-10",
+            "heading": "Policy Section 10",
+            "owner": "Owner-8-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-08-11",
+            "heading": "Policy Section 11",
+            "owner": "Owner-8-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-08-12",
+            "heading": "Policy Section 12",
+            "owner": "Owner-8-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-08-13",
+            "heading": "Policy Section 13",
+            "owner": "Owner-8-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-08-14",
+            "heading": "Policy Section 14",
+            "owner": "Owner-8-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-08-15",
+            "heading": "Policy Section 15",
+            "owner": "Owner-8-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-08-16",
+            "heading": "Policy Section 16",
+            "owner": "Owner-8-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-08-17",
+            "heading": "Policy Section 17",
+            "owner": "Owner-8-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-08-18",
+            "heading": "Policy Section 18",
+            "owner": "Owner-8-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-08-19",
+            "heading": "Policy Section 19",
+            "owner": "Owner-8-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-08-20",
+            "heading": "Policy Section 20",
+            "owner": "Owner-8-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-08-21",
+            "heading": "Policy Section 21",
+            "owner": "Owner-8-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-08-22",
+            "heading": "Policy Section 22",
+            "owner": "Owner-8-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-08-23",
+            "heading": "Policy Section 23",
+            "owner": "Owner-8-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-08-24",
+            "heading": "Policy Section 24",
+            "owner": "Owner-8-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-08-25",
+            "heading": "Policy Section 25",
+            "owner": "Owner-8-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-08-26",
+            "heading": "Policy Section 26",
+            "owner": "Owner-8-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-08-27",
+            "heading": "Policy Section 27",
+            "owner": "Owner-8-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-08-28",
+            "heading": "Policy Section 28",
+            "owner": "Owner-8-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-08-29",
+            "heading": "Policy Section 29",
+            "owner": "Owner-8-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-08-30",
+            "heading": "Policy Section 30",
+            "owner": "Owner-8-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-08-31",
+            "heading": "Policy Section 31",
+            "owner": "Owner-8-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-08-32",
+            "heading": "Policy Section 32",
+            "owner": "Owner-8-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-08-33",
+            "heading": "Policy Section 33",
+            "owner": "Owner-8-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-08-34",
+            "heading": "Policy Section 34",
+            "owner": "Owner-8-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-08-35",
+            "heading": "Policy Section 35",
+            "owner": "Owner-8-4",
+            "state": "draft"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/writer/p08"
+    },
+    {
+      "profile_id": "writer_p09",
+      "user": {
+        "id": "u09",
+        "name": "Elena Novak",
+        "email": "elena.novak@oakridge.org"
+      },
+      "scalars": {
+        "word_budget": 3600,
+        "record_count": 50,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "sections": [
+          {
+            "id": "SEC-09-01",
+            "heading": "Policy Section 1",
+            "owner": "Owner-9-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-09-02",
+            "heading": "Policy Section 2",
+            "owner": "Owner-9-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-09-03",
+            "heading": "Policy Section 3",
+            "owner": "Owner-9-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-09-04",
+            "heading": "Policy Section 4",
+            "owner": "Owner-9-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-09-05",
+            "heading": "Policy Section 5",
+            "owner": "Owner-9-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-09-06",
+            "heading": "Policy Section 6",
+            "owner": "Owner-9-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-09-07",
+            "heading": "Policy Section 7",
+            "owner": "Owner-9-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-09-08",
+            "heading": "Policy Section 8",
+            "owner": "Owner-9-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-09-09",
+            "heading": "Policy Section 9",
+            "owner": "Owner-9-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-09-10",
+            "heading": "Policy Section 10",
+            "owner": "Owner-9-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-09-11",
+            "heading": "Policy Section 11",
+            "owner": "Owner-9-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-09-12",
+            "heading": "Policy Section 12",
+            "owner": "Owner-9-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-09-13",
+            "heading": "Policy Section 13",
+            "owner": "Owner-9-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-09-14",
+            "heading": "Policy Section 14",
+            "owner": "Owner-9-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-09-15",
+            "heading": "Policy Section 15",
+            "owner": "Owner-9-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-09-16",
+            "heading": "Policy Section 16",
+            "owner": "Owner-9-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-09-17",
+            "heading": "Policy Section 17",
+            "owner": "Owner-9-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-09-18",
+            "heading": "Policy Section 18",
+            "owner": "Owner-9-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-09-19",
+            "heading": "Policy Section 19",
+            "owner": "Owner-9-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-09-20",
+            "heading": "Policy Section 20",
+            "owner": "Owner-9-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-09-21",
+            "heading": "Policy Section 21",
+            "owner": "Owner-9-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-09-22",
+            "heading": "Policy Section 22",
+            "owner": "Owner-9-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-09-23",
+            "heading": "Policy Section 23",
+            "owner": "Owner-9-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-09-24",
+            "heading": "Policy Section 24",
+            "owner": "Owner-9-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-09-25",
+            "heading": "Policy Section 25",
+            "owner": "Owner-9-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-09-26",
+            "heading": "Policy Section 26",
+            "owner": "Owner-9-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-09-27",
+            "heading": "Policy Section 27",
+            "owner": "Owner-9-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-09-28",
+            "heading": "Policy Section 28",
+            "owner": "Owner-9-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-09-29",
+            "heading": "Policy Section 29",
+            "owner": "Owner-9-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-09-30",
+            "heading": "Policy Section 30",
+            "owner": "Owner-9-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-09-31",
+            "heading": "Policy Section 31",
+            "owner": "Owner-9-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-09-32",
+            "heading": "Policy Section 32",
+            "owner": "Owner-9-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-09-33",
+            "heading": "Policy Section 33",
+            "owner": "Owner-9-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-09-34",
+            "heading": "Policy Section 34",
+            "owner": "Owner-9-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-09-35",
+            "heading": "Policy Section 35",
+            "owner": "Owner-9-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-09-36",
+            "heading": "Policy Section 36",
+            "owner": "Owner-9-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-09-37",
+            "heading": "Policy Section 37",
+            "owner": "Owner-9-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-09-38",
+            "heading": "Policy Section 38",
+            "owner": "Owner-9-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-09-39",
+            "heading": "Policy Section 39",
+            "owner": "Owner-9-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-09-40",
+            "heading": "Policy Section 40",
+            "owner": "Owner-9-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-09-41",
+            "heading": "Policy Section 41",
+            "owner": "Owner-9-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-09-42",
+            "heading": "Policy Section 42",
+            "owner": "Owner-9-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-09-43",
+            "heading": "Policy Section 43",
+            "owner": "Owner-9-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-09-44",
+            "heading": "Policy Section 44",
+            "owner": "Owner-9-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-09-45",
+            "heading": "Policy Section 45",
+            "owner": "Owner-9-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-09-46",
+            "heading": "Policy Section 46",
+            "owner": "Owner-9-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-09-47",
+            "heading": "Policy Section 47",
+            "owner": "Owner-9-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-09-48",
+            "heading": "Policy Section 48",
+            "owner": "Owner-9-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-09-49",
+            "heading": "Policy Section 49",
+            "owner": "Owner-9-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-09-50",
+            "heading": "Policy Section 50",
+            "owner": "Owner-9-3",
+            "state": "final"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/writer/p09"
+    },
+    {
+      "profile_id": "writer_p10",
+      "user": {
+        "id": "u10",
+        "name": "Samira Ali",
+        "email": "samira.ali@summitops.io"
+      },
+      "scalars": {
+        "word_budget": 4000,
+        "record_count": 60,
+        "exported_flag": "yes"
+      },
+      "collections": {
+        "sections": [
+          {
+            "id": "SEC-10-01",
+            "heading": "Policy Section 1",
+            "owner": "Owner-10-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-10-02",
+            "heading": "Policy Section 2",
+            "owner": "Owner-10-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-10-03",
+            "heading": "Policy Section 3",
+            "owner": "Owner-10-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-10-04",
+            "heading": "Policy Section 4",
+            "owner": "Owner-10-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-10-05",
+            "heading": "Policy Section 5",
+            "owner": "Owner-10-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-10-06",
+            "heading": "Policy Section 6",
+            "owner": "Owner-10-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-10-07",
+            "heading": "Policy Section 7",
+            "owner": "Owner-10-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-10-08",
+            "heading": "Policy Section 8",
+            "owner": "Owner-10-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-10-09",
+            "heading": "Policy Section 9",
+            "owner": "Owner-10-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-10-10",
+            "heading": "Policy Section 10",
+            "owner": "Owner-10-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-10-11",
+            "heading": "Policy Section 11",
+            "owner": "Owner-10-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-10-12",
+            "heading": "Policy Section 12",
+            "owner": "Owner-10-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-10-13",
+            "heading": "Policy Section 13",
+            "owner": "Owner-10-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-10-14",
+            "heading": "Policy Section 14",
+            "owner": "Owner-10-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-10-15",
+            "heading": "Policy Section 15",
+            "owner": "Owner-10-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-10-16",
+            "heading": "Policy Section 16",
+            "owner": "Owner-10-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-10-17",
+            "heading": "Policy Section 17",
+            "owner": "Owner-10-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-10-18",
+            "heading": "Policy Section 18",
+            "owner": "Owner-10-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-10-19",
+            "heading": "Policy Section 19",
+            "owner": "Owner-10-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-10-20",
+            "heading": "Policy Section 20",
+            "owner": "Owner-10-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-10-21",
+            "heading": "Policy Section 21",
+            "owner": "Owner-10-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-10-22",
+            "heading": "Policy Section 22",
+            "owner": "Owner-10-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-10-23",
+            "heading": "Policy Section 23",
+            "owner": "Owner-10-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-10-24",
+            "heading": "Policy Section 24",
+            "owner": "Owner-10-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-10-25",
+            "heading": "Policy Section 25",
+            "owner": "Owner-10-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-10-26",
+            "heading": "Policy Section 26",
+            "owner": "Owner-10-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-10-27",
+            "heading": "Policy Section 27",
+            "owner": "Owner-10-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-10-28",
+            "heading": "Policy Section 28",
+            "owner": "Owner-10-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-10-29",
+            "heading": "Policy Section 29",
+            "owner": "Owner-10-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-10-30",
+            "heading": "Policy Section 30",
+            "owner": "Owner-10-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-10-31",
+            "heading": "Policy Section 31",
+            "owner": "Owner-10-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-10-32",
+            "heading": "Policy Section 32",
+            "owner": "Owner-10-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-10-33",
+            "heading": "Policy Section 33",
+            "owner": "Owner-10-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-10-34",
+            "heading": "Policy Section 34",
+            "owner": "Owner-10-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-10-35",
+            "heading": "Policy Section 35",
+            "owner": "Owner-10-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-10-36",
+            "heading": "Policy Section 36",
+            "owner": "Owner-10-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-10-37",
+            "heading": "Policy Section 37",
+            "owner": "Owner-10-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-10-38",
+            "heading": "Policy Section 38",
+            "owner": "Owner-10-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-10-39",
+            "heading": "Policy Section 39",
+            "owner": "Owner-10-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-10-40",
+            "heading": "Policy Section 40",
+            "owner": "Owner-10-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-10-41",
+            "heading": "Policy Section 41",
+            "owner": "Owner-10-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-10-42",
+            "heading": "Policy Section 42",
+            "owner": "Owner-10-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-10-43",
+            "heading": "Policy Section 43",
+            "owner": "Owner-10-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-10-44",
+            "heading": "Policy Section 44",
+            "owner": "Owner-10-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-10-45",
+            "heading": "Policy Section 45",
+            "owner": "Owner-10-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-10-46",
+            "heading": "Policy Section 46",
+            "owner": "Owner-10-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-10-47",
+            "heading": "Policy Section 47",
+            "owner": "Owner-10-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-10-48",
+            "heading": "Policy Section 48",
+            "owner": "Owner-10-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-10-49",
+            "heading": "Policy Section 49",
+            "owner": "Owner-10-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-10-50",
+            "heading": "Policy Section 50",
+            "owner": "Owner-10-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-10-51",
+            "heading": "Policy Section 51",
+            "owner": "Owner-10-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-10-52",
+            "heading": "Policy Section 52",
+            "owner": "Owner-10-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-10-53",
+            "heading": "Policy Section 53",
+            "owner": "Owner-10-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-10-54",
+            "heading": "Policy Section 54",
+            "owner": "Owner-10-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-10-55",
+            "heading": "Policy Section 55",
+            "owner": "Owner-10-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-10-56",
+            "heading": "Policy Section 56",
+            "owner": "Owner-10-1",
+            "state": "final"
+          },
+          {
+            "id": "SEC-10-57",
+            "heading": "Policy Section 57",
+            "owner": "Owner-10-2",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-10-58",
+            "heading": "Policy Section 58",
+            "owner": "Owner-10-3",
+            "state": "final"
+          },
+          {
+            "id": "SEC-10-59",
+            "heading": "Policy Section 59",
+            "owner": "Owner-10-4",
+            "state": "draft"
+          },
+          {
+            "id": "SEC-10-60",
+            "heading": "Policy Section 60",
+            "owner": "Owner-10-1",
+            "state": "final"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/writer/p10"
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "writer_s01_replace_term_and_save",
+      "task_type": "action",
+      "instruction_template": "Replace every occurrence of '{{param:old}}' with '{{param:new}}' in {{first:sections:heading}} and save.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "sections",
+          "min_count": 2
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "old": "Draft",
+            "new": "Approved"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "old": "Q1",
+            "new": "Q2"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "old": "Internal",
+            "new": "External"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "edits",
+        "row_match": {
+          "replaced": "{{param:new}}"
+        }
+      },
+      "tags": [
+        "document",
+        "libreoffice"
+      ]
+    },
+    {
+      "scenario_id": "writer_s02_export_pdf_signed",
+      "task_type": "action",
+      "instruction_template": "Add author {{user:name}} to document properties and export the file as {{param:pdf_name}}.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "sections",
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "pdf_name": "handbook_v1.pdf"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "pdf_name": "policy_final.pdf"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "pdf_name": "brief_2026.pdf"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "exports",
+        "row_match": {
+          "filename": "{{param:pdf_name}}"
+        }
+      },
+      "tags": [
+        "document",
+        "libreoffice"
+      ]
+    },
+    {
+      "scenario_id": "writer_s03_update_middle_section_state",
+      "task_type": "action",
+      "instruction_template": "Change the status badge of {{position:sections:middle:id}} to {{param:target_state}} and save.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "sections",
+          "min_count": 3
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "target_state": "reviewed"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "target_state": "published"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "target_state": "final"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "sections",
+        "row_match": {
+          "id": "{{position:sections:middle:id}}",
+          "state": "{{param:target_state}}"
+        }
+      },
+      "tags": [
+        "document",
+        "libreoffice"
+      ]
+    },
+    {
+      "scenario_id": "writer_s04_insert_summary_table",
+      "task_type": "action",
+      "instruction_template": "Insert a {{param:rows}}x{{param:cols}} summary table under {{first:sections:heading}}.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "sections",
+          "min_count": 2
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "rows": 3,
+            "cols": 3
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "rows": 4,
+            "cols": 2
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "rows": 2,
+            "cols": 4
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "tables",
+        "row_match": {
+          "rows": "{{param:rows}}",
+          "cols": "{{param:cols}}"
+        }
+      },
+      "tags": [
+        "document",
+        "libreoffice"
+      ]
+    },
+    {
+      "scenario_id": "writer_s05_set_page_margins",
+      "task_type": "action",
+      "instruction_template": "Set page margins to {{param:margin}} inches and enable page numbers in the footer.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "sections",
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "margin": "1.0"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "margin": "0.75"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "margin": "0.5"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "layout",
+        "row_match": {
+          "margin": "{{param:margin}}"
+        }
+      },
+      "tags": [
+        "document",
+        "libreoffice"
+      ]
+    },
+    {
+      "scenario_id": "writer_s06_add_toc_top",
+      "task_type": "action",
+      "instruction_template": "Insert an automatic Table of Contents titled '{{param:title}}' at the top of the document.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "sections",
+          "min_count": 4
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "title": "Contents"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "title": "Overview"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "title": "Index"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "toc",
+        "row_match": {
+          "title": "{{param:title}}"
+        }
+      },
+      "tags": [
+        "document",
+        "libreoffice"
+      ]
+    },
+    {
+      "scenario_id": "writer_s07_comment_draft_section",
+      "task_type": "action",
+      "instruction_template": "Add a review comment '{{param:note}}' on draft section {{filter:sections:state=draft:id}}.",
+      "constraints": [
+        {
+          "kind": "data_volume",
+          "collection": "sections",
+          "where": {
+            "state": "draft"
+          },
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "note": "Verify numbers"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "note": "Needs legal signoff"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "note": "Check citations"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "comments",
+        "row_match": {
+          "target": "{{filter:sections:state=draft:id}}",
+          "note": "{{param:note}}"
+        }
+      },
+      "tags": [
+        "document",
+        "libreoffice"
+      ]
+    },
+    {
+      "scenario_id": "writer_s08_enable_track_changes",
+      "task_type": "action",
+      "instruction_template": "Enable Track Changes and append '{{param:clause}}' to {{position:sections:end:heading}}.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "sections",
+          "min_count": 2
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "clause": "Effective immediately."
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "clause": "Subject to annual audit."
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "clause": "Reviewed by operations."
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "changes",
+        "row_match": {
+          "clause": "{{param:clause}}"
+        }
+      },
+      "tags": [
+        "document",
+        "libreoffice"
+      ]
+    },
+    {
+      "scenario_id": "writer_s09_count_draft_sections",
+      "task_type": "ir",
+      "instruction_template": "Report how many sections are currently in draft state for {{user:name}}.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "sections",
+          "min_count": 2
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "label": "draft_count"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "label": "pending_sections"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "label": "open_drafts"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "answers",
+        "row_match": {
+          "label": "{{param:label}}"
+        }
+      },
+      "tags": [
+        "document",
+        "libreoffice"
+      ]
+    },
+    {
+      "scenario_id": "writer_s10_set_header_email",
+      "task_type": "action",
+      "instruction_template": "Add '{{user:email}}' to the document running header aligned {{param:align}}.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "sections",
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "align": "right"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "align": "center"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "align": "left"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "headers",
+        "row_match": {
+          "text": "{{user:email}}",
+          "align": "{{param:align}}"
+        }
+      },
+      "tags": [
+        "document",
+        "libreoffice"
+      ]
+    }
+  ]
+}

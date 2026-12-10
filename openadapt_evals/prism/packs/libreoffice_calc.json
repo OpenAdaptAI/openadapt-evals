@@ -1,0 +1,1941 @@
+{
+  "app_id": "libreoffice_calc",
+  "domain": "office_spreadsheet",
+  "launch_cmd": [
+    "libreoffice",
+    "--calc",
+    "--norestore"
+  ],
+  "os_targets": [
+    "linux_xvfb",
+    "windows_lab",
+    "macos_lab"
+  ],
+  "data_profiles": [
+    {
+      "profile_id": "calc_p01",
+      "user": {
+        "id": "u01",
+        "name": "Maya Lin",
+        "email": "maya.lin@clinic-ops.org"
+      },
+      "scalars": {
+        "budget_cap": 500,
+        "record_count": 1,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "invoices": [
+          {
+            "id": "INV-01001",
+            "client": "Client-1-2",
+            "status": "paid",
+            "amount": 135
+          }
+        ]
+      },
+      "seed_artifact": "seeds/calc/p01"
+    },
+    {
+      "profile_id": "calc_p02",
+      "user": {
+        "id": "u02",
+        "name": "Devon Patel",
+        "email": "devon.patel@northstar.io"
+      },
+      "scalars": {
+        "budget_cap": 1000,
+        "record_count": 3,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "invoices": [
+          {
+            "id": "INV-02001",
+            "client": "Client-2-2",
+            "status": "paid",
+            "amount": 150
+          },
+          {
+            "id": "INV-02002",
+            "client": "Client-2-3",
+            "status": "paid",
+            "amount": 270
+          },
+          {
+            "id": "INV-02003",
+            "client": "Client-2-4",
+            "status": "overdue",
+            "amount": 390
+          }
+        ]
+      },
+      "seed_artifact": "seeds/calc/p02"
+    },
+    {
+      "profile_id": "calc_p03",
+      "user": {
+        "id": "u03",
+        "name": "Hannah Brooks",
+        "email": "hannah.brooks@civicworks.org"
+      },
+      "scalars": {
+        "budget_cap": 1500,
+        "record_count": 5,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "invoices": [
+          {
+            "id": "INV-03001",
+            "client": "Client-3-2",
+            "status": "paid",
+            "amount": 165
+          },
+          {
+            "id": "INV-03002",
+            "client": "Client-3-3",
+            "status": "paid",
+            "amount": 285
+          },
+          {
+            "id": "INV-03003",
+            "client": "Client-3-4",
+            "status": "overdue",
+            "amount": 405
+          },
+          {
+            "id": "INV-03004",
+            "client": "Client-3-5",
+            "status": "paid",
+            "amount": 525
+          },
+          {
+            "id": "INV-03005",
+            "client": "Client-3-1",
+            "status": "paid",
+            "amount": 645
+          }
+        ]
+      },
+      "seed_artifact": "seeds/calc/p03"
+    },
+    {
+      "profile_id": "calc_p04",
+      "user": {
+        "id": "u04",
+        "name": "Carlos Rivera",
+        "email": "carlos.rivera@meridian.co"
+      },
+      "scalars": {
+        "budget_cap": 2000,
+        "record_count": 8,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "invoices": [
+          {
+            "id": "INV-04001",
+            "client": "Client-4-2",
+            "status": "paid",
+            "amount": 180
+          },
+          {
+            "id": "INV-04002",
+            "client": "Client-4-3",
+            "status": "paid",
+            "amount": 300
+          },
+          {
+            "id": "INV-04003",
+            "client": "Client-4-4",
+            "status": "overdue",
+            "amount": 420
+          },
+          {
+            "id": "INV-04004",
+            "client": "Client-4-5",
+            "status": "paid",
+            "amount": 540
+          },
+          {
+            "id": "INV-04005",
+            "client": "Client-4-1",
+            "status": "paid",
+            "amount": 660
+          },
+          {
+            "id": "INV-04006",
+            "client": "Client-4-2",
+            "status": "overdue",
+            "amount": 780
+          },
+          {
+            "id": "INV-04007",
+            "client": "Client-4-3",
+            "status": "paid",
+            "amount": 900
+          },
+          {
+            "id": "INV-04008",
+            "client": "Client-4-4",
+            "status": "paid",
+            "amount": 1020
+          }
+        ]
+      },
+      "seed_artifact": "seeds/calc/p04"
+    },
+    {
+      "profile_id": "calc_p05",
+      "user": {
+        "id": "u05",
+        "name": "Nadia Okafor",
+        "email": "nadia.okafor@harborhealth.org"
+      },
+      "scalars": {
+        "budget_cap": 2500,
+        "record_count": 12,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "invoices": [
+          {
+            "id": "INV-05001",
+            "client": "Client-5-2",
+            "status": "paid",
+            "amount": 195
+          },
+          {
+            "id": "INV-05002",
+            "client": "Client-5-3",
+            "status": "paid",
+            "amount": 315
+          },
+          {
+            "id": "INV-05003",
+            "client": "Client-5-4",
+            "status": "overdue",
+            "amount": 435
+          },
+          {
+            "id": "INV-05004",
+            "client": "Client-5-5",
+            "status": "paid",
+            "amount": 555
+          },
+          {
+            "id": "INV-05005",
+            "client": "Client-5-1",
+            "status": "paid",
+            "amount": 675
+          },
+          {
+            "id": "INV-05006",
+            "client": "Client-5-2",
+            "status": "overdue",
+            "amount": 795
+          },
+          {
+            "id": "INV-05007",
+            "client": "Client-5-3",
+            "status": "paid",
+            "amount": 915
+          },
+          {
+            "id": "INV-05008",
+            "client": "Client-5-4",
+            "status": "paid",
+            "amount": 1035
+          },
+          {
+            "id": "INV-05009",
+            "client": "Client-5-5",
+            "status": "overdue",
+            "amount": 1155
+          },
+          {
+            "id": "INV-05010",
+            "client": "Client-5-1",
+            "status": "paid",
+            "amount": 1275
+          },
+          {
+            "id": "INV-05011",
+            "client": "Client-5-2",
+            "status": "paid",
+            "amount": 1395
+          },
+          {
+            "id": "INV-05012",
+            "client": "Client-5-3",
+            "status": "overdue",
+            "amount": 1515
+          }
+        ]
+      },
+      "seed_artifact": "seeds/calc/p05"
+    },
+    {
+      "profile_id": "calc_p06",
+      "user": {
+        "id": "u06",
+        "name": "Liam Chen",
+        "email": "liam.chen@atlaslabs.dev"
+      },
+      "scalars": {
+        "budget_cap": 3000,
+        "record_count": 18,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "invoices": [
+          {
+            "id": "INV-06001",
+            "client": "Client-6-2",
+            "status": "paid",
+            "amount": 210
+          },
+          {
+            "id": "INV-06002",
+            "client": "Client-6-3",
+            "status": "paid",
+            "amount": 330
+          },
+          {
+            "id": "INV-06003",
+            "client": "Client-6-4",
+            "status": "overdue",
+            "amount": 450
+          },
+          {
+            "id": "INV-06004",
+            "client": "Client-6-5",
+            "status": "paid",
+            "amount": 570
+          },
+          {
+            "id": "INV-06005",
+            "client": "Client-6-1",
+            "status": "paid",
+            "amount": 690
+          },
+          {
+            "id": "INV-06006",
+            "client": "Client-6-2",
+            "status": "overdue",
+            "amount": 810
+          },
+          {
+            "id": "INV-06007",
+            "client": "Client-6-3",
+            "status": "paid",
+            "amount": 930
+          },
+          {
+            "id": "INV-06008",
+            "client": "Client-6-4",
+            "status": "paid",
+            "amount": 1050
+          },
+          {
+            "id": "INV-06009",
+            "client": "Client-6-5",
+            "status": "overdue",
+            "amount": 1170
+          },
+          {
+            "id": "INV-06010",
+            "client": "Client-6-1",
+            "status": "paid",
+            "amount": 1290
+          },
+          {
+            "id": "INV-06011",
+            "client": "Client-6-2",
+            "status": "paid",
+            "amount": 1410
+          },
+          {
+            "id": "INV-06012",
+            "client": "Client-6-3",
+            "status": "overdue",
+            "amount": 1530
+          },
+          {
+            "id": "INV-06013",
+            "client": "Client-6-4",
+            "status": "paid",
+            "amount": 1650
+          },
+          {
+            "id": "INV-06014",
+            "client": "Client-6-5",
+            "status": "paid",
+            "amount": 1770
+          },
+          {
+            "id": "INV-06015",
+            "client": "Client-6-1",
+            "status": "overdue",
+            "amount": 1890
+          },
+          {
+            "id": "INV-06016",
+            "client": "Client-6-2",
+            "status": "paid",
+            "amount": 2010
+          },
+          {
+            "id": "INV-06017",
+            "client": "Client-6-3",
+            "status": "paid",
+            "amount": 2130
+          },
+          {
+            "id": "INV-06018",
+            "client": "Client-6-4",
+            "status": "overdue",
+            "amount": 2250
+          }
+        ]
+      },
+      "seed_artifact": "seeds/calc/p06"
+    },
+    {
+      "profile_id": "calc_p07",
+      "user": {
+        "id": "u07",
+        "name": "Sofia Rossi",
+        "email": "sofia.rossi@verbena.co"
+      },
+      "scalars": {
+        "budget_cap": 3500,
+        "record_count": 25,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "invoices": [
+          {
+            "id": "INV-07001",
+            "client": "Client-7-2",
+            "status": "paid",
+            "amount": 225
+          },
+          {
+            "id": "INV-07002",
+            "client": "Client-7-3",
+            "status": "paid",
+            "amount": 345
+          },
+          {
+            "id": "INV-07003",
+            "client": "Client-7-4",
+            "status": "overdue",
+            "amount": 465
+          },
+          {
+            "id": "INV-07004",
+            "client": "Client-7-5",
+            "status": "paid",
+            "amount": 585
+          },
+          {
+            "id": "INV-07005",
+            "client": "Client-7-1",
+            "status": "paid",
+            "amount": 705
+          },
+          {
+            "id": "INV-07006",
+            "client": "Client-7-2",
+            "status": "overdue",
+            "amount": 825
+          },
+          {
+            "id": "INV-07007",
+            "client": "Client-7-3",
+            "status": "paid",
+            "amount": 945
+          },
+          {
+            "id": "INV-07008",
+            "client": "Client-7-4",
+            "status": "paid",
+            "amount": 1065
+          },
+          {
+            "id": "INV-07009",
+            "client": "Client-7-5",
+            "status": "overdue",
+            "amount": 1185
+          },
+          {
+            "id": "INV-07010",
+            "client": "Client-7-1",
+            "status": "paid",
+            "amount": 1305
+          },
+          {
+            "id": "INV-07011",
+            "client": "Client-7-2",
+            "status": "paid",
+            "amount": 1425
+          },
+          {
+            "id": "INV-07012",
+            "client": "Client-7-3",
+            "status": "overdue",
+            "amount": 1545
+          },
+          {
+            "id": "INV-07013",
+            "client": "Client-7-4",
+            "status": "paid",
+            "amount": 1665
+          },
+          {
+            "id": "INV-07014",
+            "client": "Client-7-5",
+            "status": "paid",
+            "amount": 1785
+          },
+          {
+            "id": "INV-07015",
+            "client": "Client-7-1",
+            "status": "overdue",
+            "amount": 1905
+          },
+          {
+            "id": "INV-07016",
+            "client": "Client-7-2",
+            "status": "paid",
+            "amount": 2025
+          },
+          {
+            "id": "INV-07017",
+            "client": "Client-7-3",
+            "status": "paid",
+            "amount": 2145
+          },
+          {
+            "id": "INV-07018",
+            "client": "Client-7-4",
+            "status": "overdue",
+            "amount": 2265
+          },
+          {
+            "id": "INV-07019",
+            "client": "Client-7-5",
+            "status": "paid",
+            "amount": 2385
+          },
+          {
+            "id": "INV-07020",
+            "client": "Client-7-1",
+            "status": "paid",
+            "amount": 2505
+          },
+          {
+            "id": "INV-07021",
+            "client": "Client-7-2",
+            "status": "overdue",
+            "amount": 2625
+          },
+          {
+            "id": "INV-07022",
+            "client": "Client-7-3",
+            "status": "paid",
+            "amount": 2745
+          },
+          {
+            "id": "INV-07023",
+            "client": "Client-7-4",
+            "status": "paid",
+            "amount": 2865
+          },
+          {
+            "id": "INV-07024",
+            "client": "Client-7-5",
+            "status": "overdue",
+            "amount": 2985
+          },
+          {
+            "id": "INV-07025",
+            "client": "Client-7-1",
+            "status": "paid",
+            "amount": 3105
+          }
+        ]
+      },
+      "seed_artifact": "seeds/calc/p07"
+    },
+    {
+      "profile_id": "calc_p08",
+      "user": {
+        "id": "u08",
+        "name": "Tariq Hassan",
+        "email": "tariq.hassan@cedarcorp.com"
+      },
+      "scalars": {
+        "budget_cap": 4000,
+        "record_count": 35,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "invoices": [
+          {
+            "id": "INV-08001",
+            "client": "Client-8-2",
+            "status": "paid",
+            "amount": 240
+          },
+          {
+            "id": "INV-08002",
+            "client": "Client-8-3",
+            "status": "paid",
+            "amount": 360
+          },
+          {
+            "id": "INV-08003",
+            "client": "Client-8-4",
+            "status": "overdue",
+            "amount": 480
+          },
+          {
+            "id": "INV-08004",
+            "client": "Client-8-5",
+            "status": "paid",
+            "amount": 600
+          },
+          {
+            "id": "INV-08005",
+            "client": "Client-8-1",
+            "status": "paid",
+            "amount": 720
+          },
+          {
+            "id": "INV-08006",
+            "client": "Client-8-2",
+            "status": "overdue",
+            "amount": 840
+          },
+          {
+            "id": "INV-08007",
+            "client": "Client-8-3",
+            "status": "paid",
+            "amount": 960
+          },
+          {
+            "id": "INV-08008",
+            "client": "Client-8-4",
+            "status": "paid",
+            "amount": 1080
+          },
+          {
+            "id": "INV-08009",
+            "client": "Client-8-5",
+            "status": "overdue",
+            "amount": 1200
+          },
+          {
+            "id": "INV-08010",
+            "client": "Client-8-1",
+            "status": "paid",
+            "amount": 1320
+          },
+          {
+            "id": "INV-08011",
+            "client": "Client-8-2",
+            "status": "paid",
+            "amount": 1440
+          },
+          {
+            "id": "INV-08012",
+            "client": "Client-8-3",
+            "status": "overdue",
+            "amount": 1560
+          },
+          {
+            "id": "INV-08013",
+            "client": "Client-8-4",
+            "status": "paid",
+            "amount": 1680
+          },
+          {
+            "id": "INV-08014",
+            "client": "Client-8-5",
+            "status": "paid",
+            "amount": 1800
+          },
+          {
+            "id": "INV-08015",
+            "client": "Client-8-1",
+            "status": "overdue",
+            "amount": 1920
+          },
+          {
+            "id": "INV-08016",
+            "client": "Client-8-2",
+            "status": "paid",
+            "amount": 2040
+          },
+          {
+            "id": "INV-08017",
+            "client": "Client-8-3",
+            "status": "paid",
+            "amount": 2160
+          },
+          {
+            "id": "INV-08018",
+            "client": "Client-8-4",
+            "status": "overdue",
+            "amount": 2280
+          },
+          {
+            "id": "INV-08019",
+            "client": "Client-8-5",
+            "status": "paid",
+            "amount": 2400
+          },
+          {
+            "id": "INV-08020",
+            "client": "Client-8-1",
+            "status": "paid",
+            "amount": 2520
+          },
+          {
+            "id": "INV-08021",
+            "client": "Client-8-2",
+            "status": "overdue",
+            "amount": 2640
+          },
+          {
+            "id": "INV-08022",
+            "client": "Client-8-3",
+            "status": "paid",
+            "amount": 2760
+          },
+          {
+            "id": "INV-08023",
+            "client": "Client-8-4",
+            "status": "paid",
+            "amount": 2880
+          },
+          {
+            "id": "INV-08024",
+            "client": "Client-8-5",
+            "status": "overdue",
+            "amount": 3000
+          },
+          {
+            "id": "INV-08025",
+            "client": "Client-8-1",
+            "status": "paid",
+            "amount": 3120
+          },
+          {
+            "id": "INV-08026",
+            "client": "Client-8-2",
+            "status": "paid",
+            "amount": 3240
+          },
+          {
+            "id": "INV-08027",
+            "client": "Client-8-3",
+            "status": "overdue",
+            "amount": 3360
+          },
+          {
+            "id": "INV-08028",
+            "client": "Client-8-4",
+            "status": "paid",
+            "amount": 3480
+          },
+          {
+            "id": "INV-08029",
+            "client": "Client-8-5",
+            "status": "paid",
+            "amount": 3600
+          },
+          {
+            "id": "INV-08030",
+            "client": "Client-8-1",
+            "status": "overdue",
+            "amount": 3720
+          },
+          {
+            "id": "INV-08031",
+            "client": "Client-8-2",
+            "status": "paid",
+            "amount": 3840
+          },
+          {
+            "id": "INV-08032",
+            "client": "Client-8-3",
+            "status": "paid",
+            "amount": 3960
+          },
+          {
+            "id": "INV-08033",
+            "client": "Client-8-4",
+            "status": "overdue",
+            "amount": 4080
+          },
+          {
+            "id": "INV-08034",
+            "client": "Client-8-5",
+            "status": "paid",
+            "amount": 4200
+          },
+          {
+            "id": "INV-08035",
+            "client": "Client-8-1",
+            "status": "paid",
+            "amount": 4320
+          }
+        ]
+      },
+      "seed_artifact": "seeds/calc/p08"
+    },
+    {
+      "profile_id": "calc_p09",
+      "user": {
+        "id": "u09",
+        "name": "Elena Novak",
+        "email": "elena.novak@oakridge.org"
+      },
+      "scalars": {
+        "budget_cap": 4500,
+        "record_count": 50,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "invoices": [
+          {
+            "id": "INV-09001",
+            "client": "Client-9-2",
+            "status": "paid",
+            "amount": 255
+          },
+          {
+            "id": "INV-09002",
+            "client": "Client-9-3",
+            "status": "paid",
+            "amount": 375
+          },
+          {
+            "id": "INV-09003",
+            "client": "Client-9-4",
+            "status": "overdue",
+            "amount": 495
+          },
+          {
+            "id": "INV-09004",
+            "client": "Client-9-5",
+            "status": "paid",
+            "amount": 615
+          },
+          {
+            "id": "INV-09005",
+            "client": "Client-9-1",
+            "status": "paid",
+            "amount": 735
+          },
+          {
+            "id": "INV-09006",
+            "client": "Client-9-2",
+            "status": "overdue",
+            "amount": 855
+          },
+          {
+            "id": "INV-09007",
+            "client": "Client-9-3",
+            "status": "paid",
+            "amount": 975
+          },
+          {
+            "id": "INV-09008",
+            "client": "Client-9-4",
+            "status": "paid",
+            "amount": 1095
+          },
+          {
+            "id": "INV-09009",
+            "client": "Client-9-5",
+            "status": "overdue",
+            "amount": 1215
+          },
+          {
+            "id": "INV-09010",
+            "client": "Client-9-1",
+            "status": "paid",
+            "amount": 1335
+          },
+          {
+            "id": "INV-09011",
+            "client": "Client-9-2",
+            "status": "paid",
+            "amount": 1455
+          },
+          {
+            "id": "INV-09012",
+            "client": "Client-9-3",
+            "status": "overdue",
+            "amount": 1575
+          },
+          {
+            "id": "INV-09013",
+            "client": "Client-9-4",
+            "status": "paid",
+            "amount": 1695
+          },
+          {
+            "id": "INV-09014",
+            "client": "Client-9-5",
+            "status": "paid",
+            "amount": 1815
+          },
+          {
+            "id": "INV-09015",
+            "client": "Client-9-1",
+            "status": "overdue",
+            "amount": 1935
+          },
+          {
+            "id": "INV-09016",
+            "client": "Client-9-2",
+            "status": "paid",
+            "amount": 2055
+          },
+          {
+            "id": "INV-09017",
+            "client": "Client-9-3",
+            "status": "paid",
+            "amount": 2175
+          },
+          {
+            "id": "INV-09018",
+            "client": "Client-9-4",
+            "status": "overdue",
+            "amount": 2295
+          },
+          {
+            "id": "INV-09019",
+            "client": "Client-9-5",
+            "status": "paid",
+            "amount": 2415
+          },
+          {
+            "id": "INV-09020",
+            "client": "Client-9-1",
+            "status": "paid",
+            "amount": 2535
+          },
+          {
+            "id": "INV-09021",
+            "client": "Client-9-2",
+            "status": "overdue",
+            "amount": 2655
+          },
+          {
+            "id": "INV-09022",
+            "client": "Client-9-3",
+            "status": "paid",
+            "amount": 2775
+          },
+          {
+            "id": "INV-09023",
+            "client": "Client-9-4",
+            "status": "paid",
+            "amount": 2895
+          },
+          {
+            "id": "INV-09024",
+            "client": "Client-9-5",
+            "status": "overdue",
+            "amount": 3015
+          },
+          {
+            "id": "INV-09025",
+            "client": "Client-9-1",
+            "status": "paid",
+            "amount": 3135
+          },
+          {
+            "id": "INV-09026",
+            "client": "Client-9-2",
+            "status": "paid",
+            "amount": 3255
+          },
+          {
+            "id": "INV-09027",
+            "client": "Client-9-3",
+            "status": "overdue",
+            "amount": 3375
+          },
+          {
+            "id": "INV-09028",
+            "client": "Client-9-4",
+            "status": "paid",
+            "amount": 3495
+          },
+          {
+            "id": "INV-09029",
+            "client": "Client-9-5",
+            "status": "paid",
+            "amount": 3615
+          },
+          {
+            "id": "INV-09030",
+            "client": "Client-9-1",
+            "status": "overdue",
+            "amount": 3735
+          },
+          {
+            "id": "INV-09031",
+            "client": "Client-9-2",
+            "status": "paid",
+            "amount": 3855
+          },
+          {
+            "id": "INV-09032",
+            "client": "Client-9-3",
+            "status": "paid",
+            "amount": 3975
+          },
+          {
+            "id": "INV-09033",
+            "client": "Client-9-4",
+            "status": "overdue",
+            "amount": 4095
+          },
+          {
+            "id": "INV-09034",
+            "client": "Client-9-5",
+            "status": "paid",
+            "amount": 4215
+          },
+          {
+            "id": "INV-09035",
+            "client": "Client-9-1",
+            "status": "paid",
+            "amount": 4335
+          },
+          {
+            "id": "INV-09036",
+            "client": "Client-9-2",
+            "status": "overdue",
+            "amount": 4455
+          },
+          {
+            "id": "INV-09037",
+            "client": "Client-9-3",
+            "status": "paid",
+            "amount": 4575
+          },
+          {
+            "id": "INV-09038",
+            "client": "Client-9-4",
+            "status": "paid",
+            "amount": 4695
+          },
+          {
+            "id": "INV-09039",
+            "client": "Client-9-5",
+            "status": "overdue",
+            "amount": 4815
+          },
+          {
+            "id": "INV-09040",
+            "client": "Client-9-1",
+            "status": "paid",
+            "amount": 4935
+          },
+          {
+            "id": "INV-09041",
+            "client": "Client-9-2",
+            "status": "paid",
+            "amount": 5055
+          },
+          {
+            "id": "INV-09042",
+            "client": "Client-9-3",
+            "status": "overdue",
+            "amount": 5175
+          },
+          {
+            "id": "INV-09043",
+            "client": "Client-9-4",
+            "status": "paid",
+            "amount": 5295
+          },
+          {
+            "id": "INV-09044",
+            "client": "Client-9-5",
+            "status": "paid",
+            "amount": 5415
+          },
+          {
+            "id": "INV-09045",
+            "client": "Client-9-1",
+            "status": "overdue",
+            "amount": 5535
+          },
+          {
+            "id": "INV-09046",
+            "client": "Client-9-2",
+            "status": "paid",
+            "amount": 5655
+          },
+          {
+            "id": "INV-09047",
+            "client": "Client-9-3",
+            "status": "paid",
+            "amount": 5775
+          },
+          {
+            "id": "INV-09048",
+            "client": "Client-9-4",
+            "status": "overdue",
+            "amount": 5895
+          },
+          {
+            "id": "INV-09049",
+            "client": "Client-9-5",
+            "status": "paid",
+            "amount": 6015
+          },
+          {
+            "id": "INV-09050",
+            "client": "Client-9-1",
+            "status": "paid",
+            "amount": 6135
+          }
+        ]
+      },
+      "seed_artifact": "seeds/calc/p09"
+    },
+    {
+      "profile_id": "calc_p10",
+      "user": {
+        "id": "u10",
+        "name": "Samira Ali",
+        "email": "samira.ali@summitops.io"
+      },
+      "scalars": {
+        "budget_cap": 5000,
+        "record_count": 60,
+        "exported_flag": "yes"
+      },
+      "collections": {
+        "invoices": [
+          {
+            "id": "INV-10001",
+            "client": "Client-10-2",
+            "status": "paid",
+            "amount": 270
+          },
+          {
+            "id": "INV-10002",
+            "client": "Client-10-3",
+            "status": "paid",
+            "amount": 390
+          },
+          {
+            "id": "INV-10003",
+            "client": "Client-10-4",
+            "status": "overdue",
+            "amount": 510
+          },
+          {
+            "id": "INV-10004",
+            "client": "Client-10-5",
+            "status": "paid",
+            "amount": 630
+          },
+          {
+            "id": "INV-10005",
+            "client": "Client-10-1",
+            "status": "paid",
+            "amount": 750
+          },
+          {
+            "id": "INV-10006",
+            "client": "Client-10-2",
+            "status": "overdue",
+            "amount": 870
+          },
+          {
+            "id": "INV-10007",
+            "client": "Client-10-3",
+            "status": "paid",
+            "amount": 990
+          },
+          {
+            "id": "INV-10008",
+            "client": "Client-10-4",
+            "status": "paid",
+            "amount": 1110
+          },
+          {
+            "id": "INV-10009",
+            "client": "Client-10-5",
+            "status": "overdue",
+            "amount": 1230
+          },
+          {
+            "id": "INV-10010",
+            "client": "Client-10-1",
+            "status": "paid",
+            "amount": 1350
+          },
+          {
+            "id": "INV-10011",
+            "client": "Client-10-2",
+            "status": "paid",
+            "amount": 1470
+          },
+          {
+            "id": "INV-10012",
+            "client": "Client-10-3",
+            "status": "overdue",
+            "amount": 1590
+          },
+          {
+            "id": "INV-10013",
+            "client": "Client-10-4",
+            "status": "paid",
+            "amount": 1710
+          },
+          {
+            "id": "INV-10014",
+            "client": "Client-10-5",
+            "status": "paid",
+            "amount": 1830
+          },
+          {
+            "id": "INV-10015",
+            "client": "Client-10-1",
+            "status": "overdue",
+            "amount": 1950
+          },
+          {
+            "id": "INV-10016",
+            "client": "Client-10-2",
+            "status": "paid",
+            "amount": 2070
+          },
+          {
+            "id": "INV-10017",
+            "client": "Client-10-3",
+            "status": "paid",
+            "amount": 2190
+          },
+          {
+            "id": "INV-10018",
+            "client": "Client-10-4",
+            "status": "overdue",
+            "amount": 2310
+          },
+          {
+            "id": "INV-10019",
+            "client": "Client-10-5",
+            "status": "paid",
+            "amount": 2430
+          },
+          {
+            "id": "INV-10020",
+            "client": "Client-10-1",
+            "status": "paid",
+            "amount": 2550
+          },
+          {
+            "id": "INV-10021",
+            "client": "Client-10-2",
+            "status": "overdue",
+            "amount": 2670
+          },
+          {
+            "id": "INV-10022",
+            "client": "Client-10-3",
+            "status": "paid",
+            "amount": 2790
+          },
+          {
+            "id": "INV-10023",
+            "client": "Client-10-4",
+            "status": "paid",
+            "amount": 2910
+          },
+          {
+            "id": "INV-10024",
+            "client": "Client-10-5",
+            "status": "overdue",
+            "amount": 3030
+          },
+          {
+            "id": "INV-10025",
+            "client": "Client-10-1",
+            "status": "paid",
+            "amount": 3150
+          },
+          {
+            "id": "INV-10026",
+            "client": "Client-10-2",
+            "status": "paid",
+            "amount": 3270
+          },
+          {
+            "id": "INV-10027",
+            "client": "Client-10-3",
+            "status": "overdue",
+            "amount": 3390
+          },
+          {
+            "id": "INV-10028",
+            "client": "Client-10-4",
+            "status": "paid",
+            "amount": 3510
+          },
+          {
+            "id": "INV-10029",
+            "client": "Client-10-5",
+            "status": "paid",
+            "amount": 3630
+          },
+          {
+            "id": "INV-10030",
+            "client": "Client-10-1",
+            "status": "overdue",
+            "amount": 3750
+          },
+          {
+            "id": "INV-10031",
+            "client": "Client-10-2",
+            "status": "paid",
+            "amount": 3870
+          },
+          {
+            "id": "INV-10032",
+            "client": "Client-10-3",
+            "status": "paid",
+            "amount": 3990
+          },
+          {
+            "id": "INV-10033",
+            "client": "Client-10-4",
+            "status": "overdue",
+            "amount": 4110
+          },
+          {
+            "id": "INV-10034",
+            "client": "Client-10-5",
+            "status": "paid",
+            "amount": 4230
+          },
+          {
+            "id": "INV-10035",
+            "client": "Client-10-1",
+            "status": "paid",
+            "amount": 4350
+          },
+          {
+            "id": "INV-10036",
+            "client": "Client-10-2",
+            "status": "overdue",
+            "amount": 4470
+          },
+          {
+            "id": "INV-10037",
+            "client": "Client-10-3",
+            "status": "paid",
+            "amount": 4590
+          },
+          {
+            "id": "INV-10038",
+            "client": "Client-10-4",
+            "status": "paid",
+            "amount": 4710
+          },
+          {
+            "id": "INV-10039",
+            "client": "Client-10-5",
+            "status": "overdue",
+            "amount": 4830
+          },
+          {
+            "id": "INV-10040",
+            "client": "Client-10-1",
+            "status": "paid",
+            "amount": 4950
+          },
+          {
+            "id": "INV-10041",
+            "client": "Client-10-2",
+            "status": "paid",
+            "amount": 5070
+          },
+          {
+            "id": "INV-10042",
+            "client": "Client-10-3",
+            "status": "overdue",
+            "amount": 5190
+          },
+          {
+            "id": "INV-10043",
+            "client": "Client-10-4",
+            "status": "paid",
+            "amount": 5310
+          },
+          {
+            "id": "INV-10044",
+            "client": "Client-10-5",
+            "status": "paid",
+            "amount": 5430
+          },
+          {
+            "id": "INV-10045",
+            "client": "Client-10-1",
+            "status": "overdue",
+            "amount": 5550
+          },
+          {
+            "id": "INV-10046",
+            "client": "Client-10-2",
+            "status": "paid",
+            "amount": 5670
+          },
+          {
+            "id": "INV-10047",
+            "client": "Client-10-3",
+            "status": "paid",
+            "amount": 5790
+          },
+          {
+            "id": "INV-10048",
+            "client": "Client-10-4",
+            "status": "overdue",
+            "amount": 5910
+          },
+          {
+            "id": "INV-10049",
+            "client": "Client-10-5",
+            "status": "paid",
+            "amount": 6030
+          },
+          {
+            "id": "INV-10050",
+            "client": "Client-10-1",
+            "status": "paid",
+            "amount": 6150
+          },
+          {
+            "id": "INV-10051",
+            "client": "Client-10-2",
+            "status": "overdue",
+            "amount": 6270
+          },
+          {
+            "id": "INV-10052",
+            "client": "Client-10-3",
+            "status": "paid",
+            "amount": 6390
+          },
+          {
+            "id": "INV-10053",
+            "client": "Client-10-4",
+            "status": "paid",
+            "amount": 6510
+          },
+          {
+            "id": "INV-10054",
+            "client": "Client-10-5",
+            "status": "overdue",
+            "amount": 6630
+          },
+          {
+            "id": "INV-10055",
+            "client": "Client-10-1",
+            "status": "paid",
+            "amount": 6750
+          },
+          {
+            "id": "INV-10056",
+            "client": "Client-10-2",
+            "status": "paid",
+            "amount": 6870
+          },
+          {
+            "id": "INV-10057",
+            "client": "Client-10-3",
+            "status": "overdue",
+            "amount": 6990
+          },
+          {
+            "id": "INV-10058",
+            "client": "Client-10-4",
+            "status": "paid",
+            "amount": 7110
+          },
+          {
+            "id": "INV-10059",
+            "client": "Client-10-5",
+            "status": "paid",
+            "amount": 7230
+          },
+          {
+            "id": "INV-10060",
+            "client": "Client-10-1",
+            "status": "overdue",
+            "amount": 7350
+          }
+        ]
+      },
+      "seed_artifact": "seeds/calc/p10"
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "calc_s01_filter_overdue_export",
+      "task_type": "action",
+      "instruction_template": "Filter invoices for {{user:name}} with status overdue and export rows above ${{param:min_amt}} to {{param:out_file}}.",
+      "constraints": [
+        {
+          "kind": "data_volume",
+          "collection": "invoices",
+          "where": {
+            "status": "overdue"
+          },
+          "min_count": 2
+        },
+        {
+          "kind": "threshold",
+          "field": "budget_cap",
+          "param_ref": "min_amt"
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "min_amt": 600,
+            "out_file": "overdue_q1.csv"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "min_amt": 1500,
+            "out_file": "overdue_q2.csv"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "min_amt": 2500,
+            "out_file": "overdue_q3.csv"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "exports",
+        "row_match": {
+          "filename": "{{param:out_file}}"
+        }
+      },
+      "tags": [
+        "spreadsheet",
+        "libreoffice"
+      ]
+    },
+    {
+      "scenario_id": "calc_s02_update_middle_invoice_status",
+      "task_type": "action",
+      "instruction_template": "Locate invoice {{position:invoices:middle:id}} and mark its status as {{param:new_status}}, then save.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "invoices",
+          "min_count": 3
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "new_status": "approved"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "new_status": "archived"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "new_status": "paid"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "invoices",
+        "row_match": {
+          "id": "{{position:invoices:middle:id}}",
+          "status": "{{param:new_status}}"
+        }
+      },
+      "tags": [
+        "spreadsheet",
+        "libreoffice"
+      ]
+    },
+    {
+      "scenario_id": "calc_s03_sum_column_formula",
+      "task_type": "action",
+      "instruction_template": "Add a SUM formula for the amount column in sheet {{param:sheet}} and verify the total matches the ledger.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "invoices",
+          "min_count": 2
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "sheet": "Q1"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "sheet": "Q2"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "sheet": "Annual"
+          }
+        }
+      ],
+      "expected_effect": {
+        "scalar_field": "exported_flag",
+        "target_value": "yes"
+      },
+      "tags": [
+        "spreadsheet",
+        "libreoffice"
+      ]
+    },
+    {
+      "scenario_id": "calc_s04_sort_desc_amount",
+      "task_type": "action",
+      "instruction_template": "Sort the invoices sheet by amount descending and highlight {{first:invoices:id}} in {{param:color}}.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "invoices",
+          "min_count": 3
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "color": "yellow"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "color": "green"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "color": "blue"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "highlights",
+        "row_match": {
+          "id": "{{first:invoices:id}}",
+          "color": "{{param:color}}"
+        }
+      },
+      "tags": [
+        "spreadsheet",
+        "libreoffice"
+      ]
+    },
+    {
+      "scenario_id": "calc_s05_pivot_by_client",
+      "task_type": "action",
+      "instruction_template": "Create a pivot table summarizing total amount by client on a new tab named {{param:tab}}.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "invoices",
+          "min_count": 5
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "tab": "ClientSummary"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "tab": "RevPivot"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "tab": "Rollup"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "tabs",
+        "row_match": {
+          "name": "{{param:tab}}"
+        }
+      },
+      "tags": [
+        "spreadsheet",
+        "libreoffice"
+      ]
+    },
+    {
+      "scenario_id": "calc_s06_lookup_first_overdue",
+      "task_type": "ir",
+      "instruction_template": "Find the first overdue invoice ID ({{filter:invoices:status=overdue:id}}) and report its client name.",
+      "constraints": [
+        {
+          "kind": "data_volume",
+          "collection": "invoices",
+          "where": {
+            "status": "overdue"
+          },
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "fmt": "plain"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "fmt": "json"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "fmt": "csv"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "answers",
+        "row_match": {
+          "invoice": "{{filter:invoices:status=overdue:id}}"
+        }
+      },
+      "tags": [
+        "spreadsheet",
+        "libreoffice"
+      ]
+    },
+    {
+      "scenario_id": "calc_s07_apply_tax_formula",
+      "task_type": "action",
+      "instruction_template": "Add a tax column computing {{param:rate}}% of amount for every row and save as {{param:out_file}}.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "invoices",
+          "min_count": 2
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "rate": 5,
+            "out_file": "tax_5.xlsx"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "rate": 8,
+            "out_file": "tax_8.xlsx"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "rate": 13,
+            "out_file": "tax_13.xlsx"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "exports",
+        "row_match": {
+          "filename": "{{param:out_file}}"
+        }
+      },
+      "tags": [
+        "spreadsheet",
+        "libreoffice"
+      ]
+    },
+    {
+      "scenario_id": "calc_s08_freeze_header_row",
+      "task_type": "action",
+      "instruction_template": "Freeze the top {{param:rows}} row(s) and set print orientation to {{param:orient}}.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "invoices",
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "rows": 1,
+            "orient": "landscape"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "rows": 2,
+            "orient": "landscape"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "rows": 1,
+            "orient": "portrait"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "view_prefs",
+        "row_match": {
+          "frozen": "{{param:rows}}",
+          "orient": "{{param:orient}}"
+        }
+      },
+      "tags": [
+        "spreadsheet",
+        "libreoffice"
+      ]
+    },
+    {
+      "scenario_id": "calc_s09_append_safe_budget_row",
+      "task_type": "action",
+      "instruction_template": "Append a new invoice row for {{user:name}} with amount ${{safe_amount:budget_cap:0.25}} and status {{param:status}}.",
+      "constraints": [
+        {
+          "kind": "max_count",
+          "collection": "invoices",
+          "max_count": 55
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "status": "draft"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "status": "pending"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "status": "submitted"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "invoices",
+        "row_match": {
+          "status": "{{param:status}}"
+        }
+      },
+      "tags": [
+        "spreadsheet",
+        "libreoffice"
+      ]
+    },
+    {
+      "scenario_id": "calc_s10_report_last_invoice_amt",
+      "task_type": "ir",
+      "instruction_template": "Report the dollar amount of the last invoice ({{position:invoices:end:id}}) in the ledger.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "invoices",
+          "min_count": 2
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "currency": "USD"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "currency": "CAD"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "currency": "EUR"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "answers",
+        "row_match": {
+          "id": "{{position:invoices:end:id}}"
+        }
+      },
+      "tags": [
+        "spreadsheet",
+        "libreoffice"
+      ]
+    }
+  ]
+}

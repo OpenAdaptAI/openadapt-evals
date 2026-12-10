@@ -1,0 +1,279 @@
+"""End-to-end tests for PRISM-Desktop (Tracks 1-5).
+
+Covers:
+1. Wilson score intervals, hierarchical bootstrap, MAD axis sensitivity, and
+   1MB blind-replay audit (arXiv:2605.08261).
+2. Colab zero-KVM parallel Xvfb sandbox staging (<1s reset), GTK/DPI/theme
+   generation, and window geometry commands.
+3. Offline PRISM integrity compiler across all 5 declarative real-app packs
+   (coherence, feasibility, triviality filtering, >100k verified configs).
+4. Generality gate check: zero per-app names in engine modules.
+5. Dual verifier (supervisor reopen + optional lab oracle) -> MetaMetricsRow.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+from openadapt_evals.prism.colab_runtime import (
+    DesktopWorkerSpec,
+    build_window_geometry_commands,
+    build_worker_env,
+    build_xvfb_command,
+    render_gtk3_settings,
+    render_xresources,
+    stage_worker_sandbox,
+)
+from openadapt_evals.prism.integrity import (
+    check_feasibility,
+    check_non_trivial,
+    compile_verified_space,
+    resolve_placeholders,
+    sample_configurations,
+)
+from openadapt_evals.prism.replay import (
+    BlindReplayPolicy,
+    RecordedTrajectory,
+    run_replay_audit,
+)
+from openadapt_evals.prism.schema import (
+    AppPack,
+    Constraint,
+    DataProfile,
+    DesktopStateConfig,
+    DisplayThemeConfig,
+)
+from openadapt_evals.prism.stats import (
+    RolloutRecord,
+    hierarchical_bootstrap,
+    variability_mad,
+    wilson_interval,
+)
+from openadapt_evals.prism.verifier import (
+    evaluate_dual_verification,
+    to_meta_metrics_row,
+    to_rollout_record,
+)
+
+PACKS_DIR = Path(__file__).resolve().parent.parent / "openadapt_evals" / "prism" / "packs"
+ENGINE_FILES = [
+    Path(__file__).resolve().parent.parent / "openadapt_evals" / "prism" / name
+    for name in ("stats.py", "replay.py", "schema.py", "integrity.py", "colab_runtime.py", "verifier.py")
+]
+
+
+def _load_packs() -> list[AppPack]:
+    shared = PACKS_DIR / "desktop_axes.json"
+    return [
+        AppPack.from_json(p, shared_axes_path=shared)
+        for p in sorted(PACKS_DIR.glob("*.json"))
+        if p.name != "desktop_axes.json"
+    ]
+
+
+class TestStatsAndReplay:
+    def test_wilson_non_degenerate_at_extremes(self) -> None:
+        zero = wilson_interval(0, 3)
+        full = wilson_interval(3, 3)
+        assert zero.point == 0.0
+        assert zero.upper > 0.4  # non-degenerate, unlike Wald [0, 0]
+        assert full.point == 1.0
+        assert full.lower < 0.6  # non-degenerate, unlike Wald [1, 1]
+
+    def test_hierarchical_bootstrap_respects_fixed_apps_and_hierarchy(self) -> None:
+        records: list[RolloutRecord] = []
+        # App A has 2 scenarios (high success), App B has 4 scenarios (low success)
+        for s_idx in range(2):
+            for c_idx in range(3):
+                for r in range(3):
+                    records.append(
+                        RolloutRecord(
+                            app="app_a",
+                            scenario=f"s{s_idx}",
+                            config_axes={"theme": f"t{c_idx}"},
+                            rollout_idx=r,
+                            success=True,
+                            verified_completion=True,
+                            silent_error=False,
+                        )
+                    )
+        for s_idx in range(4):
+            for c_idx in range(3):
+                for r in range(3):
+                    records.append(
+                        RolloutRecord(
+                            app="app_b",
+                            scenario=f"s{s_idx}",
+                            config_axes={"theme": f"t{c_idx}"},
+                            rollout_idx=r,
+                            success=(s_idx == 0 and r == 0),
+                            verified_completion=False,
+                            silent_error=(s_idx == 1),
+                        )
+                    )
+
+        summary = hierarchical_bootstrap(records, n_replicates=300, seed=7)
+        # Fixed-app equal weighting: mean(1.0, 1/12) = 0.5416...
+        assert summary.suite_mean == pytest.approx((1.0 + 1 / 12) / 2, abs=1e-6)
+        assert summary.ci_lower <= summary.suite_mean <= summary.ci_upper
+        assert summary.per_app["app_a"][0] == pytest.approx(1.0)
+
+        ser_summary = hierarchical_bootstrap(
+            records, n_replicates=200, seed=7, metric="silent_error"
+        )
+        assert ser_summary.suite_mean == pytest.approx((0.0 + 0.25) / 2, abs=1e-6)
+
+    def test_variability_mad_isolates_axis_instability(self) -> None:
+        # Agent succeeds on light theme, fails on dark theme; invariant to dpi
+        records: list[RolloutRecord] = []
+        for theme in ("light", "dark"):
+            for dpi in ("96", "144"):
+                for r in range(2):
+                    records.append(
+                        RolloutRecord(
+                            app="calc",
+                            scenario="s1",
+                            config_axes={"theme": theme, "dpi": dpi},
+                            rollout_idx=r,
+                            success=(theme == "light"),
+                        )
+                    )
+        mads = variability_mad(records)
+        assert mads["theme"].mad == pytest.approx(1.0)
+        assert mads["dpi"].mad == pytest.approx(0.0)
+        assert mads["theme"].matched_pairs == 2
+
+    def test_blind_replay_succeeds_on_static_and_collapses_on_prism_varied(self) -> None:
+        policy = BlindReplayPolicy(
+            {
+                "s1": RecordedTrajectory("s1", (("click", 100, 200), ("type", "500"))),
+                "s2": RecordedTrajectory("s2", (("click", 300, 400), ("key", "Enter"))),
+            }
+        )
+        static_cfgs = [("s1", {"offset_x": 0}), ("s2", {"offset_x": 0})] * 5
+        varied_cfgs = [
+            ("s1", {"offset_x": x}) for x in (0, 40, 80, 120, 160, 200, 240, 280, 320, 360)
+        ] + [
+            ("s2", {"offset_x": x}) for x in (40, 80, 120, 160, 200, 240, 280, 320, 360, 400)
+        ]
+
+        def execute_blind(cfg: dict[str, int], actions: tuple[tuple[object, ...], ...]) -> bool:
+            # Blind coordinate replay only hits target when layout offset is 0
+            return bool(actions) and cfg["offset_x"] == 0
+
+        report = run_replay_audit(
+            policy,
+            static_configs=static_cfgs,
+            varied_configs=varied_cfgs,
+            execute_fn=execute_blind,
+        )
+        assert report.static_ci.point == pytest.approx(1.0)
+        assert report.varied_ci.point == pytest.approx(0.05)
+        assert report.resists_blind_replay is True
+        assert report.collapse_ratio >= 0.90
+
+
+class TestIntegrityAndPacks:
+    def test_five_real_app_packs_compile_with_active_integrity_filtering(self) -> None:
+        packs = _load_packs()
+        assert len(packs) == 5
+        report = compile_verified_space(packs)
+
+        # 5 apps * 10 scenarios * 3 instances * 10 profiles * 10 displays * 10 states = 150,000 candidates
+        assert report.total_candidates == 150_000
+        assert report.verified_count > 100_000
+        # Offline integrity checks actively reject infeasible & trivial configs
+        assert report.rejected_infeasible > 0
+        assert report.rejected_trivial > 0
+        assert report.rejected_incoherent == 0
+
+        # Sampled configs have zero unresolved placeholders
+        sampled = sample_configurations(report.verified_configs, per_scenario=2, seed=42)
+        assert len(sampled) == 100
+        for cfg in sampled:
+            assert "{{" not in cfg.instruction
+            assert "}}" not in cfg.instruction
+
+    def test_placeholder_and_constraints_unit(self) -> None:
+        prof = DataProfile(
+            profile_id="p1",
+            user={"name": "Maya Lin", "email": "maya@example.org"},
+            collections={"items": [{"id": "A1", "state": "open"}, {"id": "A2", "state": "closed"}]},
+            scalars={"balance": 1000},
+        )
+        text = resolve_placeholders(
+            "Pay ${{safe_amount:balance:0.25}} for {{filter:items:state=open:id}} ({{user:name}})",
+            prof,
+            {},
+        )
+        assert text == "Pay $250.0 for A1 (Maya Lin)"
+
+        ok, _ = check_feasibility(
+            [Constraint(kind="threshold", field="balance", param_ref="amt")],
+            prof,
+            {"amt": 1500},
+        )
+        assert ok is False
+
+        non_triv, _ = check_non_trivial(
+            {"collection": "items", "row_match": {"id": "A1", "state": "open"}}, prof
+        )
+        assert non_triv is False
+
+    def test_generality_gate_no_per_app_code_in_engine(self) -> None:
+        forbidden = ("libreoffice", "thunderbird", "gimp", "openemr")
+        for path in ENGINE_FILES:
+            src = path.read_text(encoding="utf-8").lower()
+            for app_name in forbidden:
+                assert app_name not in src, f"Per-app name '{app_name}' found in {path.name}"
+
+
+class TestColabRuntimeAndDualVerifier:
+    def test_colab_xvfb_sandbox_staging_subsecond(self, tmp_path: Path) -> None:
+        seed = tmp_path / "seed"
+        seed.mkdir()
+        (seed / "sample.csv").write_text("id,amount\n1,100\n", encoding="utf-8")
+
+        theme = DisplayThemeConfig("fhd_dark_120", 1920, 1080, 120, "Adwaita-dark", 1.15, "dark")
+        state = DesktopStateConfig("tiled_left_clean", "tiled_left", "default", ("terminal",), False)
+        spec = DesktopWorkerSpec(0, 10, tmp_path / "worker_00", theme, state)
+
+        reset_ms = stage_worker_sandbox(spec, seed_dir=seed)
+        assert reset_ms < 1000.0
+        assert (spec.home_dir / "workspace" / "sample.csv").exists()
+
+        gtk_ini = (spec.config_dir / "gtk-3.0" / "settings.ini").read_text(encoding="utf-8")
+        assert "gtk-theme-name=Adwaita-dark" in gtk_ini
+        assert "gtk-application-prefer-dark-theme=1" in gtk_ini
+        assert "Xft.dpi: 120" in render_xresources(theme)
+
+        env = build_worker_env(spec, base_env={})
+        assert env["DISPLAY"] == ":10"
+        assert env["GTK_THEME"] == "Adwaita-dark"
+        assert build_xvfb_command(spec)[:5] == ["Xvfb", ":10", "-screen", "0", "1920x1080x24"]
+        cmds = build_window_geometry_commands(spec)
+        assert any("0,0,0,960,1080" in " ".join(c) for c in cmds)
+
+    def test_dual_verifier_emits_meta_metrics_row_and_silent_error(self) -> None:
+        packs = _load_packs()
+        cfg = compile_verified_space([packs[0]]).verified_configs[0]
+
+        silent = evaluate_dual_verification(
+            supervisor_reopen_passed=False,
+            claimed_success=True,
+            receipt_outcome="VERIFIED",
+            privileged_state_passed=False,
+        )
+        assert silent.is_silent_error is True
+        assert silent.is_verified_completion is False
+
+        row = to_meta_metrics_row(cfg, silent, mode="unwrapped_vlm", model_calls=12)
+        assert row.replay_success is False
+        assert row.effect_verdict == "refuted"
+        assert row.verifier_source == "supervisor_reopen"
+
+        rec = to_rollout_record(cfg, silent, rollout_idx=0)
+        assert rec.silent_error is True
+        assert rec.verified_completion is False

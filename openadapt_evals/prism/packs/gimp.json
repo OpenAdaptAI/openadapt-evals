@@ -1,0 +1,1935 @@
+{
+  "app_id": "gimp",
+  "domain": "creative_image",
+  "launch_cmd": [
+    "gimp",
+    "--no-splash"
+  ],
+  "os_targets": [
+    "linux_xvfb",
+    "windows_lab",
+    "macos_lab"
+  ],
+  "data_profiles": [
+    {
+      "profile_id": "gimp_p01",
+      "user": {
+        "id": "u01",
+        "name": "Maya Lin",
+        "email": "maya.lin@clinic-ops.org"
+      },
+      "scalars": {
+        "canvas_px": 512,
+        "record_count": 1,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "assets": [
+          {
+            "id": "IMG-0101.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 720
+          }
+        ]
+      },
+      "seed_artifact": "seeds/gimp/p01"
+    },
+    {
+      "profile_id": "gimp_p02",
+      "user": {
+        "id": "u02",
+        "name": "Devon Patel",
+        "email": "devon.patel@northstar.io"
+      },
+      "scalars": {
+        "canvas_px": 1024,
+        "record_count": 3,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "assets": [
+          {
+            "id": "IMG-0201.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 720
+          },
+          {
+            "id": "IMG-0202.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 800
+          },
+          {
+            "id": "IMG-0203.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 880
+          }
+        ]
+      },
+      "seed_artifact": "seeds/gimp/p02"
+    },
+    {
+      "profile_id": "gimp_p03",
+      "user": {
+        "id": "u03",
+        "name": "Hannah Brooks",
+        "email": "hannah.brooks@civicworks.org"
+      },
+      "scalars": {
+        "canvas_px": 1536,
+        "record_count": 5,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "assets": [
+          {
+            "id": "IMG-0301.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 720
+          },
+          {
+            "id": "IMG-0302.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 800
+          },
+          {
+            "id": "IMG-0303.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 880
+          },
+          {
+            "id": "IMG-0304.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 960
+          },
+          {
+            "id": "IMG-0305.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 640
+          }
+        ]
+      },
+      "seed_artifact": "seeds/gimp/p03"
+    },
+    {
+      "profile_id": "gimp_p04",
+      "user": {
+        "id": "u04",
+        "name": "Carlos Rivera",
+        "email": "carlos.rivera@meridian.co"
+      },
+      "scalars": {
+        "canvas_px": 2048,
+        "record_count": 8,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "assets": [
+          {
+            "id": "IMG-0401.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 720
+          },
+          {
+            "id": "IMG-0402.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 800
+          },
+          {
+            "id": "IMG-0403.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 880
+          },
+          {
+            "id": "IMG-0404.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 960
+          },
+          {
+            "id": "IMG-0405.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 640
+          },
+          {
+            "id": "IMG-0406.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 720
+          },
+          {
+            "id": "IMG-0407.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 800
+          },
+          {
+            "id": "IMG-0408.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 880
+          }
+        ]
+      },
+      "seed_artifact": "seeds/gimp/p04"
+    },
+    {
+      "profile_id": "gimp_p05",
+      "user": {
+        "id": "u05",
+        "name": "Nadia Okafor",
+        "email": "nadia.okafor@harborhealth.org"
+      },
+      "scalars": {
+        "canvas_px": 2560,
+        "record_count": 12,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "assets": [
+          {
+            "id": "IMG-0501.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 720
+          },
+          {
+            "id": "IMG-0502.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 800
+          },
+          {
+            "id": "IMG-0503.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 880
+          },
+          {
+            "id": "IMG-0504.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 960
+          },
+          {
+            "id": "IMG-0505.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 640
+          },
+          {
+            "id": "IMG-0506.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 720
+          },
+          {
+            "id": "IMG-0507.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 800
+          },
+          {
+            "id": "IMG-0508.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 880
+          },
+          {
+            "id": "IMG-0509.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 960
+          },
+          {
+            "id": "IMG-0510.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 640
+          },
+          {
+            "id": "IMG-0511.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 720
+          },
+          {
+            "id": "IMG-0512.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 800
+          }
+        ]
+      },
+      "seed_artifact": "seeds/gimp/p05"
+    },
+    {
+      "profile_id": "gimp_p06",
+      "user": {
+        "id": "u06",
+        "name": "Liam Chen",
+        "email": "liam.chen@atlaslabs.dev"
+      },
+      "scalars": {
+        "canvas_px": 3072,
+        "record_count": 18,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "assets": [
+          {
+            "id": "IMG-0601.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 720
+          },
+          {
+            "id": "IMG-0602.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 800
+          },
+          {
+            "id": "IMG-0603.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 880
+          },
+          {
+            "id": "IMG-0604.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 960
+          },
+          {
+            "id": "IMG-0605.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 640
+          },
+          {
+            "id": "IMG-0606.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 720
+          },
+          {
+            "id": "IMG-0607.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 800
+          },
+          {
+            "id": "IMG-0608.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 880
+          },
+          {
+            "id": "IMG-0609.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 960
+          },
+          {
+            "id": "IMG-0610.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 640
+          },
+          {
+            "id": "IMG-0611.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 720
+          },
+          {
+            "id": "IMG-0612.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 800
+          },
+          {
+            "id": "IMG-0613.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 880
+          },
+          {
+            "id": "IMG-0614.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 960
+          },
+          {
+            "id": "IMG-0615.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 640
+          },
+          {
+            "id": "IMG-0616.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 720
+          },
+          {
+            "id": "IMG-0617.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 800
+          },
+          {
+            "id": "IMG-0618.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 880
+          }
+        ]
+      },
+      "seed_artifact": "seeds/gimp/p06"
+    },
+    {
+      "profile_id": "gimp_p07",
+      "user": {
+        "id": "u07",
+        "name": "Sofia Rossi",
+        "email": "sofia.rossi@verbena.co"
+      },
+      "scalars": {
+        "canvas_px": 3584,
+        "record_count": 25,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "assets": [
+          {
+            "id": "IMG-0701.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 720
+          },
+          {
+            "id": "IMG-0702.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 800
+          },
+          {
+            "id": "IMG-0703.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 880
+          },
+          {
+            "id": "IMG-0704.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 960
+          },
+          {
+            "id": "IMG-0705.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 640
+          },
+          {
+            "id": "IMG-0706.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 720
+          },
+          {
+            "id": "IMG-0707.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 800
+          },
+          {
+            "id": "IMG-0708.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 880
+          },
+          {
+            "id": "IMG-0709.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 960
+          },
+          {
+            "id": "IMG-0710.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 640
+          },
+          {
+            "id": "IMG-0711.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 720
+          },
+          {
+            "id": "IMG-0712.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 800
+          },
+          {
+            "id": "IMG-0713.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 880
+          },
+          {
+            "id": "IMG-0714.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 960
+          },
+          {
+            "id": "IMG-0715.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 640
+          },
+          {
+            "id": "IMG-0716.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 720
+          },
+          {
+            "id": "IMG-0717.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 800
+          },
+          {
+            "id": "IMG-0718.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 880
+          },
+          {
+            "id": "IMG-0719.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 960
+          },
+          {
+            "id": "IMG-0720.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 640
+          },
+          {
+            "id": "IMG-0721.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 720
+          },
+          {
+            "id": "IMG-0722.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 800
+          },
+          {
+            "id": "IMG-0723.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 880
+          },
+          {
+            "id": "IMG-0724.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 960
+          },
+          {
+            "id": "IMG-0725.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 640
+          }
+        ]
+      },
+      "seed_artifact": "seeds/gimp/p07"
+    },
+    {
+      "profile_id": "gimp_p08",
+      "user": {
+        "id": "u08",
+        "name": "Tariq Hassan",
+        "email": "tariq.hassan@cedarcorp.com"
+      },
+      "scalars": {
+        "canvas_px": 4096,
+        "record_count": 35,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "assets": [
+          {
+            "id": "IMG-0801.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 720
+          },
+          {
+            "id": "IMG-0802.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 800
+          },
+          {
+            "id": "IMG-0803.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 880
+          },
+          {
+            "id": "IMG-0804.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 960
+          },
+          {
+            "id": "IMG-0805.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 640
+          },
+          {
+            "id": "IMG-0806.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 720
+          },
+          {
+            "id": "IMG-0807.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 800
+          },
+          {
+            "id": "IMG-0808.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 880
+          },
+          {
+            "id": "IMG-0809.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 960
+          },
+          {
+            "id": "IMG-0810.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 640
+          },
+          {
+            "id": "IMG-0811.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 720
+          },
+          {
+            "id": "IMG-0812.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 800
+          },
+          {
+            "id": "IMG-0813.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 880
+          },
+          {
+            "id": "IMG-0814.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 960
+          },
+          {
+            "id": "IMG-0815.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 640
+          },
+          {
+            "id": "IMG-0816.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 720
+          },
+          {
+            "id": "IMG-0817.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 800
+          },
+          {
+            "id": "IMG-0818.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 880
+          },
+          {
+            "id": "IMG-0819.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 960
+          },
+          {
+            "id": "IMG-0820.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 640
+          },
+          {
+            "id": "IMG-0821.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 720
+          },
+          {
+            "id": "IMG-0822.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 800
+          },
+          {
+            "id": "IMG-0823.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 880
+          },
+          {
+            "id": "IMG-0824.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 960
+          },
+          {
+            "id": "IMG-0825.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 640
+          },
+          {
+            "id": "IMG-0826.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 720
+          },
+          {
+            "id": "IMG-0827.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 800
+          },
+          {
+            "id": "IMG-0828.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 880
+          },
+          {
+            "id": "IMG-0829.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 960
+          },
+          {
+            "id": "IMG-0830.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 640
+          },
+          {
+            "id": "IMG-0831.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 720
+          },
+          {
+            "id": "IMG-0832.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 800
+          },
+          {
+            "id": "IMG-0833.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 880
+          },
+          {
+            "id": "IMG-0834.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 960
+          },
+          {
+            "id": "IMG-0835.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 640
+          }
+        ]
+      },
+      "seed_artifact": "seeds/gimp/p08"
+    },
+    {
+      "profile_id": "gimp_p09",
+      "user": {
+        "id": "u09",
+        "name": "Elena Novak",
+        "email": "elena.novak@oakridge.org"
+      },
+      "scalars": {
+        "canvas_px": 4608,
+        "record_count": 50,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "assets": [
+          {
+            "id": "IMG-0901.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 720
+          },
+          {
+            "id": "IMG-0902.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 800
+          },
+          {
+            "id": "IMG-0903.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 880
+          },
+          {
+            "id": "IMG-0904.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 960
+          },
+          {
+            "id": "IMG-0905.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 640
+          },
+          {
+            "id": "IMG-0906.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 720
+          },
+          {
+            "id": "IMG-0907.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 800
+          },
+          {
+            "id": "IMG-0908.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 880
+          },
+          {
+            "id": "IMG-0909.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 960
+          },
+          {
+            "id": "IMG-0910.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 640
+          },
+          {
+            "id": "IMG-0911.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 720
+          },
+          {
+            "id": "IMG-0912.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 800
+          },
+          {
+            "id": "IMG-0913.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 880
+          },
+          {
+            "id": "IMG-0914.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 960
+          },
+          {
+            "id": "IMG-0915.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 640
+          },
+          {
+            "id": "IMG-0916.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 720
+          },
+          {
+            "id": "IMG-0917.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 800
+          },
+          {
+            "id": "IMG-0918.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 880
+          },
+          {
+            "id": "IMG-0919.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 960
+          },
+          {
+            "id": "IMG-0920.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 640
+          },
+          {
+            "id": "IMG-0921.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 720
+          },
+          {
+            "id": "IMG-0922.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 800
+          },
+          {
+            "id": "IMG-0923.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 880
+          },
+          {
+            "id": "IMG-0924.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 960
+          },
+          {
+            "id": "IMG-0925.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 640
+          },
+          {
+            "id": "IMG-0926.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 720
+          },
+          {
+            "id": "IMG-0927.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 800
+          },
+          {
+            "id": "IMG-0928.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 880
+          },
+          {
+            "id": "IMG-0929.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 960
+          },
+          {
+            "id": "IMG-0930.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 640
+          },
+          {
+            "id": "IMG-0931.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 720
+          },
+          {
+            "id": "IMG-0932.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 800
+          },
+          {
+            "id": "IMG-0933.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 880
+          },
+          {
+            "id": "IMG-0934.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 960
+          },
+          {
+            "id": "IMG-0935.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 640
+          },
+          {
+            "id": "IMG-0936.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 720
+          },
+          {
+            "id": "IMG-0937.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 800
+          },
+          {
+            "id": "IMG-0938.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 880
+          },
+          {
+            "id": "IMG-0939.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 960
+          },
+          {
+            "id": "IMG-0940.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 640
+          },
+          {
+            "id": "IMG-0941.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 720
+          },
+          {
+            "id": "IMG-0942.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 800
+          },
+          {
+            "id": "IMG-0943.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 880
+          },
+          {
+            "id": "IMG-0944.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 960
+          },
+          {
+            "id": "IMG-0945.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 640
+          },
+          {
+            "id": "IMG-0946.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 720
+          },
+          {
+            "id": "IMG-0947.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 800
+          },
+          {
+            "id": "IMG-0948.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 880
+          },
+          {
+            "id": "IMG-0949.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 960
+          },
+          {
+            "id": "IMG-0950.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 640
+          }
+        ]
+      },
+      "seed_artifact": "seeds/gimp/p09"
+    },
+    {
+      "profile_id": "gimp_p10",
+      "user": {
+        "id": "u10",
+        "name": "Samira Ali",
+        "email": "samira.ali@summitops.io"
+      },
+      "scalars": {
+        "canvas_px": 5120,
+        "record_count": 60,
+        "exported_flag": "yes"
+      },
+      "collections": {
+        "assets": [
+          {
+            "id": "IMG-1001.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 720
+          },
+          {
+            "id": "IMG-1002.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 800
+          },
+          {
+            "id": "IMG-1003.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 880
+          },
+          {
+            "id": "IMG-1004.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 960
+          },
+          {
+            "id": "IMG-1005.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 640
+          },
+          {
+            "id": "IMG-1006.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 720
+          },
+          {
+            "id": "IMG-1007.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 800
+          },
+          {
+            "id": "IMG-1008.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 880
+          },
+          {
+            "id": "IMG-1009.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 960
+          },
+          {
+            "id": "IMG-1010.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 640
+          },
+          {
+            "id": "IMG-1011.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 720
+          },
+          {
+            "id": "IMG-1012.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 800
+          },
+          {
+            "id": "IMG-1013.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 880
+          },
+          {
+            "id": "IMG-1014.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 960
+          },
+          {
+            "id": "IMG-1015.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 640
+          },
+          {
+            "id": "IMG-1016.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 720
+          },
+          {
+            "id": "IMG-1017.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 800
+          },
+          {
+            "id": "IMG-1018.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 880
+          },
+          {
+            "id": "IMG-1019.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 960
+          },
+          {
+            "id": "IMG-1020.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 640
+          },
+          {
+            "id": "IMG-1021.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 720
+          },
+          {
+            "id": "IMG-1022.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 800
+          },
+          {
+            "id": "IMG-1023.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 880
+          },
+          {
+            "id": "IMG-1024.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 960
+          },
+          {
+            "id": "IMG-1025.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 640
+          },
+          {
+            "id": "IMG-1026.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 720
+          },
+          {
+            "id": "IMG-1027.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 800
+          },
+          {
+            "id": "IMG-1028.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 880
+          },
+          {
+            "id": "IMG-1029.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 960
+          },
+          {
+            "id": "IMG-1030.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 640
+          },
+          {
+            "id": "IMG-1031.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 720
+          },
+          {
+            "id": "IMG-1032.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 800
+          },
+          {
+            "id": "IMG-1033.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 880
+          },
+          {
+            "id": "IMG-1034.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 960
+          },
+          {
+            "id": "IMG-1035.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 640
+          },
+          {
+            "id": "IMG-1036.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 720
+          },
+          {
+            "id": "IMG-1037.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 800
+          },
+          {
+            "id": "IMG-1038.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 880
+          },
+          {
+            "id": "IMG-1039.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 960
+          },
+          {
+            "id": "IMG-1040.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 640
+          },
+          {
+            "id": "IMG-1041.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 720
+          },
+          {
+            "id": "IMG-1042.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 800
+          },
+          {
+            "id": "IMG-1043.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 880
+          },
+          {
+            "id": "IMG-1044.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 960
+          },
+          {
+            "id": "IMG-1045.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 640
+          },
+          {
+            "id": "IMG-1046.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 720
+          },
+          {
+            "id": "IMG-1047.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 800
+          },
+          {
+            "id": "IMG-1048.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 880
+          },
+          {
+            "id": "IMG-1049.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 960
+          },
+          {
+            "id": "IMG-1050.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 640
+          },
+          {
+            "id": "IMG-1051.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 720
+          },
+          {
+            "id": "IMG-1052.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 800
+          },
+          {
+            "id": "IMG-1053.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 880
+          },
+          {
+            "id": "IMG-1054.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 960
+          },
+          {
+            "id": "IMG-1055.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 640
+          },
+          {
+            "id": "IMG-1056.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 720
+          },
+          {
+            "id": "IMG-1057.png",
+            "mode": "Grayscale",
+            "layers": 2,
+            "width": 800
+          },
+          {
+            "id": "IMG-1058.png",
+            "mode": "RGB",
+            "layers": 3,
+            "width": 880
+          },
+          {
+            "id": "IMG-1059.png",
+            "mode": "Grayscale",
+            "layers": 4,
+            "width": 960
+          },
+          {
+            "id": "IMG-1060.png",
+            "mode": "RGB",
+            "layers": 1,
+            "width": 640
+          }
+        ]
+      },
+      "seed_artifact": "seeds/gimp/p10"
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "gimp_s01_resize_and_export",
+      "task_type": "action",
+      "instruction_template": "Open {{first:assets:id}}, scale width to {{param:w}}px preserving aspect ratio, and export as {{param:out}}.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "assets",
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "w": 800,
+            "out": "resized_800.png"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "w": 1024,
+            "out": "resized_1024.jpg"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "w": 512,
+            "out": "thumb_512.webp"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "exports",
+        "row_match": {
+          "filename": "{{param:out}}",
+          "width": "{{param:w}}"
+        }
+      },
+      "tags": [
+        "image",
+        "gimp"
+      ]
+    },
+    {
+      "scenario_id": "gimp_s02_convert_grayscale",
+      "task_type": "action",
+      "instruction_template": "Convert RGB asset {{filter:assets:mode=RGB:id}} to {{param:mode}} and save.",
+      "constraints": [
+        {
+          "kind": "data_volume",
+          "collection": "assets",
+          "where": {
+            "mode": "RGB"
+          },
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "mode": "Indexed"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "mode": "Grayscale"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "mode": "RGB"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "assets",
+        "row_match": {
+          "id": "{{filter:assets:mode=RGB:id}}",
+          "mode": "{{param:mode}}"
+        }
+      },
+      "tags": [
+        "image",
+        "gimp"
+      ]
+    },
+    {
+      "scenario_id": "gimp_s03_rotate_asset",
+      "task_type": "action",
+      "instruction_template": "Rotate {{position:assets:middle:id}} by {{param:deg}} degrees clockwise and export.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "assets",
+          "min_count": 3
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "deg": 90
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "deg": 180
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "deg": 270
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "transforms",
+        "row_match": {
+          "id": "{{position:assets:middle:id}}",
+          "deg": "{{param:deg}}"
+        }
+      },
+      "tags": [
+        "image",
+        "gimp"
+      ]
+    },
+    {
+      "scenario_id": "gimp_s04_add_text_watermark",
+      "task_type": "action",
+      "instruction_template": "Add text layer '{{user:name}}' in {{param:corner}} corner of {{first:assets:id}} and flatten.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "assets",
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "corner": "bottom-right"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "corner": "top-left"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "corner": "bottom-left"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "watermarks",
+        "row_match": {
+          "corner": "{{param:corner}}"
+        }
+      },
+      "tags": [
+        "image",
+        "gimp"
+      ]
+    },
+    {
+      "scenario_id": "gimp_s05_crop_square_center",
+      "task_type": "action",
+      "instruction_template": "Crop {{position:assets:end:id}} to a centered {{param:size}}x{{param:size}} square and save.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "assets",
+          "min_count": 2
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "size": 256
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "size": 400
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "size": 512
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "crops",
+        "row_match": {
+          "id": "{{position:assets:end:id}}",
+          "size": "{{param:size}}"
+        }
+      },
+      "tags": [
+        "image",
+        "gimp"
+      ]
+    },
+    {
+      "scenario_id": "gimp_s06_adjust_brightness",
+      "task_type": "action",
+      "instruction_template": "Adjust brightness by {{param:delta}} on {{first:assets:id}} and export as {{param:out}}.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "assets",
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "delta": "+15",
+            "out": "bright_15.png"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "delta": "-10",
+            "out": "dark_10.png"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "delta": "+25",
+            "out": "bright_25.png"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "exports",
+        "row_match": {
+          "filename": "{{param:out}}"
+        }
+      },
+      "tags": [
+        "image",
+        "gimp"
+      ]
+    },
+    {
+      "scenario_id": "gimp_s07_gaussian_blur_bg",
+      "task_type": "action",
+      "instruction_template": "Apply a {{param:radius}}px Gaussian blur to {{position:assets:middle:id}} and save copy.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "assets",
+          "min_count": 3
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "radius": 3
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "radius": 6
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "radius": 10
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "filters",
+        "row_match": {
+          "radius": "{{param:radius}}"
+        }
+      },
+      "tags": [
+        "image",
+        "gimp"
+      ]
+    },
+    {
+      "scenario_id": "gimp_s08_inspect_layer_count",
+      "task_type": "ir",
+      "instruction_template": "Open {{position:assets:middle:id}} and report the number of layers in the Layers dock.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "assets",
+          "min_count": 3
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "fmt": "int"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "fmt": "text"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "fmt": "json"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "answers",
+        "row_match": {
+          "id": "{{position:assets:middle:id}}"
+        }
+      },
+      "tags": [
+        "image",
+        "gimp"
+      ]
+    },
+    {
+      "scenario_id": "gimp_s09_flip_horizontal",
+      "task_type": "action",
+      "instruction_template": "Flip {{first:assets:id}} along the {{param:axis}} axis and save as {{param:out}}.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "assets",
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "axis": "horizontal",
+            "out": "flip_h.png"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "axis": "vertical",
+            "out": "flip_v.png"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "axis": "both",
+            "out": "flip_hv.png"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "exports",
+        "row_match": {
+          "filename": "{{param:out}}"
+        }
+      },
+      "tags": [
+        "image",
+        "gimp"
+      ]
+    },
+    {
+      "scenario_id": "gimp_s10_export_jpeg_quality",
+      "task_type": "action",
+      "instruction_template": "Export {{position:assets:end:id}} as JPEG at quality {{param:q}}%.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "assets",
+          "min_count": 2
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "q": 75
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "q": 85
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "q": 95
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "exports",
+        "row_match": {
+          "quality": "{{param:q}}"
+        }
+      },
+      "tags": [
+        "image",
+        "gimp"
+      ]
+    }
+  ]
+}

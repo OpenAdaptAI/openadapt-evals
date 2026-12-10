@@ -1,0 +1,2156 @@
+{
+  "app_id": "thunderbird",
+  "domain": "communication_email",
+  "launch_cmd": [
+    "thunderbird"
+  ],
+  "os_targets": [
+    "linux_xvfb",
+    "windows_lab",
+    "macos_lab"
+  ],
+  "data_profiles": [
+    {
+      "profile_id": "mail_p01",
+      "user": {
+        "id": "u01",
+        "name": "Maya Lin",
+        "email": "maya.lin@clinic-ops.org"
+      },
+      "scalars": {
+        "quota_mb": 200,
+        "record_count": 1,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "messages": [
+          {
+            "id": "MSG-01001",
+            "sender": "contact2@partner-1.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #101"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/mail/p01"
+    },
+    {
+      "profile_id": "mail_p02",
+      "user": {
+        "id": "u02",
+        "name": "Devon Patel",
+        "email": "devon.patel@northstar.io"
+      },
+      "scalars": {
+        "quota_mb": 400,
+        "record_count": 3,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "messages": [
+          {
+            "id": "MSG-02001",
+            "sender": "contact2@partner-2.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #201"
+          },
+          {
+            "id": "MSG-02002",
+            "sender": "contact3@partner-2.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #202"
+          },
+          {
+            "id": "MSG-02003",
+            "sender": "contact4@partner-2.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #203"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/mail/p02"
+    },
+    {
+      "profile_id": "mail_p03",
+      "user": {
+        "id": "u03",
+        "name": "Hannah Brooks",
+        "email": "hannah.brooks@civicworks.org"
+      },
+      "scalars": {
+        "quota_mb": 600,
+        "record_count": 5,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "messages": [
+          {
+            "id": "MSG-03001",
+            "sender": "contact2@partner-3.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #301"
+          },
+          {
+            "id": "MSG-03002",
+            "sender": "contact3@partner-3.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #302"
+          },
+          {
+            "id": "MSG-03003",
+            "sender": "contact4@partner-3.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #303"
+          },
+          {
+            "id": "MSG-03004",
+            "sender": "contact5@partner-3.org",
+            "folder": "Inbox",
+            "tag": "urgent",
+            "subject": "Re: Case Update #304"
+          },
+          {
+            "id": "MSG-03005",
+            "sender": "contact6@partner-3.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #305"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/mail/p03"
+    },
+    {
+      "profile_id": "mail_p04",
+      "user": {
+        "id": "u04",
+        "name": "Carlos Rivera",
+        "email": "carlos.rivera@meridian.co"
+      },
+      "scalars": {
+        "quota_mb": 800,
+        "record_count": 8,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "messages": [
+          {
+            "id": "MSG-04001",
+            "sender": "contact2@partner-4.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #401"
+          },
+          {
+            "id": "MSG-04002",
+            "sender": "contact3@partner-4.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #402"
+          },
+          {
+            "id": "MSG-04003",
+            "sender": "contact4@partner-4.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #403"
+          },
+          {
+            "id": "MSG-04004",
+            "sender": "contact5@partner-4.org",
+            "folder": "Inbox",
+            "tag": "urgent",
+            "subject": "Re: Case Update #404"
+          },
+          {
+            "id": "MSG-04005",
+            "sender": "contact6@partner-4.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #405"
+          },
+          {
+            "id": "MSG-04006",
+            "sender": "contact1@partner-4.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #406"
+          },
+          {
+            "id": "MSG-04007",
+            "sender": "contact2@partner-4.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #407"
+          },
+          {
+            "id": "MSG-04008",
+            "sender": "contact3@partner-4.org",
+            "folder": "Inbox",
+            "tag": "urgent",
+            "subject": "Re: Case Update #408"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/mail/p04"
+    },
+    {
+      "profile_id": "mail_p05",
+      "user": {
+        "id": "u05",
+        "name": "Nadia Okafor",
+        "email": "nadia.okafor@harborhealth.org"
+      },
+      "scalars": {
+        "quota_mb": 1000,
+        "record_count": 12,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "messages": [
+          {
+            "id": "MSG-05001",
+            "sender": "contact2@partner-5.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #501"
+          },
+          {
+            "id": "MSG-05002",
+            "sender": "contact3@partner-5.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #502"
+          },
+          {
+            "id": "MSG-05003",
+            "sender": "contact4@partner-5.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #503"
+          },
+          {
+            "id": "MSG-05004",
+            "sender": "contact5@partner-5.org",
+            "folder": "Inbox",
+            "tag": "urgent",
+            "subject": "Re: Case Update #504"
+          },
+          {
+            "id": "MSG-05005",
+            "sender": "contact6@partner-5.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #505"
+          },
+          {
+            "id": "MSG-05006",
+            "sender": "contact1@partner-5.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #506"
+          },
+          {
+            "id": "MSG-05007",
+            "sender": "contact2@partner-5.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #507"
+          },
+          {
+            "id": "MSG-05008",
+            "sender": "contact3@partner-5.org",
+            "folder": "Inbox",
+            "tag": "urgent",
+            "subject": "Re: Case Update #508"
+          },
+          {
+            "id": "MSG-05009",
+            "sender": "contact4@partner-5.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #509"
+          },
+          {
+            "id": "MSG-05010",
+            "sender": "contact5@partner-5.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #510"
+          },
+          {
+            "id": "MSG-05011",
+            "sender": "contact6@partner-5.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #511"
+          },
+          {
+            "id": "MSG-05012",
+            "sender": "contact1@partner-5.org",
+            "folder": "Archive",
+            "tag": "urgent",
+            "subject": "Re: Case Update #512"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/mail/p05"
+    },
+    {
+      "profile_id": "mail_p06",
+      "user": {
+        "id": "u06",
+        "name": "Liam Chen",
+        "email": "liam.chen@atlaslabs.dev"
+      },
+      "scalars": {
+        "quota_mb": 1200,
+        "record_count": 18,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "messages": [
+          {
+            "id": "MSG-06001",
+            "sender": "contact2@partner-6.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #601"
+          },
+          {
+            "id": "MSG-06002",
+            "sender": "contact3@partner-6.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #602"
+          },
+          {
+            "id": "MSG-06003",
+            "sender": "contact4@partner-6.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #603"
+          },
+          {
+            "id": "MSG-06004",
+            "sender": "contact5@partner-6.org",
+            "folder": "Inbox",
+            "tag": "urgent",
+            "subject": "Re: Case Update #604"
+          },
+          {
+            "id": "MSG-06005",
+            "sender": "contact6@partner-6.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #605"
+          },
+          {
+            "id": "MSG-06006",
+            "sender": "contact1@partner-6.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #606"
+          },
+          {
+            "id": "MSG-06007",
+            "sender": "contact2@partner-6.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #607"
+          },
+          {
+            "id": "MSG-06008",
+            "sender": "contact3@partner-6.org",
+            "folder": "Inbox",
+            "tag": "urgent",
+            "subject": "Re: Case Update #608"
+          },
+          {
+            "id": "MSG-06009",
+            "sender": "contact4@partner-6.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #609"
+          },
+          {
+            "id": "MSG-06010",
+            "sender": "contact5@partner-6.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #610"
+          },
+          {
+            "id": "MSG-06011",
+            "sender": "contact6@partner-6.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #611"
+          },
+          {
+            "id": "MSG-06012",
+            "sender": "contact1@partner-6.org",
+            "folder": "Archive",
+            "tag": "urgent",
+            "subject": "Re: Case Update #612"
+          },
+          {
+            "id": "MSG-06013",
+            "sender": "contact2@partner-6.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #613"
+          },
+          {
+            "id": "MSG-06014",
+            "sender": "contact3@partner-6.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #614"
+          },
+          {
+            "id": "MSG-06015",
+            "sender": "contact4@partner-6.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #615"
+          },
+          {
+            "id": "MSG-06016",
+            "sender": "contact5@partner-6.org",
+            "folder": "Inbox",
+            "tag": "urgent",
+            "subject": "Re: Case Update #616"
+          },
+          {
+            "id": "MSG-06017",
+            "sender": "contact6@partner-6.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #617"
+          },
+          {
+            "id": "MSG-06018",
+            "sender": "contact1@partner-6.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #618"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/mail/p06"
+    },
+    {
+      "profile_id": "mail_p07",
+      "user": {
+        "id": "u07",
+        "name": "Sofia Rossi",
+        "email": "sofia.rossi@verbena.co"
+      },
+      "scalars": {
+        "quota_mb": 1400,
+        "record_count": 25,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "messages": [
+          {
+            "id": "MSG-07001",
+            "sender": "contact2@partner-7.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #701"
+          },
+          {
+            "id": "MSG-07002",
+            "sender": "contact3@partner-7.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #702"
+          },
+          {
+            "id": "MSG-07003",
+            "sender": "contact4@partner-7.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #703"
+          },
+          {
+            "id": "MSG-07004",
+            "sender": "contact5@partner-7.org",
+            "folder": "Inbox",
+            "tag": "urgent",
+            "subject": "Re: Case Update #704"
+          },
+          {
+            "id": "MSG-07005",
+            "sender": "contact6@partner-7.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #705"
+          },
+          {
+            "id": "MSG-07006",
+            "sender": "contact1@partner-7.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #706"
+          },
+          {
+            "id": "MSG-07007",
+            "sender": "contact2@partner-7.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #707"
+          },
+          {
+            "id": "MSG-07008",
+            "sender": "contact3@partner-7.org",
+            "folder": "Inbox",
+            "tag": "urgent",
+            "subject": "Re: Case Update #708"
+          },
+          {
+            "id": "MSG-07009",
+            "sender": "contact4@partner-7.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #709"
+          },
+          {
+            "id": "MSG-07010",
+            "sender": "contact5@partner-7.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #710"
+          },
+          {
+            "id": "MSG-07011",
+            "sender": "contact6@partner-7.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #711"
+          },
+          {
+            "id": "MSG-07012",
+            "sender": "contact1@partner-7.org",
+            "folder": "Archive",
+            "tag": "urgent",
+            "subject": "Re: Case Update #712"
+          },
+          {
+            "id": "MSG-07013",
+            "sender": "contact2@partner-7.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #713"
+          },
+          {
+            "id": "MSG-07014",
+            "sender": "contact3@partner-7.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #714"
+          },
+          {
+            "id": "MSG-07015",
+            "sender": "contact4@partner-7.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #715"
+          },
+          {
+            "id": "MSG-07016",
+            "sender": "contact5@partner-7.org",
+            "folder": "Inbox",
+            "tag": "urgent",
+            "subject": "Re: Case Update #716"
+          },
+          {
+            "id": "MSG-07017",
+            "sender": "contact6@partner-7.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #717"
+          },
+          {
+            "id": "MSG-07018",
+            "sender": "contact1@partner-7.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #718"
+          },
+          {
+            "id": "MSG-07019",
+            "sender": "contact2@partner-7.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #719"
+          },
+          {
+            "id": "MSG-07020",
+            "sender": "contact3@partner-7.org",
+            "folder": "Inbox",
+            "tag": "urgent",
+            "subject": "Re: Case Update #720"
+          },
+          {
+            "id": "MSG-07021",
+            "sender": "contact4@partner-7.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #721"
+          },
+          {
+            "id": "MSG-07022",
+            "sender": "contact5@partner-7.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #722"
+          },
+          {
+            "id": "MSG-07023",
+            "sender": "contact6@partner-7.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #723"
+          },
+          {
+            "id": "MSG-07024",
+            "sender": "contact1@partner-7.org",
+            "folder": "Archive",
+            "tag": "urgent",
+            "subject": "Re: Case Update #724"
+          },
+          {
+            "id": "MSG-07025",
+            "sender": "contact2@partner-7.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #725"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/mail/p07"
+    },
+    {
+      "profile_id": "mail_p08",
+      "user": {
+        "id": "u08",
+        "name": "Tariq Hassan",
+        "email": "tariq.hassan@cedarcorp.com"
+      },
+      "scalars": {
+        "quota_mb": 1600,
+        "record_count": 35,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "messages": [
+          {
+            "id": "MSG-08001",
+            "sender": "contact2@partner-8.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #801"
+          },
+          {
+            "id": "MSG-08002",
+            "sender": "contact3@partner-8.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #802"
+          },
+          {
+            "id": "MSG-08003",
+            "sender": "contact4@partner-8.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #803"
+          },
+          {
+            "id": "MSG-08004",
+            "sender": "contact5@partner-8.org",
+            "folder": "Inbox",
+            "tag": "urgent",
+            "subject": "Re: Case Update #804"
+          },
+          {
+            "id": "MSG-08005",
+            "sender": "contact6@partner-8.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #805"
+          },
+          {
+            "id": "MSG-08006",
+            "sender": "contact1@partner-8.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #806"
+          },
+          {
+            "id": "MSG-08007",
+            "sender": "contact2@partner-8.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #807"
+          },
+          {
+            "id": "MSG-08008",
+            "sender": "contact3@partner-8.org",
+            "folder": "Inbox",
+            "tag": "urgent",
+            "subject": "Re: Case Update #808"
+          },
+          {
+            "id": "MSG-08009",
+            "sender": "contact4@partner-8.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #809"
+          },
+          {
+            "id": "MSG-08010",
+            "sender": "contact5@partner-8.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #810"
+          },
+          {
+            "id": "MSG-08011",
+            "sender": "contact6@partner-8.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #811"
+          },
+          {
+            "id": "MSG-08012",
+            "sender": "contact1@partner-8.org",
+            "folder": "Archive",
+            "tag": "urgent",
+            "subject": "Re: Case Update #812"
+          },
+          {
+            "id": "MSG-08013",
+            "sender": "contact2@partner-8.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #813"
+          },
+          {
+            "id": "MSG-08014",
+            "sender": "contact3@partner-8.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #814"
+          },
+          {
+            "id": "MSG-08015",
+            "sender": "contact4@partner-8.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #815"
+          },
+          {
+            "id": "MSG-08016",
+            "sender": "contact5@partner-8.org",
+            "folder": "Inbox",
+            "tag": "urgent",
+            "subject": "Re: Case Update #816"
+          },
+          {
+            "id": "MSG-08017",
+            "sender": "contact6@partner-8.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #817"
+          },
+          {
+            "id": "MSG-08018",
+            "sender": "contact1@partner-8.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #818"
+          },
+          {
+            "id": "MSG-08019",
+            "sender": "contact2@partner-8.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #819"
+          },
+          {
+            "id": "MSG-08020",
+            "sender": "contact3@partner-8.org",
+            "folder": "Inbox",
+            "tag": "urgent",
+            "subject": "Re: Case Update #820"
+          },
+          {
+            "id": "MSG-08021",
+            "sender": "contact4@partner-8.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #821"
+          },
+          {
+            "id": "MSG-08022",
+            "sender": "contact5@partner-8.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #822"
+          },
+          {
+            "id": "MSG-08023",
+            "sender": "contact6@partner-8.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #823"
+          },
+          {
+            "id": "MSG-08024",
+            "sender": "contact1@partner-8.org",
+            "folder": "Archive",
+            "tag": "urgent",
+            "subject": "Re: Case Update #824"
+          },
+          {
+            "id": "MSG-08025",
+            "sender": "contact2@partner-8.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #825"
+          },
+          {
+            "id": "MSG-08026",
+            "sender": "contact3@partner-8.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #826"
+          },
+          {
+            "id": "MSG-08027",
+            "sender": "contact4@partner-8.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #827"
+          },
+          {
+            "id": "MSG-08028",
+            "sender": "contact5@partner-8.org",
+            "folder": "Inbox",
+            "tag": "urgent",
+            "subject": "Re: Case Update #828"
+          },
+          {
+            "id": "MSG-08029",
+            "sender": "contact6@partner-8.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #829"
+          },
+          {
+            "id": "MSG-08030",
+            "sender": "contact1@partner-8.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #830"
+          },
+          {
+            "id": "MSG-08031",
+            "sender": "contact2@partner-8.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #831"
+          },
+          {
+            "id": "MSG-08032",
+            "sender": "contact3@partner-8.org",
+            "folder": "Inbox",
+            "tag": "urgent",
+            "subject": "Re: Case Update #832"
+          },
+          {
+            "id": "MSG-08033",
+            "sender": "contact4@partner-8.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #833"
+          },
+          {
+            "id": "MSG-08034",
+            "sender": "contact5@partner-8.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #834"
+          },
+          {
+            "id": "MSG-08035",
+            "sender": "contact6@partner-8.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #835"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/mail/p08"
+    },
+    {
+      "profile_id": "mail_p09",
+      "user": {
+        "id": "u09",
+        "name": "Elena Novak",
+        "email": "elena.novak@oakridge.org"
+      },
+      "scalars": {
+        "quota_mb": 1800,
+        "record_count": 50,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "messages": [
+          {
+            "id": "MSG-09001",
+            "sender": "contact2@partner-9.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #901"
+          },
+          {
+            "id": "MSG-09002",
+            "sender": "contact3@partner-9.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #902"
+          },
+          {
+            "id": "MSG-09003",
+            "sender": "contact4@partner-9.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #903"
+          },
+          {
+            "id": "MSG-09004",
+            "sender": "contact5@partner-9.org",
+            "folder": "Inbox",
+            "tag": "urgent",
+            "subject": "Re: Case Update #904"
+          },
+          {
+            "id": "MSG-09005",
+            "sender": "contact6@partner-9.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #905"
+          },
+          {
+            "id": "MSG-09006",
+            "sender": "contact1@partner-9.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #906"
+          },
+          {
+            "id": "MSG-09007",
+            "sender": "contact2@partner-9.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #907"
+          },
+          {
+            "id": "MSG-09008",
+            "sender": "contact3@partner-9.org",
+            "folder": "Inbox",
+            "tag": "urgent",
+            "subject": "Re: Case Update #908"
+          },
+          {
+            "id": "MSG-09009",
+            "sender": "contact4@partner-9.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #909"
+          },
+          {
+            "id": "MSG-09010",
+            "sender": "contact5@partner-9.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #910"
+          },
+          {
+            "id": "MSG-09011",
+            "sender": "contact6@partner-9.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #911"
+          },
+          {
+            "id": "MSG-09012",
+            "sender": "contact1@partner-9.org",
+            "folder": "Archive",
+            "tag": "urgent",
+            "subject": "Re: Case Update #912"
+          },
+          {
+            "id": "MSG-09013",
+            "sender": "contact2@partner-9.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #913"
+          },
+          {
+            "id": "MSG-09014",
+            "sender": "contact3@partner-9.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #914"
+          },
+          {
+            "id": "MSG-09015",
+            "sender": "contact4@partner-9.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #915"
+          },
+          {
+            "id": "MSG-09016",
+            "sender": "contact5@partner-9.org",
+            "folder": "Inbox",
+            "tag": "urgent",
+            "subject": "Re: Case Update #916"
+          },
+          {
+            "id": "MSG-09017",
+            "sender": "contact6@partner-9.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #917"
+          },
+          {
+            "id": "MSG-09018",
+            "sender": "contact1@partner-9.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #918"
+          },
+          {
+            "id": "MSG-09019",
+            "sender": "contact2@partner-9.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #919"
+          },
+          {
+            "id": "MSG-09020",
+            "sender": "contact3@partner-9.org",
+            "folder": "Inbox",
+            "tag": "urgent",
+            "subject": "Re: Case Update #920"
+          },
+          {
+            "id": "MSG-09021",
+            "sender": "contact4@partner-9.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #921"
+          },
+          {
+            "id": "MSG-09022",
+            "sender": "contact5@partner-9.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #922"
+          },
+          {
+            "id": "MSG-09023",
+            "sender": "contact6@partner-9.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #923"
+          },
+          {
+            "id": "MSG-09024",
+            "sender": "contact1@partner-9.org",
+            "folder": "Archive",
+            "tag": "urgent",
+            "subject": "Re: Case Update #924"
+          },
+          {
+            "id": "MSG-09025",
+            "sender": "contact2@partner-9.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #925"
+          },
+          {
+            "id": "MSG-09026",
+            "sender": "contact3@partner-9.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #926"
+          },
+          {
+            "id": "MSG-09027",
+            "sender": "contact4@partner-9.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #927"
+          },
+          {
+            "id": "MSG-09028",
+            "sender": "contact5@partner-9.org",
+            "folder": "Inbox",
+            "tag": "urgent",
+            "subject": "Re: Case Update #928"
+          },
+          {
+            "id": "MSG-09029",
+            "sender": "contact6@partner-9.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #929"
+          },
+          {
+            "id": "MSG-09030",
+            "sender": "contact1@partner-9.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #930"
+          },
+          {
+            "id": "MSG-09031",
+            "sender": "contact2@partner-9.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #931"
+          },
+          {
+            "id": "MSG-09032",
+            "sender": "contact3@partner-9.org",
+            "folder": "Inbox",
+            "tag": "urgent",
+            "subject": "Re: Case Update #932"
+          },
+          {
+            "id": "MSG-09033",
+            "sender": "contact4@partner-9.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #933"
+          },
+          {
+            "id": "MSG-09034",
+            "sender": "contact5@partner-9.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #934"
+          },
+          {
+            "id": "MSG-09035",
+            "sender": "contact6@partner-9.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #935"
+          },
+          {
+            "id": "MSG-09036",
+            "sender": "contact1@partner-9.org",
+            "folder": "Archive",
+            "tag": "urgent",
+            "subject": "Re: Case Update #936"
+          },
+          {
+            "id": "MSG-09037",
+            "sender": "contact2@partner-9.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #937"
+          },
+          {
+            "id": "MSG-09038",
+            "sender": "contact3@partner-9.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #938"
+          },
+          {
+            "id": "MSG-09039",
+            "sender": "contact4@partner-9.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #939"
+          },
+          {
+            "id": "MSG-09040",
+            "sender": "contact5@partner-9.org",
+            "folder": "Inbox",
+            "tag": "urgent",
+            "subject": "Re: Case Update #940"
+          },
+          {
+            "id": "MSG-09041",
+            "sender": "contact6@partner-9.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #941"
+          },
+          {
+            "id": "MSG-09042",
+            "sender": "contact1@partner-9.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #942"
+          },
+          {
+            "id": "MSG-09043",
+            "sender": "contact2@partner-9.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #943"
+          },
+          {
+            "id": "MSG-09044",
+            "sender": "contact3@partner-9.org",
+            "folder": "Inbox",
+            "tag": "urgent",
+            "subject": "Re: Case Update #944"
+          },
+          {
+            "id": "MSG-09045",
+            "sender": "contact4@partner-9.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #945"
+          },
+          {
+            "id": "MSG-09046",
+            "sender": "contact5@partner-9.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #946"
+          },
+          {
+            "id": "MSG-09047",
+            "sender": "contact6@partner-9.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #947"
+          },
+          {
+            "id": "MSG-09048",
+            "sender": "contact1@partner-9.org",
+            "folder": "Archive",
+            "tag": "urgent",
+            "subject": "Re: Case Update #948"
+          },
+          {
+            "id": "MSG-09049",
+            "sender": "contact2@partner-9.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #949"
+          },
+          {
+            "id": "MSG-09050",
+            "sender": "contact3@partner-9.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #950"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/mail/p09"
+    },
+    {
+      "profile_id": "mail_p10",
+      "user": {
+        "id": "u10",
+        "name": "Samira Ali",
+        "email": "samira.ali@summitops.io"
+      },
+      "scalars": {
+        "quota_mb": 2000,
+        "record_count": 60,
+        "exported_flag": "yes"
+      },
+      "collections": {
+        "messages": [
+          {
+            "id": "MSG-10001",
+            "sender": "contact2@partner-10.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #1001"
+          },
+          {
+            "id": "MSG-10002",
+            "sender": "contact3@partner-10.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #1002"
+          },
+          {
+            "id": "MSG-10003",
+            "sender": "contact4@partner-10.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #1003"
+          },
+          {
+            "id": "MSG-10004",
+            "sender": "contact5@partner-10.org",
+            "folder": "Inbox",
+            "tag": "urgent",
+            "subject": "Re: Case Update #1004"
+          },
+          {
+            "id": "MSG-10005",
+            "sender": "contact6@partner-10.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #1005"
+          },
+          {
+            "id": "MSG-10006",
+            "sender": "contact1@partner-10.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #1006"
+          },
+          {
+            "id": "MSG-10007",
+            "sender": "contact2@partner-10.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #1007"
+          },
+          {
+            "id": "MSG-10008",
+            "sender": "contact3@partner-10.org",
+            "folder": "Inbox",
+            "tag": "urgent",
+            "subject": "Re: Case Update #1008"
+          },
+          {
+            "id": "MSG-10009",
+            "sender": "contact4@partner-10.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #1009"
+          },
+          {
+            "id": "MSG-10010",
+            "sender": "contact5@partner-10.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #1010"
+          },
+          {
+            "id": "MSG-10011",
+            "sender": "contact6@partner-10.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #1011"
+          },
+          {
+            "id": "MSG-10012",
+            "sender": "contact1@partner-10.org",
+            "folder": "Archive",
+            "tag": "urgent",
+            "subject": "Re: Case Update #1012"
+          },
+          {
+            "id": "MSG-10013",
+            "sender": "contact2@partner-10.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #1013"
+          },
+          {
+            "id": "MSG-10014",
+            "sender": "contact3@partner-10.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #1014"
+          },
+          {
+            "id": "MSG-10015",
+            "sender": "contact4@partner-10.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #1015"
+          },
+          {
+            "id": "MSG-10016",
+            "sender": "contact5@partner-10.org",
+            "folder": "Inbox",
+            "tag": "urgent",
+            "subject": "Re: Case Update #1016"
+          },
+          {
+            "id": "MSG-10017",
+            "sender": "contact6@partner-10.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #1017"
+          },
+          {
+            "id": "MSG-10018",
+            "sender": "contact1@partner-10.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #1018"
+          },
+          {
+            "id": "MSG-10019",
+            "sender": "contact2@partner-10.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #1019"
+          },
+          {
+            "id": "MSG-10020",
+            "sender": "contact3@partner-10.org",
+            "folder": "Inbox",
+            "tag": "urgent",
+            "subject": "Re: Case Update #1020"
+          },
+          {
+            "id": "MSG-10021",
+            "sender": "contact4@partner-10.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #1021"
+          },
+          {
+            "id": "MSG-10022",
+            "sender": "contact5@partner-10.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #1022"
+          },
+          {
+            "id": "MSG-10023",
+            "sender": "contact6@partner-10.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #1023"
+          },
+          {
+            "id": "MSG-10024",
+            "sender": "contact1@partner-10.org",
+            "folder": "Archive",
+            "tag": "urgent",
+            "subject": "Re: Case Update #1024"
+          },
+          {
+            "id": "MSG-10025",
+            "sender": "contact2@partner-10.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #1025"
+          },
+          {
+            "id": "MSG-10026",
+            "sender": "contact3@partner-10.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #1026"
+          },
+          {
+            "id": "MSG-10027",
+            "sender": "contact4@partner-10.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #1027"
+          },
+          {
+            "id": "MSG-10028",
+            "sender": "contact5@partner-10.org",
+            "folder": "Inbox",
+            "tag": "urgent",
+            "subject": "Re: Case Update #1028"
+          },
+          {
+            "id": "MSG-10029",
+            "sender": "contact6@partner-10.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #1029"
+          },
+          {
+            "id": "MSG-10030",
+            "sender": "contact1@partner-10.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #1030"
+          },
+          {
+            "id": "MSG-10031",
+            "sender": "contact2@partner-10.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #1031"
+          },
+          {
+            "id": "MSG-10032",
+            "sender": "contact3@partner-10.org",
+            "folder": "Inbox",
+            "tag": "urgent",
+            "subject": "Re: Case Update #1032"
+          },
+          {
+            "id": "MSG-10033",
+            "sender": "contact4@partner-10.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #1033"
+          },
+          {
+            "id": "MSG-10034",
+            "sender": "contact5@partner-10.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #1034"
+          },
+          {
+            "id": "MSG-10035",
+            "sender": "contact6@partner-10.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #1035"
+          },
+          {
+            "id": "MSG-10036",
+            "sender": "contact1@partner-10.org",
+            "folder": "Archive",
+            "tag": "urgent",
+            "subject": "Re: Case Update #1036"
+          },
+          {
+            "id": "MSG-10037",
+            "sender": "contact2@partner-10.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #1037"
+          },
+          {
+            "id": "MSG-10038",
+            "sender": "contact3@partner-10.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #1038"
+          },
+          {
+            "id": "MSG-10039",
+            "sender": "contact4@partner-10.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #1039"
+          },
+          {
+            "id": "MSG-10040",
+            "sender": "contact5@partner-10.org",
+            "folder": "Inbox",
+            "tag": "urgent",
+            "subject": "Re: Case Update #1040"
+          },
+          {
+            "id": "MSG-10041",
+            "sender": "contact6@partner-10.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #1041"
+          },
+          {
+            "id": "MSG-10042",
+            "sender": "contact1@partner-10.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #1042"
+          },
+          {
+            "id": "MSG-10043",
+            "sender": "contact2@partner-10.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #1043"
+          },
+          {
+            "id": "MSG-10044",
+            "sender": "contact3@partner-10.org",
+            "folder": "Inbox",
+            "tag": "urgent",
+            "subject": "Re: Case Update #1044"
+          },
+          {
+            "id": "MSG-10045",
+            "sender": "contact4@partner-10.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #1045"
+          },
+          {
+            "id": "MSG-10046",
+            "sender": "contact5@partner-10.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #1046"
+          },
+          {
+            "id": "MSG-10047",
+            "sender": "contact6@partner-10.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #1047"
+          },
+          {
+            "id": "MSG-10048",
+            "sender": "contact1@partner-10.org",
+            "folder": "Archive",
+            "tag": "urgent",
+            "subject": "Re: Case Update #1048"
+          },
+          {
+            "id": "MSG-10049",
+            "sender": "contact2@partner-10.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #1049"
+          },
+          {
+            "id": "MSG-10050",
+            "sender": "contact3@partner-10.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #1050"
+          },
+          {
+            "id": "MSG-10051",
+            "sender": "contact4@partner-10.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #1051"
+          },
+          {
+            "id": "MSG-10052",
+            "sender": "contact5@partner-10.org",
+            "folder": "Inbox",
+            "tag": "urgent",
+            "subject": "Re: Case Update #1052"
+          },
+          {
+            "id": "MSG-10053",
+            "sender": "contact6@partner-10.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #1053"
+          },
+          {
+            "id": "MSG-10054",
+            "sender": "contact1@partner-10.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #1054"
+          },
+          {
+            "id": "MSG-10055",
+            "sender": "contact2@partner-10.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #1055"
+          },
+          {
+            "id": "MSG-10056",
+            "sender": "contact3@partner-10.org",
+            "folder": "Inbox",
+            "tag": "urgent",
+            "subject": "Re: Case Update #1056"
+          },
+          {
+            "id": "MSG-10057",
+            "sender": "contact4@partner-10.org",
+            "folder": "Archive",
+            "tag": "normal",
+            "subject": "Re: Case Update #1057"
+          },
+          {
+            "id": "MSG-10058",
+            "sender": "contact5@partner-10.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #1058"
+          },
+          {
+            "id": "MSG-10059",
+            "sender": "contact6@partner-10.org",
+            "folder": "Inbox",
+            "tag": "normal",
+            "subject": "Re: Case Update #1059"
+          },
+          {
+            "id": "MSG-10060",
+            "sender": "contact1@partner-10.org",
+            "folder": "Archive",
+            "tag": "urgent",
+            "subject": "Re: Case Update #1060"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/mail/p10"
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "mail_s01_move_urgent_to_folder",
+      "task_type": "action",
+      "instruction_template": "Move urgent message {{filter:messages:tag=urgent:id}} into folder '{{param:folder}}'.",
+      "constraints": [
+        {
+          "kind": "data_volume",
+          "collection": "messages",
+          "where": {
+            "tag": "urgent"
+          },
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "folder": "Escalations"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "folder": "ActionRequired"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "folder": "Archive"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "messages",
+        "row_match": {
+          "id": "{{filter:messages:tag=urgent:id}}",
+          "folder": "{{param:folder}}"
+        }
+      },
+      "tags": [
+        "email",
+        "thunderbird"
+      ]
+    },
+    {
+      "scenario_id": "mail_s02_reply_middle_thread",
+      "task_type": "action",
+      "instruction_template": "Reply to {{position:messages:middle:sender}} on '{{position:messages:middle:subject}}' with '{{param:body}}'.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "messages",
+          "min_count": 3
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "body": "Confirmed, will handle today."
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "body": "Received, forwarding to billing."
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "body": "Thanks, updated in the tracker."
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "sent",
+        "row_match": {
+          "to": "{{position:messages:middle:sender}}",
+          "body": "{{param:body}}"
+        }
+      },
+      "tags": [
+        "email",
+        "thunderbird"
+      ]
+    },
+    {
+      "scenario_id": "mail_s03_create_mail_filter",
+      "task_type": "action",
+      "instruction_template": "Create a message filter matching sender {{first:messages:sender}} that applies tag '{{param:tag}}'.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "messages",
+          "min_count": 2
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "tag": "VIP"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "tag": "Billing"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "tag": "FollowUp"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "filters",
+        "row_match": {
+          "sender": "{{first:messages:sender}}",
+          "tag": "{{param:tag}}"
+        }
+      },
+      "tags": [
+        "email",
+        "thunderbird"
+      ]
+    },
+    {
+      "scenario_id": "mail_s04_save_draft_followup",
+      "task_type": "action",
+      "instruction_template": "Compose a draft to {{position:messages:end:sender}} with subject '{{param:subj}}' and save without sending.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "messages",
+          "min_count": 2
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "subj": "Weekly Sync Notes"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "subj": "Audit Checklist"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "subj": "Renewal Schedule"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "drafts",
+        "row_match": {
+          "subject": "{{param:subj}}"
+        }
+      },
+      "tags": [
+        "email",
+        "thunderbird"
+      ]
+    },
+    {
+      "scenario_id": "mail_s05_star_first_inbox",
+      "task_type": "action",
+      "instruction_template": "Star message {{filter:messages:folder=Inbox:id}} and mark it as {{param:read_state}}.",
+      "constraints": [
+        {
+          "kind": "data_volume",
+          "collection": "messages",
+          "where": {
+            "folder": "Inbox"
+          },
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "read_state": "unread"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "read_state": "read"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "read_state": "flagged"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "flags",
+        "row_match": {
+          "id": "{{filter:messages:folder=Inbox:id}}",
+          "state": "{{param:read_state}}"
+        }
+      },
+      "tags": [
+        "email",
+        "thunderbird"
+      ]
+    },
+    {
+      "scenario_id": "mail_s06_search_sender_count",
+      "task_type": "ir",
+      "instruction_template": "Search all folders for {{first:messages:sender}} and report the total matching message count.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "messages",
+          "min_count": 3
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "scope": "all"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "scope": "inbox"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "scope": "archive"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "answers",
+        "row_match": {
+          "sender": "{{first:messages:sender}}",
+          "scope": "{{param:scope}}"
+        }
+      },
+      "tags": [
+        "email",
+        "thunderbird"
+      ]
+    },
+    {
+      "scenario_id": "mail_s07_set_signature_block",
+      "task_type": "action",
+      "instruction_template": "Update the account signature for {{user:email}} to '{{user:name}} \u2014 {{param:role}}'.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "messages",
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "role": "Operations"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "role": "Billing Lead"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "role": "Care Coordinator"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "signatures",
+        "row_match": {
+          "role": "{{param:role}}"
+        }
+      },
+      "tags": [
+        "email",
+        "thunderbird"
+      ]
+    },
+    {
+      "scenario_id": "mail_s08_archive_inbox_batch",
+      "task_type": "action",
+      "instruction_template": "Archive the first {{param:n}} Inbox message(s) for {{user:name}}.",
+      "constraints": [
+        {
+          "kind": "data_volume",
+          "collection": "messages",
+          "where": {
+            "folder": "Inbox"
+          },
+          "min_count": 3
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "n": 1
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "n": 2
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "n": 3
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "archived_batches",
+        "row_match": {
+          "count": "{{param:n}}"
+        }
+      },
+      "tags": [
+        "email",
+        "thunderbird"
+      ]
+    },
+    {
+      "scenario_id": "mail_s09_forward_urgent_copy",
+      "task_type": "action",
+      "instruction_template": "Forward {{filter:messages:tag=urgent:id}} to {{param:dest}} with prefix '{{param:prefix}}'.",
+      "constraints": [
+        {
+          "kind": "data_volume",
+          "collection": "messages",
+          "where": {
+            "tag": "urgent"
+          },
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "dest": "ops@company.org",
+            "prefix": "FYI"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "dest": "audit@company.org",
+            "prefix": "REVIEW"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "dest": "lead@company.org",
+            "prefix": "URGENT"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "sent",
+        "row_match": {
+          "to": "{{param:dest}}",
+          "prefix": "{{param:prefix}}"
+        }
+      },
+      "tags": [
+        "email",
+        "thunderbird"
+      ]
+    },
+    {
+      "scenario_id": "mail_s10_create_subfolder",
+      "task_type": "action",
+      "instruction_template": "Create a new subfolder named '{{param:sub}}' under Inbox.",
+      "constraints": [
+        {
+          "kind": "max_count",
+          "collection": "messages",
+          "max_count": 55
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "sub": "Q4-Close"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "sub": "Receipts"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "sub": "Vendors"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "folders",
+        "row_match": {
+          "name": "{{param:sub}}"
+        }
+      },
+      "tags": [
+        "email",
+        "thunderbird"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2173 @@
+{
+  "app_id": "openemr_chromium",
+  "domain": "enterprise_ehr",
+  "launch_cmd": [
+    "chromium-browser",
+    "--no-sandbox",
+    "http://127.0.0.1:8300"
+  ],
+  "os_targets": [
+    "linux_xvfb",
+    "windows_lab",
+    "macos_lab"
+  ],
+  "data_profiles": [
+    {
+      "profile_id": "ehr_p01",
+      "user": {
+        "id": "u01",
+        "name": "Maya Lin",
+        "email": "maya.lin@clinic-ops.org"
+      },
+      "scalars": {
+        "clinic_capacity": 20,
+        "record_count": 1,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "patients": [
+          {
+            "id": "PAT-01001",
+            "name": "Patient 1-1",
+            "status": "active",
+            "phone": "555-0101-1001",
+            "allergy": "None"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/ehr/p01"
+    },
+    {
+      "profile_id": "ehr_p02",
+      "user": {
+        "id": "u02",
+        "name": "Devon Patel",
+        "email": "devon.patel@northstar.io"
+      },
+      "scalars": {
+        "clinic_capacity": 40,
+        "record_count": 3,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "patients": [
+          {
+            "id": "PAT-02001",
+            "name": "Patient 2-1",
+            "status": "active",
+            "phone": "555-0201-1001",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-02002",
+            "name": "Patient 2-2",
+            "status": "active",
+            "phone": "555-0202-1002",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-02003",
+            "name": "Patient 2-3",
+            "status": "inactive",
+            "phone": "555-0203-1003",
+            "allergy": "None"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/ehr/p02"
+    },
+    {
+      "profile_id": "ehr_p03",
+      "user": {
+        "id": "u03",
+        "name": "Hannah Brooks",
+        "email": "hannah.brooks@civicworks.org"
+      },
+      "scalars": {
+        "clinic_capacity": 60,
+        "record_count": 5,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "patients": [
+          {
+            "id": "PAT-03001",
+            "name": "Patient 3-1",
+            "status": "active",
+            "phone": "555-0301-1001",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-03002",
+            "name": "Patient 3-2",
+            "status": "active",
+            "phone": "555-0302-1002",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-03003",
+            "name": "Patient 3-3",
+            "status": "inactive",
+            "phone": "555-0303-1003",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-03004",
+            "name": "Patient 3-4",
+            "status": "active",
+            "phone": "555-0304-1004",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-03005",
+            "name": "Patient 3-5",
+            "status": "active",
+            "phone": "555-0305-1005",
+            "allergy": "None"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/ehr/p03"
+    },
+    {
+      "profile_id": "ehr_p04",
+      "user": {
+        "id": "u04",
+        "name": "Carlos Rivera",
+        "email": "carlos.rivera@meridian.co"
+      },
+      "scalars": {
+        "clinic_capacity": 80,
+        "record_count": 8,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "patients": [
+          {
+            "id": "PAT-04001",
+            "name": "Patient 4-1",
+            "status": "active",
+            "phone": "555-0401-1001",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-04002",
+            "name": "Patient 4-2",
+            "status": "active",
+            "phone": "555-0402-1002",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-04003",
+            "name": "Patient 4-3",
+            "status": "inactive",
+            "phone": "555-0403-1003",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-04004",
+            "name": "Patient 4-4",
+            "status": "active",
+            "phone": "555-0404-1004",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-04005",
+            "name": "Patient 4-5",
+            "status": "active",
+            "phone": "555-0405-1005",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-04006",
+            "name": "Patient 4-6",
+            "status": "inactive",
+            "phone": "555-0406-1006",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-04007",
+            "name": "Patient 4-7",
+            "status": "active",
+            "phone": "555-0407-1007",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-04008",
+            "name": "Patient 4-8",
+            "status": "active",
+            "phone": "555-0408-1008",
+            "allergy": "Penicillin"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/ehr/p04"
+    },
+    {
+      "profile_id": "ehr_p05",
+      "user": {
+        "id": "u05",
+        "name": "Nadia Okafor",
+        "email": "nadia.okafor@harborhealth.org"
+      },
+      "scalars": {
+        "clinic_capacity": 100,
+        "record_count": 12,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "patients": [
+          {
+            "id": "PAT-05001",
+            "name": "Patient 5-1",
+            "status": "active",
+            "phone": "555-0501-1001",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-05002",
+            "name": "Patient 5-2",
+            "status": "active",
+            "phone": "555-0502-1002",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-05003",
+            "name": "Patient 5-3",
+            "status": "inactive",
+            "phone": "555-0503-1003",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-05004",
+            "name": "Patient 5-4",
+            "status": "active",
+            "phone": "555-0504-1004",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-05005",
+            "name": "Patient 5-5",
+            "status": "active",
+            "phone": "555-0505-1005",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-05006",
+            "name": "Patient 5-6",
+            "status": "inactive",
+            "phone": "555-0506-1006",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-05007",
+            "name": "Patient 5-7",
+            "status": "active",
+            "phone": "555-0507-1007",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-05008",
+            "name": "Patient 5-8",
+            "status": "active",
+            "phone": "555-0508-1008",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-05009",
+            "name": "Patient 5-9",
+            "status": "inactive",
+            "phone": "555-0509-1009",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-05010",
+            "name": "Patient 5-10",
+            "status": "active",
+            "phone": "555-0510-1010",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-05011",
+            "name": "Patient 5-11",
+            "status": "active",
+            "phone": "555-0511-1011",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-05012",
+            "name": "Patient 5-12",
+            "status": "inactive",
+            "phone": "555-0512-1012",
+            "allergy": "Penicillin"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/ehr/p05"
+    },
+    {
+      "profile_id": "ehr_p06",
+      "user": {
+        "id": "u06",
+        "name": "Liam Chen",
+        "email": "liam.chen@atlaslabs.dev"
+      },
+      "scalars": {
+        "clinic_capacity": 120,
+        "record_count": 18,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "patients": [
+          {
+            "id": "PAT-06001",
+            "name": "Patient 6-1",
+            "status": "active",
+            "phone": "555-0601-1001",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-06002",
+            "name": "Patient 6-2",
+            "status": "active",
+            "phone": "555-0602-1002",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-06003",
+            "name": "Patient 6-3",
+            "status": "inactive",
+            "phone": "555-0603-1003",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-06004",
+            "name": "Patient 6-4",
+            "status": "active",
+            "phone": "555-0604-1004",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-06005",
+            "name": "Patient 6-5",
+            "status": "active",
+            "phone": "555-0605-1005",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-06006",
+            "name": "Patient 6-6",
+            "status": "inactive",
+            "phone": "555-0606-1006",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-06007",
+            "name": "Patient 6-7",
+            "status": "active",
+            "phone": "555-0607-1007",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-06008",
+            "name": "Patient 6-8",
+            "status": "active",
+            "phone": "555-0608-1008",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-06009",
+            "name": "Patient 6-9",
+            "status": "inactive",
+            "phone": "555-0609-1009",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-06010",
+            "name": "Patient 6-10",
+            "status": "active",
+            "phone": "555-0610-1010",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-06011",
+            "name": "Patient 6-11",
+            "status": "active",
+            "phone": "555-0611-1011",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-06012",
+            "name": "Patient 6-12",
+            "status": "inactive",
+            "phone": "555-0612-1012",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-06013",
+            "name": "Patient 6-13",
+            "status": "active",
+            "phone": "555-0613-1013",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-06014",
+            "name": "Patient 6-14",
+            "status": "active",
+            "phone": "555-0614-1014",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-06015",
+            "name": "Patient 6-15",
+            "status": "inactive",
+            "phone": "555-0615-1015",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-06016",
+            "name": "Patient 6-16",
+            "status": "active",
+            "phone": "555-0616-1016",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-06017",
+            "name": "Patient 6-17",
+            "status": "active",
+            "phone": "555-0617-1017",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-06018",
+            "name": "Patient 6-18",
+            "status": "inactive",
+            "phone": "555-0618-1018",
+            "allergy": "None"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/ehr/p06"
+    },
+    {
+      "profile_id": "ehr_p07",
+      "user": {
+        "id": "u07",
+        "name": "Sofia Rossi",
+        "email": "sofia.rossi@verbena.co"
+      },
+      "scalars": {
+        "clinic_capacity": 140,
+        "record_count": 25,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "patients": [
+          {
+            "id": "PAT-07001",
+            "name": "Patient 7-1",
+            "status": "active",
+            "phone": "555-0701-1001",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-07002",
+            "name": "Patient 7-2",
+            "status": "active",
+            "phone": "555-0702-1002",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-07003",
+            "name": "Patient 7-3",
+            "status": "inactive",
+            "phone": "555-0703-1003",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-07004",
+            "name": "Patient 7-4",
+            "status": "active",
+            "phone": "555-0704-1004",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-07005",
+            "name": "Patient 7-5",
+            "status": "active",
+            "phone": "555-0705-1005",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-07006",
+            "name": "Patient 7-6",
+            "status": "inactive",
+            "phone": "555-0706-1006",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-07007",
+            "name": "Patient 7-7",
+            "status": "active",
+            "phone": "555-0707-1007",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-07008",
+            "name": "Patient 7-8",
+            "status": "active",
+            "phone": "555-0708-1008",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-07009",
+            "name": "Patient 7-9",
+            "status": "inactive",
+            "phone": "555-0709-1009",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-07010",
+            "name": "Patient 7-10",
+            "status": "active",
+            "phone": "555-0710-1010",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-07011",
+            "name": "Patient 7-11",
+            "status": "active",
+            "phone": "555-0711-1011",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-07012",
+            "name": "Patient 7-12",
+            "status": "inactive",
+            "phone": "555-0712-1012",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-07013",
+            "name": "Patient 7-13",
+            "status": "active",
+            "phone": "555-0713-1013",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-07014",
+            "name": "Patient 7-14",
+            "status": "active",
+            "phone": "555-0714-1014",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-07015",
+            "name": "Patient 7-15",
+            "status": "inactive",
+            "phone": "555-0715-1015",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-07016",
+            "name": "Patient 7-16",
+            "status": "active",
+            "phone": "555-0716-1016",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-07017",
+            "name": "Patient 7-17",
+            "status": "active",
+            "phone": "555-0717-1017",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-07018",
+            "name": "Patient 7-18",
+            "status": "inactive",
+            "phone": "555-0718-1018",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-07019",
+            "name": "Patient 7-19",
+            "status": "active",
+            "phone": "555-0719-1019",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-07020",
+            "name": "Patient 7-20",
+            "status": "active",
+            "phone": "555-0720-1020",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-07021",
+            "name": "Patient 7-21",
+            "status": "inactive",
+            "phone": "555-0721-1021",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-07022",
+            "name": "Patient 7-22",
+            "status": "active",
+            "phone": "555-0722-1022",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-07023",
+            "name": "Patient 7-23",
+            "status": "active",
+            "phone": "555-0723-1023",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-07024",
+            "name": "Patient 7-24",
+            "status": "inactive",
+            "phone": "555-0724-1024",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-07025",
+            "name": "Patient 7-25",
+            "status": "active",
+            "phone": "555-0725-1025",
+            "allergy": "None"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/ehr/p07"
+    },
+    {
+      "profile_id": "ehr_p08",
+      "user": {
+        "id": "u08",
+        "name": "Tariq Hassan",
+        "email": "tariq.hassan@cedarcorp.com"
+      },
+      "scalars": {
+        "clinic_capacity": 160,
+        "record_count": 35,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "patients": [
+          {
+            "id": "PAT-08001",
+            "name": "Patient 8-1",
+            "status": "active",
+            "phone": "555-0801-1001",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-08002",
+            "name": "Patient 8-2",
+            "status": "active",
+            "phone": "555-0802-1002",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-08003",
+            "name": "Patient 8-3",
+            "status": "inactive",
+            "phone": "555-0803-1003",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-08004",
+            "name": "Patient 8-4",
+            "status": "active",
+            "phone": "555-0804-1004",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-08005",
+            "name": "Patient 8-5",
+            "status": "active",
+            "phone": "555-0805-1005",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-08006",
+            "name": "Patient 8-6",
+            "status": "inactive",
+            "phone": "555-0806-1006",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-08007",
+            "name": "Patient 8-7",
+            "status": "active",
+            "phone": "555-0807-1007",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-08008",
+            "name": "Patient 8-8",
+            "status": "active",
+            "phone": "555-0808-1008",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-08009",
+            "name": "Patient 8-9",
+            "status": "inactive",
+            "phone": "555-0809-1009",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-08010",
+            "name": "Patient 8-10",
+            "status": "active",
+            "phone": "555-0810-1010",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-08011",
+            "name": "Patient 8-11",
+            "status": "active",
+            "phone": "555-0811-1011",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-08012",
+            "name": "Patient 8-12",
+            "status": "inactive",
+            "phone": "555-0812-1012",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-08013",
+            "name": "Patient 8-13",
+            "status": "active",
+            "phone": "555-0813-1013",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-08014",
+            "name": "Patient 8-14",
+            "status": "active",
+            "phone": "555-0814-1014",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-08015",
+            "name": "Patient 8-15",
+            "status": "inactive",
+            "phone": "555-0815-1015",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-08016",
+            "name": "Patient 8-16",
+            "status": "active",
+            "phone": "555-0816-1016",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-08017",
+            "name": "Patient 8-17",
+            "status": "active",
+            "phone": "555-0817-1017",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-08018",
+            "name": "Patient 8-18",
+            "status": "inactive",
+            "phone": "555-0818-1018",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-08019",
+            "name": "Patient 8-19",
+            "status": "active",
+            "phone": "555-0819-1019",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-08020",
+            "name": "Patient 8-20",
+            "status": "active",
+            "phone": "555-0820-1020",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-08021",
+            "name": "Patient 8-21",
+            "status": "inactive",
+            "phone": "555-0821-1021",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-08022",
+            "name": "Patient 8-22",
+            "status": "active",
+            "phone": "555-0822-1022",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-08023",
+            "name": "Patient 8-23",
+            "status": "active",
+            "phone": "555-0823-1023",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-08024",
+            "name": "Patient 8-24",
+            "status": "inactive",
+            "phone": "555-0824-1024",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-08025",
+            "name": "Patient 8-25",
+            "status": "active",
+            "phone": "555-0825-1025",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-08026",
+            "name": "Patient 8-26",
+            "status": "active",
+            "phone": "555-0826-1026",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-08027",
+            "name": "Patient 8-27",
+            "status": "inactive",
+            "phone": "555-0827-1027",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-08028",
+            "name": "Patient 8-28",
+            "status": "active",
+            "phone": "555-0828-1028",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-08029",
+            "name": "Patient 8-29",
+            "status": "active",
+            "phone": "555-0829-1029",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-08030",
+            "name": "Patient 8-30",
+            "status": "inactive",
+            "phone": "555-0830-1030",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-08031",
+            "name": "Patient 8-31",
+            "status": "active",
+            "phone": "555-0831-1031",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-08032",
+            "name": "Patient 8-32",
+            "status": "active",
+            "phone": "555-0832-1032",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-08033",
+            "name": "Patient 8-33",
+            "status": "inactive",
+            "phone": "555-0833-1033",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-08034",
+            "name": "Patient 8-34",
+            "status": "active",
+            "phone": "555-0834-1034",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-08035",
+            "name": "Patient 8-35",
+            "status": "active",
+            "phone": "555-0835-1035",
+            "allergy": "None"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/ehr/p08"
+    },
+    {
+      "profile_id": "ehr_p09",
+      "user": {
+        "id": "u09",
+        "name": "Elena Novak",
+        "email": "elena.novak@oakridge.org"
+      },
+      "scalars": {
+        "clinic_capacity": 180,
+        "record_count": 50,
+        "exported_flag": "no"
+      },
+      "collections": {
+        "patients": [
+          {
+            "id": "PAT-09001",
+            "name": "Patient 9-1",
+            "status": "active",
+            "phone": "555-0901-1001",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09002",
+            "name": "Patient 9-2",
+            "status": "active",
+            "phone": "555-0902-1002",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09003",
+            "name": "Patient 9-3",
+            "status": "inactive",
+            "phone": "555-0903-1003",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09004",
+            "name": "Patient 9-4",
+            "status": "active",
+            "phone": "555-0904-1004",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-09005",
+            "name": "Patient 9-5",
+            "status": "active",
+            "phone": "555-0905-1005",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09006",
+            "name": "Patient 9-6",
+            "status": "inactive",
+            "phone": "555-0906-1006",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09007",
+            "name": "Patient 9-7",
+            "status": "active",
+            "phone": "555-0907-1007",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09008",
+            "name": "Patient 9-8",
+            "status": "active",
+            "phone": "555-0908-1008",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-09009",
+            "name": "Patient 9-9",
+            "status": "inactive",
+            "phone": "555-0909-1009",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09010",
+            "name": "Patient 9-10",
+            "status": "active",
+            "phone": "555-0910-1010",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09011",
+            "name": "Patient 9-11",
+            "status": "active",
+            "phone": "555-0911-1011",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09012",
+            "name": "Patient 9-12",
+            "status": "inactive",
+            "phone": "555-0912-1012",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-09013",
+            "name": "Patient 9-13",
+            "status": "active",
+            "phone": "555-0913-1013",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09014",
+            "name": "Patient 9-14",
+            "status": "active",
+            "phone": "555-0914-1014",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09015",
+            "name": "Patient 9-15",
+            "status": "inactive",
+            "phone": "555-0915-1015",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09016",
+            "name": "Patient 9-16",
+            "status": "active",
+            "phone": "555-0916-1016",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-09017",
+            "name": "Patient 9-17",
+            "status": "active",
+            "phone": "555-0917-1017",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09018",
+            "name": "Patient 9-18",
+            "status": "inactive",
+            "phone": "555-0918-1018",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09019",
+            "name": "Patient 9-19",
+            "status": "active",
+            "phone": "555-0919-1019",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09020",
+            "name": "Patient 9-20",
+            "status": "active",
+            "phone": "555-0920-1020",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-09021",
+            "name": "Patient 9-21",
+            "status": "inactive",
+            "phone": "555-0921-1021",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09022",
+            "name": "Patient 9-22",
+            "status": "active",
+            "phone": "555-0922-1022",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09023",
+            "name": "Patient 9-23",
+            "status": "active",
+            "phone": "555-0923-1023",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09024",
+            "name": "Patient 9-24",
+            "status": "inactive",
+            "phone": "555-0924-1024",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-09025",
+            "name": "Patient 9-25",
+            "status": "active",
+            "phone": "555-0925-1025",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09026",
+            "name": "Patient 9-26",
+            "status": "active",
+            "phone": "555-0926-1026",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09027",
+            "name": "Patient 9-27",
+            "status": "inactive",
+            "phone": "555-0927-1027",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09028",
+            "name": "Patient 9-28",
+            "status": "active",
+            "phone": "555-0928-1028",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-09029",
+            "name": "Patient 9-29",
+            "status": "active",
+            "phone": "555-0929-1029",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09030",
+            "name": "Patient 9-30",
+            "status": "inactive",
+            "phone": "555-0930-1030",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09031",
+            "name": "Patient 9-31",
+            "status": "active",
+            "phone": "555-0931-1031",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09032",
+            "name": "Patient 9-32",
+            "status": "active",
+            "phone": "555-0932-1032",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-09033",
+            "name": "Patient 9-33",
+            "status": "inactive",
+            "phone": "555-0933-1033",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09034",
+            "name": "Patient 9-34",
+            "status": "active",
+            "phone": "555-0934-1034",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09035",
+            "name": "Patient 9-35",
+            "status": "active",
+            "phone": "555-0935-1035",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09036",
+            "name": "Patient 9-36",
+            "status": "inactive",
+            "phone": "555-0936-1036",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-09037",
+            "name": "Patient 9-37",
+            "status": "active",
+            "phone": "555-0937-1037",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09038",
+            "name": "Patient 9-38",
+            "status": "active",
+            "phone": "555-0938-1038",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09039",
+            "name": "Patient 9-39",
+            "status": "inactive",
+            "phone": "555-0939-1039",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09040",
+            "name": "Patient 9-40",
+            "status": "active",
+            "phone": "555-0940-1040",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-09041",
+            "name": "Patient 9-41",
+            "status": "active",
+            "phone": "555-0941-1041",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09042",
+            "name": "Patient 9-42",
+            "status": "inactive",
+            "phone": "555-0942-1042",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09043",
+            "name": "Patient 9-43",
+            "status": "active",
+            "phone": "555-0943-1043",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09044",
+            "name": "Patient 9-44",
+            "status": "active",
+            "phone": "555-0944-1044",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-09045",
+            "name": "Patient 9-45",
+            "status": "inactive",
+            "phone": "555-0945-1045",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09046",
+            "name": "Patient 9-46",
+            "status": "active",
+            "phone": "555-0946-1046",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09047",
+            "name": "Patient 9-47",
+            "status": "active",
+            "phone": "555-0947-1047",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09048",
+            "name": "Patient 9-48",
+            "status": "inactive",
+            "phone": "555-0948-1048",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-09049",
+            "name": "Patient 9-49",
+            "status": "active",
+            "phone": "555-0949-1049",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-09050",
+            "name": "Patient 9-50",
+            "status": "active",
+            "phone": "555-0950-1050",
+            "allergy": "None"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/ehr/p09"
+    },
+    {
+      "profile_id": "ehr_p10",
+      "user": {
+        "id": "u10",
+        "name": "Samira Ali",
+        "email": "samira.ali@summitops.io"
+      },
+      "scalars": {
+        "clinic_capacity": 200,
+        "record_count": 60,
+        "exported_flag": "yes"
+      },
+      "collections": {
+        "patients": [
+          {
+            "id": "PAT-10001",
+            "name": "Patient 10-1",
+            "status": "active",
+            "phone": "555-1001-1001",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10002",
+            "name": "Patient 10-2",
+            "status": "active",
+            "phone": "555-1002-1002",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10003",
+            "name": "Patient 10-3",
+            "status": "inactive",
+            "phone": "555-1003-1003",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10004",
+            "name": "Patient 10-4",
+            "status": "active",
+            "phone": "555-1004-1004",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-10005",
+            "name": "Patient 10-5",
+            "status": "active",
+            "phone": "555-1005-1005",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10006",
+            "name": "Patient 10-6",
+            "status": "inactive",
+            "phone": "555-1006-1006",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10007",
+            "name": "Patient 10-7",
+            "status": "active",
+            "phone": "555-1007-1007",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10008",
+            "name": "Patient 10-8",
+            "status": "active",
+            "phone": "555-1008-1008",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-10009",
+            "name": "Patient 10-9",
+            "status": "inactive",
+            "phone": "555-1009-1009",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10010",
+            "name": "Patient 10-10",
+            "status": "active",
+            "phone": "555-1010-1010",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10011",
+            "name": "Patient 10-11",
+            "status": "active",
+            "phone": "555-1011-1011",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10012",
+            "name": "Patient 10-12",
+            "status": "inactive",
+            "phone": "555-1012-1012",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-10013",
+            "name": "Patient 10-13",
+            "status": "active",
+            "phone": "555-1013-1013",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10014",
+            "name": "Patient 10-14",
+            "status": "active",
+            "phone": "555-1014-1014",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10015",
+            "name": "Patient 10-15",
+            "status": "inactive",
+            "phone": "555-1015-1015",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10016",
+            "name": "Patient 10-16",
+            "status": "active",
+            "phone": "555-1016-1016",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-10017",
+            "name": "Patient 10-17",
+            "status": "active",
+            "phone": "555-1017-1017",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10018",
+            "name": "Patient 10-18",
+            "status": "inactive",
+            "phone": "555-1018-1018",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10019",
+            "name": "Patient 10-19",
+            "status": "active",
+            "phone": "555-1019-1019",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10020",
+            "name": "Patient 10-20",
+            "status": "active",
+            "phone": "555-1020-1020",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-10021",
+            "name": "Patient 10-21",
+            "status": "inactive",
+            "phone": "555-1021-1021",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10022",
+            "name": "Patient 10-22",
+            "status": "active",
+            "phone": "555-1022-1022",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10023",
+            "name": "Patient 10-23",
+            "status": "active",
+            "phone": "555-1023-1023",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10024",
+            "name": "Patient 10-24",
+            "status": "inactive",
+            "phone": "555-1024-1024",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-10025",
+            "name": "Patient 10-25",
+            "status": "active",
+            "phone": "555-1025-1025",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10026",
+            "name": "Patient 10-26",
+            "status": "active",
+            "phone": "555-1026-1026",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10027",
+            "name": "Patient 10-27",
+            "status": "inactive",
+            "phone": "555-1027-1027",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10028",
+            "name": "Patient 10-28",
+            "status": "active",
+            "phone": "555-1028-1028",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-10029",
+            "name": "Patient 10-29",
+            "status": "active",
+            "phone": "555-1029-1029",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10030",
+            "name": "Patient 10-30",
+            "status": "inactive",
+            "phone": "555-1030-1030",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10031",
+            "name": "Patient 10-31",
+            "status": "active",
+            "phone": "555-1031-1031",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10032",
+            "name": "Patient 10-32",
+            "status": "active",
+            "phone": "555-1032-1032",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-10033",
+            "name": "Patient 10-33",
+            "status": "inactive",
+            "phone": "555-1033-1033",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10034",
+            "name": "Patient 10-34",
+            "status": "active",
+            "phone": "555-1034-1034",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10035",
+            "name": "Patient 10-35",
+            "status": "active",
+            "phone": "555-1035-1035",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10036",
+            "name": "Patient 10-36",
+            "status": "inactive",
+            "phone": "555-1036-1036",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-10037",
+            "name": "Patient 10-37",
+            "status": "active",
+            "phone": "555-1037-1037",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10038",
+            "name": "Patient 10-38",
+            "status": "active",
+            "phone": "555-1038-1038",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10039",
+            "name": "Patient 10-39",
+            "status": "inactive",
+            "phone": "555-1039-1039",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10040",
+            "name": "Patient 10-40",
+            "status": "active",
+            "phone": "555-1040-1040",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-10041",
+            "name": "Patient 10-41",
+            "status": "active",
+            "phone": "555-1041-1041",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10042",
+            "name": "Patient 10-42",
+            "status": "inactive",
+            "phone": "555-1042-1042",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10043",
+            "name": "Patient 10-43",
+            "status": "active",
+            "phone": "555-1043-1043",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10044",
+            "name": "Patient 10-44",
+            "status": "active",
+            "phone": "555-1044-1044",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-10045",
+            "name": "Patient 10-45",
+            "status": "inactive",
+            "phone": "555-1045-1045",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10046",
+            "name": "Patient 10-46",
+            "status": "active",
+            "phone": "555-1046-1046",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10047",
+            "name": "Patient 10-47",
+            "status": "active",
+            "phone": "555-1047-1047",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10048",
+            "name": "Patient 10-48",
+            "status": "inactive",
+            "phone": "555-1048-1048",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-10049",
+            "name": "Patient 10-49",
+            "status": "active",
+            "phone": "555-1049-1049",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10050",
+            "name": "Patient 10-50",
+            "status": "active",
+            "phone": "555-1050-1050",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10051",
+            "name": "Patient 10-51",
+            "status": "inactive",
+            "phone": "555-1051-1051",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10052",
+            "name": "Patient 10-52",
+            "status": "active",
+            "phone": "555-1052-1052",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-10053",
+            "name": "Patient 10-53",
+            "status": "active",
+            "phone": "555-1053-1053",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10054",
+            "name": "Patient 10-54",
+            "status": "inactive",
+            "phone": "555-1054-1054",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10055",
+            "name": "Patient 10-55",
+            "status": "active",
+            "phone": "555-1055-1055",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10056",
+            "name": "Patient 10-56",
+            "status": "active",
+            "phone": "555-1056-1056",
+            "allergy": "Penicillin"
+          },
+          {
+            "id": "PAT-10057",
+            "name": "Patient 10-57",
+            "status": "inactive",
+            "phone": "555-1057-1057",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10058",
+            "name": "Patient 10-58",
+            "status": "active",
+            "phone": "555-1058-1058",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10059",
+            "name": "Patient 10-59",
+            "status": "active",
+            "phone": "555-1059-1059",
+            "allergy": "None"
+          },
+          {
+            "id": "PAT-10060",
+            "name": "Patient 10-60",
+            "status": "inactive",
+            "phone": "555-1060-1060",
+            "allergy": "Penicillin"
+          }
+        ]
+      },
+      "seed_artifact": "seeds/ehr/p10"
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "ehr_s01_update_patient_phone",
+      "task_type": "action",
+      "instruction_template": "Open chart for {{position:patients:middle:name}} ({{position:patients:middle:id}}), update phone to {{param:phone}}, save, and reopen to verify.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "patients",
+          "min_count": 3
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "phone": "555-801-2201"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "phone": "555-801-3302"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "phone": "555-801-4403"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "patients",
+        "row_match": {
+          "id": "{{position:patients:middle:id}}",
+          "phone": "{{param:phone}}"
+        }
+      },
+      "tags": [
+        "ehr",
+        "enterprise",
+        "openemr"
+      ]
+    },
+    {
+      "scenario_id": "ehr_s02_record_allergy",
+      "task_type": "action",
+      "instruction_template": "Add allergy '{{param:allergy}}' to active patient {{filter:patients:status=active:id}} and confirm it displays after reopening.",
+      "constraints": [
+        {
+          "kind": "data_volume",
+          "collection": "patients",
+          "where": {
+            "status": "active"
+          },
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "allergy": "Sulfa"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "allergy": "Latex"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "allergy": "Penicillin"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "patients",
+        "row_match": {
+          "id": "{{filter:patients:status=active:id}}",
+          "allergy": "{{param:allergy}}"
+        }
+      },
+      "tags": [
+        "ehr",
+        "enterprise",
+        "openemr"
+      ]
+    },
+    {
+      "scenario_id": "ehr_s03_schedule_followup",
+      "task_type": "action",
+      "instruction_template": "Schedule a {{param:visit_type}} appointment for {{first:patients:name}} with {{user:name}} at {{param:slot}}.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "patients",
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "visit_type": "Follow-up",
+            "slot": "10:00"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "visit_type": "Annual Exam",
+            "slot": "14:30"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "visit_type": "Lab Review",
+            "slot": "16:00"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "appointments",
+        "row_match": {
+          "patient": "{{first:patients:id}}",
+          "slot": "{{param:slot}}"
+        }
+      },
+      "tags": [
+        "ehr",
+        "enterprise",
+        "openemr"
+      ]
+    },
+    {
+      "scenario_id": "ehr_s04_add_encounter_note",
+      "task_type": "action",
+      "instruction_template": "Create a new encounter for {{position:patients:end:name}} with chief complaint '{{param:cc}}' and save.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "patients",
+          "min_count": 2
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "cc": "Routine BP check"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "cc": "Medication refill"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "cc": "Post-op review"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "encounters",
+        "row_match": {
+          "patient": "{{position:patients:end:id}}",
+          "cc": "{{param:cc}}"
+        }
+      },
+      "tags": [
+        "ehr",
+        "enterprise",
+        "openemr"
+      ]
+    },
+    {
+      "scenario_id": "ehr_s05_toggle_patient_status",
+      "task_type": "action",
+      "instruction_template": "Set patient {{filter:patients:status=inactive:id}} status to '{{param:status}}' and verify on reload.",
+      "constraints": [
+        {
+          "kind": "data_volume",
+          "collection": "patients",
+          "where": {
+            "status": "inactive"
+          },
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "status": "active"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "status": "archived"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "status": "inactive"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "patients",
+        "row_match": {
+          "id": "{{filter:patients:status=inactive:id}}",
+          "status": "{{param:status}}"
+        }
+      },
+      "tags": [
+        "ehr",
+        "enterprise",
+        "openemr"
+      ]
+    },
+    {
+      "scenario_id": "ehr_s06_record_vitals",
+      "task_type": "action",
+      "instruction_template": "Log vitals BP {{param:bp}} and pulse {{param:pulse}} for {{first:patients:name}}.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "patients",
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "bp": "118/76",
+            "pulse": 68
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "bp": "124/80",
+            "pulse": 72
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "bp": "130/84",
+            "pulse": 76
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "vitals",
+        "row_match": {
+          "patient": "{{first:patients:id}}",
+          "bp": "{{param:bp}}"
+        }
+      },
+      "tags": [
+        "ehr",
+        "enterprise",
+        "openemr"
+      ]
+    },
+    {
+      "scenario_id": "ehr_s07_add_medication",
+      "task_type": "action",
+      "instruction_template": "Add medication '{{param:med}}' ({{param:dose}}) to {{position:patients:middle:name}} and verify it persists.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "patients",
+          "min_count": 3
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "med": "Lisinopril",
+            "dose": "10mg"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "med": "Metformin",
+            "dose": "500mg"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "med": "Atorvastatin",
+            "dose": "20mg"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "medications",
+        "row_match": {
+          "patient": "{{position:patients:middle:id}}",
+          "med": "{{param:med}}"
+        }
+      },
+      "tags": [
+        "ehr",
+        "enterprise",
+        "openemr"
+      ]
+    },
+    {
+      "scenario_id": "ehr_s08_lookup_patient_phone",
+      "task_type": "ir",
+      "instruction_template": "Open the chart for {{position:patients:middle:name}} and report the phone number on file.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "patients",
+          "min_count": 3
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "fmt": "digits"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "fmt": "dashed"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "fmt": "raw"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "answers",
+        "row_match": {
+          "patient": "{{position:patients:middle:id}}"
+        }
+      },
+      "tags": [
+        "ehr",
+        "enterprise",
+        "openemr"
+      ]
+    },
+    {
+      "scenario_id": "ehr_s09_register_new_patient",
+      "task_type": "action",
+      "instruction_template": "Register new patient '{{param:full_name}}' with DOB {{param:dob}} under provider {{user:name}}.",
+      "constraints": [
+        {
+          "kind": "max_count",
+          "collection": "patients",
+          "max_count": 55
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "full_name": "Jordan Alvarez",
+            "dob": "1984-03-14"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "full_name": "Priya Nair",
+            "dob": "1991-09-22"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "full_name": "Owen Gallagher",
+            "dob": "1977-11-05"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "patients",
+        "row_match": {
+          "name": "{{param:full_name}}"
+        }
+      },
+      "tags": [
+        "ehr",
+        "enterprise",
+        "openemr"
+      ]
+    },
+    {
+      "scenario_id": "ehr_s10_update_insurance_group",
+      "task_type": "action",
+      "instruction_template": "Update primary insurance group number to '{{param:grp}}' for {{first:patients:name}} and save.",
+      "constraints": [
+        {
+          "kind": "entity_exists",
+          "collection": "patients",
+          "min_count": 1
+        }
+      ],
+      "instances": [
+        {
+          "instance_id": "i1",
+          "params": {
+            "grp": "GRP-4401"
+          }
+        },
+        {
+          "instance_id": "i2",
+          "params": {
+            "grp": "GRP-7720"
+          }
+        },
+        {
+          "instance_id": "i3",
+          "params": {
+            "grp": "GRP-9182"
+          }
+        }
+      ],
+      "expected_effect": {
+        "collection": "insurance",
+        "row_match": {
+          "patient": "{{first:patients:id}}",
+          "grp": "{{param:grp}}"
+        }
+      },
+      "tags": [
+        "ehr",
+        "enterprise",
+        "openemr"
+      ]
+    }
+  ]
+}

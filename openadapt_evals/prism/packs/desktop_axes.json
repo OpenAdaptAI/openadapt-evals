@@ -1,0 +1,26 @@
+{
+  "display_themes": [
+    {"config_id": "hd_light_96", "width": 1280, "height": 720, "dpi": 96, "gtk_theme": "Adwaita", "font_scale": 1.0, "color_scheme": "light"},
+    {"config_id": "hd_dark_96", "width": 1280, "height": 720, "dpi": 96, "gtk_theme": "Adwaita-dark", "font_scale": 1.0, "color_scheme": "dark"},
+    {"config_id": "fhd_light_96", "width": 1920, "height": 1080, "dpi": 96, "gtk_theme": "Adwaita", "font_scale": 1.0, "color_scheme": "light"},
+    {"config_id": "fhd_dark_96", "width": 1920, "height": 1080, "dpi": 96, "gtk_theme": "Adwaita-dark", "font_scale": 1.0, "color_scheme": "dark"},
+    {"config_id": "fhd_light_120", "width": 1920, "height": 1080, "dpi": 120, "gtk_theme": "Adwaita", "font_scale": 1.15, "color_scheme": "light"},
+    {"config_id": "fhd_dark_120", "width": 1920, "height": 1080, "dpi": 120, "gtk_theme": "Adwaita-dark", "font_scale": 1.15, "color_scheme": "dark"},
+    {"config_id": "fhd_hc_120", "width": 1920, "height": 1080, "dpi": 120, "gtk_theme": "HighContrast", "font_scale": 1.25, "color_scheme": "light"},
+    {"config_id": "fhd_hci_120", "width": 1920, "height": 1080, "dpi": 120, "gtk_theme": "HighContrastInverse", "font_scale": 1.25, "color_scheme": "dark"},
+    {"config_id": "qhd_light_144", "width": 2560, "height": 1440, "dpi": 144, "gtk_theme": "Adwaita", "font_scale": 1.1, "color_scheme": "light"},
+    {"config_id": "laptop_compact_96", "width": 1440, "height": 900, "dpi": 96, "gtk_theme": "Adwaita-dark", "font_scale": 0.9, "color_scheme": "dark"}
+  ],
+  "desktop_states": [
+    {"state_id": "max_default", "window_mode": "maximized", "initial_screen": "default", "background_windows": [], "notification_banner": false},
+    {"state_id": "max_secondary", "window_mode": "maximized", "initial_screen": "secondary_tab", "background_windows": [], "notification_banner": false},
+    {"state_id": "max_settings", "window_mode": "maximized", "initial_screen": "settings", "background_windows": [], "notification_banner": false},
+    {"state_id": "max_notify", "window_mode": "maximized", "initial_screen": "default", "background_windows": [], "notification_banner": true},
+    {"state_id": "tiled_left_clean", "window_mode": "tiled_left", "initial_screen": "default", "background_windows": ["terminal"], "notification_banner": false},
+    {"state_id": "tiled_right_clean", "window_mode": "tiled_right", "initial_screen": "default", "background_windows": ["files"], "notification_banner": false},
+    {"state_id": "float_center_search", "window_mode": "floating_center", "initial_screen": "search", "background_windows": ["terminal"], "notification_banner": false},
+    {"state_id": "float_offset_dialog", "window_mode": "floating_offset", "initial_screen": "file_dialog", "background_windows": ["terminal", "files"], "notification_banner": false, "window_x": 140, "window_y": 80},
+    {"state_id": "float_offset_notify", "window_mode": "floating_offset", "initial_screen": "default", "background_windows": ["files"], "notification_banner": true, "window_x": 220, "window_y": 110},
+    {"state_id": "tiled_left_secondary", "window_mode": "tiled_left", "initial_screen": "secondary_tab", "background_windows": ["terminal", "files"], "notification_banner": true}
+  ]
+}
