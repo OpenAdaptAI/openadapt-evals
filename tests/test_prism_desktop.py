@@ -85,6 +85,7 @@ ENGINE_FILES = [
         "live_executor.py",
         "vlm_runner.py",
         "reference_solvers.py",
+        "frontier_runner.py",
     )
 ]
 
@@ -571,3 +572,12 @@ class TestColabRuntimeAndDualVerifier:
             materialize_profile_artifacts(prof, pws, domain=pack.domain)
             res = execute_reference_solution(pack_cfg, pws)
             assert res.supervisor_reopen_passed is True, f"Reference solver failed for {pack.app_id}/{pack_cfg.scenario_id}"
+
+        # 7. Frontier SpendLedger enforces hard USD cap
+        from openadapt_evals.prism.frontier_runner import BudgetExceededError, SpendLedger
+
+        ledger = SpendLedger(max_usd=0.10)
+        ledger.record("claude-sonnet-4-6", in_tok=10_000, out_tok=2_000)  # $0.06
+        assert ledger.spent_usd == pytest.approx(0.06)
+        with pytest.raises(BudgetExceededError):
+            ledger.check_budget(reserve_usd=0.05)

@@ -115,7 +115,8 @@ def main() -> None:
     parser.add_argument("--work-root", type=Path, default=Path("/tmp/prism_native_eval"))
     parser.add_argument("--model", type=str, default=None)
     parser.add_argument("--rollouts", type=int, default=3, help="Rollouts per config (R>=3 for valid CIs/MAD)")
-    parser.add_argument("--max-steps", type=int, default=6)
+    parser.add_argument("--max-steps", type=int, default=16, help="Step budget for real native desktop apps")
+    parser.add_argument("--scenarios-per-app", type=int, default=3, help=">=2 scenarios/app for valid scenario bootstrap")
     parser.add_argument("--arm", choices=("unwrapped", "readback", "reference"), default="unwrapped")
     parser.add_argument("--out", type=Path, default=None)
     args = parser.parse_args()
@@ -133,24 +134,46 @@ def main() -> None:
     report = compile_verified_space(packs)
     pack_by_id = {p.app_id: p for p in packs}
 
-    # Select 2 scenarios/app x 2 themes x 2 states = 8 configs/app (24 configs x R=3 = 72 rollouts)
+    # Select >= scenarios_per_app scenarios/app across ALL 4 axes (instance, data_profile, display_theme, ui_state)
     target_themes = ("fhd_light_96", "fhd_dark_120")
     target_states = ("max_default", "tiled_left_clean")
+    target_instances = ("i1", "i2")
     selected: list[Any] = []
     for pack in packs:
-        app_scens = sorted({c.scenario_id for c in report.verified_configs if c.app_id == pack.app_id})[:2]
-        for scen_id in app_scens:
-            matches = [
-                c
-                for c in report.verified_configs
-                if c.app_id == pack.app_id
-                and c.scenario_id == scen_id
-                and c.instance_id == "i1"
-                and c.profile_id.endswith("_p03")
+        # Pick scenarios that actually have configs across target themes/states/instances
+        by_scen: dict[str, list[Any]] = {}
+        for c in report.verified_configs:
+            if (
+                c.app_id == pack.app_id
+                and c.instance_id in target_instances
                 and c.display_theme_id in target_themes
                 and c.desktop_state_id in target_states
-            ]
-            selected.extend(matches[:4])
+            ):
+                by_scen.setdefault(c.scenario_id, []).append(c)
+        chosen_scens = sorted(by_scen.keys())[: args.scenarios_per_app]
+        for scen_id in chosen_scens:
+            # Take 2 profiles x 2 themes x 2 states (matched across axes)
+            pool = by_scen[scen_id]
+            profs = sorted({c.profile_id for c in pool})[:2]
+            matched = [
+                c
+                for c in pool
+                if c.profile_id in profs
+                and c.instance_id == "i1"
+            ][:4]
+            # Also add 1 alternate instance pair sharing profile/theme/state for instance MAD
+            if matched:
+                base = matched[0]
+                alt_inst = [
+                    c
+                    for c in pool
+                    if c.profile_id == base.profile_id
+                    and c.display_theme_id == base.display_theme_id
+                    and c.desktop_state_id == base.desktop_state_id
+                    and c.instance_id != base.instance_id
+                ][:1]
+                matched.extend(alt_inst)
+            selected.extend(matched)
 
     model_id = "reference_solver"
     processor = model = None
