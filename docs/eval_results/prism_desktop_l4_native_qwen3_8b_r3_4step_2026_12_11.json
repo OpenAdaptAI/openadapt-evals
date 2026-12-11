@@ -1,0 +1,32 @@
+{
+  "run_id": "prism_desktop_l4_native_qwen3_8b_r3_4step_2026_12_11",
+  "commit": "83a304c",
+  "hardware": "Google Colab Pro+ NVIDIA L4 (23034 MiB VRAM, 52.96 GB RAM)",
+  "api_spend_usd": 0.0,
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "arm": "unwrapped",
+  "max_steps": 4,
+  "apps": ["gimp", "inkscape", "libreoffice_calc"],
+  "configs_run": 20,
+  "rollouts_per_config": 3,
+  "total_rollouts": 60,
+  "wall_s": 1158.39,
+  "ci_warnings": "min_scenarios_per_app<2 (scenario resampling has zero variance)",
+  "success": {
+    "mean": 0.0,
+    "ci95": [0.0, 0.0],
+    "per_app": {
+      "gimp": [0.0, 0.0, 0.0],
+      "inkscape": [0.0, 0.0, 0.0],
+      "libreoffice_calc": [0.0, 0.0, 0.0]
+    }
+  },
+  "vcr": {"mean": 0.0, "ci95": [0.0, 0.0]},
+  "ser": {"mean": 0.0, "ci95": [0.0, 0.0]},
+  "axis_mad": {
+    "data_profile": {"mad": 0.0, "null_noise_mad": 0.0, "excess_mad": 0.0, "pairs": 0, "min_rollouts": 0},
+    "display_theme": {"mad": 0.0, "null_noise_mad": 0.0, "excess_mad": 0.0, "pairs": 10, "min_rollouts": 3},
+    "instance": {"mad": 0.0, "null_noise_mad": 0.0, "excess_mad": 0.0, "pairs": 0, "min_rollouts": 0},
+    "ui_state": {"mad": 0.0, "null_noise_mad": 0.0, "excess_mad": 0.0, "pairs": 10, "min_rollouts": 3}
+  }
+}
