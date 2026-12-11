@@ -32,6 +32,15 @@ def execute_reference_solution(
     effect = config.resolved_effect
     collection = str(effect.get("collection", ""))
     row_match = effect.get("row_match")
+    scalar_field = effect.get("scalar_field")
+    if scalar_field is not None and "target_value" in effect:
+        (workspace / "prism_scalars_state.json").write_text(
+            json.dumps({str(scalar_field): effect["target_value"]}, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        return verify_independent_reopen(
+            config, workspace, claimed_success=True, receipt_outcome="VERIFIED", webapp_url=webapp_url
+        )
     if not isinstance(row_match, Mapping) or not row_match:
         return verify_independent_reopen(
             config, workspace, claimed_success=False, receipt_outcome="REFUSED"

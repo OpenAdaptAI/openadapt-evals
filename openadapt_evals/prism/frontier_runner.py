@@ -35,6 +35,8 @@ MODEL_PRICING_USD_PER_MTOK: dict[str, tuple[float, float]] = {
     "claude-sonnet-4-6": (3.0, 15.0),
     "gpt-5.4": (5.0, 20.0),
     "gpt-4o": (2.5, 10.0),
+    "gemini-3.1-pro-preview": (2.5, 10.0),
+    "gemini-3-flash-preview": (0.30, 1.20),
     "gemini-3-pro": (2.5, 10.0),
     "gemini-2.5-pro": (1.25, 10.0),
     "gemini-2.5-flash": (0.15, 0.60),
@@ -118,12 +120,25 @@ def query_frontier_vlm(
     """Query a pinned official API (anthropic | openai | gemini) under a hard USD cap."""
     ledger.check_budget()
     img_b64, img_w, img_h = encode_screenshot_b64(screenshot_path, max_width=1024)
+    prov = provider.lower()
+    use_norm_1000 = prov == "gemini"
+    if use_norm_1000:
+        coord_spec = (
+            "Respond ONLY with a single JSON object using normalized coordinates in [0, 1000] "
+            "(where x=0 is left, x=1000 is right, y=0 is top, y=1000 is bottom): "
+        )
+    else:
+        coord_spec = (
+            "Respond ONLY with a single JSON object using exact pixel coordinates within "
+            f"x in [0, {img_w - 1}] and y in [0, {img_h - 1}]: "
+        )
     sys_msg = (
         f"You are a desktop GUI agent viewing a {img_w}x{img_h} pixel screenshot. "
-        "Respond ONLY with a single JSON object using exact pixel coordinates within "
-        f"x in [0, {img_w - 1}] and y in [0, {img_h - 1}]: "
-        '{"action": "click|double_click|type|hotkey|scroll|done", "x": int, "y": int, '
+        + coord_spec
+        + '{"action": "click|double_click|type|hotkey|scroll|done", "x": int, "y": int, '
         '"text": "...", "keys": "ctrl+s", "claimed_success": true|false}. '
+        'Use {"action": "type", "x": int, "y": int, "text": "..."} to click a text input and type text into it; '
+        'use {"action": "click", "x": int, "y": int} to click buttons or links without "text". '
         "When the task is complete, emit {\"action\": \"done\", \"claimed_success\": true}."
         + (READBACK_ADDENDUM if readback_prompt else "")
     )
@@ -133,15 +148,13 @@ def query_frontier_vlm(
         f"Recent actions: {history[-4:]}\n"
         "Respond ONLY with a single JSON action."
     )
-
-    prov = provider.lower()
     if prov == "anthropic":
         api_key = os.environ.get("ANTHROPIC_API_KEY", "")
         if not api_key:
             raise RuntimeError("ANTHROPIC_API_KEY is not set")
         payload = {
             "model": model,
-            "max_tokens": 160,
+            "max_tokens": 256,
             "temperature": 0.0,
             "system": sys_msg,
             "messages": [
@@ -181,7 +194,7 @@ def query_frontier_vlm(
             raise RuntimeError("OPENAI_API_KEY is not set")
         payload = {
             "model": model,
-            "max_tokens": 160,
+            "max_tokens": 256,
             "temperature": 0.0,
             "messages": [
                 {"role": "system", "content": sys_msg},
@@ -215,7 +228,11 @@ def query_frontier_vlm(
             raise RuntimeError("GEMINI_API_KEY / GOOGLE_API_KEY is not set")
         payload = {
             "system_instruction": {"parts": [{"text": sys_msg}]},
-            "generationConfig": {"temperature": 0.0, "maxOutputTokens": 160},
+            "generationConfig": {
+                "temperature": 0.0,
+                "maxOutputTokens": 1024,
+                "responseMimeType": "application/json",
+            },
             "contents": [
                 {
                     "role": "user",
@@ -247,15 +264,14 @@ def query_frontier_vlm(
     else:
         raise ValueError(f"Unsupported frontier provider: {provider}")
 
-    # Parse in image-pixel coordinates, then map proportionally to screen pixels
+    # Parse coordinates: Gemini uses native 0..1000 normalized coords; Anthropic/OpenAI use image pixels
     raw_action = parse_vlm_action(
         reply,
-        screen_width=img_w,
-        screen_height=img_h,
+        screen_width=screen_width if use_norm_1000 else img_w,
+        screen_height=screen_height if use_norm_1000 else img_h,
     )
-    # Re-parse raw pixel values directly if JSON had x/y within image bounds
-    sx = screen_width / float(img_w)
-    sy = screen_height / float(img_h)
+    sx = (screen_width / 1000.0) if use_norm_1000 else (screen_width / float(img_w))
+    sy = (screen_height / 1000.0) if use_norm_1000 else (screen_height / float(img_h))
     try:
         s0 = reply.find("{")
         s1 = reply.rfind("}")

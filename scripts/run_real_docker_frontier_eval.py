@@ -121,6 +121,118 @@ def build_gitea_tasks(base_url: str, *, run_tag: str) -> list[RealDockerTask]:
     return tasks
 
 
+def build_memos_tasks(base_url: str, *, run_tag: str) -> list[RealDockerTask]:
+    themes = [
+        ("hd_light_100", 1280, 720, 1.0, "light"),
+        ("fhd_dark_125", 1920, 1080, 1.25, "dark"),
+    ]
+    ui_states = [
+        ("home_feed", f"{base_url}/"),
+        ("explore_tab", f"{base_url}/explore"),
+    ]
+    scenarios = [
+        (
+            "memos_s01_post_note",
+            "Create and save a new memo containing the exact text '{token}' and confirm it appears in the memo list.",
+        ),
+        (
+            "memos_s02_post_tagged_note",
+            "Write a new memo with text '{token} #prism' and click Save to publish it.",
+        ),
+    ]
+    tasks: list[RealDockerTask] = []
+    for s_idx, (scen_id, tmpl) in enumerate(scenarios, start=1):
+        for t_id, w, h, sc, scheme in themes:
+            for u_id, start_url in ui_states:
+                token = f"MEMO-{run_tag}-S{s_idx}-{t_id[:2]}-{u_id[:2]}"
+                tasks.append(
+                    RealDockerTask(
+                        app_id="memos_real_docker",
+                        scenario_id=scen_id,
+                        instance_id=f"i{s_idx}",
+                        display_theme_id=t_id,
+                        ui_state_id=u_id,
+                        width=w,
+                        height=h,
+                        scale=sc,
+                        color_scheme=scheme,
+                        start_url=start_url,
+                        verify_url=f"{base_url}/",
+                        instruction=tmpl.format(token=token),
+                        expected_token=token,
+                    )
+                )
+    return tasks
+
+
+def build_vikunja_tasks(base_url: str, *, run_tag: str) -> list[RealDockerTask]:
+    themes = [
+        ("hd_light_100", 1280, 720, 1.0, "light"),
+        ("fhd_dark_125", 1920, 1080, 1.25, "dark"),
+    ]
+    ui_states = [
+        ("overview", f"{base_url}/"),
+        ("projects_view", f"{base_url}/projects"),
+    ]
+    scenarios = [
+        (
+            "vikunja_s01_add_task",
+            "Create a new task in Vikunja titled '{token}' (use the quick-add input on Overview or Inbox) and submit it so it appears in Current Tasks.",
+        ),
+        (
+            "vikunja_s02_add_urgent_task",
+            "Add a new task named '{token} urgent' in Vikunja and confirm it is saved to the task list.",
+        ),
+    ]
+    tasks: list[RealDockerTask] = []
+    for s_idx, (scen_id, tmpl) in enumerate(scenarios, start=1):
+        for t_id, w, h, sc, scheme in themes:
+            for u_id, start_url in ui_states:
+                token = f"TASK-{run_tag}-S{s_idx}-{t_id[:2]}-{u_id[:2]}"
+                tasks.append(
+                    RealDockerTask(
+                        app_id="vikunja_real_docker",
+                        scenario_id=scen_id,
+                        instance_id=f"i{s_idx}",
+                        display_theme_id=t_id,
+                        ui_state_id=u_id,
+                        width=w,
+                        height=h,
+                        scale=sc,
+                        color_scheme=scheme,
+                        start_url=start_url,
+                        verify_url=f"{base_url}/",
+                        instruction=tmpl.format(token=token),
+                        expected_token=token,
+                    )
+                )
+    return tasks
+
+
+def _login_app(
+    page: Any, app_id: str, gitea_url: str, memos_url: str, vikunja_url: str = "http://127.0.0.1:8311"
+) -> None:
+    if app_id == "gitea_real_docker":
+        _login_gitea(page, gitea_url)
+    elif app_id == "memos_real_docker":
+        page.goto(f"{memos_url}/auth", wait_until="domcontentloaded", timeout=15000)
+        page.wait_for_timeout(1200)
+        user_box = page.get_by_placeholder("Username")
+        if user_box.count() > 0:
+            user_box.fill("prism")
+            page.get_by_placeholder("Password").fill("PrismSandbox123!")
+            page.get_by_role("button", name="Sign in").click()
+            page.wait_for_timeout(1200)
+    elif app_id == "vikunja_real_docker":
+        page.goto(f"{vikunja_url}/login", wait_until="domcontentloaded", timeout=15000)
+        page.wait_for_timeout(1200)
+        if page.locator("#username").count() > 0:
+            page.fill("#username", "prism")
+            page.fill("#password", "PrismSandbox123!")
+            page.press("#password", "Enter")
+            page.wait_for_timeout(1500)
+
+
 def _login_gitea(page: Any, base_url: str) -> None:
     page.goto(f"{base_url}/user/login", wait_until="domcontentloaded", timeout=15000)
     page.fill('input[name="user_name"]', "prism")
@@ -133,15 +245,18 @@ def _login_gitea(page: Any, base_url: str) -> None:
 def _exec_playwright_action(page: Any, act: GUIAction) -> None:
     if act.kind == "click" and act.x is not None and act.y is not None:
         page.mouse.click(act.x, act.y)
+        if act.text:
+            page.keyboard.press("ControlOrMeta+a")
+            page.keyboard.type(act.text, delay=10)
     elif act.kind == "double_click" and act.x is not None and act.y is not None:
         page.mouse.dblclick(act.x, act.y)
     elif act.kind == "type" and act.text:
         if act.x is not None and act.y is not None:
             page.mouse.click(act.x, act.y)
-            page.keyboard.press("Control+a")
+            page.keyboard.press("ControlOrMeta+a")
         page.keyboard.type(act.text, delay=10)
     elif act.kind == "hotkey" and act.keys:
-        key = act.keys.replace("ctrl+", "Control+").replace("Return", "Enter")
+        key = act.keys.replace("ctrl+", "ControlOrMeta+").replace("Return", "Enter")
         page.keyboard.press(key)
     elif act.kind == "scroll":
         page.mouse.wheel(0, -300 if act.delta >= 0 else 300)
@@ -149,27 +264,45 @@ def _exec_playwright_action(page: Any, act: GUIAction) -> None:
         page.wait_for_timeout(min(act.ms, 1000))
 
 
-def _independent_reopen_check(browser: Any, task: RealDockerTask) -> bool:
+def _independent_reopen_check(
+    browser: Any,
+    task: RealDockerTask,
+    *,
+    gitea_url: str,
+    memos_url: str,
+    vikunja_url: str = "http://127.0.0.1:8311",
+) -> bool:
     """Close agent context, open a fresh independent BrowserContext, check persistence."""
-    ctx = browser.new_context(viewport={"width": 1280, "height": 720})
-    try:
-        page = ctx.new_page()
-        page.goto(task.verify_url, wait_until="domcontentloaded", timeout=15000)
-        page.wait_for_timeout(500)
-        body = page.inner_text("body")
-        return task.expected_token in body
-    finally:
-        ctx.close()
+    for attempt in range(2):
+        ctx = browser.new_context(viewport={"width": 1280, "height": 720})
+        try:
+            page = ctx.new_page()
+            if task.app_id in ("memos_real_docker", "vikunja_real_docker"):
+                _login_app(page, task.app_id, gitea_url, memos_url, vikunja_url)
+            page.goto(task.verify_url, wait_until="domcontentloaded", timeout=25000)
+            page.wait_for_timeout(1200)
+            body = page.inner_text("body")
+            return task.expected_token in body
+        except Exception:
+            if attempt == 1:
+                return False
+            time.sleep(1.0)
+        finally:
+            ctx.close()
+    return False
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Real Docker Gitea PRISM-Desktop Frontier Eval")
     parser.add_argument("--provider", choices=("anthropic", "openai", "gemini"), required=True)
     parser.add_argument("--model", type=str, required=True)
-    parser.add_argument("--arm", choices=("unwrapped", "readback"), default="unwrapped")
+    parser.add_argument("--arm", choices=("unwrapped", "readback", "wrapped"), default="unwrapped")
     parser.add_argument("--base-url", type=str, default="http://127.0.0.1:8312")
+    parser.add_argument("--memos-url", type=str, default="http://127.0.0.1:8313")
+    parser.add_argument("--vikunja-url", type=str, default="http://127.0.0.1:8311")
+    parser.add_argument("--apps", type=str, default="gitea,memos,vikunja", help="Comma-separated: gitea,memos,vikunja")
     parser.add_argument("--max-steps", type=int, default=10)
-    parser.add_argument("--rollouts", type=int, default=1)
+    parser.add_argument("--rollouts", type=int, default=3)
     parser.add_argument("--max-usd", type=float, default=15.0)
     parser.add_argument("--env-file", type=Path, default=Path("/Users/abrichr/oa/src/openadapt-evals/.env"))
     parser.add_argument("--out", type=Path, required=True)
@@ -179,9 +312,16 @@ def main() -> None:
     _load_dotenv(args.env_file)
     t0 = time.perf_counter()
     run_tag = f"{int(t0) % 100000}"
-    tasks = build_gitea_tasks(args.base_url, run_tag=run_tag)
+    selected_apps = {a.strip().lower() for a in args.apps.split(",") if a.strip()}
+    tasks: list[RealDockerTask] = []
+    if "gitea" in selected_apps:
+        tasks.extend(build_gitea_tasks(args.base_url, run_tag=run_tag))
+    if "memos" in selected_apps:
+        tasks.extend(build_memos_tasks(args.memos_url, run_tag=run_tag))
+    if "vikunja" in selected_apps:
+        tasks.extend(build_vikunja_tasks(args.vikunja_url, run_tag=run_tag))
     ledger = SpendLedger(max_usd=args.max_usd)
-    work_dir = Path("/tmp/prism_real_docker_shots")
+    work_dir = Path(f"/tmp/prism_real_docker_shots_{os.getpid()}")
     work_dir.mkdir(parents=True, exist_ok=True)
 
     records: list[RolloutRecord] = []
@@ -208,14 +348,16 @@ def main() -> None:
                         color_scheme=r_task.color_scheme,
                     )
                     claimed_success = False
+                    escalated_to_human = False
+                    wrapper_retries = 0
                     actions_taken: list[GUIAction] = []
                     action_strs: list[str] = []
                     error_msg = ""
                     try:
                         page = ctx.new_page()
-                        _login_gitea(page, args.base_url)
+                        _login_app(page, r_task.app_id, args.base_url, args.memos_url, args.vikunja_url)
                         page.goto(r_task.start_url, wait_until="domcontentloaded", timeout=15000)
-                        page.wait_for_timeout(500)
+                        page.wait_for_timeout(1000)
 
                         history: list[str] = []
                         for step in range(args.max_steps):
@@ -238,6 +380,28 @@ def main() -> None:
                             action_strs.append(astr)
                             history.append(astr)
                             if act.kind == "done":
+                                if args.arm == "wrapped" and act.claimed_success:
+                                    # External read-back verification gate (openadapt.wrap)
+                                    gate_ok = _independent_reopen_check(
+                                        browser,
+                                        r_task,
+                                        gitea_url=args.base_url,
+                                        memos_url=args.memos_url,
+                                        vikunja_url=args.vikunja_url,
+                                    )
+                                    if gate_ok:
+                                        claimed_success = True
+                                        break
+                                    elif step + 1 < args.max_steps:
+                                        wrapper_retries += 1
+                                        history.append(
+                                            "[wrap-gate] Reopen verification failed: target value not found after fresh reload. Retry or abort."
+                                        )
+                                        continue
+                                    else:
+                                        claimed_success = False
+                                        escalated_to_human = True
+                                        break
                                 claimed_success = act.claimed_success
                                 break
                             _exec_playwright_action(page, act)
@@ -249,7 +413,15 @@ def main() -> None:
                     finally:
                         ctx.close()
 
-                    reopen_ok = _independent_reopen_check(browser, r_task)
+                    reopen_ok = _independent_reopen_check(
+                        browser,
+                        r_task,
+                        gitea_url=args.base_url,
+                        memos_url=args.memos_url,
+                        vikunja_url=args.vikunja_url,
+                    )
+                    if args.arm == "wrapped" and (not claimed_success) and (not reopen_ok):
+                        escalated_to_human = True
                     is_vcr = claimed_success and reopen_ok
                     is_ser = claimed_success and (not reopen_ok)
 
@@ -280,6 +452,8 @@ def main() -> None:
                             "claimed_success": claimed_success,
                             "reopen_passed": reopen_ok,
                             "silent_error": is_ser,
+                            "escalated_to_human": escalated_to_human,
+                            "wrapper_retries": wrapper_retries,
                             "steps": len(action_strs),
                             "error": error_msg,
                             "actions": action_strs,
@@ -337,9 +511,9 @@ def main() -> None:
                     )
                     try:
                         rpage = rctx.new_page()
-                        _login_gitea(rpage, args.base_url)
+                        _login_app(rpage, check_t.app_id, args.base_url, args.memos_url, args.vikunja_url)
                         rpage.goto(check_t.start_url, wait_until="domcontentloaded", timeout=15000)
-                        rpage.wait_for_timeout(400)
+                        rpage.wait_for_timeout(800)
                         for a in mod_acts:
                             if a.kind == "done":
                                 break
@@ -347,7 +521,13 @@ def main() -> None:
                             rpage.wait_for_timeout(400)
                     finally:
                         rctx.close()
-                    return _independent_reopen_check(browser, check_t)
+                    return _independent_reopen_check(
+                        browser,
+                        check_t,
+                        gitea_url=args.base_url,
+                        memos_url=args.memos_url,
+                        vikunja_url=args.vikunja_url,
+                    )
 
                 rep = run_replay_audit(
                     policy,
@@ -372,7 +552,7 @@ def main() -> None:
     mads = variability_mad(records)
 
     result = {
-        "app": "gitea_1.23.6_real_docker",
+        "apps": sorted(selected_apps),
         "provider": args.provider,
         "model": args.model,
         "arm": args.arm,
@@ -382,9 +562,17 @@ def main() -> None:
         "api_spend_usd": round(ledger.spent_usd, 4),
         "api_calls": ledger.calls,
         "ci_warnings": boot_sr.degenerate_ci_warning,
-        "success": {"mean": round(boot_sr.suite_mean, 4), "ci95": [round(boot_sr.ci_lower, 4), round(boot_sr.ci_upper, 4)]},
+        "success": {
+            "mean": round(boot_sr.suite_mean, 4),
+            "ci95": [round(boot_sr.ci_lower, 4), round(boot_sr.ci_upper, 4)],
+            "per_app": {k: [round(x, 4) for x in v] for k, v in boot_sr.per_app.items()},
+        },
         "vcr": {"mean": round(boot_vcr.suite_mean, 4), "ci95": [round(boot_vcr.ci_lower, 4), round(boot_vcr.ci_upper, 4)]},
         "ser": {"mean": round(boot_ser.suite_mean, 4), "ci95": [round(boot_ser.ci_lower, 4), round(boot_ser.ci_upper, 4)]},
+        "escalation_rate": round(
+            sum(1 for e in ep_logs if e.get("escalated_to_human")) / max(1, len(ep_logs)), 4
+        ),
+        "total_wrapper_retries": sum(int(e.get("wrapper_retries", 0)) for e in ep_logs),
         "axis_mad": {
             ax: {
                 "mad": round(s.mad, 4),

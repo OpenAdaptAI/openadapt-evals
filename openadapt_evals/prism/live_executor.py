@@ -252,6 +252,16 @@ def verify_independent_reopen(
             reopen_passed = _row_matches_in_sqlite(
                 workspace / "app_state.sqlite", collection, row_match
             )
+    elif effect.get("scalar_field") is not None and "target_value" in effect:
+        scalar_path = workspace / "prism_scalars_state.json"
+        if scalar_path.exists():
+            try:
+                sdata = json.loads(scalar_path.read_text(encoding="utf-8"))
+                reopen_passed = str(sdata.get(str(effect["scalar_field"]))) == str(
+                    effect["target_value"]
+                )
+            except Exception:
+                reopen_passed = False
     else:
         reopen_passed = False
 
