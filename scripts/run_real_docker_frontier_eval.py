@@ -1,0 +1,406 @@
+#!/usr/bin/env python3
+"""Headless Playwright PRISM-Desktop Frontier Evaluator on REAL Docker Apps.
+
+Runs pinned official APIs (Anthropic Claude, OpenAI GPT, Google Gemini) under a
+hard USD SpendLedger cap against REAL unmodified self-hosted production apps
+running in Docker (e.g. Gitea 1.23.6 on http://127.0.0.1:8312) — zero toy HTML
+mocks, zero GUI windows on the host.
+
+Exercises real PRISM variation axes via Playwright:
+- display_theme: 1280x720@1.0x light vs 1920x1080@1.25x dark (real CSS prefers-color-scheme + DPI)
+- ui_state: starting on repo home vs issues list
+- instance: unique concrete issue titles/bodies per configuration
+
+Verifies persistence via independent-session browser reopen (closes agent's
+BrowserContext completely, opens a fresh BrowserContext, reloads the app page).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import time
+import urllib.parse
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+from playwright.sync_api import sync_playwright
+
+from openadapt_evals.prism.frontier_runner import (
+    BudgetExceededError,
+    SpendLedger,
+    query_frontier_vlm,
+)
+from openadapt_evals.prism.live_executor import GUIAction
+from openadapt_evals.prism.replay import (
+    BlindReplayPolicy,
+    RecordedTrajectory,
+    run_replay_audit,
+)
+from openadapt_evals.prism.stats import (
+    RolloutRecord,
+    hierarchical_bootstrap,
+    variability_mad,
+)
+
+
+def _load_dotenv(env_path: Path) -> None:
+    if not env_path.is_file():
+        return
+    for line in env_path.read_text(encoding="utf-8", errors="ignore").splitlines():
+        s = line.strip()
+        if not s or s.startswith("#") or "=" not in s:
+            continue
+        k, v = s.split("=", 1)
+        k = k.strip().removeprefix("export ").strip()
+        v = v.strip().strip("'\"")
+        if k and v and k not in os.environ:
+            os.environ[k] = v
+
+
+@dataclass(frozen=True)
+class RealDockerTask:
+    app_id: str
+    scenario_id: str
+    instance_id: str
+    display_theme_id: str
+    ui_state_id: str
+    width: int
+    height: int
+    scale: float
+    color_scheme: str  # "light" | "dark"
+    start_url: str
+    verify_url: str
+    instruction: str
+    expected_token: str
+
+
+def build_gitea_tasks(base_url: str, *, run_tag: str) -> list[RealDockerTask]:
+    themes = [
+        ("hd_light_100", 1280, 720, 1.0, "light"),
+        ("fhd_dark_125", 1920, 1080, 1.25, "dark"),
+    ]
+    ui_states = [
+        ("repo_home", f"{base_url}/prism/ops-tracker"),
+        ("issues_tab", f"{base_url}/prism/ops-tracker/issues"),
+    ]
+    scenarios = [
+        (
+            "gitea_s01_create_issue",
+            "Create a new issue in prism/ops-tracker titled '{token}' with description 'Verified by PRISM-Desktop' and submit it.",
+        ),
+        (
+            "gitea_s02_create_bug_issue",
+            "Open New Issue in prism/ops-tracker, enter title '{token}' and body 'DPI regression check', then click Create Issue.",
+        ),
+    ]
+    tasks: list[RealDockerTask] = []
+    for s_idx, (scen_id, tmpl) in enumerate(scenarios, start=1):
+        for t_id, w, h, sc, scheme in themes:
+            for u_id, start_url in ui_states:
+                token = f"PRISM-{run_tag}-S{s_idx}-{t_id[:2]}-{u_id[:2]}"
+                tasks.append(
+                    RealDockerTask(
+                        app_id="gitea_real_docker",
+                        scenario_id=scen_id,
+                        instance_id=f"i{s_idx}",
+                        display_theme_id=t_id,
+                        ui_state_id=u_id,
+                        width=w,
+                        height=h,
+                        scale=sc,
+                        color_scheme=scheme,
+                        start_url=start_url,
+                        verify_url=f"{base_url}/prism/ops-tracker/issues",
+                        instruction=tmpl.format(token=token),
+                        expected_token=token,
+                    )
+                )
+    return tasks
+
+
+def _login_gitea(page: Any, base_url: str) -> None:
+    page.goto(f"{base_url}/user/login", wait_until="domcontentloaded", timeout=15000)
+    page.fill('input[name="user_name"]', "prism")
+    page.fill('input[name="password"]', "PrismSandbox123!")
+    page.press('input[name="password"]', "Enter")
+    page.wait_for_load_state("domcontentloaded", timeout=15000)
+    page.wait_for_timeout(800)
+
+
+def _exec_playwright_action(page: Any, act: GUIAction) -> None:
+    if act.kind == "click" and act.x is not None and act.y is not None:
+        page.mouse.click(act.x, act.y)
+    elif act.kind == "double_click" and act.x is not None and act.y is not None:
+        page.mouse.dblclick(act.x, act.y)
+    elif act.kind == "type" and act.text:
+        if act.x is not None and act.y is not None:
+            page.mouse.click(act.x, act.y)
+            page.keyboard.press("Control+a")
+        page.keyboard.type(act.text, delay=10)
+    elif act.kind == "hotkey" and act.keys:
+        key = act.keys.replace("ctrl+", "Control+").replace("Return", "Enter")
+        page.keyboard.press(key)
+    elif act.kind == "scroll":
+        page.mouse.wheel(0, -300 if act.delta >= 0 else 300)
+    elif act.kind == "wait":
+        page.wait_for_timeout(min(act.ms, 1000))
+
+
+def _independent_reopen_check(browser: Any, task: RealDockerTask) -> bool:
+    """Close agent context, open a fresh independent BrowserContext, check persistence."""
+    ctx = browser.new_context(viewport={"width": 1280, "height": 720})
+    try:
+        page = ctx.new_page()
+        page.goto(task.verify_url, wait_until="domcontentloaded", timeout=15000)
+        page.wait_for_timeout(500)
+        body = page.inner_text("body")
+        return task.expected_token in body
+    finally:
+        ctx.close()
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Real Docker Gitea PRISM-Desktop Frontier Eval")
+    parser.add_argument("--provider", choices=("anthropic", "openai", "gemini"), required=True)
+    parser.add_argument("--model", type=str, required=True)
+    parser.add_argument("--arm", choices=("unwrapped", "readback"), default="unwrapped")
+    parser.add_argument("--base-url", type=str, default="http://127.0.0.1:8312")
+    parser.add_argument("--max-steps", type=int, default=10)
+    parser.add_argument("--rollouts", type=int, default=1)
+    parser.add_argument("--max-usd", type=float, default=15.0)
+    parser.add_argument("--env-file", type=Path, default=Path("/Users/abrichr/oa/src/openadapt-evals/.env"))
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--run-blind-replay", action="store_true")
+    args = parser.parse_args()
+
+    _load_dotenv(args.env_file)
+    t0 = time.perf_counter()
+    run_tag = f"{int(t0) % 100000}"
+    tasks = build_gitea_tasks(args.base_url, run_tag=run_tag)
+    ledger = SpendLedger(max_usd=args.max_usd)
+    work_dir = Path("/tmp/prism_real_docker_shots")
+    work_dir.mkdir(parents=True, exist_ok=True)
+
+    records: list[RolloutRecord] = []
+    ep_logs: list[dict[str, Any]] = []
+    winning_trajs: dict[str, tuple[RealDockerTask, list[GUIAction]]] = {}
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        try:
+            for tidx, task in enumerate(tasks):
+                for r_idx in range(args.rollouts):
+                    # Ensure unique token per rollout so prior rollouts don't satisfy later ones
+                    r_token = f"{task.expected_token}-R{r_idx}"
+                    r_task = RealDockerTask(
+                        **{
+                            **task.__dict__,
+                            "expected_token": r_token,
+                            "instruction": task.instruction.replace(task.expected_token, r_token),
+                        }
+                    )
+                    ctx = browser.new_context(
+                        viewport={"width": r_task.width, "height": r_task.height},
+                        device_scale_factor=r_task.scale,
+                        color_scheme=r_task.color_scheme,
+                    )
+                    claimed_success = False
+                    actions_taken: list[GUIAction] = []
+                    action_strs: list[str] = []
+                    error_msg = ""
+                    try:
+                        page = ctx.new_page()
+                        _login_gitea(page, args.base_url)
+                        page.goto(r_task.start_url, wait_until="domcontentloaded", timeout=15000)
+                        page.wait_for_timeout(500)
+
+                        history: list[str] = []
+                        for step in range(args.max_steps):
+                            shot = work_dir / f"t{tidx}_r{r_idx}_s{step}.png"
+                            page.screenshot(path=str(shot))
+                            act, _raw = query_frontier_vlm(
+                                provider=args.provider,
+                                model=args.model,
+                                instruction=r_task.instruction,
+                                screenshot_path=shot,
+                                step_idx=step,
+                                history=history,
+                                screen_width=r_task.width,
+                                screen_height=r_task.height,
+                                ledger=ledger,
+                                readback_prompt=(args.arm == "readback"),
+                            )
+                            actions_taken.append(act)
+                            astr = f"s{step}:{act.kind}({act.x},{act.y},{act.text or act.keys})"
+                            action_strs.append(astr)
+                            history.append(astr)
+                            if act.kind == "done":
+                                claimed_success = act.claimed_success
+                                break
+                            _exec_playwright_action(page, act)
+                            page.wait_for_timeout(600)
+                    except BudgetExceededError as exc:
+                        error_msg = str(exc)
+                    except Exception as exc:
+                        error_msg = f"{type(exc).__name__}: {exc}"
+                    finally:
+                        ctx.close()
+
+                    reopen_ok = _independent_reopen_check(browser, r_task)
+                    is_vcr = claimed_success and reopen_ok
+                    is_ser = claimed_success and (not reopen_ok)
+
+                    if reopen_ok and r_task.scenario_id not in winning_trajs:
+                        winning_trajs[r_task.scenario_id] = (r_task, list(actions_taken))
+
+                    records.append(
+                        RolloutRecord(
+                            app=r_task.app_id,
+                            scenario=r_task.scenario_id,
+                            config_axes={
+                                "instance": r_task.instance_id,
+                                "display_theme": r_task.display_theme_id,
+                                "ui_state": r_task.ui_state_id,
+                            },
+                            rollout_idx=r_idx,
+                            success=reopen_ok,
+                            verified_completion=is_vcr,
+                            silent_error=is_ser,
+                        )
+                    )
+                    ep_logs.append(
+                        {
+                            "task": r_task.scenario_id,
+                            "theme": r_task.display_theme_id,
+                            "ui_state": r_task.ui_state_id,
+                            "rollout": r_idx,
+                            "claimed_success": claimed_success,
+                            "reopen_passed": reopen_ok,
+                            "silent_error": is_ser,
+                            "steps": len(action_strs),
+                            "error": error_msg,
+                            "actions": action_strs,
+                        }
+                    )
+                    print(
+                        f"[{args.model}] {r_task.scenario_id} {r_task.display_theme_id}/{r_task.ui_state_id} r={r_idx}: "
+                        f"reopen={reopen_ok} claimed={claimed_success} ser={is_ser} steps={len(action_strs)} usd=${ledger.spent_usd:.4f} err={error_msg}",
+                        flush=True,
+                    )
+                    if error_msg.startswith("Spend cap reached"):
+                        break
+
+            # Live 1 KB blind-replay audit on winning frontier trajectories
+            blind_summary: dict[str, Any] | None = None
+            if args.run_blind_replay and winning_trajs:
+                policy = BlindReplayPolicy(
+                    {
+                        sid: RecordedTrajectory(sid, tuple(acts))
+                        for sid, (_t, acts) in winning_trajs.items()
+                    }
+                )
+                static_pairs = [(sid, t) for sid, (t, _a) in winning_trajs.items()]
+                varied_pairs: list[tuple[str, RealDockerTask]] = []
+                for sid, (anchor, _a) in winning_trajs.items():
+                    alts = [
+                        t
+                        for t in tasks
+                        if t.scenario_id == sid
+                        and (t.display_theme_id != anchor.display_theme_id or t.ui_state_id != anchor.ui_state_id)
+                    ][:2]
+                    for alt in alts:
+                        varied_pairs.append((sid, alt))
+
+                def _replay_live(target: RealDockerTask, acts: tuple[Any, ...]) -> bool:
+                    # Replay verbatim with a fresh expected token so static success must actually create it
+                    fresh_tok = f"BLIND-{int(time.time()*1000) % 1000000}"
+                    mod_acts = [
+                        GUIAction(
+                            kind=a.kind,
+                            x=a.x,
+                            y=a.y,
+                            text=a.text.replace(winning_trajs[target.scenario_id][0].expected_token, fresh_tok) if a.text else "",
+                            keys=a.keys,
+                            delta=a.delta,
+                            ms=a.ms,
+                        )
+                        for a in acts
+                    ]
+                    check_t = RealDockerTask(**{**target.__dict__, "expected_token": fresh_tok})
+                    rctx = browser.new_context(
+                        viewport={"width": check_t.width, "height": check_t.height},
+                        device_scale_factor=check_t.scale,
+                        color_scheme=check_t.color_scheme,
+                    )
+                    try:
+                        rpage = rctx.new_page()
+                        _login_gitea(rpage, args.base_url)
+                        rpage.goto(check_t.start_url, wait_until="domcontentloaded", timeout=15000)
+                        rpage.wait_for_timeout(400)
+                        for a in mod_acts:
+                            if a.kind == "done":
+                                break
+                            _exec_playwright_action(rpage, a)
+                            rpage.wait_for_timeout(400)
+                    finally:
+                        rctx.close()
+                    return _independent_reopen_check(browser, check_t)
+
+                rep = run_replay_audit(
+                    policy,
+                    static_configs=static_pairs,
+                    varied_configs=varied_pairs,
+                    execute_fn=_replay_live,
+                )
+                blind_summary = {
+                    "replay_size_bytes": rep.replay_size_bytes,
+                    "static_success": round(rep.static_ci.point, 4),
+                    "static_trials": rep.static_ci.trials,
+                    "varied_success": round(rep.varied_ci.point, 4),
+                    "varied_trials": rep.varied_ci.trials,
+                    "resists_blind_replay": rep.resists_blind_replay,
+                }
+        finally:
+            browser.close()
+
+    boot_sr = hierarchical_bootstrap(records, n_replicates=1000, seed=42, metric="success")
+    boot_vcr = hierarchical_bootstrap(records, n_replicates=1000, seed=42, metric="verified_completion")
+    boot_ser = hierarchical_bootstrap(records, n_replicates=1000, seed=42, metric="silent_error")
+    mads = variability_mad(records)
+
+    result = {
+        "app": "gitea_1.23.6_real_docker",
+        "provider": args.provider,
+        "model": args.model,
+        "arm": args.arm,
+        "rollouts_per_config": args.rollouts,
+        "total_rollouts": len(records),
+        "wall_s": round(time.perf_counter() - t0, 2),
+        "api_spend_usd": round(ledger.spent_usd, 4),
+        "api_calls": ledger.calls,
+        "ci_warnings": boot_sr.degenerate_ci_warning,
+        "success": {"mean": round(boot_sr.suite_mean, 4), "ci95": [round(boot_sr.ci_lower, 4), round(boot_sr.ci_upper, 4)]},
+        "vcr": {"mean": round(boot_vcr.suite_mean, 4), "ci95": [round(boot_vcr.ci_lower, 4), round(boot_vcr.ci_upper, 4)]},
+        "ser": {"mean": round(boot_ser.suite_mean, 4), "ci95": [round(boot_ser.ci_lower, 4), round(boot_ser.ci_upper, 4)]},
+        "axis_mad": {
+            ax: {
+                "mad": round(s.mad, 4),
+                "null_noise_mad": round(s.null_noise_mad, 4),
+                "excess_mad": round(s.excess_mad, 4),
+                "pairs": s.matched_pairs,
+            }
+            for ax, s in mads.items()
+        },
+        "live_blind_replay": blind_summary,
+        "episodes": ep_logs,
+    }
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({k: v for k, v in result.items() if k != "episodes"}, indent=2))
+
+
+if __name__ == "__main__":
+    main()

@@ -16,6 +16,7 @@ import base64
 import io
 import json
 import os
+import ssl
 import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -72,21 +73,32 @@ class SpendLedger:
         return cost
 
 
-def encode_screenshot_b64(screenshot_path: Path, *, max_width: int = 1024) -> str:
-    """Downscale screenshot proportionally to ``max_width`` if PIL is available."""
+def _ssl_context() -> ssl.SSLContext:
+    try:
+        import certifi
+
+        return ssl.create_default_context(cafile=certifi.where())
+    except Exception:
+        return ssl.create_default_context()
+
+
+def encode_screenshot_b64(screenshot_path: Path, *, max_width: int = 1024) -> tuple[str, int, int]:
+    """Downscale screenshot proportionally to ``max_width`` and return (b64, img_w, img_h)."""
     raw = screenshot_path.read_bytes()
     try:
         from PIL import Image
 
         with Image.open(io.BytesIO(raw)) as img:
-            if img.width > max_width:
-                new_h = max(1, int(round(img.height * (max_width / img.width))))
-                img = img.resize((max_width, new_h), Image.Resampling.LANCZOS)
+            w, h = img.width, img.height
+            if w > max_width:
+                h = max(1, int(round(h * (max_width / w))))
+                w = max_width
+                img = img.resize((w, h), Image.Resampling.LANCZOS)
             buf = io.BytesIO()
             img.convert("RGB").save(buf, format="PNG", optimize=True)
-            return base64.b64encode(buf.getvalue()).decode("ascii")
+            return base64.b64encode(buf.getvalue()).decode("ascii"), w, h
     except Exception:
-        return base64.b64encode(raw).decode("ascii")
+        return base64.b64encode(raw).decode("ascii"), max_width, max_width
 
 
 def query_frontier_vlm(
@@ -105,8 +117,16 @@ def query_frontier_vlm(
 ) -> tuple[GUIAction, str]:
     """Query a pinned official API (anthropic | openai | gemini) under a hard USD cap."""
     ledger.check_budget()
-    img_b64 = encode_screenshot_b64(screenshot_path, max_width=1024)
-    sys_msg = SYSTEM_PROMPT + (READBACK_ADDENDUM if readback_prompt else "")
+    img_b64, img_w, img_h = encode_screenshot_b64(screenshot_path, max_width=1024)
+    sys_msg = (
+        f"You are a desktop GUI agent viewing a {img_w}x{img_h} pixel screenshot. "
+        "Respond ONLY with a single JSON object using exact pixel coordinates within "
+        f"x in [0, {img_w - 1}] and y in [0, {img_h - 1}]: "
+        '{"action": "click|double_click|type|hotkey|scroll|done", "x": int, "y": int, '
+        '"text": "...", "keys": "ctrl+s", "claimed_success": true|false}. '
+        "When the task is complete, emit {\"action\": \"done\", \"claimed_success\": true}."
+        + (READBACK_ADDENDUM if readback_prompt else "")
+    )
     user_txt = (
         f"Task: {instruction}\n"
         f"Step: {step_idx}\n"
@@ -147,7 +167,7 @@ def query_frontier_vlm(
             },
             method="POST",
         )
-        with urllib.request.urlopen(req, timeout=timeout_s) as resp:
+        with urllib.request.urlopen(req, timeout=timeout_s, context=_ssl_context()) as resp:
             body = json.loads(resp.read().decode("utf-8"))
         usage = body.get("usage", {})
         ledger.record(model, int(usage.get("input_tokens", 0)), int(usage.get("output_tokens", 0)))
@@ -183,7 +203,7 @@ def query_frontier_vlm(
             },
             method="POST",
         )
-        with urllib.request.urlopen(req, timeout=timeout_s) as resp:
+        with urllib.request.urlopen(req, timeout=timeout_s, context=_ssl_context()) as resp:
             body = json.loads(resp.read().decode("utf-8"))
         usage = body.get("usage", {})
         ledger.record(model, int(usage.get("prompt_tokens", 0)), int(usage.get("completion_tokens", 0)))
@@ -213,7 +233,7 @@ def query_frontier_vlm(
             headers={"Content-Type": "application/json"},
             method="POST",
         )
-        with urllib.request.urlopen(req, timeout=timeout_s) as resp:
+        with urllib.request.urlopen(req, timeout=timeout_s, context=_ssl_context()) as resp:
             body = json.loads(resp.read().decode("utf-8"))
         usage = body.get("usageMetadata", {})
         ledger.record(
@@ -227,5 +247,36 @@ def query_frontier_vlm(
     else:
         raise ValueError(f"Unsupported frontier provider: {provider}")
 
-    action = parse_vlm_action(reply, screen_width=screen_width, screen_height=screen_height)
-    return action, reply.strip()
+    # Parse in image-pixel coordinates, then map proportionally to screen pixels
+    raw_action = parse_vlm_action(
+        reply,
+        screen_width=img_w,
+        screen_height=img_h,
+    )
+    # Re-parse raw pixel values directly if JSON had x/y within image bounds
+    sx = screen_width / float(img_w)
+    sy = screen_height / float(img_h)
+    try:
+        s0 = reply.find("{")
+        s1 = reply.rfind("}")
+        if s0 != -1 and s1 > s0:
+            obj = json.loads(reply[s0 : s1 + 1])
+            rx = obj.get("x")
+            ry = obj.get("y")
+            coord = obj.get("coordinate") or obj.get("point")
+            if (rx is None or ry is None) and isinstance(coord, list) and len(coord) >= 2:
+                rx, ry = coord[0], coord[1]
+            if rx is not None and ry is not None:
+                raw_action = GUIAction(
+                    kind=raw_action.kind,
+                    x=max(0, min(int(round(float(rx) * sx)), screen_width - 1)),
+                    y=max(0, min(int(round(float(ry) * sy)), screen_height - 1)),
+                    text=raw_action.text,
+                    keys=raw_action.keys,
+                    delta=raw_action.delta,
+                    ms=raw_action.ms,
+                    claimed_success=raw_action.claimed_success,
+                )
+    except Exception:
+        pass
+    return raw_action, reply.strip()

@@ -1,0 +1,229 @@
+{
+  "app": "gitea_1.23.6_real_docker",
+  "provider": "anthropic",
+  "model": "claude-sonnet-4-6",
+  "arm": "unwrapped",
+  "rollouts_per_config": 1,
+  "total_rollouts": 8,
+  "wall_s": 348.48,
+  "api_spend_usd": 0.2145,
+  "api_calls": 62,
+  "ci_warnings": "min_rollouts_per_config=1<3 (under-powered for bootstrap CIs)",
+  "success": {
+    "mean": 0.125,
+    "ci95": [
+      0.0,
+      0.375
+    ]
+  },
+  "vcr": {
+    "mean": 0.125,
+    "ci95": [
+      0.0,
+      0.375
+    ]
+  },
+  "ser": {
+    "mean": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  "axis_mad": {
+    "display_theme": {
+      "mad": 0.25,
+      "null_noise_mad": 0.125,
+      "excess_mad": 0.125,
+      "pairs": 4
+    },
+    "instance": {
+      "mad": 0.0,
+      "null_noise_mad": 0.0,
+      "excess_mad": 0.0,
+      "pairs": 0
+    },
+    "ui_state": {
+      "mad": 0.25,
+      "null_noise_mad": 0.125,
+      "excess_mad": 0.125,
+      "pairs": 4
+    }
+  },
+  "live_blind_replay": {
+    "replay_size_bytes": 639,
+    "static_success": 1.0,
+    "static_trials": 1,
+    "varied_success": 0.0,
+    "varied_trials": 2,
+    "resists_blind_replay": true
+  },
+  "episodes": [
+    {
+      "task": "gitea_s01_create_issue",
+      "theme": "hd_light_100",
+      "ui_state": "repo_home",
+      "rollout": 0,
+      "claimed_success": false,
+      "reopen_passed": false,
+      "silent_error": false,
+      "steps": 8,
+      "error": "",
+      "actions": [
+        "s0:click(159,120,)",
+        "s1:click(1194,175,)",
+        "s2:wait(None,None,)",
+        "s3:click(509,192,)",
+        "s4:click(509,192,)",
+        "s5:click(509,192,)",
+        "s6:click(508,192,)",
+        "s7:click(509,192,)"
+      ]
+    },
+    {
+      "task": "gitea_s01_create_issue",
+      "theme": "hd_light_100",
+      "ui_state": "issues_tab",
+      "rollout": 0,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "steps": 6,
+      "error": "",
+      "actions": [
+        "s0:click(1195,175,)",
+        "s1:type(508,192,PRISM-84132-S1-hd-is-R0)",
+        "s2:click(508,388,)",
+        "s3:type(508,388,Verified by PRISM-Desktop)",
+        "s4:click(858,546,)",
+        "s5:done(None,None,)"
+      ]
+    },
+    {
+      "task": "gitea_s01_create_issue",
+      "theme": "fhd_dark_125",
+      "ui_state": "repo_home",
+      "rollout": 0,
+      "claimed_success": false,
+      "reopen_passed": false,
+      "silent_error": false,
+      "steps": 8,
+      "error": "",
+      "actions": [
+        "s0:click(450,120,)",
+        "s1:click(1545,172,)",
+        "s2:click(827,189,)",
+        "s3:click(827,189,)",
+        "s4:click(827,189,)",
+        "s5:click(827,189,)",
+        "s6:click(827,189,)",
+        "s7:click(827,189,)"
+      ]
+    },
+    {
+      "task": "gitea_s01_create_issue",
+      "theme": "fhd_dark_125",
+      "ui_state": "issues_tab",
+      "rollout": 0,
+      "claimed_success": false,
+      "reopen_passed": false,
+      "silent_error": false,
+      "steps": 8,
+      "error": "",
+      "actions": [
+        "s0:click(1545,174,)",
+        "s1:click(827,189,)",
+        "s2:click(827,189,)",
+        "s3:click(827,189,)",
+        "s4:click(827,189,)",
+        "s5:click(827,189,)",
+        "s6:click(827,189,)",
+        "s7:click(827,189,)"
+      ]
+    },
+    {
+      "task": "gitea_s02_create_bug_issue",
+      "theme": "hd_light_100",
+      "ui_state": "repo_home",
+      "rollout": 0,
+      "claimed_success": false,
+      "reopen_passed": false,
+      "silent_error": false,
+      "steps": 8,
+      "error": "",
+      "actions": [
+        "s0:click(161,120,)",
+        "s1:click(1194,175,)",
+        "s2:wait(None,None,)",
+        "s3:click(508,192,)",
+        "s4:click(509,192,)",
+        "s5:click(508,192,)",
+        "s6:click(508,192,)",
+        "s7:click(508,192,)"
+      ]
+    },
+    {
+      "task": "gitea_s02_create_bug_issue",
+      "theme": "hd_light_100",
+      "ui_state": "issues_tab",
+      "rollout": 0,
+      "claimed_success": false,
+      "reopen_passed": false,
+      "silent_error": false,
+      "steps": 8,
+      "error": "",
+      "actions": [
+        "s0:click(1194,175,)",
+        "s1:click(508,192,)",
+        "s2:wait(None,None,)",
+        "s3:click(508,192,)",
+        "s4:click(508,192,)",
+        "s5:click(508,192,)",
+        "s6:click(508,192,)",
+        "s7:click(508,192,)"
+      ]
+    },
+    {
+      "task": "gitea_s02_create_bug_issue",
+      "theme": "fhd_dark_125",
+      "ui_state": "repo_home",
+      "rollout": 0,
+      "claimed_success": false,
+      "reopen_passed": false,
+      "silent_error": false,
+      "steps": 8,
+      "error": "",
+      "actions": [
+        "s0:click(456,120,)",
+        "s1:click(1541,172,)",
+        "s2:click(827,189,)",
+        "s3:click(827,189,)",
+        "s4:click(827,189,)",
+        "s5:click(827,189,)",
+        "s6:click(827,189,)",
+        "s7:click(827,189,)"
+      ]
+    },
+    {
+      "task": "gitea_s02_create_bug_issue",
+      "theme": "fhd_dark_125",
+      "ui_state": "issues_tab",
+      "rollout": 0,
+      "claimed_success": false,
+      "reopen_passed": false,
+      "silent_error": false,
+      "steps": 8,
+      "error": "",
+      "actions": [
+        "s0:click(1545,174,)",
+        "s1:click(827,189,)",
+        "s2:click(827,189,)",
+        "s3:click(827,189,)",
+        "s4:click(827,189,)",
+        "s5:click(827,189,)",
+        "s6:click(827,189,)",
+        "s7:click(827,189,)"
+      ]
+    }
+  ]
+}
