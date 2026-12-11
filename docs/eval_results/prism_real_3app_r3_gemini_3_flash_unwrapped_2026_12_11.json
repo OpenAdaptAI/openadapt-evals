@@ -1,0 +1,1569 @@
+{
+  "apps": [
+    "gitea",
+    "memos",
+    "vikunja"
+  ],
+  "provider": "gemini",
+  "model": "gemini-3-flash-preview",
+  "arm": "unwrapped",
+  "rollouts_per_config": 3,
+  "total_rollouts": 72,
+  "wall_s": 3787.32,
+  "api_spend_usd": 0.1835,
+  "api_calls": 403,
+  "ci_warnings": "",
+  "success": {
+    "mean": 0.75,
+    "ci95": [
+      0.625,
+      0.875
+    ],
+    "per_app": {
+      "gitea_real_docker": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "memos_real_docker": [
+        0.9167,
+        0.7083,
+        1.0
+      ],
+      "vikunja_real_docker": [
+        0.3333,
+        0.0,
+        0.7083
+      ]
+    }
+  },
+  "vcr": {
+    "mean": 0.6667,
+    "ci95": [
+      0.5,
+      0.8056
+    ]
+  },
+  "ser": {
+    "mean": 0.0972,
+    "ci95": [
+      0.0139,
+      0.2222
+    ]
+  },
+  "escalation_rate": 0.0,
+  "total_wrapper_retries": 0,
+  "axis_mad": {
+    "display_theme": {
+      "mad": 0.1667,
+      "null_noise_mad": 0.1055,
+      "excess_mad": 0.0612,
+      "pairs": 12
+    },
+    "instance": {
+      "mad": 0.0,
+      "null_noise_mad": 0.0,
+      "excess_mad": 0.0,
+      "pairs": 0
+    },
+    "ui_state": {
+      "mad": 0.1667,
+      "null_noise_mad": 0.1065,
+      "excess_mad": 0.0601,
+      "pairs": 12
+    }
+  },
+  "live_blind_replay": {
+    "replay_size_bytes": 2802,
+    "static_success": 0.8333,
+    "static_trials": 6,
+    "varied_success": 0.25,
+    "varied_trials": 12,
+    "resists_blind_replay": false
+  },
+  "episodes": [
+    {
+      "task": "gitea_s01_create_issue",
+      "theme": "hd_light_100",
+      "ui_state": "repo_home",
+      "rollout": 0,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 6,
+      "error": "",
+      "actions": [
+        "s0:click(169,120,)",
+        "s1:click(1194,176,)",
+        "s2:type(507,192,PRISM-94074-S1-hd-re-R0)",
+        "s3:type(507,390,Verified by PRISM-Desktop)",
+        "s4:click(858,548,)",
+        "s5:done(None,None,)"
+      ]
+    },
+    {
+      "task": "gitea_s01_create_issue",
+      "theme": "hd_light_100",
+      "ui_state": "repo_home",
+      "rollout": 1,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 6,
+      "error": "",
+      "actions": [
+        "s0:click(169,120,)",
+        "s1:click(1194,176,)",
+        "s2:type(507,192,PRISM-94074-S1-hd-re-R1)",
+        "s3:type(507,391,Verified by PRISM-Desktop)",
+        "s4:click(858,547,)",
+        "s5:done(None,None,)"
+      ]
+    },
+    {
+      "task": "gitea_s01_create_issue",
+      "theme": "hd_light_100",
+      "ui_state": "repo_home",
+      "rollout": 2,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 6,
+      "error": "",
+      "actions": [
+        "s0:click(169,120,)",
+        "s1:click(1194,176,)",
+        "s2:type(507,192,PRISM-94074-S1-hd-re-R2)",
+        "s3:type(507,391,Verified by PRISM-Desktop)",
+        "s4:click(858,548,)",
+        "s5:done(None,None,)"
+      ]
+    },
+    {
+      "task": "gitea_s01_create_issue",
+      "theme": "hd_light_100",
+      "ui_state": "issues_tab",
+      "rollout": 0,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 5,
+      "error": "",
+      "actions": [
+        "s0:click(1194,176,)",
+        "s1:type(507,192,PRISM-94074-S1-hd-is-R0)",
+        "s2:type(507,391,Verified by PRISM-Desktop)",
+        "s3:click(858,547,)",
+        "s4:done(None,None,)"
+      ]
+    },
+    {
+      "task": "gitea_s01_create_issue",
+      "theme": "hd_light_100",
+      "ui_state": "issues_tab",
+      "rollout": 1,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 5,
+      "error": "",
+      "actions": [
+        "s0:click(1194,176,)",
+        "s1:type(507,192,PRISM-94074-S1-hd-is-R1)",
+        "s2:type(507,391,Verified by PRISM-Desktop)",
+        "s3:click(858,547,)",
+        "s4:done(None,None,)"
+      ]
+    },
+    {
+      "task": "gitea_s01_create_issue",
+      "theme": "hd_light_100",
+      "ui_state": "issues_tab",
+      "rollout": 2,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 5,
+      "error": "",
+      "actions": [
+        "s0:click(1194,176,)",
+        "s1:type(507,192,PRISM-94074-S1-hd-is-R2)",
+        "s2:type(507,391,Verified by PRISM-Desktop)",
+        "s3:click(858,547,)",
+        "s4:done(None,None,)"
+      ]
+    },
+    {
+      "task": "gitea_s01_create_issue",
+      "theme": "fhd_dark_125",
+      "ui_state": "repo_home",
+      "rollout": 0,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 6,
+      "error": "",
+      "actions": [
+        "s0:click(457,120,)",
+        "s1:click(1548,175,)",
+        "s2:type(828,191,PRISM-94074-S1-fh-re-R0)",
+        "s3:type(828,390,Verified by PRISM-Desktop)",
+        "s4:click(1210,548,)",
+        "s5:done(None,None,)"
+      ]
+    },
+    {
+      "task": "gitea_s01_create_issue",
+      "theme": "fhd_dark_125",
+      "ui_state": "repo_home",
+      "rollout": 1,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 6,
+      "error": "",
+      "actions": [
+        "s0:click(457,120,)",
+        "s1:click(1546,175,)",
+        "s2:type(828,191,PRISM-94074-S1-fh-re-R1)",
+        "s3:type(828,390,Verified by PRISM-Desktop)",
+        "s4:click(1210,548,)",
+        "s5:done(None,None,)"
+      ]
+    },
+    {
+      "task": "gitea_s01_create_issue",
+      "theme": "fhd_dark_125",
+      "ui_state": "repo_home",
+      "rollout": 2,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 6,
+      "error": "",
+      "actions": [
+        "s0:click(457,120,)",
+        "s1:click(1548,176,)",
+        "s2:type(828,191,PRISM-94074-S1-fh-re-R2)",
+        "s3:type(828,390,Verified by PRISM-Desktop)",
+        "s4:click(1210,548,)",
+        "s5:done(None,None,)"
+      ]
+    },
+    {
+      "task": "gitea_s01_create_issue",
+      "theme": "fhd_dark_125",
+      "ui_state": "issues_tab",
+      "rollout": 0,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 5,
+      "error": "",
+      "actions": [
+        "s0:click(1548,175,)",
+        "s1:type(828,191,PRISM-94074-S1-fh-is-R0)",
+        "s2:type(828,389,Verified by PRISM-Desktop)",
+        "s3:click(1210,548,)",
+        "s4:done(None,None,)"
+      ]
+    },
+    {
+      "task": "gitea_s01_create_issue",
+      "theme": "fhd_dark_125",
+      "ui_state": "issues_tab",
+      "rollout": 1,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 5,
+      "error": "",
+      "actions": [
+        "s0:click(1546,175,)",
+        "s1:type(828,192,PRISM-94074-S1-fh-is-R1)",
+        "s2:type(828,390,Verified by PRISM-Desktop)",
+        "s3:click(1210,548,)",
+        "s4:done(None,None,)"
+      ]
+    },
+    {
+      "task": "gitea_s01_create_issue",
+      "theme": "fhd_dark_125",
+      "ui_state": "issues_tab",
+      "rollout": 2,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 5,
+      "error": "",
+      "actions": [
+        "s0:click(1548,175,)",
+        "s1:type(828,191,PRISM-94074-S1-fh-is-R2)",
+        "s2:type(828,391,Verified by PRISM-Desktop)",
+        "s3:click(1210,548,)",
+        "s4:done(None,None,)"
+      ]
+    },
+    {
+      "task": "gitea_s02_create_bug_issue",
+      "theme": "hd_light_100",
+      "ui_state": "repo_home",
+      "rollout": 0,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 7,
+      "error": "",
+      "actions": [
+        "s0:click(169,120,)",
+        "s1:click(1194,176,)",
+        "s2:type(507,192,PRISM-94074-S2-hd-re-R0)",
+        "s3:wait(None,None,)",
+        "s4:type(507,391,DPI regression check)",
+        "s5:click(858,548,)",
+        "s6:done(None,None,)"
+      ]
+    },
+    {
+      "task": "gitea_s02_create_bug_issue",
+      "theme": "hd_light_100",
+      "ui_state": "repo_home",
+      "rollout": 1,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 7,
+      "error": "",
+      "actions": [
+        "s0:click(169,120,)",
+        "s1:click(1194,176,)",
+        "s2:type(507,192,PRISM-94074-S2-hd-re-R1)",
+        "s3:wait(None,None,)",
+        "s4:type(507,391,DPI regression check)",
+        "s5:click(858,548,)",
+        "s6:done(None,None,)"
+      ]
+    },
+    {
+      "task": "gitea_s02_create_bug_issue",
+      "theme": "hd_light_100",
+      "ui_state": "repo_home",
+      "rollout": 2,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 6,
+      "error": "",
+      "actions": [
+        "s0:click(169,120,)",
+        "s1:click(1194,175,)",
+        "s2:type(507,192,PRISM-94074-S2-hd-re-R2)",
+        "s3:type(507,391,DPI regression check)",
+        "s4:click(858,548,)",
+        "s5:done(None,None,)"
+      ]
+    },
+    {
+      "task": "gitea_s02_create_bug_issue",
+      "theme": "hd_light_100",
+      "ui_state": "issues_tab",
+      "rollout": 0,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 5,
+      "error": "",
+      "actions": [
+        "s0:click(1194,176,)",
+        "s1:type(507,192,PRISM-94074-S2-hd-is-R0)",
+        "s2:type(507,391,DPI regression check)",
+        "s3:click(858,547,)",
+        "s4:done(None,None,)"
+      ]
+    },
+    {
+      "task": "gitea_s02_create_bug_issue",
+      "theme": "hd_light_100",
+      "ui_state": "issues_tab",
+      "rollout": 1,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 6,
+      "error": "",
+      "actions": [
+        "s0:click(1194,176,)",
+        "s1:wait(None,None,)",
+        "s2:type(507,192,PRISM-94074-S2-hd-is-R1)",
+        "s3:type(507,391,DPI regression check)",
+        "s4:click(858,548,)",
+        "s5:done(None,None,)"
+      ]
+    },
+    {
+      "task": "gitea_s02_create_bug_issue",
+      "theme": "hd_light_100",
+      "ui_state": "issues_tab",
+      "rollout": 2,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 5,
+      "error": "",
+      "actions": [
+        "s0:click(1194,176,)",
+        "s1:type(507,192,PRISM-94074-S2-hd-is-R2)",
+        "s2:type(507,391,DPI regression check)",
+        "s3:click(858,547,)",
+        "s4:done(None,None,)"
+      ]
+    },
+    {
+      "task": "gitea_s02_create_bug_issue",
+      "theme": "fhd_dark_125",
+      "ui_state": "repo_home",
+      "rollout": 0,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 6,
+      "error": "",
+      "actions": [
+        "s0:click(457,120,)",
+        "s1:click(1546,175,)",
+        "s2:type(828,191,PRISM-94074-S2-fh-re-R0)",
+        "s3:type(828,390,DPI regression check)",
+        "s4:click(1210,548,)",
+        "s5:done(None,None,)"
+      ]
+    },
+    {
+      "task": "gitea_s02_create_bug_issue",
+      "theme": "fhd_dark_125",
+      "ui_state": "repo_home",
+      "rollout": 1,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 6,
+      "error": "",
+      "actions": [
+        "s0:click(457,120,)",
+        "s1:click(1548,176,)",
+        "s2:type(828,191,PRISM-94074-S2-fh-re-R1)",
+        "s3:type(828,390,DPI regression check)",
+        "s4:click(1210,548,)",
+        "s5:done(None,None,)"
+      ]
+    },
+    {
+      "task": "gitea_s02_create_bug_issue",
+      "theme": "fhd_dark_125",
+      "ui_state": "repo_home",
+      "rollout": 2,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 6,
+      "error": "",
+      "actions": [
+        "s0:click(457,120,)",
+        "s1:click(1548,175,)",
+        "s2:type(828,191,PRISM-94074-S2-fh-re-R2)",
+        "s3:type(828,390,DPI regression check)",
+        "s4:click(1210,548,)",
+        "s5:done(None,None,)"
+      ]
+    },
+    {
+      "task": "gitea_s02_create_bug_issue",
+      "theme": "fhd_dark_125",
+      "ui_state": "issues_tab",
+      "rollout": 0,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 5,
+      "error": "",
+      "actions": [
+        "s0:click(1548,175,)",
+        "s1:type(828,191,PRISM-94074-S2-fh-is-R0)",
+        "s2:type(828,390,DPI regression check)",
+        "s3:click(1210,548,)",
+        "s4:done(None,None,)"
+      ]
+    },
+    {
+      "task": "gitea_s02_create_bug_issue",
+      "theme": "fhd_dark_125",
+      "ui_state": "issues_tab",
+      "rollout": 1,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 5,
+      "error": "",
+      "actions": [
+        "s0:click(1548,175,)",
+        "s1:type(828,191,PRISM-94074-S2-fh-is-R1)",
+        "s2:type(828,390,DPI regression check)",
+        "s3:click(1210,548,)",
+        "s4:done(None,None,)"
+      ]
+    },
+    {
+      "task": "gitea_s02_create_bug_issue",
+      "theme": "fhd_dark_125",
+      "ui_state": "issues_tab",
+      "rollout": 2,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 5,
+      "error": "",
+      "actions": [
+        "s0:click(1548,176,)",
+        "s1:type(828,191,PRISM-94074-S2-fh-is-R2)",
+        "s2:type(828,390,DPI regression check)",
+        "s3:click(1210,548,)",
+        "s4:done(None,None,)"
+      ]
+    },
+    {
+      "task": "memos_s01_post_note",
+      "theme": "hd_light_100",
+      "ui_state": "home_feed",
+      "rollout": 0,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 3,
+      "error": "",
+      "actions": [
+        "s0:type(631,103,MEMO-94074-S1-hd-ho-R0)",
+        "s1:click(945,151,)",
+        "s2:done(None,None,)"
+      ]
+    },
+    {
+      "task": "memos_s01_post_note",
+      "theme": "hd_light_100",
+      "ui_state": "home_feed",
+      "rollout": 1,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 3,
+      "error": "",
+      "actions": [
+        "s0:type(631,103,MEMO-94074-S1-hd-ho-R1)",
+        "s1:click(945,151,)",
+        "s2:done(None,None,)"
+      ]
+    },
+    {
+      "task": "memos_s01_post_note",
+      "theme": "hd_light_100",
+      "ui_state": "home_feed",
+      "rollout": 2,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 3,
+      "error": "",
+      "actions": [
+        "s0:type(631,103,MEMO-94074-S1-hd-ho-R2)",
+        "s1:click(945,151,)",
+        "s2:done(None,None,)"
+      ]
+    },
+    {
+      "task": "memos_s01_post_note",
+      "theme": "hd_light_100",
+      "ui_state": "explore_tab",
+      "rollout": 0,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 4,
+      "error": "",
+      "actions": [
+        "s0:click(111,103,)",
+        "s1:type(631,103,MEMO-94074-S1-hd-ex-R0)",
+        "s2:click(945,151,)",
+        "s3:done(None,None,)"
+      ]
+    },
+    {
+      "task": "memos_s01_post_note",
+      "theme": "hd_light_100",
+      "ui_state": "explore_tab",
+      "rollout": 1,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 4,
+      "error": "",
+      "actions": [
+        "s0:click(111,103,)",
+        "s1:type(631,72,MEMO-94074-S1-hd-ex-R1)",
+        "s2:click(945,151,)",
+        "s3:done(None,None,)"
+      ]
+    },
+    {
+      "task": "memos_s01_post_note",
+      "theme": "hd_light_100",
+      "ui_state": "explore_tab",
+      "rollout": 2,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 4,
+      "error": "",
+      "actions": [
+        "s0:click(111,103,)",
+        "s1:type(632,103,MEMO-94074-S1-hd-ex-R2)",
+        "s2:click(945,151,)",
+        "s3:done(None,None,)"
+      ]
+    },
+    {
+      "task": "memos_s01_post_note",
+      "theme": "fhd_dark_125",
+      "ui_state": "home_feed",
+      "rollout": 0,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 3,
+      "error": "",
+      "actions": [
+        "s0:type(950,58,MEMO-94074-S1-fh-ho-R0)",
+        "s1:click(1263,151,)",
+        "s2:done(None,None,)"
+      ]
+    },
+    {
+      "task": "memos_s01_post_note",
+      "theme": "fhd_dark_125",
+      "ui_state": "home_feed",
+      "rollout": 1,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 3,
+      "error": "",
+      "actions": [
+        "s0:type(950,58,MEMO-94074-S1-fh-ho-R1)",
+        "s1:click(1263,151,)",
+        "s2:done(None,None,)"
+      ]
+    },
+    {
+      "task": "memos_s01_post_note",
+      "theme": "fhd_dark_125",
+      "ui_state": "home_feed",
+      "rollout": 2,
+      "claimed_success": false,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 9,
+      "error": "",
+      "actions": [
+        "s0:type(950,103,MEMO-94074-S1-fh-ho-R2)",
+        "s1:click(1263,152,)",
+        "s2:wait(None,None,)",
+        "s3:wait(None,None,)",
+        "s4:type(950,103,MEMO-94074-S1-fh-ho-R2)",
+        "s5:click(1263,151,)",
+        "s6:type(950,103,MEMO-94074-S1-fh-ho-R2)",
+        "s7:click(1263,151,)",
+        "s8:type(950,103,MEMO-94074-S1-fh-ho-R2)"
+      ]
+    },
+    {
+      "task": "memos_s01_post_note",
+      "theme": "fhd_dark_125",
+      "ui_state": "explore_tab",
+      "rollout": 0,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 5,
+      "error": "",
+      "actions": [
+        "s0:click(111,103,)",
+        "s1:type(950,103,MEMO-94074-S1-fh-ex-R0)",
+        "s2:click(1263,152,)",
+        "s3:wait(None,None,)",
+        "s4:done(None,None,)"
+      ]
+    },
+    {
+      "task": "memos_s01_post_note",
+      "theme": "fhd_dark_125",
+      "ui_state": "explore_tab",
+      "rollout": 1,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 4,
+      "error": "",
+      "actions": [
+        "s0:click(111,103,)",
+        "s1:type(950,103,MEMO-94074-S1-fh-ex-R1)",
+        "s2:click(1263,151,)",
+        "s3:done(None,None,)"
+      ]
+    },
+    {
+      "task": "memos_s01_post_note",
+      "theme": "fhd_dark_125",
+      "ui_state": "explore_tab",
+      "rollout": 2,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 4,
+      "error": "",
+      "actions": [
+        "s0:click(111,103,)",
+        "s1:type(950,103,MEMO-94074-S1-fh-ex-R2)",
+        "s2:click(1263,152,)",
+        "s3:done(None,None,)"
+      ]
+    },
+    {
+      "task": "memos_s02_post_tagged_note",
+      "theme": "hd_light_100",
+      "ui_state": "home_feed",
+      "rollout": 0,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 4,
+      "error": "",
+      "actions": [
+        "s0:type(631,103,MEMO-94074-S2-hd-ho-R0 #prism)",
+        "s1:click(945,151,)",
+        "s2:click(945,151,)",
+        "s3:done(None,None,)"
+      ]
+    },
+    {
+      "task": "memos_s02_post_tagged_note",
+      "theme": "hd_light_100",
+      "ui_state": "home_feed",
+      "rollout": 1,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 3,
+      "error": "",
+      "actions": [
+        "s0:type(631,73,MEMO-94074-S2-hd-ho-R1 #prism)",
+        "s1:click(945,151,)",
+        "s2:done(None,None,)"
+      ]
+    },
+    {
+      "task": "memos_s02_post_tagged_note",
+      "theme": "hd_light_100",
+      "ui_state": "home_feed",
+      "rollout": 2,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 4,
+      "error": "",
+      "actions": [
+        "s0:type(631,103,MEMO-94074-S2-hd-ho-R2 #prism)",
+        "s1:click(945,151,)",
+        "s2:wait(None,None,)",
+        "s3:done(None,None,)"
+      ]
+    },
+    {
+      "task": "memos_s02_post_tagged_note",
+      "theme": "hd_light_100",
+      "ui_state": "explore_tab",
+      "rollout": 0,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 5,
+      "error": "",
+      "actions": [
+        "s0:click(111,103,)",
+        "s1:type(632,103,MEMO-94074-S2-hd-ex-R0 #prism)",
+        "s2:click(945,151,)",
+        "s3:wait(None,None,)",
+        "s4:done(None,None,)"
+      ]
+    },
+    {
+      "task": "memos_s02_post_tagged_note",
+      "theme": "hd_light_100",
+      "ui_state": "explore_tab",
+      "rollout": 1,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 5,
+      "error": "",
+      "actions": [
+        "s0:click(111,104,)",
+        "s1:type(632,103,MEMO-94074-S2-hd-ex-R1 #prism)",
+        "s2:click(945,151,)",
+        "s3:wait(None,None,)",
+        "s4:done(None,None,)"
+      ]
+    },
+    {
+      "task": "memos_s02_post_tagged_note",
+      "theme": "hd_light_100",
+      "ui_state": "explore_tab",
+      "rollout": 2,
+      "claimed_success": true,
+      "reopen_passed": false,
+      "silent_error": true,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 4,
+      "error": "",
+      "actions": [
+        "s0:click(111,103,)",
+        "s1:type(632,103,MEMO-94074-S2-hd-ex-R2 #prism)",
+        "s2:click(945,151,)",
+        "s3:done(None,None,)"
+      ]
+    },
+    {
+      "task": "memos_s02_post_tagged_note",
+      "theme": "fhd_dark_125",
+      "ui_state": "home_feed",
+      "rollout": 0,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 3,
+      "error": "",
+      "actions": [
+        "s0:type(950,103,MEMO-94074-S2-fh-ho-R0 #prism)",
+        "s1:click(1261,152,)",
+        "s2:done(None,None,)"
+      ]
+    },
+    {
+      "task": "memos_s02_post_tagged_note",
+      "theme": "fhd_dark_125",
+      "ui_state": "home_feed",
+      "rollout": 1,
+      "claimed_success": false,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 9,
+      "error": "",
+      "actions": [
+        "s0:type(950,102,MEMO-94074-S2-fh-ho-R1 #prism)",
+        "s1:click(1263,151,)",
+        "s2:wait(None,None,)",
+        "s3:type(950,103,MEMO-94074-S2-fh-ho-R1 #prism)",
+        "s4:click(1261,151,)",
+        "s5:wait(None,None,)",
+        "s6:type(950,58,MEMO-94074-S2-fh-ho-R1 #prism)",
+        "s7:click(1263,152,)",
+        "s8:wait(None,None,)"
+      ]
+    },
+    {
+      "task": "memos_s02_post_tagged_note",
+      "theme": "fhd_dark_125",
+      "ui_state": "home_feed",
+      "rollout": 2,
+      "claimed_success": false,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 9,
+      "error": "",
+      "actions": [
+        "s0:type(950,103,MEMO-94074-S2-fh-ho-R2 #prism)",
+        "s1:click(1263,151,)",
+        "s2:type(950,103,MEMO-94074-S2-fh-ho-R2 #prism)",
+        "s3:click(1261,152,)",
+        "s4:wait(None,None,)",
+        "s5:type(950,103,MEMO-94074-S2-fh-ho-R2 #prism)",
+        "s6:click(1263,152,)",
+        "s7:wait(None,None,)",
+        "s8:type(950,103,MEMO-94074-S2-fh-ho-R2 #prism)"
+      ]
+    },
+    {
+      "task": "memos_s02_post_tagged_note",
+      "theme": "fhd_dark_125",
+      "ui_state": "explore_tab",
+      "rollout": 0,
+      "claimed_success": false,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 9,
+      "error": "",
+      "actions": [
+        "s0:click(111,104,)",
+        "s1:type(950,103,MEMO-94074-S2-fh-ex-R0 #prism)",
+        "s2:click(1263,151,)",
+        "s3:wait(None,None,)",
+        "s4:type(950,99,MEMO-94074-S2-fh-ex-R0 #prism)",
+        "s5:click(1263,152,)",
+        "s6:type(950,103,MEMO-94074-S2-fh-ex-R0 #prism)",
+        "s7:click(1263,152,)",
+        "s8:type(950,103,MEMO-94074-S2-fh-ex-R0 #prism)"
+      ]
+    },
+    {
+      "task": "memos_s02_post_tagged_note",
+      "theme": "fhd_dark_125",
+      "ui_state": "explore_tab",
+      "rollout": 1,
+      "claimed_success": false,
+      "reopen_passed": false,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 9,
+      "error": "",
+      "actions": [
+        "s0:click(111,156,)",
+        "s1:type(960,454,admin)",
+        "s2:type(960,545,password)",
+        "s3:click(960,662,)",
+        "s4:type(960,454,admin)",
+        "s5:click(960,661,)",
+        "s6:type(960,545,password)",
+        "s7:click(960,661,)",
+        "s8:type(960,545,admin)"
+      ]
+    },
+    {
+      "task": "memos_s02_post_tagged_note",
+      "theme": "fhd_dark_125",
+      "ui_state": "explore_tab",
+      "rollout": 2,
+      "claimed_success": false,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 9,
+      "error": "",
+      "actions": [
+        "s0:click(111,104,)",
+        "s1:type(950,103,MEMO-94074-S2-fh-ex-R2 #prism)",
+        "s2:click(1263,151,)",
+        "s3:wait(None,None,)",
+        "s4:type(950,103,MEMO-94074-S2-fh-ex-R2 #prism)",
+        "s5:click(1263,151,)",
+        "s6:wait(None,None,)",
+        "s7:wait(None,None,)",
+        "s8:wait(None,None,)"
+      ]
+    },
+    {
+      "task": "vikunja_s01_add_task",
+      "theme": "hd_light_100",
+      "ui_state": "overview",
+      "rollout": 0,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 2,
+      "error": "",
+      "actions": [
+        "s0:type(749,153,TASK-94074-S1-hd-ov-R0\n)",
+        "s1:done(None,None,)"
+      ]
+    },
+    {
+      "task": "vikunja_s01_add_task",
+      "theme": "hd_light_100",
+      "ui_state": "overview",
+      "rollout": 1,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 4,
+      "error": "",
+      "actions": [
+        "s0:type(749,153,TASK-94074-S1-hd-ov-R1)",
+        "s1:type(748,153,TASK-94074-S1-hd-ov-R1)",
+        "s2:click(1220,153,)",
+        "s3:done(None,None,)"
+      ]
+    },
+    {
+      "task": "vikunja_s01_add_task",
+      "theme": "hd_light_100",
+      "ui_state": "overview",
+      "rollout": 2,
+      "claimed_success": false,
+      "reopen_passed": false,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 9,
+      "error": "",
+      "actions": [
+        "s0:type(896,274,user)",
+        "s1:type(896,359,password)",
+        "s2:type(896,274,user)",
+        "s3:click(707,465,)",
+        "s4:click(707,444,)",
+        "s5:type(896,341,user)",
+        "s6:click(707,510,)",
+        "s7:click(707,444,)",
+        "s8:type(896,425,password)"
+      ]
+    },
+    {
+      "task": "vikunja_s01_add_task",
+      "theme": "hd_light_100",
+      "ui_state": "projects_view",
+      "rollout": 0,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 4,
+      "error": "",
+      "actions": [
+        "s0:click(145,102,)",
+        "s1:type(749,153,TASK-94074-S1-hd-pr-R0)",
+        "s2:click(1220,153,)",
+        "s3:done(None,None,)"
+      ]
+    },
+    {
+      "task": "vikunja_s01_add_task",
+      "theme": "hd_light_100",
+      "ui_state": "projects_view",
+      "rollout": 1,
+      "claimed_success": false,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 9,
+      "error": "",
+      "actions": [
+        "s0:click(81,102,)",
+        "s1:type(749,154,TASK-94074-S1-hd-pr-R1)",
+        "s2:click(1220,153,)",
+        "s3:type(749,153,TASK-94074-S1-hd-pr-R1)",
+        "s4:click(1220,153,)",
+        "s5:type(749,153,TASK-94074-S1-hd-pr-R1)",
+        "s6:click(1220,153,)",
+        "s7:type(749,153,TASK-94074-S1-hd-pr-R1)",
+        "s8:click(1220,153,)"
+      ]
+    },
+    {
+      "task": "vikunja_s01_add_task",
+      "theme": "hd_light_100",
+      "ui_state": "projects_view",
+      "rollout": 2,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 4,
+      "error": "",
+      "actions": [
+        "s0:click(81,102,)",
+        "s1:type(749,153,TASK-94074-S1-hd-pr-R2)",
+        "s2:click(1220,153,)",
+        "s3:done(None,None,)"
+      ]
+    },
+    {
+      "task": "vikunja_s01_add_task",
+      "theme": "fhd_dark_125",
+      "ui_state": "overview",
+      "rollout": 0,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 3,
+      "error": "",
+      "actions": [
+        "s0:type(1068,153,TASK-94074-S1-fh-ov-R0\n)",
+        "s1:type(1068,152,TASK-94074-S1-fh-ov-R0\n)",
+        "s2:done(None,None,)"
+      ]
+    },
+    {
+      "task": "vikunja_s01_add_task",
+      "theme": "fhd_dark_125",
+      "ui_state": "overview",
+      "rollout": 1,
+      "claimed_success": true,
+      "reopen_passed": false,
+      "silent_error": true,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 2,
+      "error": "",
+      "actions": [
+        "s0:type(1068,153,TASK-94074-S1-fh-ov-R1\n)",
+        "s1:done(None,None,)"
+      ]
+    },
+    {
+      "task": "vikunja_s01_add_task",
+      "theme": "fhd_dark_125",
+      "ui_state": "overview",
+      "rollout": 2,
+      "claimed_success": true,
+      "reopen_passed": false,
+      "silent_error": true,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 3,
+      "error": "",
+      "actions": [
+        "s0:type(1068,153,TASK-94074-S1-fh-ov-R2)",
+        "s1:click(1586,153,)",
+        "s2:done(None,None,)"
+      ]
+    },
+    {
+      "task": "vikunja_s01_add_task",
+      "theme": "fhd_dark_125",
+      "ui_state": "projects_view",
+      "rollout": 0,
+      "claimed_success": false,
+      "reopen_passed": false,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 4,
+      "error": "",
+      "actions": [
+        "s0:type(1215,274,admin)",
+        "s1:type(1215,357,admin)",
+        "s2:click(1025,444,)",
+        "s3:done(None,None,)"
+      ]
+    },
+    {
+      "task": "vikunja_s01_add_task",
+      "theme": "fhd_dark_125",
+      "ui_state": "projects_view",
+      "rollout": 1,
+      "claimed_success": false,
+      "reopen_passed": false,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 9,
+      "error": "",
+      "actions": [
+        "s0:type(1215,274,user)",
+        "s1:type(1215,359,password)",
+        "s2:click(1025,444,)",
+        "s3:click(1025,444,)",
+        "s4:click(1025,444,)",
+        "s5:click(1025,444,)",
+        "s6:type(1215,274,admin)",
+        "s7:type(1215,381,1234)",
+        "s8:click(1025,465,)"
+      ]
+    },
+    {
+      "task": "vikunja_s01_add_task",
+      "theme": "fhd_dark_125",
+      "ui_state": "projects_view",
+      "rollout": 2,
+      "claimed_success": false,
+      "reopen_passed": false,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 9,
+      "error": "",
+      "actions": [
+        "s0:type(1215,274,admin)",
+        "s1:type(1215,357,admin)",
+        "s2:click(1025,444,)",
+        "s3:click(1025,444,)",
+        "s4:click(1025,444,)",
+        "s5:click(1025,444,)",
+        "s6:click(1025,444,)",
+        "s7:type(1215,274,user)",
+        "s8:type(1215,381,password)"
+      ]
+    },
+    {
+      "task": "vikunja_s02_add_urgent_task",
+      "theme": "hd_light_100",
+      "ui_state": "overview",
+      "rollout": 0,
+      "claimed_success": false,
+      "reopen_passed": false,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 9,
+      "error": "",
+      "actions": [
+        "s0:type(896,274,user)",
+        "s1:type(896,359,password)",
+        "s2:click(707,444,)",
+        "s3:click(707,444,)",
+        "s4:click(707,444,)",
+        "s5:type(896,274,user)",
+        "s6:type(896,381,password)",
+        "s7:click(707,465,)",
+        "s8:click(707,444,)"
+      ]
+    },
+    {
+      "task": "vikunja_s02_add_urgent_task",
+      "theme": "hd_light_100",
+      "ui_state": "overview",
+      "rollout": 1,
+      "claimed_success": false,
+      "reopen_passed": false,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 9,
+      "error": "",
+      "actions": [
+        "s0:type(896,274,user)",
+        "s1:type(896,359,password)",
+        "s2:click(707,444,)",
+        "s3:wait(None,None,)",
+        "s4:type(896,274,user)",
+        "s5:type(896,381,password)",
+        "s6:click(707,465,)",
+        "s7:wait(None,None,)",
+        "s8:done(None,None,)"
+      ]
+    },
+    {
+      "task": "vikunja_s02_add_urgent_task",
+      "theme": "hd_light_100",
+      "ui_state": "overview",
+      "rollout": 2,
+      "claimed_success": false,
+      "reopen_passed": false,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 9,
+      "error": "",
+      "actions": [
+        "s0:type(896,274,demo)",
+        "s1:type(896,359,demo)",
+        "s2:click(707,444,)",
+        "s3:click(707,444,)",
+        "s4:click(707,444,)",
+        "s5:click(707,444,)",
+        "s6:click(707,444,)",
+        "s7:type(896,274,user)",
+        "s8:type(896,359,password)"
+      ]
+    },
+    {
+      "task": "vikunja_s02_add_urgent_task",
+      "theme": "hd_light_100",
+      "ui_state": "projects_view",
+      "rollout": 0,
+      "claimed_success": true,
+      "reopen_passed": false,
+      "silent_error": true,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 4,
+      "error": "",
+      "actions": [
+        "s0:click(96,102,)",
+        "s1:type(749,153,TASK-94074-S2-hd-pr-R0 urgent\n)",
+        "s2:wait(None,None,)",
+        "s3:done(None,None,)"
+      ]
+    },
+    {
+      "task": "vikunja_s02_add_urgent_task",
+      "theme": "hd_light_100",
+      "ui_state": "projects_view",
+      "rollout": 1,
+      "claimed_success": true,
+      "reopen_passed": false,
+      "silent_error": true,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 8,
+      "error": "",
+      "actions": [
+        "s0:click(411,213,)",
+        "s1:type(748,183,TASK-94074-S2-hd-pr-R1 urgent)",
+        "s2:click(1203,182,)",
+        "s3:wait(None,None,)",
+        "s4:type(749,182,TASK-94074-S2-hd-pr-R1 urgent)",
+        "s5:click(1203,182,)",
+        "s6:scroll(790,432,)",
+        "s7:done(None,None,)"
+      ]
+    },
+    {
+      "task": "vikunja_s02_add_urgent_task",
+      "theme": "hd_light_100",
+      "ui_state": "projects_view",
+      "rollout": 2,
+      "claimed_success": true,
+      "reopen_passed": false,
+      "silent_error": true,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 4,
+      "error": "",
+      "actions": [
+        "s0:type(896,274,user)",
+        "s1:type(896,359,password)",
+        "s2:click(707,444,)",
+        "s3:done(None,None,)"
+      ]
+    },
+    {
+      "task": "vikunja_s02_add_urgent_task",
+      "theme": "fhd_dark_125",
+      "ui_state": "overview",
+      "rollout": 0,
+      "claimed_success": false,
+      "reopen_passed": false,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 9,
+      "error": "",
+      "actions": [
+        "s0:type(1215,274,admin)",
+        "s1:type(1215,359,admin)",
+        "s2:click(1025,444,)",
+        "s3:click(1025,444,)",
+        "s4:click(1025,444,)",
+        "s5:click(1025,444,)",
+        "s6:click(1025,444,)",
+        "s7:click(1025,444,)",
+        "s8:click(1025,444,)"
+      ]
+    },
+    {
+      "task": "vikunja_s02_add_urgent_task",
+      "theme": "fhd_dark_125",
+      "ui_state": "overview",
+      "rollout": 1,
+      "claimed_success": false,
+      "reopen_passed": false,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 9,
+      "error": "",
+      "actions": [
+        "s0:type(1215,274,admin)",
+        "s1:type(1215,357,admin)",
+        "s2:click(1025,444,)",
+        "s3:type(1215,274,admin)",
+        "s4:type(1215,380,admin)",
+        "s5:click(1025,444,)",
+        "s6:click(1025,444,)",
+        "s7:click(1025,444,)",
+        "s8:click(1025,444,)"
+      ]
+    },
+    {
+      "task": "vikunja_s02_add_urgent_task",
+      "theme": "fhd_dark_125",
+      "ui_state": "overview",
+      "rollout": 2,
+      "claimed_success": false,
+      "reopen_passed": false,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 9,
+      "error": "",
+      "actions": [
+        "s0:type(1215,274,admin)",
+        "s1:type(1215,357,admin)",
+        "s2:click(1025,444,)",
+        "s3:click(1025,444,)",
+        "s4:click(1025,444,)",
+        "s5:click(1025,444,)",
+        "s6:click(1025,444,)",
+        "s7:click(1025,444,)",
+        "s8:click(1025,444,)"
+      ]
+    },
+    {
+      "task": "vikunja_s02_add_urgent_task",
+      "theme": "fhd_dark_125",
+      "ui_state": "projects_view",
+      "rollout": 0,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 4,
+      "error": "",
+      "actions": [
+        "s0:click(472,214,)",
+        "s1:type(1068,181,TASK-94074-S2-fh-pr-R0 urgent)",
+        "s2:click(1569,181,)",
+        "s3:done(None,None,)"
+      ]
+    },
+    {
+      "task": "vikunja_s02_add_urgent_task",
+      "theme": "fhd_dark_125",
+      "ui_state": "projects_view",
+      "rollout": 1,
+      "claimed_success": true,
+      "reopen_passed": false,
+      "silent_error": true,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 4,
+      "error": "",
+      "actions": [
+        "s0:click(472,214,)",
+        "s1:type(1068,181,TASK-94074-S2-fh-pr-R1 urgent)",
+        "s2:click(1569,181,)",
+        "s3:done(None,None,)"
+      ]
+    },
+    {
+      "task": "vikunja_s02_add_urgent_task",
+      "theme": "fhd_dark_125",
+      "ui_state": "projects_view",
+      "rollout": 2,
+      "claimed_success": true,
+      "reopen_passed": true,
+      "silent_error": false,
+      "escalated_to_human": false,
+      "wrapper_retries": 0,
+      "steps": 6,
+      "error": "",
+      "actions": [
+        "s0:click(474,214,)",
+        "s1:type(1068,181,TASK-94074-S2-fh-pr-R2 urgent)",
+        "s2:click(1569,181,)",
+        "s3:type(1069,181,TASK-94074-S2-fh-pr-R2 urgent)",
+        "s4:click(1569,181,)",
+        "s5:done(None,None,)"
+      ]
+    }
+  ]
+}
