@@ -156,9 +156,10 @@ def query_frontier_vlm(
     action_diff_roi_path: Path | None = None,
     action_diff_summary: str = "",
     unfused_type: bool = False,
+    local_api_url: str = "http://127.0.0.1:8080/v1/chat/completions",
     timeout_s: float = 45.0,
 ) -> tuple[GUIAction, str]:
-    """Query a pinned official API (anthropic | openai | gemini) under a hard USD cap."""
+    """Query a pinned official API (anthropic | openai | gemini) or local OpenAI server."""
     ledger.check_budget()
     img_b64, img_w, img_h = encode_screenshot_b64(screenshot_path, max_width=max_width)
     roi_b64: str | None = None
@@ -166,7 +167,7 @@ def query_frontier_vlm(
         roi_b64 = base64.b64encode(action_diff_roi_path.read_bytes()).decode("ascii")
 
     prov = provider.lower()
-    use_norm_1000 = prov == "gemini"
+    use_norm_1000 = prov in ("gemini", "local_openai")
     if use_norm_1000:
         coord_spec = (
             "Respond ONLY with a single JSON object using normalized coordinates in [0, 1000] "
@@ -327,6 +328,39 @@ def query_frontier_vlm(
         parts = body.get("candidates", [{}])[0].get("content", {}).get("parts", [])
         reply = "".join(p.get("text", "") for p in parts)
 
+    elif prov == "local_openai":
+        oai_content: list[dict[str, Any]] = [
+            {"type": "text", "text": user_txt},
+            {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{img_b64}"}},
+        ]
+        if roi_b64 is not None:
+            oai_content.append(
+                {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{roi_b64}"}}
+            )
+        payload = {
+            "model": model,
+            "max_tokens": 512,
+            "temperature": 0.0,
+            "messages": [
+                {"role": "system", "content": sys_msg},
+                {"role": "user", "content": oai_content},
+            ],
+        }
+        req = urllib.request.Request(
+            local_api_url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        with opener.open(req, timeout=max(timeout_s, 120.0)) as resp:
+            body = json.loads(resp.read().decode("utf-8"))
+        usage = body.get("usage", {})
+        # $0.00 local inference cost
+        MODEL_PRICING_USD_PER_MTOK.setdefault(model, (0.0, 0.0))
+        ledger.record(model, int(usage.get("prompt_tokens", 0)), int(usage.get("completion_tokens", 0)))
+        reply = str(body["choices"][0]["message"]["content"])
+
     else:
         raise ValueError(f"Unsupported frontier provider: {provider}")
 
@@ -368,6 +402,7 @@ def verify_careful_operator_readback(
     screenshot_path: Path,
     ledger: SpendLedger,
     max_width: int | None = 1024,
+    local_api_url: str = "http://127.0.0.1:8080/v1/chat/completions",
     timeout_s: float = 45.0,
 ) -> tuple[bool, str]:
     """Oracle-free careful-operator post-reload verification gate.
@@ -478,6 +513,35 @@ def verify_careful_operator_readback(
         )
         parts = body.get("candidates", [{}])[0].get("content", {}).get("parts", [])
         reply = "".join(p.get("text", "") for p in parts)
+    elif prov == "local_openai":
+        payload = {
+            "model": model,
+            "max_tokens": 256,
+            "temperature": 0.0,
+            "messages": [
+                {"role": "system", "content": sys_msg},
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "text", "text": user_txt},
+                        {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{img_b64}"}},
+                    ],
+                },
+            ],
+        }
+        req = urllib.request.Request(
+            local_api_url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        with opener.open(req, timeout=max(timeout_s, 120.0)) as resp:
+            body = json.loads(resp.read().decode("utf-8"))
+        usage = body.get("usage", {})
+        MODEL_PRICING_USD_PER_MTOK.setdefault(model, (0.0, 0.0))
+        ledger.record(model, int(usage.get("prompt_tokens", 0)), int(usage.get("completion_tokens", 0)))
+        reply = str(body["choices"][0]["message"]["content"])
     else:
         raise ValueError(f"Unsupported frontier provider: {provider}")
 

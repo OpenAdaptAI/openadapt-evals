@@ -229,6 +229,9 @@ def build_vikunja_tasks(
     return tasks
 
 
+_VIKUNJA_JWT_CACHE: dict[str, str] = {}
+
+
 def _login_app(
     page: Any, app_id: str, gitea_url: str, memos_url: str, vikunja_url: str = "http://127.0.0.1:8311"
 ) -> None:
@@ -262,18 +265,21 @@ def _login_app(
         raise RuntimeError("InfraLoginError: Memos login failed after 3 attempts")
 
     if app_id == "vikunja_real_docker":
-        # Direct REST JWT injection (<20ms, zero Vue SPA login race)
-        req = _urlreq.Request(
-            f"{vikunja_url}/api/v1/login",
-            data=json.dumps({"username": "prism", "password": "PrismSandbox123!"}).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
-            method="POST",
-        )
-        opener = _urlreq.build_opener(_urlreq.ProxyHandler({}))
-        with opener.open(req, timeout=10.0) as resp:
-            tok = json.loads(resp.read().decode("utf-8")).get("token", "")
+        # Direct REST JWT injection (<20ms, cached per process to avoid /api/v1/login 429 rate limit)
+        tok = _VIKUNJA_JWT_CACHE.get(vikunja_url, "")
         if not tok:
-            raise RuntimeError("InfraLoginError: Vikunja REST login returned empty token")
+            req = _urlreq.Request(
+                f"{vikunja_url}/api/v1/login",
+                data=json.dumps({"username": "prism", "password": "PrismSandbox123!"}).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            opener = _urlreq.build_opener(_urlreq.ProxyHandler({}))
+            with opener.open(req, timeout=10.0) as resp:
+                tok = json.loads(resp.read().decode("utf-8")).get("token", "")
+            if not tok:
+                raise RuntimeError("InfraLoginError: Vikunja REST login returned empty token")
+            _VIKUNJA_JWT_CACHE[vikunja_url] = tok
         page.goto(f"{vikunja_url}/login", wait_until="domcontentloaded", timeout=15000)
         page.evaluate("(t) => { window.localStorage.setItem('token', t); }", tok)
         page.goto(f"{vikunja_url}/", wait_until="domcontentloaded", timeout=15000)
@@ -385,6 +391,7 @@ def _oracle_free_careful_operator_gate(
     memos_url: str,
     vikunja_url: str,
     max_width: int | None,
+    local_api_url: str = "http://127.0.0.1:8080/v1/chat/completions",
 ) -> tuple[bool, str]:
     """Oracle-free careful-operator post-reload verification gate (openadapt.wrap).
 
@@ -407,6 +414,7 @@ def _oracle_free_careful_operator_gate(
             screenshot_path=reopen_shot,
             ledger=ledger,
             max_width=max_width,
+            local_api_url=local_api_url,
         )
     except Exception as exc:
         return False, f"reopen_gate_error: {type(exc).__name__}: {exc}"
@@ -416,7 +424,10 @@ def _oracle_free_careful_operator_gate(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Real Docker PRISM-Desktop Frontier Eval")
-    parser.add_argument("--provider", choices=("anthropic", "openai", "gemini"), required=True)
+    parser.add_argument(
+        "--provider", choices=("anthropic", "openai", "gemini", "local_openai"), required=True
+    )
+    parser.add_argument("--local-api-url", type=str, default="http://127.0.0.1:8080/v1/chat/completions")
     parser.add_argument("--model", type=str, required=True)
     parser.add_argument(
         "--arm",
@@ -534,6 +545,7 @@ def main() -> None:
                                 action_diff_roi_path=roi_path,
                                 action_diff_summary=roi_summary,
                                 unfused_type=args.unfused_type,
+                                local_api_url=args.local_api_url,
                             )
                             actions_taken.append(act)
                             astr = f"s{step}:{act.kind}({act.x},{act.y},{act.text or act.keys})"
@@ -556,6 +568,7 @@ def main() -> None:
                                         memos_url=args.memos_url,
                                         vikunja_url=args.vikunja_url,
                                         max_width=max_width,
+                                        local_api_url=args.local_api_url,
                                     )
                                     if gate_ok:
                                         claimed_success = True
