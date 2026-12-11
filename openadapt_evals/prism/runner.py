@@ -78,16 +78,11 @@ def reference_solver_executor(
     sandbox_workspace: Path,
     rollout_idx: int,
 ) -> DualVerificationResult:
-    """Reference solver verifying that seeded artifacts exist and are solvable."""
-    manifest = sandbox_workspace / "prism_profile_manifest.json"
-    ok = manifest.exists() and bool(config.instruction) and "{{" not in config.instruction
-    return evaluate_dual_verification(
-        supervisor_reopen_passed=ok,
-        claimed_success=ok,
-        receipt_outcome="VERIFIED" if ok else "REFUSED",
-        privileged_state_passed=ok,
-        notes=f"reference_solver rollout={rollout_idx}",
-    )
+    """Real executable reference solver mutating seeded artifacts and verifying reopen."""
+    from openadapt_evals.prism.reference_solvers import execute_reference_solution
+
+    _ = rollout_idx
+    return execute_reference_solution(config, sandbox_workspace)
 
 
 def run_prism_sweep(

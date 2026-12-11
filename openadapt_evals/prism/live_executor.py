@@ -248,6 +248,10 @@ def verify_independent_reopen(
             reopen_passed = False
     elif isinstance(row_match, Mapping) and row_match:
         reopen_passed = _verify_disk_effect(workspace, row_match)
+        if not reopen_passed and collection and (workspace / "app_state.sqlite").exists():
+            reopen_passed = _row_matches_in_sqlite(
+                workspace / "app_state.sqlite", collection, row_match
+            )
     else:
         reopen_passed = False
 

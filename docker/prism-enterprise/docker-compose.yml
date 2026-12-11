@@ -1,0 +1,75 @@
+# Real self-hosted enterprise Docker stack for PRISM-Desktop (Linux / Azure / Lab host).
+# Replaces the Colab lightweight SQLite sandbox with real OpenEMR, Nextcloud, and InvoiceNinja.
+#
+# Usage:
+#   docker compose -f docker/prism-enterprise/docker-compose.yml up -d
+#   # OpenEMR:      http://127.0.0.1:8300
+#   # InvoiceNinja: http://127.0.0.1:8301
+#   # Nextcloud:    http://127.0.0.1:8302
+
+services:
+  openemr-mysql:
+    image: mariadb:11.4
+    environment:
+      MYSQL_ROOT_PASSWORD: prism_root_synthetic
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  openemr:
+    image: openemr/openemr:7.0.2
+    depends_on:
+      openemr-mysql:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8300:80"
+    environment:
+      MYSQL_HOST: openemr-mysql
+      MYSQL_ROOT_PASS: prism_root_synthetic
+      MYSQL_USER: openemr
+      MYSQL_PASS: openemr_synthetic
+      OE_USER: admin
+      OE_PASS: prism_admin_synthetic
+
+  nextcloud:
+    image: nextcloud:29-apache
+    ports:
+      - "127.0.0.1:8302:80"
+    environment:
+      SQLITE_DATABASE: nextcloud
+      NEXTCLOUD_ADMIN_USER: admin
+      NEXTCLOUD_ADMIN_PASSWORD: prism_admin_synthetic
+      NEXTCLOUD_TRUSTED_DOMAINS: "127.0.0.1 localhost"
+
+  invoiceninja-db:
+    image: mariadb:11.4
+    environment:
+      MYSQL_ROOT_PASSWORD: prism_root_synthetic
+      MYSQL_DATABASE: ninja
+      MYSQL_USER: ninja
+      MYSQL_PASSWORD: ninja_synthetic
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  invoiceninja:
+    image: invoiceninja/invoiceninja:5
+    depends_on:
+      invoiceninja-db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8301:80"
+    environment:
+      APP_URL: "http://127.0.0.1:8301"
+      APP_KEY: "base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+      APP_DEBUG: "false"
+      DB_HOST: invoiceninja-db
+      DB_DATABASE: ninja
+      DB_USERNAME: ninja
+      DB_PASSWORD: ninja_synthetic
+      IN_USER_EMAIL: "admin@prism-sandbox.org"
+      IN_PASSWORD: "prism_admin_synthetic"

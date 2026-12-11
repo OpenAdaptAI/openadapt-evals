@@ -84,6 +84,7 @@ ENGINE_FILES = [
         "local_webapp.py",
         "live_executor.py",
         "vlm_runner.py",
+        "reference_solvers.py",
     )
 ]
 
@@ -559,3 +560,14 @@ class TestColabRuntimeAndDualVerifier:
         assert mads["theme"].min_rollouts_per_config == 1
         assert mads["theme"].null_noise_mad == pytest.approx(0.5)
         assert mads["theme"].excess_mad == pytest.approx(0.5)
+
+        # 6. Real executable reference solver passes across all 10 packs (disk + SQLite)
+        from openadapt_evals.prism.reference_solvers import execute_reference_solution
+
+        for pack in packs:
+            pack_cfg = compile_verified_space([pack]).verified_configs[0]
+            prof = next(p for p in pack.data_profiles if p.profile_id == pack_cfg.profile_id)
+            pws = tmp_path / f"ref_{pack.app_id}"
+            materialize_profile_artifacts(prof, pws, domain=pack.domain)
+            res = execute_reference_solution(pack_cfg, pws)
+            assert res.supervisor_reopen_passed is True, f"Reference solver failed for {pack.app_id}/{pack_cfg.scenario_id}"
