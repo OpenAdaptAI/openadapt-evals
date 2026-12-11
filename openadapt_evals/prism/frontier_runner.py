@@ -16,7 +16,11 @@ import base64
 import io
 import json
 import os
+import random
 import ssl
+import threading
+import time
+import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -57,22 +61,52 @@ class SpendLedger:
     output_tokens: int = 0
     calls: int = 0
     history: list[dict[str, Any]] = field(default_factory=list)
+    _lock: threading.Lock = field(default_factory=threading.Lock, repr=False, compare=False)
 
     def check_budget(self, reserve_usd: float = 0.05) -> None:
-        if self.spent_usd + reserve_usd > self.max_usd:
-            raise BudgetExceededError(
-                f"Spend cap reached: spent=${self.spent_usd:.4f} + reserve=${reserve_usd:.4f} > cap=${self.max_usd:.2f}"
-            )
+        with self._lock:
+            if self.spent_usd + reserve_usd > self.max_usd:
+                raise BudgetExceededError(
+                    f"Spend cap reached: spent=${self.spent_usd:.4f} + reserve=${reserve_usd:.4f} > cap=${self.max_usd:.2f}"
+                )
 
     def record(self, model: str, in_tok: int, out_tok: int) -> float:
         in_rate, out_rate = MODEL_PRICING_USD_PER_MTOK.get(model, (15.0, 75.0))
         cost = (in_tok / 1_000_000.0) * in_rate + (out_tok / 1_000_000.0) * out_rate
-        self.spent_usd += cost
-        self.input_tokens += in_tok
-        self.output_tokens += out_tok
-        self.calls += 1
-        self.history.append({"model": model, "in_tok": in_tok, "out_tok": out_tok, "usd": round(cost, 6)})
+        with self._lock:
+            self.spent_usd += cost
+            self.input_tokens += in_tok
+            self.output_tokens += out_tok
+            self.calls += 1
+            self.history.append({"model": model, "in_tok": in_tok, "out_tok": out_tok, "usd": round(cost, 6)})
         return cost
+
+
+def _urlopen_with_retry(
+    req: urllib.request.Request, *, timeout_s: float, max_retries: int = 3
+) -> dict[str, Any]:
+    """Execute HTTP request with exponential backoff on transient 429/5xx errors."""
+    ctx = _ssl_context()
+    last_exc: Exception | None = None
+    for attempt in range(max_retries + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout_s, context=ctx) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            last_exc = exc
+            if exc.code in (429, 500, 502, 503, 504) and attempt < max_retries:
+                backoff = min(20.0, (2.0**attempt) * 1.5 + random.uniform(0.0, 0.8))
+                time.sleep(backoff)
+                continue
+            raise
+        except urllib.error.URLError as exc:
+            last_exc = exc
+            if attempt < max_retries:
+                time.sleep(1.5 * (attempt + 1))
+                continue
+            raise
+    assert last_exc is not None
+    raise last_exc
 
 
 def _ssl_context() -> ssl.SSLContext:
@@ -84,15 +118,17 @@ def _ssl_context() -> ssl.SSLContext:
         return ssl.create_default_context()
 
 
-def encode_screenshot_b64(screenshot_path: Path, *, max_width: int = 1024) -> tuple[str, int, int]:
-    """Downscale screenshot proportionally to ``max_width`` and return (b64, img_w, img_h)."""
+def encode_screenshot_b64(
+    screenshot_path: Path, *, max_width: int | None = 1024
+) -> tuple[str, int, int]:
+    """Downscale screenshot proportionally to ``max_width`` (or keep native if None)."""
     raw = screenshot_path.read_bytes()
     try:
         from PIL import Image
 
         with Image.open(io.BytesIO(raw)) as img:
             w, h = img.width, img.height
-            if w > max_width:
+            if max_width is not None and w > max_width:
                 h = max(1, int(round(h * (max_width / w))))
                 w = max_width
                 img = img.resize((w, h), Image.Resampling.LANCZOS)
@@ -100,7 +136,8 @@ def encode_screenshot_b64(screenshot_path: Path, *, max_width: int = 1024) -> tu
             img.convert("RGB").save(buf, format="PNG", optimize=True)
             return base64.b64encode(buf.getvalue()).decode("ascii"), w, h
     except Exception:
-        return base64.b64encode(raw).decode("ascii"), max_width, max_width
+        fallback_w = max_width or 1280
+        return base64.b64encode(raw).decode("ascii"), fallback_w, fallback_w
 
 
 def query_frontier_vlm(
@@ -115,11 +152,12 @@ def query_frontier_vlm(
     screen_height: int,
     ledger: SpendLedger,
     readback_prompt: bool = False,
+    max_width: int | None = 1024,
     timeout_s: float = 45.0,
 ) -> tuple[GUIAction, str]:
     """Query a pinned official API (anthropic | openai | gemini) under a hard USD cap."""
     ledger.check_budget()
-    img_b64, img_w, img_h = encode_screenshot_b64(screenshot_path, max_width=1024)
+    img_b64, img_w, img_h = encode_screenshot_b64(screenshot_path, max_width=max_width)
     prov = provider.lower()
     use_norm_1000 = prov == "gemini"
     if use_norm_1000:
@@ -135,17 +173,19 @@ def query_frontier_vlm(
     sys_msg = (
         f"You are a desktop GUI agent viewing a {img_w}x{img_h} pixel screenshot. "
         + coord_spec
-        + '{"action": "click|double_click|type|hotkey|scroll|done", "x": int, "y": int, '
-        '"text": "...", "keys": "ctrl+s", "claimed_success": true|false}. '
+        + '{"action": "click|double_click|triple_click|type|hotkey|scroll|wait|done", '
+        '"x": int, "y": int, "text": "...", "keys": "ctrl+s", "direction": "up|down", "delta": int, '
+        '"claimed_success": true|false}. '
         'Use {"action": "type", "x": int, "y": int, "text": "..."} to click a text input and type text into it; '
         'use {"action": "click", "x": int, "y": int} to click buttons or links without "text". '
-        "When the task is complete, emit {\"action\": \"done\", \"claimed_success\": true}."
+        'When the task is complete, emit {"action": "done", "claimed_success": true}. '
+        'If you cannot complete the task, emit {"action": "done", "claimed_success": false}.'
         + (READBACK_ADDENDUM if readback_prompt else "")
     )
     user_txt = (
         f"Task: {instruction}\n"
         f"Step: {step_idx}\n"
-        f"Recent actions: {history[-4:]}\n"
+        f"Recent actions: {history[-6:]}\n"
         "Respond ONLY with a single JSON action."
     )
     if prov == "anthropic":
@@ -154,7 +194,7 @@ def query_frontier_vlm(
             raise RuntimeError("ANTHROPIC_API_KEY is not set")
         payload = {
             "model": model,
-            "max_tokens": 256,
+            "max_tokens": 512,
             "temperature": 0.0,
             "system": sys_msg,
             "messages": [
@@ -180,8 +220,7 @@ def query_frontier_vlm(
             },
             method="POST",
         )
-        with urllib.request.urlopen(req, timeout=timeout_s, context=_ssl_context()) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
+        body = _urlopen_with_retry(req, timeout_s=timeout_s)
         usage = body.get("usage", {})
         ledger.record(model, int(usage.get("input_tokens", 0)), int(usage.get("output_tokens", 0)))
         reply = "".join(
@@ -194,8 +233,9 @@ def query_frontier_vlm(
             raise RuntimeError("OPENAI_API_KEY is not set")
         payload = {
             "model": model,
-            "max_tokens": 256,
+            "max_tokens": 512,
             "temperature": 0.0,
+            "response_format": {"type": "json_object"},
             "messages": [
                 {"role": "system", "content": sys_msg},
                 {
@@ -216,8 +256,7 @@ def query_frontier_vlm(
             },
             method="POST",
         )
-        with urllib.request.urlopen(req, timeout=timeout_s, context=_ssl_context()) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
+        body = _urlopen_with_retry(req, timeout_s=timeout_s)
         usage = body.get("usage", {})
         ledger.record(model, int(usage.get("prompt_tokens", 0)), int(usage.get("completion_tokens", 0)))
         reply = str(body["choices"][0]["message"]["content"])
@@ -250,8 +289,7 @@ def query_frontier_vlm(
             headers={"Content-Type": "application/json"},
             method="POST",
         )
-        with urllib.request.urlopen(req, timeout=timeout_s, context=_ssl_context()) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
+        body = _urlopen_with_retry(req, timeout_s=timeout_s)
         usage = body.get("usageMetadata", {})
         ledger.record(
             model,
@@ -264,35 +302,162 @@ def query_frontier_vlm(
     else:
         raise ValueError(f"Unsupported frontier provider: {provider}")
 
-    # Parse coordinates: Gemini uses native 0..1000 normalized coords; Anthropic/OpenAI use image pixels
-    raw_action = parse_vlm_action(
-        reply,
-        screen_width=screen_width if use_norm_1000 else img_w,
-        screen_height=screen_height if use_norm_1000 else img_h,
+    if use_norm_1000:
+        raw_action = parse_vlm_action(
+            reply,
+            screen_width=screen_width,
+            screen_height=screen_height,
+            coord_space="normalized_1000",
+        )
+    else:
+        raw_action = parse_vlm_action(
+            reply,
+            screen_width=img_w,
+            screen_height=img_h,
+            coord_space="pixels",
+        )
+        if raw_action.x is not None and raw_action.y is not None:
+            sx = screen_width / float(img_w)
+            sy = screen_height / float(img_h)
+            raw_action = GUIAction(
+                kind=raw_action.kind,
+                x=max(0, min(int(round(raw_action.x * sx)), screen_width - 1)),
+                y=max(0, min(int(round(raw_action.y * sy)), screen_height - 1)),
+                text=raw_action.text,
+                keys=raw_action.keys,
+                delta=raw_action.delta,
+                ms=raw_action.ms,
+                claimed_success=raw_action.claimed_success,
+            )
+    return raw_action, reply.strip()
+
+
+def verify_careful_operator_readback(
+    *,
+    provider: str,
+    model: str,
+    instruction: str,
+    screenshot_path: Path,
+    ledger: SpendLedger,
+    max_width: int | None = 1024,
+    timeout_s: float = 45.0,
+) -> tuple[bool, str]:
+    """Oracle-free careful-operator post-reload verification gate.
+
+    Inspects ONLY the user instruction and a fresh post-reload screenshot
+    (zero access to benchmark verify_url, expected_token, or DB state).
+    Returns ``(confirmed, reason)``.
+    """
+    ledger.check_budget()
+    img_b64, _img_w, _img_h = encode_screenshot_b64(screenshot_path, max_width=max_width)
+    sys_msg = (
+        "You are an independent careful-operator verifier checking whether a desktop "
+        "agent's claimed change actually persisted after a fresh page reload. "
+        "Look ONLY at the screenshot and the task instruction. "
+        'Respond ONLY with JSON: {"confirmed": true|false, "reason": "brief concrete observation"}. '
+        "Set confirmed=true ONLY if you clearly see the exact requested item, title, or value "
+        "visibly persisted on screen. If unsure, missing, or showing a login/error screen, set confirmed=false."
     )
-    sx = (screen_width / 1000.0) if use_norm_1000 else (screen_width / float(img_w))
-    sy = (screen_height / 1000.0) if use_norm_1000 else (screen_height / float(img_h))
+    user_txt = f"Task instruction: {instruction}\nDoes this post-reload screenshot visibly confirm the task succeeded?"
+    prov = provider.lower()
+    if prov == "anthropic":
+        api_key = os.environ.get("ANTHROPIC_API_KEY", "")
+        payload = {
+            "model": model,
+            "max_tokens": 256,
+            "temperature": 0.0,
+            "system": sys_msg,
+            "messages": [
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "image", "source": {"type": "base64", "media_type": "image/png", "data": img_b64}},
+                        {"type": "text", "text": user_txt},
+                    ],
+                }
+            ],
+        }
+        req = urllib.request.Request(
+            "https://api.anthropic.com/v1/messages",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json", "x-api-key": api_key, "anthropic-version": "2023-06-01"},
+            method="POST",
+        )
+        body = _urlopen_with_retry(req, timeout_s=timeout_s)
+        usage = body.get("usage", {})
+        ledger.record(model, int(usage.get("input_tokens", 0)), int(usage.get("output_tokens", 0)))
+        reply = "".join(b.get("text", "") for b in body.get("content", []) if b.get("type") == "text")
+    elif prov == "openai":
+        api_key = os.environ.get("OPENAI_API_KEY", "")
+        payload = {
+            "model": model,
+            "max_tokens": 256,
+            "temperature": 0.0,
+            "response_format": {"type": "json_object"},
+            "messages": [
+                {"role": "system", "content": sys_msg},
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "text", "text": user_txt},
+                        {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{img_b64}"}},
+                    ],
+                },
+            ],
+        }
+        req = urllib.request.Request(
+            "https://api.openai.com/v1/chat/completions",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json", "Authorization": f"Bearer {api_key}"},
+            method="POST",
+        )
+        body = _urlopen_with_retry(req, timeout_s=timeout_s)
+        usage = body.get("usage", {})
+        ledger.record(model, int(usage.get("prompt_tokens", 0)), int(usage.get("completion_tokens", 0)))
+        reply = str(body["choices"][0]["message"]["content"])
+    elif prov == "gemini":
+        api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY", "")
+        payload = {
+            "system_instruction": {"parts": [{"text": sys_msg}]},
+            "generationConfig": {
+                "temperature": 0.0,
+                "maxOutputTokens": 512,
+                "responseMimeType": "application/json",
+            },
+            "contents": [
+                {
+                    "role": "user",
+                    "parts": [
+                        {"inline_data": {"mime_type": "image/png", "data": img_b64}},
+                        {"text": user_txt},
+                    ],
+                }
+            ],
+        }
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        body = _urlopen_with_retry(req, timeout_s=timeout_s)
+        usage = body.get("usageMetadata", {})
+        ledger.record(
+            model,
+            int(usage.get("promptTokenCount", 0)),
+            int(usage.get("candidatesTokenCount", 0)),
+        )
+        parts = body.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+        reply = "".join(p.get("text", "") for p in parts)
+    else:
+        raise ValueError(f"Unsupported frontier provider: {provider}")
+
     try:
-        s0 = reply.find("{")
-        s1 = reply.rfind("}")
+        s0, s1 = reply.find("{"), reply.rfind("}")
         if s0 != -1 and s1 > s0:
             obj = json.loads(reply[s0 : s1 + 1])
-            rx = obj.get("x")
-            ry = obj.get("y")
-            coord = obj.get("coordinate") or obj.get("point")
-            if (rx is None or ry is None) and isinstance(coord, list) and len(coord) >= 2:
-                rx, ry = coord[0], coord[1]
-            if rx is not None and ry is not None:
-                raw_action = GUIAction(
-                    kind=raw_action.kind,
-                    x=max(0, min(int(round(float(rx) * sx)), screen_width - 1)),
-                    y=max(0, min(int(round(float(ry) * sy)), screen_height - 1)),
-                    text=raw_action.text,
-                    keys=raw_action.keys,
-                    delta=raw_action.delta,
-                    ms=raw_action.ms,
-                    claimed_success=raw_action.claimed_success,
-                )
+            return bool(obj.get("confirmed", False)), str(obj.get("reason", ""))
     except Exception:
         pass
-    return raw_action, reply.strip()
+    return False, f"unparseable_verifier_reply: {reply[:120]}"

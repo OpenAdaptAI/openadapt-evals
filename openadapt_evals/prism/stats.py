@@ -359,10 +359,25 @@ def variability_mad(
                     app_deltas[app].append(delta)
                     r_pair = min(r1, r2)
                     min_r = r_pair if min_r is None else min(min_r, r_pair)
-                    # Expected |X_bar - Y_bar| under H0: p1 == p2 == p_pool
+                    # Exact Binomial E[|X1/r1 - X2/r2|] under H0: p1 == p2 == p_pool
                     p_pool = (p1 * r1 + p2 * r2) / (r1 + r2)
-                    if r1 == 1 and r2 == 1:
-                        null_noise_terms.append(2.0 * p_pool * (1.0 - p_pool))
+                    if p_pool <= 0.0 or p_pool >= 1.0:
+                        null_noise_terms.append(0.0)
+                    elif r1 <= 20 and r2 <= 20:
+                        pmf1 = [
+                            math.comb(r1, k) * (p_pool**k) * ((1.0 - p_pool) ** (r1 - k))
+                            for k in range(r1 + 1)
+                        ]
+                        pmf2 = [
+                            math.comb(r2, k) * (p_pool**k) * ((1.0 - p_pool) ** (r2 - k))
+                            for k in range(r2 + 1)
+                        ]
+                        exact_null = sum(
+                            pmf1[k1] * pmf2[k2] * abs(k1 / r1 - k2 / r2)
+                            for k1 in range(r1 + 1)
+                            for k2 in range(r2 + 1)
+                        )
+                        null_noise_terms.append(exact_null)
                     else:
                         se = math.sqrt(p_pool * (1.0 - p_pool) * (1.0 / r1 + 1.0 / r2))
                         null_noise_terms.append(se * math.sqrt(2.0 / math.pi))

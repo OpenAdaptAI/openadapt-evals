@@ -144,22 +144,30 @@ def _png_dimensions(path: Path) -> tuple[int, int] | None:
 
 
 def _parse_html_inputs(html_body: str) -> dict[str, str]:
-    """Extract exact <input name="..." value="..."> pairs from reopened HTML."""
+    """Extract exact <input name="..." value="..."> pairs in any attribute order."""
     import html as _html
     import re as _re
 
     fields: dict[str, str] = {}
-    for match in _re.finditer(
-        r'<input\b[^>]*\bname=["\']([^"\']+)["\'][^>]*\bvalue=["\']([^"\']*)["\']',
-        html_body,
-        flags=_re.IGNORECASE,
-    ):
-        fields[_html.unescape(match.group(1))] = _html.unescape(match.group(2))
+    for tag in _re.finditer(r"<input\b[^>]*>", html_body, flags=_re.IGNORECASE):
+        t = tag.group(0)
+        m_name = _re.search(r'\bname=["\']([^"\']+)["\']', t, flags=_re.IGNORECASE)
+        m_val = _re.search(r'\bvalue=["\']([^"\']*)["\']', t, flags=_re.IGNORECASE)
+        if m_name and m_val:
+            fields[_html.unescape(m_name.group(1))] = _html.unescape(m_val.group(1))
     return fields
 
 
+def _row_tokens_match(text_unit: str, expected_vals: list[str]) -> bool:
+    """True iff every expected value appears as a standalone token in the SAME row/unit."""
+    import re as _re
+
+    unit_tokens = set(_re.findall(r"[A-Za-z0-9_@.\-/]+", text_unit))
+    return all(v in unit_tokens for v in expected_vals)
+
+
 def _verify_disk_effect(workspace: Path, row_match: Mapping[str, Any]) -> bool:
-    """Verify persisted disk artifacts (files, directories, ODS/ODT/PNG/SVG/JSON)."""
+    """Verify persisted disk artifacts using row-correlated structural checks (zero bag-of-tokens)."""
     if not row_match:
         return False
 
@@ -168,10 +176,14 @@ def _verify_disk_effect(workspace: Path, row_match: Mapping[str, Any]) -> bool:
         target_dir = str(row_match["dir"])
         return any(p.is_dir() and p.name == target_dir for p in workspace.rglob("*"))
 
-    # Filename + optional PNG width check
+    # Filename + optional PNG width/color_type check (non-empty file required)
     if "filename" in row_match:
         target_name = str(row_match["filename"])
-        matches = [p for p in workspace.rglob("*") if p.is_file() and p.name == target_name]
+        matches = [
+            p
+            for p in workspace.rglob("*")
+            if p.is_file() and p.name == target_name and p.stat().st_size > 0
+        ]
         if not matches:
             return False
         if "width" in row_match and matches[0].suffix.lower() == ".png":
@@ -179,26 +191,58 @@ def _verify_disk_effect(workspace: Path, row_match: Mapping[str, Any]) -> bool:
             return dims is not None and dims[0] == int(row_match["width"])
         return True
 
-    # Exact token presence across structured persisted artifacts (skipping manifest)
+    # Row-correlated verification across structured persisted artifacts (skipping manifest)
     expected_vals = [str(v) for v in row_match.values()]
-    tokens: set[str] = set()
+    expected_items = {str(k): str(v) for k, v in row_match.items()}
     for path in workspace.rglob("*"):
         if not path.is_file() or path.name == "prism_profile_manifest.json":
             continue
         suffix = path.suffix.lower()
-        text = ""
-        if suffix in (".csv", ".txt", ".json", ".svg", ".mbox", ".py", ".md", ".log"):
-            text = path.read_text(encoding="utf-8", errors="ignore")
-        elif suffix in (".ods", ".odt") and zipfile.is_zipfile(path):
+        if suffix == ".json":
+            try:
+                data = json.loads(path.read_text(encoding="utf-8", errors="ignore"))
+                rows = data if isinstance(data, list) else [data]
+                for item in rows:
+                    if isinstance(item, dict) and all(
+                        str(item.get(k)) == v for k, v in expected_items.items()
+                    ):
+                        return True
+            except Exception:
+                continue
+        elif suffix == ".csv":
+            import csv as _csv
+
+            try:
+                with path.open("r", encoding="utf-8", errors="ignore", newline="") as fh:
+                    for row in _csv.DictReader(fh):
+                        if all(str(row.get(k)) == v for k, v in expected_items.items()):
+                            return True
+            except Exception:
+                continue
+        elif suffix == ".ods" and zipfile.is_zipfile(path):
             with zipfile.ZipFile(path, "r") as zf:
                 if "content.xml" in zf.namelist():
-                    text = zf.read("content.xml").decode("utf-8", errors="ignore")
-        if text:
-            import re as _re
-
-            tokens.update(_re.findall(r"[A-Za-z0-9_@.\-/]+", text))
-        tokens.add(path.name)
-    return all(val in tokens for val in expected_vals)
+                    xml_text = zf.read("content.xml").decode("utf-8", errors="ignore")
+                    for row_chunk in xml_text.split("<table:table-row"):
+                        if _row_tokens_match(row_chunk, expected_vals):
+                            return True
+        elif suffix == ".odt" and zipfile.is_zipfile(path):
+            with zipfile.ZipFile(path, "r") as zf:
+                if "content.xml" in zf.namelist():
+                    xml_text = zf.read("content.xml").decode("utf-8", errors="ignore")
+                    for para in xml_text.split("<text:p"):
+                        if _row_tokens_match(para, expected_vals):
+                            return True
+        elif suffix == ".mbox":
+            raw_mbox = path.read_text(encoding="utf-8", errors="ignore")
+            for msg_block in raw_mbox.split("\nFrom "):
+                if _row_tokens_match(msg_block, expected_vals):
+                    return True
+        elif suffix in (".svg", ".py", ".txt", ".md", ".log"):
+            text = path.read_text(encoding="utf-8", errors="ignore")
+            if _row_tokens_match(text + " " + path.name, expected_vals):
+                return True
+    return False
 
 
 def verify_independent_reopen(

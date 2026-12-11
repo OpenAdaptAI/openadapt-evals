@@ -160,7 +160,7 @@ def main() -> None:
                 for c in pool
                 if c.profile_id in profs
                 and c.instance_id == "i1"
-            ][:4]
+            ][:8]
             # Also add 1 alternate instance pair sharing profile/theme/state for instance MAD
             if matched:
                 base = matched[0]

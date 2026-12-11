@@ -179,7 +179,7 @@ class LocalSQLiteWebApp:
                         if k != "id"
                     )
                     self._send_html(
-                        f"<html><body><h1>{html.escape(app.title)} — {html.escape(rid)}</h1>"
+                        f"<html><head>{app._style_block()}</head><body><h1>{html.escape(app.title)} — {html.escape(rid)}</h1>"
                         f'<form method="POST" action="/record?table={urllib.parse.quote(table)}&id={urllib.parse.quote(rid)}">'
                         f"{inputs}<button type='submit'>Save</button></form>"
                         f'<p><a href="/?table={urllib.parse.quote(table)}">Back to list</a></p></body></html>'
@@ -195,7 +195,7 @@ class LocalSQLiteWebApp:
                     for r in rows
                 )
                 self._send_html(
-                    f"<html><body><h1>{html.escape(app.title)} ({html.escape(table)})</h1>"
+                    f"<html><head>{app._style_block()}</head><body><h1>{html.escape(app.title)} ({html.escape(table)})</h1>"
                     f'<form method="GET"><input type="hidden" name="table" value="{html.escape(table)}" />'
                     f'<input name="q" value="{html.escape(q)}" placeholder="Search..." />'
                     f"<button type='submit'>Filter</button></form>"

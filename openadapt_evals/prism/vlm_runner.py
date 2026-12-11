@@ -73,6 +73,7 @@ def parse_vlm_action(
     *,
     screen_width: int,
     screen_height: int,
+    coord_space: str = "normalized_1000",
 ) -> GUIAction:
     """Parse JSON or function-call VLM output into a pixel-scaled GUIAction.
 
@@ -87,11 +88,18 @@ def parse_vlm_action(
     if brace_start != -1 and brace_end > brace_start:
         try:
             obj = json.loads(stripped[brace_start : brace_end + 1])
+            # Support nested Qwen3-VL / OpenAI tool_call {"name": ..., "arguments": {...}}
+            if isinstance(obj.get("arguments"), dict):
+                merged = dict(obj["arguments"])
+                if "action" not in merged and "kind" not in merged:
+                    merged["action"] = obj.get("name", "wait")
+                obj = merged
             raw_kind = str(obj.get("action", obj.get("kind", "wait"))).lower()
             kind_map = {
                 "left_click": "click",
                 "single_click": "click",
                 "mouse_click": "click",
+                "triple_click": "triple_click",
                 "write": "type",
                 "key": "hotkey",
                 "press": "hotkey",
@@ -113,6 +121,18 @@ def parse_vlm_action(
             else:
                 keys_str = str(raw_keys)
 
+            raw_delta = obj.get("delta")
+            if raw_delta is None:
+                direction = str(obj.get("direction", obj.get("text", ""))).lower()
+                if direction == "down":
+                    delta_val = -3
+                elif direction == "up":
+                    delta_val = 3
+                else:
+                    delta_val = -3 if kind == "scroll" else 0
+            else:
+                delta_val = int(raw_delta)
+
             status_ok = str(obj.get("status", "")).lower() in ("success", "completed", "done")
             claimed = bool(
                 obj.get("claimed_success")
@@ -122,11 +142,15 @@ def parse_vlm_action(
 
             return GUIAction(
                 kind=kind,
-                x=rescale_coord(float(x_raw), screen_width) if x_raw is not None else None,
-                y=rescale_coord(float(y_raw), screen_height) if y_raw is not None else None,
+                x=rescale_coord(float(x_raw), screen_width, coord_space=coord_space)
+                if x_raw is not None
+                else None,
+                y=rescale_coord(float(y_raw), screen_height, coord_space=coord_space)
+                if y_raw is not None
+                else None,
                 text=str(obj.get("text", "")),
                 keys=keys_str,
-                delta=int(obj.get("delta", 0)),
+                delta=delta_val,
                 claimed_success=claimed,
             )
         except (ValueError, TypeError):

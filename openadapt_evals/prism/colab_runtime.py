@@ -267,6 +267,7 @@ class XvfbDesktopSession:
                 env=self.env,
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,
+                start_new_session=True,
             )
             self._procs.append(app_proc)
             self.wait_for_visible_window(timeout_s=12.0)
@@ -275,19 +276,8 @@ class XvfbDesktopSession:
         return self.last_reset_ms
 
     def apply_desktop_state(self) -> None:
-        """Apply DesktopStateConfig: window geometry, background windows, and banner."""
-        if shutil.which("wmctrl"):
-            for cmd in build_window_geometry_commands(self.spec):
-                subprocess.run(
-                    cmd,
-                    env=self.env,
-                    check=False,
-                    stdout=subprocess.DEVNULL,
-                    stderr=subprocess.DEVNULL,
-                )
-            time.sleep(0.3)
-
-        # Spawn real background clutter windows if configured
+        """Apply DesktopStateConfig: background clutter first, then focus & tile target app."""
+        # Spawn real background clutter windows BEFORE focusing the target app so they don't steal focus
         for bg_name in self.spec.desktop_state.background_windows:
             bg_bin = shutil.which("xterm") or shutil.which("xmessage")
             if bg_bin:
@@ -302,8 +292,18 @@ class XvfbDesktopSession:
                         env=self.env,
                         stdout=subprocess.DEVNULL,
                         stderr=subprocess.DEVNULL,
+                        start_new_session=True,
                     )
                 )
+                time.sleep(0.2)
+                if shutil.which("wmctrl"):
+                    subprocess.run(
+                        ["wmctrl", "-r", f"bg-{bg_name}", "-b", "add,below"],
+                        env=self.env,
+                        check=False,
+                        stdout=subprocess.DEVNULL,
+                        stderr=subprocess.DEVNULL,
+                    )
 
         # Spawn a real visible notification banner overlay if configured
         if self.spec.desktop_state.notification_banner:
@@ -320,8 +320,21 @@ class XvfbDesktopSession:
                         env=self.env,
                         stdout=subprocess.DEVNULL,
                         stderr=subprocess.DEVNULL,
+                        start_new_session=True,
                     )
                 )
+                time.sleep(0.15)
+
+        if shutil.which("wmctrl"):
+            for cmd in build_window_geometry_commands(self.spec):
+                subprocess.run(
+                    cmd,
+                    env=self.env,
+                    check=False,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                )
+            time.sleep(0.3)
 
     def wait_for_visible_window(self, *, timeout_s: float = 12.0, poll_s: float = 0.4) -> bool:
         """Poll X11 until at least one visible application window is mapped."""
@@ -367,12 +380,20 @@ class XvfbDesktopSession:
         raise RuntimeError("Neither 'scrot' nor ImageMagick 'import' is installed")
 
     def stop(self) -> None:
-        """Terminate all processes in this worker slot cleanly."""
+        """Terminate all process groups in this worker slot cleanly."""
+        import signal
+
         for proc in reversed(self._procs):
             if proc.poll() is None:
-                proc.terminate()
+                try:
+                    os.killpg(os.getpgid(proc.pid), signal.SIGTERM)
+                except Exception:
+                    proc.terminate()
                 try:
                     proc.wait(timeout=2.0)
                 except subprocess.TimeoutExpired:
-                    proc.kill()
+                    try:
+                        os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
+                    except Exception:
+                        proc.kill()
         self._procs.clear()
