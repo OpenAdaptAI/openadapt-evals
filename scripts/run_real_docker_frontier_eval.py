@@ -28,6 +28,7 @@ from typing import Any
 
 from playwright.sync_api import sync_playwright
 
+from openadapt_evals.prism.action_diff import compute_action_diff_roi
 from openadapt_evals.prism.frontier_runner import (
     BudgetExceededError,
     SpendLedger,
@@ -417,7 +418,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Real Docker PRISM-Desktop Frontier Eval")
     parser.add_argument("--provider", choices=("anthropic", "openai", "gemini"), required=True)
     parser.add_argument("--model", type=str, required=True)
-    parser.add_argument("--arm", choices=("unwrapped", "readback", "wrapped"), default="unwrapped")
+    parser.add_argument(
+        "--arm",
+        choices=("unwrapped", "readback", "wrapped", "micro", "macro", "unified"),
+        default="unwrapped",
+    )
+    parser.add_argument("--unfused-type", action="store_true", help="Separate click and type (no x,y on type)")
     parser.add_argument("--base-url", type=str, default="http://127.0.0.1:8312")
     parser.add_argument("--memos-url", type=str, default="http://127.0.0.1:8313")
     parser.add_argument("--vikunja-url", type=str, default="http://127.0.0.1:8311")
@@ -483,10 +489,36 @@ def main() -> None:
                         page.goto(r_task.start_url, wait_until="domcontentloaded", timeout=15000)
                         page.wait_for_timeout(1000)
 
+                        use_micro = args.arm in ("micro", "unified")
+                        use_macro = args.arm in ("wrapped", "macro", "unified")
                         history: list[str] = []
+                        prev_shot: Path | None = None
+                        prev_act: GUIAction | None = None
                         for step in range(args.max_steps):
                             shot = work_dir / f"t{tidx}_r{r_idx}_s{step}.png"
                             page.screenshot(path=str(shot))
+                            roi_path: Path | None = None
+                            roi_summary = ""
+                            if (
+                                use_micro
+                                and prev_shot is not None
+                                and prev_act is not None
+                                and prev_act.x is not None
+                                and prev_act.y is not None
+                            ):
+                                diff_res = compute_action_diff_roi(
+                                    before_path=prev_shot,
+                                    after_path=shot,
+                                    action_x=prev_act.x,
+                                    action_y=prev_act.y,
+                                    screen_width=r_task.width,
+                                    screen_height=r_task.height,
+                                    output_path=work_dir / f"t{tidx}_r{r_idx}_s{step}_roi.png",
+                                )
+                                if diff_res is not None:
+                                    roi_path = diff_res.roi_strip_path
+                                    roi_summary = diff_res.summary_line()
+
                             act, _raw = query_frontier_vlm(
                                 provider=args.provider,
                                 model=args.model,
@@ -499,13 +531,16 @@ def main() -> None:
                                 ledger=ledger,
                                 readback_prompt=(args.arm == "readback"),
                                 max_width=max_width,
+                                action_diff_roi_path=roi_path,
+                                action_diff_summary=roi_summary,
+                                unfused_type=args.unfused_type,
                             )
                             actions_taken.append(act)
                             astr = f"s{step}:{act.kind}({act.x},{act.y},{act.text or act.keys})"
                             action_strs.append(astr)
                             history.append(astr)
                             if act.kind == "done":
-                                if args.arm == "wrapped" and act.claimed_success:
+                                if use_macro and act.claimed_success:
                                     # Oracle-free careful-operator post-reload gate (openadapt.wrap)
                                     gate_ok, gate_reason = _oracle_free_careful_operator_gate(
                                         browser,
@@ -530,6 +565,8 @@ def main() -> None:
                                         history.append(
                                             f"[wrap-gate] Post-reload visual check did not confirm persistence ({gate_reason}). Retry or report failure."
                                         )
+                                        prev_shot = shot
+                                        prev_act = None
                                         continue
                                     else:
                                         claimed_success = False
@@ -538,7 +575,10 @@ def main() -> None:
                                 claimed_success = act.claimed_success
                                 break
                             _exec_playwright_action(page, act)
-                            page.wait_for_timeout(600)
+                            # 200ms settle captures blinking caret ON phase for ActionDiffROI
+                            page.wait_for_timeout(200 if use_micro else 600)
+                            prev_shot = shot
+                            prev_act = act
                     except BudgetExceededError as exc:
                         error_msg = str(exc)
                     except Exception as exc:

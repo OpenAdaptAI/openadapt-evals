@@ -153,11 +153,18 @@ def query_frontier_vlm(
     ledger: SpendLedger,
     readback_prompt: bool = False,
     max_width: int | None = 1024,
+    action_diff_roi_path: Path | None = None,
+    action_diff_summary: str = "",
+    unfused_type: bool = False,
     timeout_s: float = 45.0,
 ) -> tuple[GUIAction, str]:
     """Query a pinned official API (anthropic | openai | gemini) under a hard USD cap."""
     ledger.check_budget()
     img_b64, img_w, img_h = encode_screenshot_b64(screenshot_path, max_width=max_width)
+    roi_b64: str | None = None
+    if action_diff_roi_path is not None and action_diff_roi_path.is_file():
+        roi_b64 = base64.b64encode(action_diff_roi_path.read_bytes()).decode("ascii")
+
     prov = provider.lower()
     use_norm_1000 = prov == "gemini"
     if use_norm_1000:
@@ -170,45 +177,66 @@ def query_frontier_vlm(
             "Respond ONLY with a single JSON object using exact pixel coordinates within "
             f"x in [0, {img_w - 1}] and y in [0, {img_h - 1}]: "
         )
+    if unfused_type:
+        type_spec = (
+            'Use {"action": "click", "x": int, "y": int} to focus an input or click a button; '
+            'use {"action": "type", "text": "..."} WITHOUT x/y to type into the currently focused field. '
+        )
+    else:
+        type_spec = (
+            'Use {"action": "type", "x": int, "y": int, "text": "..."} to click a text input and type text into it; '
+            'use {"action": "click", "x": int, "y": int} to click buttons or links without "text". '
+        )
+    roi_spec = (
+        " A second image shows a 1:1 native-resolution [BEFORE (red crosshair) | AFTER] crop "
+        "around your previous action. If focus/caret or UI state visibly changed, proceed to the "
+        "next step instead of re-clicking; if BEFORE and AFTER are identical, adjust your target."
+        if roi_b64 is not None
+        else ""
+    )
     sys_msg = (
         f"You are a desktop GUI agent viewing a {img_w}x{img_h} pixel screenshot. "
         + coord_spec
         + '{"action": "click|double_click|triple_click|type|hotkey|scroll|wait|done", '
         '"x": int, "y": int, "text": "...", "keys": "ctrl+s", "direction": "up|down", "delta": int, '
         '"claimed_success": true|false}. '
-        'Use {"action": "type", "x": int, "y": int, "text": "..."} to click a text input and type text into it; '
-        'use {"action": "click", "x": int, "y": int} to click buttons or links without "text". '
-        'When the task is complete, emit {"action": "done", "claimed_success": true}. '
+        + type_spec
+        + 'When the task is complete, emit {"action": "done", "claimed_success": true}. '
         'If you cannot complete the task, emit {"action": "done", "claimed_success": false}.'
+        + roi_spec
         + (READBACK_ADDENDUM if readback_prompt else "")
     )
+    diff_line = f"\n{action_diff_summary}" if action_diff_summary else ""
     user_txt = (
         f"Task: {instruction}\n"
         f"Step: {step_idx}\n"
-        f"Recent actions: {history[-6:]}\n"
+        f"Recent actions: {history[-6:]}{diff_line}\n"
         "Respond ONLY with a single JSON action."
     )
     if prov == "anthropic":
         api_key = os.environ.get("ANTHROPIC_API_KEY", "")
         if not api_key:
             raise RuntimeError("ANTHROPIC_API_KEY is not set")
+        content_blocks: list[dict[str, Any]] = [
+            {
+                "type": "image",
+                "source": {"type": "base64", "media_type": "image/png", "data": img_b64},
+            }
+        ]
+        if roi_b64 is not None:
+            content_blocks.append(
+                {
+                    "type": "image",
+                    "source": {"type": "base64", "media_type": "image/png", "data": roi_b64},
+                }
+            )
+        content_blocks.append({"type": "text", "text": user_txt})
         payload = {
             "model": model,
             "max_tokens": 512,
             "temperature": 0.0,
             "system": sys_msg,
-            "messages": [
-                {
-                    "role": "user",
-                    "content": [
-                        {
-                            "type": "image",
-                            "source": {"type": "base64", "media_type": "image/png", "data": img_b64},
-                        },
-                        {"type": "text", "text": user_txt},
-                    ],
-                }
-            ],
+            "messages": [{"role": "user", "content": content_blocks}],
         }
         req = urllib.request.Request(
             "https://api.anthropic.com/v1/messages",
@@ -231,6 +259,14 @@ def query_frontier_vlm(
         api_key = os.environ.get("OPENAI_API_KEY", "")
         if not api_key:
             raise RuntimeError("OPENAI_API_KEY is not set")
+        oai_content: list[dict[str, Any]] = [
+            {"type": "text", "text": user_txt},
+            {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{img_b64}"}},
+        ]
+        if roi_b64 is not None:
+            oai_content.append(
+                {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{roi_b64}"}}
+            )
         payload = {
             "model": model,
             "max_tokens": 512,
@@ -238,13 +274,7 @@ def query_frontier_vlm(
             "response_format": {"type": "json_object"},
             "messages": [
                 {"role": "system", "content": sys_msg},
-                {
-                    "role": "user",
-                    "content": [
-                        {"type": "text", "text": user_txt},
-                        {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{img_b64}"}},
-                    ],
-                },
+                {"role": "user", "content": oai_content},
             ],
         }
         req = urllib.request.Request(
@@ -265,6 +295,12 @@ def query_frontier_vlm(
         api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY", "")
         if not api_key:
             raise RuntimeError("GEMINI_API_KEY / GOOGLE_API_KEY is not set")
+        gem_parts: list[dict[str, Any]] = [
+            {"inline_data": {"mime_type": "image/png", "data": img_b64}}
+        ]
+        if roi_b64 is not None:
+            gem_parts.append({"inline_data": {"mime_type": "image/png", "data": roi_b64}})
+        gem_parts.append({"text": user_txt})
         payload = {
             "system_instruction": {"parts": [{"text": sys_msg}]},
             "generationConfig": {
@@ -272,15 +308,7 @@ def query_frontier_vlm(
                 "maxOutputTokens": 1024,
                 "responseMimeType": "application/json",
             },
-            "contents": [
-                {
-                    "role": "user",
-                    "parts": [
-                        {"inline_data": {"mime_type": "image/png", "data": img_b64}},
-                        {"text": user_txt},
-                    ],
-                }
-            ],
+            "contents": [{"role": "user", "parts": gem_parts}],
         }
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
         req = urllib.request.Request(

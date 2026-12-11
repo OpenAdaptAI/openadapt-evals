@@ -10,6 +10,14 @@ Statistical Precipice" (arXiv:2605.08261) for real desktop and enterprise applic
 - Multifactorial variability (instance params, data profiles, display/theme/DPI, initial UI state)
 """
 
+from openadapt_evals.prism.action_diff import ActionDiffResult, compute_action_diff_roi
+from openadapt_evals.prism.wrapper import (
+    EvaluationUnavailableError,
+    ObservationChannelConfig,
+    PRISMPerturbationConfig,
+    PRISMWrapper,
+    SnapshotGuard,
+)
 from openadapt_evals.prism.integrity import (
     IntegrityReport,
     check_feasibility,

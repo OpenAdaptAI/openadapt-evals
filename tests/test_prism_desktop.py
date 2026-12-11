@@ -581,3 +581,79 @@ class TestColabRuntimeAndDualVerifier:
         assert ledger.spent_usd == pytest.approx(0.06)
         with pytest.raises(BudgetExceededError):
             ledger.check_budget(reserve_usd=0.05)
+
+    def test_action_diff_roi_and_prism_wrapper_middleware(self, tmp_path: Path) -> None:
+        from PIL import Image, ImageDraw
+
+        from openadapt_evals.prism.action_diff import compute_action_diff_roi
+        from openadapt_evals.prism.wrapper import (
+            EvaluationUnavailableError,
+            ObservationChannelConfig,
+            PRISMPerturbationConfig,
+            PRISMWrapper,
+            SnapshotGuard,
+        )
+
+        # 1. ActionDiffROI detects subtle 1px focus caret change in dark mode
+        before_p = tmp_path / "before.png"
+        after_p = tmp_path / "after.png"
+        out_roi = tmp_path / "roi.png"
+        img_b = Image.new("RGB", (1920, 1080), (24, 24, 28))
+        img_a = img_b.copy()
+        draw_a = ImageDraw.Draw(img_a)
+        draw_a.line([(945, 40), (945, 62)], fill=(220, 220, 230), width=2)  # subtle caret
+        img_b.save(before_p)
+        img_a.save(after_p)
+
+        res = compute_action_diff_roi(
+            before_path=before_p,
+            after_path=after_p,
+            action_x=945,
+            action_y=51,
+            screen_width=1920,
+            screen_height=1080,
+            output_path=out_roi,
+        )
+        assert res is not None
+        assert out_roi.is_file()
+        assert res.roi_changed_px > 0
+        assert "roi_changed_px=" in res.summary_line()
+
+        # 2. PRISMWrapper enforces SnapshotGuard + ObservationChannelConfig
+        state = {"dirty": True}
+
+        class _DummyEnv:
+            def reset(self) -> dict[str, object]:
+                return {"accessibility_tree": "<tree/>", "screenshot_bytes": before_p.read_bytes()}
+
+            def step(self, action: object) -> dict[str, object]:
+                return {"accessibility_tree": "<tree/>", "ok": True}
+
+            def verify(self) -> bool:
+                return True
+
+        guard = SnapshotGuard(
+            expected_hash="clean",
+            hash_fn=lambda: "dirty" if state["dirty"] else "clean",
+            restore_fn=lambda: state.__setitem__("dirty", False),
+        )
+        cfg = PRISMPerturbationConfig(
+            display_theme_id="fhd_dark_125",
+            width=1920,
+            height=1080,
+            scale=1.25,
+            color_scheme="dark",
+            channel=ObservationChannelConfig(strip_a11y_tree=True, jpeg_quality=40),
+        )
+        wrapped = PRISMWrapper(_DummyEnv(), config=cfg, snapshot_guard=guard)
+        obs = wrapped.reset()
+        assert state["dirty"] is False
+        assert "accessibility_tree" not in obs
+        assert obs["a11y_stripped"] is True
+        assert obs["screenshot_bytes"].startswith(b"\xff\xd8")  # JPEG magic bytes
+
+        bad_guard = SnapshotGuard(
+            expected_hash="clean", hash_fn=lambda: "always_dirty", restore_fn=lambda: None
+        )
+        with pytest.raises(EvaluationUnavailableError):
+            PRISMWrapper(_DummyEnv(), config=cfg, snapshot_guard=bad_guard).reset()
