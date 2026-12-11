@@ -1,0 +1,31 @@
+{
+  "run_id": "prism_desktop_l4_native_ref_4axis_r3_2026_12_11",
+  "commit": "a4f7b3c",
+  "hardware": "Google Colab Pro+ NVIDIA L4 (23034 MiB VRAM, 52.96 GB RAM)",
+  "api_spend_usd": 0.0,
+  "model": "reference_solver",
+  "arm": "reference",
+  "apps": ["gimp", "inkscape", "libreoffice_calc"],
+  "configs_run": 45,
+  "rollouts_per_config": 3,
+  "total_rollouts": 135,
+  "wall_s": 2.14,
+  "ci_warnings": "",
+  "success": {
+    "mean": 0.8889,
+    "ci95": [0.6667, 1.0],
+    "per_app": {
+      "gimp": [1.0, 1.0, 1.0],
+      "inkscape": [1.0, 1.0, 1.0],
+      "libreoffice_calc": [0.6667, 0.0, 1.0]
+    }
+  },
+  "vcr": {"mean": 0.8889, "ci95": [0.6667, 1.0]},
+  "ser": {"mean": 0.0, "ci95": [0.0, 0.0]},
+  "axis_mad": {
+    "data_profile": {"mad": 0.0, "null_noise_mad": 0.0, "excess_mad": 0.0, "pairs": 0, "min_rollouts": 0},
+    "display_theme": {"mad": 0.0, "null_noise_mad": 0.0, "excess_mad": 0.0, "pairs": 18, "min_rollouts": 3},
+    "instance": {"mad": 0.0, "null_noise_mad": 0.0, "excess_mad": 0.0, "pairs": 9, "min_rollouts": 3},
+    "ui_state": {"mad": 0.0, "null_noise_mad": 0.0, "excess_mad": 0.0, "pairs": 18, "min_rollouts": 3}
+  }
+}
