@@ -77,8 +77,10 @@ from openadapt_evals.adapters.med_harness import (
     MedHarnessBenchEnvironment,
 )
 from openadapt_evals.adapters.rl_env import (
+    HealthStatus,
     ResetConfig,
     RLEnvironment,
+    RolloutCollectionError,
     RolloutStep,
 )
 from openadapt_evals.adapters.scrub_middleware import ScrubMiddleware
@@ -143,6 +145,8 @@ __all__ = [
     "RLEnvironment",
     "ResetConfig",
     "RolloutStep",
+    "RolloutCollectionError",
+    "HealthStatus",
     # WAA adapters
     "WAAAdapter",
     "WAAConfig",
