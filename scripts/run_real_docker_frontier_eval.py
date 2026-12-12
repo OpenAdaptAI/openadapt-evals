@@ -715,13 +715,15 @@ def main() -> None:
                     try:
                         rpage = rctx.new_page()
                         _login_app(rpage, check_t.app_id, args.base_url, args.memos_url, args.vikunja_url)
-                        rpage.goto(check_t.start_url, wait_until="domcontentloaded", timeout=15000)
+                        rpage.goto(check_t.start_url, wait_until="domcontentloaded", timeout=20000)
                         rpage.wait_for_timeout(800)
                         for a in mod_acts:
                             if a.kind == "done":
                                 break
                             _exec_playwright_action(rpage, a)
                             rpage.wait_for_timeout(400)
+                    except Exception:
+                        return False
                     finally:
                         rctx.close()
                     return _independent_reopen_check(
