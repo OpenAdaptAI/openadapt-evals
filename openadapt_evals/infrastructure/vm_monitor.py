@@ -45,7 +45,7 @@ import urllib.request
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timedelta
 from pathlib import Path
-from typing import Callable
+from typing import Callable, Literal
 
 logger = logging.getLogger(__name__)
 
@@ -394,6 +394,32 @@ class PoolWorker:
     qualified_task_binding_sha256: str | None = None
     created_at: str = field(default_factory=lambda: datetime.now().isoformat())
     updated_at: str = field(default_factory=lambda: datetime.now().isoformat())
+
+
+WorkerHealth = Literal["ready", "busy", "needs_recovery"]
+
+
+def worker_health(worker: PoolWorker) -> WorkerHealth:
+    """Summarize a pool worker's registry state as one health label.
+
+    - ``"busy"``: a task has been dispatched to the worker.
+    - ``"ready"``: WAA answered and the worker is in a ready status. This is a
+      health signal only; dispatch still requires the qualification gate in
+      ``PoolManager.run()``.
+    - ``"needs_recovery"``: the worker recorded an error, or is in any other
+      state (creating, starting, reset, deallocated, ...) and cannot take work
+      until it is brought up again.
+
+    ``current_task`` is not consulted because the registry does not clear it
+    when a worker is reset.
+    """
+    if worker.error:
+        return "needs_recovery"
+    if worker.status == "qualified-dispatched":
+        return "busy"
+    if worker.waa_ready and worker.status in ("ready", "qualified-ready"):
+        return "ready"
+    return "needs_recovery"
 
 
 @dataclass

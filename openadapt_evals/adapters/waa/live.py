@@ -686,7 +686,7 @@ class WAALiveAdapter(BenchmarkAdapter):
             Initial observation (screenshot + accessibility tree).
 
         Raises:
-            RuntimeError: If server is not reachable.
+            AdapterInfrastructureError: If server is not reachable.
         """
         # Invalidate every task-bound observation before any reset work. A
         # failed reset must not leave an earlier task actionable.
@@ -699,7 +699,7 @@ class WAALiveAdapter(BenchmarkAdapter):
         self._current_rects = {}
 
         if not self.check_connection():
-            raise RuntimeError(
+            raise AdapterInfrastructureError(
                 f"Cannot connect to WAA server at {self.config.server_url}. "
                 f"Ensure Windows VM is running and server is started."
             )
@@ -713,7 +713,7 @@ class WAALiveAdapter(BenchmarkAdapter):
             if task.raw_config:
                 self._run_task_setup(task.raw_config)
                 time.sleep(2.0)
-            observation = self._get_observation()
+            observation = self._get_observation(task)
             self._current_task = task
             return observation
 
@@ -761,7 +761,7 @@ class WAALiveAdapter(BenchmarkAdapter):
                     "Marking task as infrastructure failure before step budget."
                 )
 
-        observation = self._get_observation()
+        observation = self._get_observation(task)
         self._current_task = task
         return observation
 
@@ -1702,16 +1702,26 @@ class WAALiveAdapter(BenchmarkAdapter):
 
         raise ActionExecutionError(f"Unsupported WAA pixel action type: {action_type!r}")
 
-    def _get_observation(self) -> BenchmarkObservation:
+    def _get_observation(self, task: BenchmarkTask | None = None) -> BenchmarkObservation:
         """Fetch current observation from WAA server.
 
         Also extracts element rects from a11y tree and updates WAA's Computer
         so element-based grounding works for subsequent actions.
 
+        Args:
+            task: Task the observation belongs to. Defaults to the current
+                task; ``reset()`` passes the task it is loading because it
+                publishes ``_current_task`` only after setup succeeds.
+
         Returns:
-            BenchmarkObservation with screenshot and accessibility tree.
+            BenchmarkObservation with screenshot and accessibility tree, and
+            the task instruction in ``raw_observation["instruction"]`` when a
+            task is known.
         """
         import requests
+
+        if task is None:
+            task = self._current_task
 
         # Observation evidence is one atomic generation. Do not combine a new
         # screenshot with accessibility data or geometry from an older frame.
@@ -1789,6 +1799,9 @@ class WAALiveAdapter(BenchmarkAdapter):
             viewport=self._actual_screen_size or (self.config.screen_width, self.config.screen_height),
             accessibility_tree=a11y_tree,
             window_title=self._extract_window_title(a11y_tree),
+            raw_observation=(
+                {"instruction": task.instruction} if task and task.instruction else None
+            ),
         )
 
     def _extract_window_title(self, a11y_tree: dict | str | None) -> str | None:

@@ -58,6 +58,7 @@ from __future__ import annotations
 import hashlib
 import logging
 import math
+import time
 from dataclasses import dataclass, field, replace
 from typing import Any, Callable
 
@@ -111,6 +112,53 @@ def _measured_score(result: BenchmarkResult) -> float:
 logger = logging.getLogger(__name__)
 
 
+class RolloutCollectionError(RuntimeError):
+    """Raised when ``collect_rollout()`` exhausts its retry budget.
+
+    The last underlying failure is chained as ``__cause__``.
+    """
+
+    error_type = "infrastructure"
+
+
+def _is_transient_rollout_error(exc: Exception) -> bool:
+    """Whether a rollout failure is worth retrying on a fresh episode.
+
+    Connection loss, timeouts, and failures the adapters tag as
+    ``error_type == "infrastructure"`` are transient. Everything else
+    (programming errors, bad task IDs, evaluator contract violations) is not,
+    and retrying it would only repeat the same failure.
+    """
+    if getattr(exc, "error_type", None) == "infrastructure":
+        return True
+    if isinstance(exc, (ConnectionError, TimeoutError)):
+        return True
+    try:
+        import requests
+    except ImportError:  # pragma: no cover - requests is a core dependency
+        return False
+    return isinstance(exc, (requests.ConnectionError, requests.Timeout))
+
+
+@dataclass
+class HealthStatus:
+    """Result of :meth:`RLEnvironment.health_check`.
+
+    Attributes:
+        healthy: Tri-state. True/False are verdicts; ``None`` means the
+            adapter offers no way to check, which is NOT an unhealthy verdict.
+        message: Human-readable status message.
+    """
+
+    healthy: bool | None
+    message: str
+
+    @property
+    def known(self) -> bool:
+        """True when this result is an actual verdict."""
+        return self.healthy is not None
+
+
 @dataclass
 class ResetConfig:
     """Configuration for environment reset.
@@ -159,10 +207,11 @@ class RLEnvironment:
     For pixel-coordinate convenience methods, the underlying adapter should
     be a WAALiveAdapter (or any adapter with a ``pixel_action`` method).
 
-    The task being run is available as ``current_task`` and ``instruction``,
-    and every observation the wrapper returns after a successful reset carries
-    the instruction in ``raw_observation["instruction"]``, so a policy that
-    only sees observations still knows what it was asked to do.
+    The task being run is available as ``current_task`` and
+    ``current_instruction``, and every observation the wrapper returns after a
+    successful reset carries the instruction in
+    ``raw_observation["instruction"]``, so a policy that only sees
+    observations still knows what it was asked to do.
 
     Args:
         adapter: An interactive BenchmarkAdapter instance.
@@ -206,11 +255,16 @@ class RLEnvironment:
         return self._current_task
 
     @property
-    def instruction(self) -> str | None:
+    def current_instruction(self) -> str | None:
         """The current task's instruction, or None before a successful reset."""
         if self._current_task is None:
             return None
-        return self._current_task.instruction
+        return self._current_task.instruction or None
+
+    @property
+    def instruction(self) -> str | None:
+        """Alias of :attr:`current_instruction`."""
+        return self.current_instruction
 
     @staticmethod
     def _with_instruction(
@@ -218,14 +272,16 @@ class RLEnvironment:
     ) -> BenchmarkObservation:
         """Return a copy of ``obs`` whose raw_observation names the task.
 
-        The adapter's own observation object is not modified.
+        A non-empty instruction the adapter already supplied is kept. The
+        adapter's own observation object and raw_observation dict are not
+        modified.
         """
-        if task is None or not isinstance(obs, BenchmarkObservation):
+        if task is None or not task.instruction or not isinstance(obs, BenchmarkObservation):
             return obs
-        return replace(
-            obs,
-            raw_observation={**(obs.raw_observation or {}), "instruction": task.instruction},
-        )
+        raw = obs.raw_observation or {}
+        if raw.get("instruction"):
+            return obs
+        return replace(obs, raw_observation={**raw, "instruction": task.instruction})
 
     @property
     def step_count(self) -> int:
@@ -886,12 +942,43 @@ class RLEnvironment:
         # Fallback to binary evaluation
         return self.evaluate()
 
+    def health_check(self) -> HealthStatus:
+        """Check that the adapter can serve an episode right now.
+
+        Uses the adapter's ``check_connection()`` when it has one (e.g.
+        WAALiveAdapter probes the WAA server). An adapter without a
+        connectivity probe yields ``healthy=None``: unknown, not unhealthy.
+
+        Returns:
+            HealthStatus with a tri-state ``healthy`` verdict.
+        """
+        check_connection = getattr(self._adapter, "check_connection", None)
+        if not callable(check_connection):
+            return HealthStatus(
+                healthy=None,
+                message=f"{type(self._adapter).__name__} has no connectivity check",
+            )
+        try:
+            reachable = check_connection()
+        except Exception as exc:
+            return HealthStatus(healthy=False, message=f"connectivity check raised: {exc}")
+        if not isinstance(reachable, bool):
+            return HealthStatus(
+                healthy=None,
+                message=f"connectivity check returned non-boolean {reachable!r}",
+            )
+        if reachable:
+            return HealthStatus(healthy=True, message="adapter is reachable")
+        return HealthStatus(healthy=False, message="adapter is not reachable")
+
     def collect_rollout(
         self,
         agent_fn: Callable[[BenchmarkObservation], BenchmarkAction],
         max_steps: int = 15,
         stuck_window: int = 3,
         task_id: str | None = None,
+        max_retries: int = 0,
+        retry_delay: float = 5.0,
     ) -> list[RolloutStep]:
         """Collect a complete rollout using an agent function.
 
@@ -903,6 +990,13 @@ class RLEnvironment:
         are identical (by hash), the episode terminates early to avoid
         wasting compute on frozen VMs.
 
+        Before each attempt, :meth:`health_check` is consulted; a definite
+        unhealthy verdict counts as a failed attempt. When an attempt fails
+        with a transient error (connection loss, timeout, or an
+        ``error_type == "infrastructure"`` failure), the whole episode is
+        retried from reset, up to ``max_retries`` more times. Other errors
+        propagate immediately.
+
         Args:
             agent_fn: Callable that takes a BenchmarkObservation and returns
                 a BenchmarkAction. This is your model's predict function.
@@ -910,14 +1004,69 @@ class RLEnvironment:
             stuck_window: Number of consecutive identical screenshots before
                 early termination. Set to 0 to disable.
             task_id: Task to run. If None, uses default_task_id.
+            max_retries: Extra attempts after a transient failure. 0 (the
+                default) fails on the first error.
+            retry_delay: Seconds to wait between attempts.
 
         Returns:
             List of RolloutStep objects. The last step's reward contains the
             evaluation score; all other rewards are 0.0.
+
+        Raises:
+            RolloutCollectionError: If every attempt failed transiently or
+                the environment stayed unhealthy.
         """
         if isinstance(max_steps, bool) or not isinstance(max_steps, int) or max_steps <= 0:
             raise ValueError("max_steps must be a positive integer")
+        if isinstance(max_retries, bool) or not isinstance(max_retries, int) or max_retries < 0:
+            raise ValueError("max_retries must be a non-negative integer")
+        if (
+            isinstance(retry_delay, bool)
+            or not isinstance(retry_delay, (int, float))
+            or not math.isfinite(retry_delay)
+            or retry_delay < 0
+        ):
+            raise ValueError("retry_delay must be a finite non-negative number")
 
+        attempts = max_retries + 1
+        last_error: Exception | None = None
+        for attempt in range(1, attempts + 1):
+            if attempt > 1:
+                time.sleep(retry_delay)
+            health = self.health_check()
+            if health.healthy is False:
+                last_error = RolloutCollectionError(
+                    f"health check failed before attempt {attempt}: {health.message}"
+                )
+                logger.warning(
+                    "Rollout attempt %d/%d skipped: %s", attempt, attempts, health.message
+                )
+                continue
+            try:
+                return self._collect_rollout_once(agent_fn, max_steps, stuck_window, task_id)
+            except Exception as exc:
+                if not _is_transient_rollout_error(exc):
+                    raise
+                last_error = exc
+                logger.warning(
+                    "Rollout attempt %d/%d failed with a transient error: %s",
+                    attempt,
+                    attempts,
+                    exc,
+                )
+
+        raise RolloutCollectionError(
+            f"rollout collection failed after {attempts} attempt(s): {last_error}"
+        ) from last_error
+
+    def _collect_rollout_once(
+        self,
+        agent_fn: Callable[[BenchmarkObservation], BenchmarkAction],
+        max_steps: int,
+        stuck_window: int,
+        task_id: str | None,
+    ) -> list[RolloutStep]:
+        """Run one reset-act-evaluate episode for :meth:`collect_rollout`."""
         config = ResetConfig(task_id=task_id)
         obs = self.reset(config)
 

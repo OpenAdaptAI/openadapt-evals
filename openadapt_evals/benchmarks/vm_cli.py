@@ -568,7 +568,11 @@ def cmd_pool_status(args):
     init_logging()
 
     from openadapt_evals.infrastructure.pool import PoolManager
-    from openadapt_evals.infrastructure.vm_monitor import VMConfig, VMMonitor
+    from openadapt_evals.infrastructure.vm_monitor import (
+        VMConfig,
+        VMMonitor,
+        worker_health,
+    )
 
     vm_manager = _create_vm_manager(getattr(args, "cloud", None))
     manager = PoolManager(vm_manager=vm_manager, log_fn=log)
@@ -612,13 +616,16 @@ def cmd_pool_status(args):
     print()
 
     # Table header
-    print(f"{'Name':<18} {'IP':<16} {'Status':<12} {'WAA':<6} {'Tasks':<10}")
-    print("-" * 65)
+    print(f"{'Name':<18} {'IP':<16} {'Status':<12} {'WAA':<6} {'Tasks':<10} {'Health':<14}")
+    print("-" * 80)
 
     for w in pool.workers:
         waa_status = "Ready" if w.waa_ready else "---"
         task_progress = f"{len(w.completed_tasks)}/{len(w.assigned_tasks)}"
-        print(f"{w.name:<18} {w.ip:<16} {w.status:<12} {waa_status:<6} {task_progress:<10}")
+        print(
+            f"{w.name:<18} {w.ip:<16} {w.status:<12} {waa_status:<6} "
+            f"{task_progress:<10} {worker_health(w):<14}"
+        )
 
     # Probe each VM for live status if --probe flag
     if getattr(args, "probe", False):
