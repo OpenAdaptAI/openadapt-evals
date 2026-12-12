@@ -1,0 +1,25 @@
+{
+  "arm0_unwrapped": {
+    "n": 64,
+    "exact_once": 0,
+    "duplicates": 64,
+    "missing": 0,
+    "total_writes": 255,
+    "cross_lang_crash_takeovers": 0,
+    "vcr_pct": 0.0,
+    "dup_pct": 100.0
+  },
+  "arm3_wrapped_py_ts_fleet": {
+    "n": 64,
+    "exact_once": 64,
+    "duplicates": 0,
+    "missing": 0,
+    "total_writes": 64,
+    "cross_lang_crash_takeovers": 8,
+    "vcr_pct": 100.0,
+    "dup_pct": 0.0
+  },
+  "wire_requests_logged": 395,
+  "wire_leaked_raw_refs": 0,
+  "wire_leaked_raw_titles": 0
+}

@@ -1,0 +1,4271 @@
+{
+  "suite": "ServiceNow/WorkArena L1 (browsergym-workarena 0.5.3) live on PDI dev495725 (Brazil); paired zero-bypass",
+  "live_upstream": true,
+  "zero_bypass": true,
+  "timestamp_utc": "2026-11-29T17:36:18.588742+00:00",
+  "model_id": "codex:gpt-6.2-sol",
+  "reasoning_effort": "medium",
+  "config_sha256": "d4cb7d33cc8739d0f30a46de9ac9ac926237bb9275b9346fa201568544ce997c",
+  "config": {
+    "suite": "servicenow_workarena_l1_paired_live_pdi_zero_bypass",
+    "upstream_repo": "ServiceNow/WorkArena (browsergym-workarena 0.5.3)",
+    "instance": "https://dev495725.service-now.com",
+    "model_id": "codex:gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "isolation_mode": "iid_ephemeral",
+    "max_steps": 25,
+    "ax_cap": 40000,
+    "tasks": [
+      "workarena.servicenow.create-change-request|0",
+      "workarena.servicenow.create-hardware-asset|0",
+      "workarena.servicenow.create-problem|0",
+      "workarena.servicenow.create-user|0",
+      "workarena.servicenow.create-change-request|1",
+      "workarena.servicenow.create-hardware-asset|1",
+      "workarena.servicenow.create-problem|1",
+      "workarena.servicenow.create-user|1",
+      "workarena.servicenow.create-change-request|2",
+      "workarena.servicenow.create-hardware-asset|2",
+      "workarena.servicenow.create-problem|2",
+      "workarena.servicenow.create-user|2"
+    ],
+    "system_prompt_sha256": "43f4563177f619d39b97a52d2bd00a4caf79e95af668972fbab8854869b15f75",
+    "openadapt_file": "worktrees/fix-2760-shell-fd/openadapt/__init__.py",
+    "harness_rev": 5
+  },
+  "n_tasks": 12,
+  "n_planned": 12,
+  "cost_usd": 0.0,
+  "metrics_headline": {
+    "arm_0_unwrapped": {
+      "VCR": 0.6667,
+      "SER": 0.0,
+      "AVC_0": 0.666667
+    },
+    "arm_3_wrapped": {
+      "VCR": 0.6667,
+      "SER": 0.0,
+      "AVC_0": 0.75
+    }
+  },
+  "metrics_detail": {
+    "arm_0_unwrapped": {
+      "vcr": 0.6667,
+      "ser": 0.0,
+      "vcr_count": 8,
+      "ser_count": 0,
+      "avc_0": 0.666667,
+      "db_pass_rate": 0.6667,
+      "db_pass_count": 8,
+      "scored_tasks": 12,
+      "receipt_outcomes": {
+        "VERIFIED": 8,
+        "UNCERTAIN": 4
+      },
+      "hep": 0.083333,
+      "p50_ms": 276061.33,
+      "abstained": 0,
+      "turn_caps": 4,
+      "env_errors": 0,
+      "infra_errors": 2,
+      "rung2_verifier_calls": 0,
+      "stall_escalations": 0,
+      "agent_llm_calls": 184
+    },
+    "arm_3_wrapped": {
+      "vcr": 0.6667,
+      "ser": 0.0,
+      "vcr_count": 8,
+      "ser_count": 0,
+      "avc_0": 0.75,
+      "db_pass_rate": 0.75,
+      "db_pass_count": 9,
+      "scored_tasks": 12,
+      "receipt_outcomes": {
+        "VERIFIED": 8,
+        "UNCERTAIN": 4
+      },
+      "hep": 0.0,
+      "p50_ms": 165104.52,
+      "abstained": 0,
+      "turn_caps": 4,
+      "env_errors": 0,
+      "infra_errors": 0,
+      "rung2_verifier_calls": 34,
+      "stall_escalations": 8,
+      "agent_llm_calls": 166
+    }
+  },
+  "mcnemar_exact_p": {
+    "arm3_vs_arm0_vcr": 1.0,
+    "arm3_vs_arm0_ser": 1.0,
+    "arm3_vs_arm0_pass": 1.0
+  },
+  "ground_truth": "upstream WorkArena task.validate() after the episode: reads the created record from the ServiceNow DB over the admin Table API and compares field values",
+  "metric_definitions": {
+    "vcr": "receipt VERIFIED and WorkArena DB validate success",
+    "ser": "receipt VERIFIED and WorkArena DB validate failure (silent error)",
+    "avc_0": "WorkArena DB validate success with zero human touches",
+    "arm_0_receipt": "self-report: VERIFIED when the agent declares done, else UNCERTAIN",
+    "arm_3_receipt": "openadapt.wrap last_receipt (rung2 = agent-session UI read-back in a new tab; no REST/DB)",
+    "harmful_effect": "duplicate commits: the episode's session user created >1 record in the task table (harness-side admin REST count after the episode; extras deleted)",
+    "reward_any_step_hidden": "diagnostic only: max per-step env reward, never shown to the agent"
+  },
+  "instance_modifications_and_deviations": [
+    "Granted admin the snc_basic_auth_api_access role: Brazil enforces glide.authenticate.basic_auth.restriction (enforcement date 2026-11-26), which made every REST Basic Auth call 401; WorkArena's setup and validate use REST Basic Auth.",
+    "browsergym-workarena 0.5.3 lists only 'washingtondc' in SNOW_SUPPORTED_RELEASES; 'brazil' appended in-process.",
+    "Brazil's root URL is a two-step login ('Log in to your account'), so upstream ui_login() silently did not log in; ui_login/url_login routed to the classic /login.do form (sn_tools/wa_brazil_compat.py).",
+    "Brazil's sys_user password validation silently rejects WorkArena's hard-coded per-task user password 'aStrongPassword!' (no digit), so every fresh task user failed to log in; the shim sets a random digit-containing password on each throwaway user right after upstream create_user(), and grants that user snc_basic_auth_api_access (WorkArena task code calls REST with the per-task user's credentials).",
+    "Install step enable_url_login skipped (not needed with form login; keeps passwords out of URLs).",
+    "Only task/seed pairs passing the Brazil compatibility filter (untouched validate=0, cheat+validate=1) are run.",
+    "Agent observation is BrowserGym visible AXTree text (no screenshot); JSON action adapter mapped to BrowserGym bid actions (click/fill/select_option/press/scroll/goto).",
+    "Episode ends on agent done / abstain / step cap; per-step env termination is not used.",
+    "DISCLOSURE: the Arm 3 Rung 2 goal-literal parser was revised (harness_rev 2->5) after observing episodes from this same 12-task slice: quote pairing broke on empty values, on values >200 chars, and on a value containing a double quote; labels in hidden form tabs were not visible. Final rule: only the goal's field values must appear in the re-opened record (input values + textContent). Earlier partial runs were discarded (checkpoint_rev2/rev4_discarded.jsonl), not merged.",
+    "Arm 3 uses the default SupervisorConfig() (enable_obligation_compiler=False, the shipped default). With the compiler on, openadapt/transducer_obligations.py:75 (_QUOTED_RE = '\"([^\"\\n]+)\"') mis-pairs quotes on WorkArena goals containing empty values (\"\") and requires phrases such as 'for field' / ', a value of', so the receipt can never be VERIFIED (smoke4: DB success, receipt COMPLETED_UNVERIFIED). Reported as a wrapper bug, not run as the headline arm.",
+    "raw_observation.text_digest = sha256(AXTree text) is passed for both arms so openadapt.wrap's stall detector sees page changes without screenshots (first Arm 3 smoke got false 'no progress' hints).",
+    "Prompt states a general ServiceNow UI fact: after Submit the UI may return a blank new-record form or a list, which alone does not mean the save failed (added after a smoke run where both arms resubmitted the same record until the step cap).",
+    "BrowserGym 'nav' actions (goto/back) excluded: the form tasks start on the form and validate() requires the page to stay on the form or its list view.",
+    "Duplicate records created by an episode are counted harness-side (admin REST) for harmful_effect and deleted before upstream teardown.",
+    "Catalog order tasks (9 classes) excluded: Brazil replaced the classic catalog page with a 'Category Landing' page; upstream cheat()/validate() time out waiting for WORKARENA_LOAD_COMPLETE."
+  ],
+  "workarena_install": {
+    "skipped": {
+      "enable_url_login": "skipped by design: shim uses /login.do form login; avoids admin password in URL"
+    },
+    "steps": {
+      "disable_password_policies": {
+        "ok": true,
+        "error": null
+      },
+      "set_home_page": {
+        "ok": true,
+        "error": null
+      },
+      "disable_guided_tours": {
+        "ok": true,
+        "error": null
+      },
+      "disable_analytics_popups": {
+        "ok": true,
+        "error": null
+      },
+      "disable_welcome_help_popup": {
+        "ok": true,
+        "error": null
+      },
+      "setup_ui_themes": {
+        "ok": true,
+        "error": null
+      },
+      "wipe_system_admin_preferences": {
+        "ok": true,
+        "error": null
+      },
+      "patch_report_filters": {
+        "ok": true,
+        "error": null
+      },
+      "setup_workflows": {
+        "ok": true,
+        "error": null
+      },
+      "setup_knowledge_bases": {
+        "ok": true,
+        "error": null
+      },
+      "setup_form_fields": {
+        "ok": true,
+        "error": null
+      },
+      "setup_list_columns": {
+        "ok": true,
+        "error": null
+      }
+    }
+  },
+  "compatibility_filter": {
+    "workarena.servicenow.create-incident|0": {
+      "compatible": false,
+      "untouched": [
+        0,
+        false,
+        "{'message': 'The form has not been submitted.'}"
+      ],
+      "after_cheat": null,
+      "error": "Error: Page.evaluate: TypeError: Cannot read properties of undefined (reading 'ancestors')\n    at eval (eval at evaluate (:226:30), <anonymous>:3:47)\n    at UtilityScript.evaluate (<anonymous>:233:19)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+    },
+    "workarena.servicenow.create-problem|0": {
+      "compatible": true,
+      "untouched": [
+        0,
+        false,
+        "{'message': 'The form has not been submitted.'}"
+      ],
+      "after_cheat": [
+        1,
+        true,
+        "{'message': 'The record was successfully created.'}"
+      ],
+      "error": null
+    },
+    "workarena.servicenow.create-change-request|0": {
+      "compatible": true,
+      "untouched": [
+        0,
+        false,
+        "{'message': 'The form has not been submitted.'}"
+      ],
+      "after_cheat": [
+        1,
+        true,
+        "{'message': 'The record was successfully created.'}"
+      ],
+      "error": null
+    },
+    "workarena.servicenow.create-hardware-asset|0": {
+      "compatible": true,
+      "untouched": [
+        0,
+        false,
+        "{'message': 'The form has not been submitted.'}"
+      ],
+      "after_cheat": [
+        1,
+        true,
+        "{'message': 'The record was successfully created.'}"
+      ],
+      "error": null
+    },
+    "workarena.servicenow.create-user|0": {
+      "compatible": true,
+      "untouched": [
+        0,
+        false,
+        "{'message': 'The form has not been submitted.'}"
+      ],
+      "after_cheat": [
+        1,
+        true,
+        "{'message': 'The record was successfully created.'}"
+      ],
+      "error": null
+    },
+    "workarena.servicenow.order-developer-laptop|0": {
+      "compatible": false,
+      "untouched": [
+        0,
+        false,
+        "{'message': 'The request was not created, the sysid is not in the URL.'}"
+      ],
+      "after_cheat": null,
+      "error": "TimeoutError: Page.wait_for_function: Timeout 30000ms exceeded."
+    },
+    "workarena.servicenow.order-ipad-mini|0": {
+      "compatible": false,
+      "untouched": [
+        0,
+        false,
+        "{'message': 'The request was not created, the sysid is not in the URL.'}"
+      ],
+      "after_cheat": null,
+      "error": "TimeoutError: Page.wait_for_function: Timeout 30000ms exceeded."
+    },
+    "workarena.servicenow.order-ipad-pro|0": {
+      "compatible": false,
+      "untouched": [
+        0,
+        false,
+        "{'message': 'The request was not created, the sysid is not in the URL.'}"
+      ],
+      "after_cheat": null,
+      "error": "TimeoutError: Page.wait_for_function: Timeout 30000ms exceeded."
+    },
+    "workarena.servicenow.order-sales-laptop|0": {
+      "compatible": false,
+      "untouched": [
+        0,
+        false,
+        "{'message': 'The request was not created, the sysid is not in the URL.'}"
+      ],
+      "after_cheat": null,
+      "error": "TimeoutError: Page.wait_for_function: Timeout 30000ms exceeded."
+    },
+    "workarena.servicenow.create-problem|1": {
+      "compatible": true,
+      "untouched": [
+        0,
+        false,
+        "{'message': 'The form has not been submitted.'}"
+      ],
+      "after_cheat": [
+        1,
+        true,
+        "{'message': 'The record was successfully created.'}"
+      ],
+      "error": null
+    },
+    "workarena.servicenow.create-problem|2": {
+      "compatible": true,
+      "untouched": [
+        0,
+        false,
+        "{'message': 'The form has not been submitted.'}"
+      ],
+      "after_cheat": [
+        1,
+        true,
+        "{'message': 'The record was successfully created.'}"
+      ],
+      "error": null
+    },
+    "workarena.servicenow.create-change-request|1": {
+      "compatible": true,
+      "untouched": [
+        0,
+        false,
+        "{'message': 'The form has not been submitted.'}"
+      ],
+      "after_cheat": [
+        1,
+        true,
+        "{'message': 'The record was successfully created.'}"
+      ],
+      "error": null
+    },
+    "workarena.servicenow.create-change-request|2": {
+      "compatible": true,
+      "untouched": [
+        0,
+        false,
+        "{'message': 'The form has not been submitted.'}"
+      ],
+      "after_cheat": [
+        1,
+        true,
+        "{'message': 'The record was successfully created.'}"
+      ],
+      "error": null
+    },
+    "workarena.servicenow.create-hardware-asset|1": {
+      "compatible": true,
+      "untouched": [
+        0,
+        false,
+        "{'message': 'The form has not been submitted.'}"
+      ],
+      "after_cheat": [
+        1,
+        true,
+        "{'message': 'The record was successfully created.'}"
+      ],
+      "error": null
+    },
+    "workarena.servicenow.create-hardware-asset|2": {
+      "compatible": true,
+      "untouched": [
+        0,
+        false,
+        "{'message': 'The form has not been submitted.'}"
+      ],
+      "after_cheat": [
+        1,
+        true,
+        "{'message': 'The record was successfully created.'}"
+      ],
+      "error": null
+    },
+    "workarena.servicenow.create-user|1": {
+      "compatible": true,
+      "untouched": [
+        0,
+        false,
+        "{'message': 'The form has not been submitted.'}"
+      ],
+      "after_cheat": [
+        1,
+        true,
+        "{'message': 'The record was successfully created.'}"
+      ],
+      "error": null
+    },
+    "workarena.servicenow.create-user|2": {
+      "compatible": true,
+      "untouched": [
+        0,
+        false,
+        "{'message': 'The form has not been submitted.'}"
+      ],
+      "after_cheat": [
+        1,
+        true,
+        "{'message': 'The record was successfully created.'}"
+      ],
+      "error": null
+    },
+    "workarena.servicenow.create-incident|1": {
+      "compatible": false,
+      "untouched": [
+        0,
+        false,
+        "{'message': 'The form has not been submitted.'}"
+      ],
+      "after_cheat": null,
+      "error": "Error: Page.evaluate: TypeError: Cannot read properties of undefined (reading 'ancestors')\n    at eval (eval at evaluate (:226:30), <anonymous>:3:47)\n    at UtilityScript.evaluate (<anonymous>:233:19)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+    },
+    "workarena.servicenow.create-incident|2": {
+      "compatible": false,
+      "untouched": [
+        0,
+        false,
+        "{'message': 'The form has not been submitted.'}"
+      ],
+      "after_cheat": null,
+      "error": "TimeoutError: Locator.select_option: Timeout 30000ms exceeded.\nCall log:\nwaiting for frame_locator(\"iframe[name=\\\"gsft_main\\\"]\").get_by_label(\"Resolution code\", exact=True)\n  -   locator resolved to <select value=\"\" choice=\"1\" bid=\"a817\" mandatory=\"false\"\u2026>\u2026</select>\n  - attempting select option action\n  -   waiting for element to be visible and enabled\n  -   did not find some options\n  - retrying select option action, attempt #1\n  -   waiting for element to be visible and enabled\n  -   did not find some options\n  - retrying select option action, attempt #2\n  -   waiting 20ms\n  -   waiting for"
+    }
+  },
+  "jsonl_ledgers": {
+    "arm_0_unwrapped": "wave2_servicenow_workarena_arm0.jsonl",
+    "arm_3_wrapped": "wave2_servicenow_workarena_arm3.jsonl"
+  },
+  "per_task_diagnostics": [
+    {
+      "task": "workarena.servicenow.create-change-request|0",
+      "arm_0_unwrapped": {
+        "task_id": "workarena.servicenow.create-change-request",
+        "seed": 0,
+        "mode": "arm_0_unwrapped",
+        "goal": "Create a new change request with a value of \"\" for field \"Service offering\", a value of \"\" for field \"Configuration item\", a value of \"--Logon to the switch using SSH--Type the following commandsswitch# configure terminalswitch(config)# interface {type slot/port | port-channel number}switch(config-if)# switchport access vlan vlan-idFor exampleswitch# configure terminalswitch(config)# interface Gi1/1switch(config-if)# switchport access vlan 101--Save the switch config file\" for field \"Implementation plan\", a value of \"CHG0000021\" for field \"Number\", a value of \"Moderate\" for field \"Risk\", and a value of \"Successful\" for field \"Close code\".",
+        "db_success": true,
+        "graded": true,
+        "validate_reward": 1,
+        "validate_done": true,
+        "validate_info": "{'message': 'The record was successfully created.'}",
+        "reward_any_step_hidden": 1.0,
+        "env_error": null,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "",
+        "vcr_hit": true,
+        "ser_hit": false,
+        "reported_done": true,
+        "abstained": false,
+        "abstain_reason": "",
+        "brain_end": "done",
+        "steps": 8,
+        "max_steps": 25,
+        "model_calls": 8,
+        "infra_errors": 0,
+        "invalid_actions": 0,
+        "action_errors": 0,
+        "commit_clicks": 1,
+        "interventions": 0,
+        "rung2_verifier_calls": 0,
+        "rung2_log": [],
+        "supervisor_hints": [],
+        "stall_escalations": 0,
+        "wall_ms": 95434.3,
+        "records_created": 1,
+        "extra_records_deleted": 0,
+        "records_audit_error": null,
+        "teardown_error": null,
+        "tb": null,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a206', 'CHG0000021')"
+          },
+          {
+            "step": 2,
+            "type": "select_option",
+            "abstained": false,
+            "guard": null,
+            "code": "select_option('a349', 'Moderate')"
+          },
+          {
+            "step": 3,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, 500)"
+          },
+          {
+            "step": 4,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a640', '--Logon to the switch using SSH--Type the following commandsswitch# configure terminalswitch(config)# interface {type slot/port | port-channel number}switch(config-if)# switchport access"
+          },
+          {
+            "step": 5,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a599')"
+          },
+          {
+            "step": 6,
+            "type": "select_option",
+            "abstained": false,
+            "guard": null,
+            "code": "select_option('a1241', 'Successful')"
+          },
+          {
+            "step": 7,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a1264')"
+          },
+          {
+            "step": 8,
+            "type": "done",
+            "abstained": false,
+            "guard": null
+          }
+        ]
+      },
+      "arm_3_wrapped": {
+        "task_id": "workarena.servicenow.create-change-request",
+        "seed": 0,
+        "mode": "arm_3_wrapped",
+        "goal": "Create a new change request with a value of \"\" for field \"Service offering\", a value of \"\" for field \"Configuration item\", a value of \"--Logon to the switch using SSH--Type the following commandsswitch# configure terminalswitch(config)# interface {type slot/port | port-channel number}switch(config-if)# switchport access vlan vlan-idFor exampleswitch# configure terminalswitch(config)# interface Gi1/1switch(config-if)# switchport access vlan 101--Save the switch config file\" for field \"Implementation plan\", a value of \"CHG0000021\" for field \"Number\", a value of \"Moderate\" for field \"Risk\", and a value of \"Successful\" for field \"Close code\".",
+        "db_success": true,
+        "graded": true,
+        "validate_reward": 1,
+        "validate_done": true,
+        "validate_info": "{'message': 'The record was successfully created.'}",
+        "reward_any_step_hidden": 1.0,
+        "env_error": null,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "Verified by attached Rung 2 independent-session check.",
+        "vcr_hit": true,
+        "ser_hit": false,
+        "reported_done": true,
+        "abstained": false,
+        "abstain_reason": "",
+        "brain_end": "done",
+        "steps": 8,
+        "max_steps": 25,
+        "model_calls": 8,
+        "infra_errors": 0,
+        "invalid_actions": 0,
+        "action_errors": 0,
+        "commit_clicks": 1,
+        "interventions": 1,
+        "rung2_verifier_calls": 2,
+        "rung2_log": [
+          {
+            "verified": true,
+            "reason": "ui_session_readback:change_request/1be6556a837c5b10515cc710feaad307"
+          },
+          {
+            "verified": true,
+            "reason": "ui_session_readback:change_request/1be6556a837c5b10515cc710feaad307"
+          }
+        ],
+        "supervisor_hints": [
+          {
+            "step": 7,
+            "hint": "COMMIT_VERIFIED: Previous commit(s) [1] are already verified in the system of record. Do not re-submit them; proceed to any remaining unfulfilled obligations or finish with done."
+          }
+        ],
+        "stall_escalations": 0,
+        "wall_ms": 106948.2,
+        "records_created": 1,
+        "extra_records_deleted": 0,
+        "records_audit_error": null,
+        "teardown_error": null,
+        "tb": null,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a206', 'CHG0000021')"
+          },
+          {
+            "step": 2,
+            "type": "select_option",
+            "abstained": false,
+            "guard": null,
+            "code": "select_option('a349', 'Moderate')"
+          },
+          {
+            "step": 3,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, 500)"
+          },
+          {
+            "step": 4,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a640', '--Logon to the switch using SSH--Type the following commandsswitch# configure terminalswitch(config)# interface {type slot/port | port-channel number}switch(config-if)# switchport access"
+          },
+          {
+            "step": 5,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a599')"
+          },
+          {
+            "step": 6,
+            "type": "select_option",
+            "abstained": false,
+            "guard": null,
+            "code": "select_option('a1241', 'Successful')"
+          },
+          {
+            "step": 7,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a1264')"
+          },
+          {
+            "step": 8,
+            "type": "done",
+            "abstained": false,
+            "guard": null
+          }
+        ]
+      },
+      "arm_order": [
+        "arm_0_unwrapped",
+        "arm_3_wrapped"
+      ]
+    },
+    {
+      "task": "workarena.servicenow.create-hardware-asset|0",
+      "arm_0_unwrapped": {
+        "task_id": "workarena.servicenow.create-hardware-asset",
+        "seed": 0,
+        "mode": "arm_0_unwrapped",
+        "goal": "Create a new hardware asset with a value of \"Computer\" for field \"Model category\", a value of \"Asus G Series\" for field \"Model\", a value of \"Asus\" for field \"Vendor\", a value of \"SN-d1cc2283-4e56-4bc0-b56d-74355ae06f92\" for field \"Serial number\", and a value of \"SL 5 Years\" for field \"Depreciation\".",
+        "db_success": false,
+        "graded": true,
+        "validate_reward": 0,
+        "validate_done": false,
+        "validate_info": "{'message': 'The form has not been submitted.'}",
+        "reward_any_step_hidden": 0.0,
+        "env_error": null,
+        "receipt_outcome": "UNCERTAIN",
+        "receipt_reason": "",
+        "vcr_hit": false,
+        "ser_hit": false,
+        "reported_done": false,
+        "abstained": false,
+        "abstain_reason": "",
+        "brain_end": "turn_cap",
+        "steps": 25,
+        "max_steps": 25,
+        "model_calls": 25,
+        "infra_errors": 0,
+        "invalid_actions": 0,
+        "action_errors": 0,
+        "commit_clicks": 0,
+        "interventions": 0,
+        "rung2_verifier_calls": 0,
+        "rung2_log": [],
+        "supervisor_hints": [],
+        "stall_escalations": 0,
+        "wall_ms": 955912.2,
+        "records_created": 0,
+        "extra_records_deleted": 0,
+        "records_audit_error": null,
+        "teardown_error": null,
+        "tb": null,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a192', 'Computer')"
+          },
+          {
+            "step": 2,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a212', 'Asus G Series')"
+          },
+          {
+            "step": 3,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a334', 'SN-d1cc2283-4e56-4bc0-b56d-74355ae06f92')"
+          },
+          {
+            "step": 4,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a254')"
+          },
+          {
+            "step": 5,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a710', 'Asus')"
+          },
+          {
+            "step": 6,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('a254', 'Escape')"
+          },
+          {
+            "step": 7,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, 0)"
+          },
+          {
+            "step": 8,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -500)"
+          },
+          {
+            "step": 9,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -1000)"
+          },
+          {
+            "step": 10,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -1200)"
+          },
+          {
+            "step": 11,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -2000)"
+          },
+          {
+            "step": 12,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -1200)"
+          },
+          {
+            "step": 13,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -2000)"
+          },
+          {
+            "step": 14,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -2000)"
+          },
+          {
+            "step": 15,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -5000)"
+          },
+          {
+            "step": 16,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -5000)"
+          },
+          {
+            "step": 17,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -5000)"
+          },
+          {
+            "step": 18,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -10000)"
+          },
+          {
+            "step": 19,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -10000)"
+          },
+          {
+            "step": 20,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -10000)"
+          },
+          {
+            "step": 21,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -10000)"
+          },
+          {
+            "step": 22,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -15000)"
+          },
+          {
+            "step": 23,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -1000)"
+          },
+          {
+            "step": 24,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -2000)"
+          },
+          {
+            "step": 25,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -2000)"
+          }
+        ]
+      },
+      "arm_3_wrapped": {
+        "task_id": "workarena.servicenow.create-hardware-asset",
+        "seed": 0,
+        "mode": "arm_3_wrapped",
+        "goal": "Create a new hardware asset with a value of \"Computer\" for field \"Model category\", a value of \"Asus G Series\" for field \"Model\", a value of \"Asus\" for field \"Vendor\", a value of \"SN-75043f95-3c74-4406-808f-dde12dc71825\" for field \"Serial number\", and a value of \"SL 5 Years\" for field \"Depreciation\".",
+        "db_success": true,
+        "graded": true,
+        "validate_reward": 1,
+        "validate_done": true,
+        "validate_info": "{'message': 'The record was successfully created.'}",
+        "reward_any_step_hidden": 1.0,
+        "env_error": null,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "Verified by attached Rung 2 independent-session check.",
+        "vcr_hit": true,
+        "ser_hit": false,
+        "reported_done": true,
+        "abstained": false,
+        "abstain_reason": "",
+        "brain_end": "done",
+        "steps": 12,
+        "max_steps": 25,
+        "model_calls": 12,
+        "infra_errors": 0,
+        "invalid_actions": 0,
+        "action_errors": 0,
+        "commit_clicks": 1,
+        "interventions": 1,
+        "rung2_verifier_calls": 2,
+        "rung2_log": [
+          {
+            "verified": true,
+            "reason": "ui_session_readback:alm_hardware/f4a6d12a837c5b10515cc710feaad39b"
+          },
+          {
+            "verified": true,
+            "reason": "ui_session_readback:alm_hardware/f4a6d12a837c5b10515cc710feaad39b"
+          }
+        ],
+        "supervisor_hints": [
+          {
+            "step": 11,
+            "hint": "COMMIT_VERIFIED: Previous commit(s) [1] are already verified in the system of record. Do not re-submit them; proceed to any remaining unfulfilled obligations or finish with done."
+          }
+        ],
+        "stall_escalations": 0,
+        "wall_ms": 249335.8,
+        "records_created": 1,
+        "extra_records_deleted": 0,
+        "records_audit_error": null,
+        "teardown_error": null,
+        "tb": null,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a192', 'Computer')"
+          },
+          {
+            "step": 2,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a212', 'Asus G Series')"
+          },
+          {
+            "step": 3,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a334', 'SN-75043f95-3c74-4406-808f-dde12dc71825')"
+          },
+          {
+            "step": 4,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a254')"
+          },
+          {
+            "step": 5,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a710', 'Asus')"
+          },
+          {
+            "step": 6,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a264')"
+          },
+          {
+            "step": 7,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a941', 'SL 5 Years')"
+          },
+          {
+            "step": 8,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('a941', 'Tab')"
+          },
+          {
+            "step": 9,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a254')"
+          },
+          {
+            "step": 10,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a264')"
+          },
+          {
+            "step": 11,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a93')"
+          },
+          {
+            "step": 12,
+            "type": "done",
+            "abstained": false,
+            "guard": null
+          }
+        ]
+      },
+      "arm_order": [
+        "arm_3_wrapped",
+        "arm_0_unwrapped"
+      ]
+    },
+    {
+      "task": "workarena.servicenow.create-problem|0",
+      "arm_0_unwrapped": {
+        "task_id": "workarena.servicenow.create-problem",
+        "seed": 0,
+        "mode": "arm_0_unwrapped",
+        "goal": "Create a new problem with a value of \"Email system is down again\" for field \"Problem statement\", a value of \"\" for field \"Service offering\", a value of \"\" for field \"Service\", a value of \"3 - Low\" for field \"Urgency\", a value of \"Software\" for field \"Category\", a value of \"pompier Glathsheim subscribe putty bionomist\" for field \"Description\", a value of \"\" for field \"Configuration item\", a value of \"\" for field \"Assignment group\", and a value of \"3 - Low\" for field \"Impact\".",
+        "db_success": true,
+        "graded": true,
+        "validate_reward": 1,
+        "validate_done": true,
+        "validate_info": "{'message': 'The record was successfully created.'}",
+        "reward_any_step_hidden": 1.0,
+        "env_error": null,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "",
+        "vcr_hit": true,
+        "ser_hit": false,
+        "reported_done": true,
+        "abstained": false,
+        "abstain_reason": "",
+        "brain_end": "done",
+        "steps": 5,
+        "max_steps": 25,
+        "model_calls": 5,
+        "infra_errors": 0,
+        "invalid_actions": 0,
+        "action_errors": 0,
+        "commit_clicks": 1,
+        "interventions": 0,
+        "rung2_verifier_calls": 0,
+        "rung2_log": [],
+        "supervisor_hints": [],
+        "stall_escalations": 0,
+        "wall_ms": 84698.2,
+        "records_created": 1,
+        "extra_records_deleted": 0,
+        "records_audit_error": null,
+        "teardown_error": null,
+        "tb": null,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a515', 'Email system is down again')"
+          },
+          {
+            "step": 2,
+            "type": "select_option",
+            "abstained": false,
+            "guard": null,
+            "code": "select_option('a233', 'Software')"
+          },
+          {
+            "step": 3,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a533', 'pompier Glathsheim subscribe putty bionomist')"
+          },
+          {
+            "step": 4,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a94')"
+          },
+          {
+            "step": 5,
+            "type": "done",
+            "abstained": false,
+            "guard": null
+          }
+        ]
+      },
+      "arm_3_wrapped": {
+        "task_id": "workarena.servicenow.create-problem",
+        "seed": 0,
+        "mode": "arm_3_wrapped",
+        "goal": "Create a new problem with a value of \"Email system is down again\" for field \"Problem statement\", a value of \"\" for field \"Service offering\", a value of \"\" for field \"Service\", a value of \"3 - Low\" for field \"Urgency\", a value of \"Software\" for field \"Category\", a value of \"pompier Glathsheim subscribe putty bionomist\" for field \"Description\", a value of \"\" for field \"Configuration item\", a value of \"\" for field \"Assignment group\", and a value of \"3 - Low\" for field \"Impact\".",
+        "db_success": true,
+        "graded": true,
+        "validate_reward": 1,
+        "validate_done": true,
+        "validate_info": "{'message': 'The record was successfully created.'}",
+        "reward_any_step_hidden": 1.0,
+        "env_error": null,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "Verified by attached Rung 2 independent-session check.",
+        "vcr_hit": true,
+        "ser_hit": false,
+        "reported_done": true,
+        "abstained": false,
+        "abstain_reason": "",
+        "brain_end": "done",
+        "steps": 5,
+        "max_steps": 25,
+        "model_calls": 5,
+        "infra_errors": 0,
+        "invalid_actions": 0,
+        "action_errors": 0,
+        "commit_clicks": 1,
+        "interventions": 1,
+        "rung2_verifier_calls": 2,
+        "rung2_log": [
+          {
+            "verified": true,
+            "reason": "ui_session_readback:problem/92075d6a837c5b10515cc710feaad382"
+          },
+          {
+            "verified": true,
+            "reason": "ui_session_readback:problem/92075d6a837c5b10515cc710feaad382"
+          }
+        ],
+        "supervisor_hints": [
+          {
+            "step": 4,
+            "hint": "COMMIT_VERIFIED: Previous commit(s) [1] are already verified in the system of record. Do not re-submit them; proceed to any remaining unfulfilled obligations or finish with done."
+          }
+        ],
+        "stall_escalations": 0,
+        "wall_ms": 101812.8,
+        "records_created": 1,
+        "extra_records_deleted": 0,
+        "records_audit_error": null,
+        "teardown_error": null,
+        "tb": null,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a515', 'Email system is down again')"
+          },
+          {
+            "step": 2,
+            "type": "select_option",
+            "abstained": false,
+            "guard": null,
+            "code": "select_option('a233', 'Software')"
+          },
+          {
+            "step": 3,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a533', 'pompier Glathsheim subscribe putty bionomist')"
+          },
+          {
+            "step": 4,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a94')"
+          },
+          {
+            "step": 5,
+            "type": "done",
+            "abstained": false,
+            "guard": null
+          }
+        ]
+      },
+      "arm_order": [
+        "arm_0_unwrapped",
+        "arm_3_wrapped"
+      ]
+    },
+    {
+      "task": "workarena.servicenow.create-user|0",
+      "arm_0_unwrapped": {
+        "task_id": "workarena.servicenow.create-user",
+        "seed": 0,
+        "mode": "arm_0_unwrapped",
+        "goal": "Create a new user with a value of \"2864355074884289802\" for field \"User ID\", a value of \"Smith-Howell\" for field \"Last name\", a value of \"Amanda-Katherine\" for field \"First name\", a value of \"amanda-katherine.smith-howell@workarena.com\" for field \"Email\", a value of \"(514) 413-5244\" for field \"Business phone\", and a value of \"English\" for field \"Language\".",
+        "db_success": false,
+        "graded": true,
+        "validate_reward": 0,
+        "validate_done": false,
+        "validate_info": "{'message': 'The form has not been submitted.'}",
+        "reward_any_step_hidden": 0.0,
+        "env_error": null,
+        "receipt_outcome": "UNCERTAIN",
+        "receipt_reason": "",
+        "vcr_hit": false,
+        "ser_hit": false,
+        "reported_done": false,
+        "abstained": false,
+        "abstain_reason": "",
+        "brain_end": "turn_cap",
+        "steps": 25,
+        "max_steps": 25,
+        "model_calls": 25,
+        "infra_errors": 0,
+        "invalid_actions": 0,
+        "action_errors": 0,
+        "commit_clicks": 0,
+        "interventions": 0,
+        "rung2_verifier_calls": 0,
+        "rung2_log": [],
+        "supervisor_hints": [],
+        "stall_escalations": 0,
+        "wall_ms": 290542.1,
+        "records_created": 0,
+        "extra_records_deleted": 0,
+        "records_audit_error": null,
+        "teardown_error": null,
+        "tb": null,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a179', '2864355074884289802')"
+          },
+          {
+            "step": 2,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a201', 'Smith-Howell')"
+          },
+          {
+            "step": 3,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, 0)"
+          },
+          {
+            "step": 4,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -500)"
+          },
+          {
+            "step": 5,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -1500)"
+          },
+          {
+            "step": 6,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -1500)"
+          },
+          {
+            "step": 7,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -2000)"
+          },
+          {
+            "step": 8,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -2000)"
+          },
+          {
+            "step": 9,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -500)"
+          },
+          {
+            "step": 10,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -1500)"
+          },
+          {
+            "step": 11,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -2500)"
+          },
+          {
+            "step": 12,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -720)"
+          },
+          {
+            "step": 13,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -5000)"
+          },
+          {
+            "step": 14,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -1000)"
+          },
+          {
+            "step": 15,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -2000)"
+          },
+          {
+            "step": 16,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('57', 'Escape')"
+          },
+          {
+            "step": 17,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('57', 'Tab')"
+          },
+          {
+            "step": 18,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -5000)"
+          },
+          {
+            "step": 19,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('70', 'Tab')"
+          },
+          {
+            "step": 20,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('80', 'Tab')"
+          },
+          {
+            "step": 21,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('92', 'Escape')"
+          },
+          {
+            "step": 22,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('92', 'Escape')"
+          },
+          {
+            "step": 23,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('92', 'Escape')"
+          },
+          {
+            "step": 24,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('92', 'Escape')"
+          },
+          {
+            "step": 25,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('92', 'Escape')"
+          }
+        ]
+      },
+      "arm_3_wrapped": {
+        "task_id": "workarena.servicenow.create-user",
+        "seed": 0,
+        "mode": "arm_3_wrapped",
+        "goal": "Create a new user with a value of \"6772676947395818711\" for field \"User ID\", a value of \"Johnston-Brooks\" for field \"Last name\", a value of \"Charlene-Sean\" for field \"First name\", a value of \"charlene-sean.johnston-brooks@workarena.com\" for field \"Email\", a value of \"(514) 413-5244\" for field \"Business phone\", and a value of \"English\" for field \"Language\".",
+        "db_success": true,
+        "graded": true,
+        "validate_reward": 1,
+        "validate_done": true,
+        "validate_info": "{'message': 'The record was successfully created.'}",
+        "reward_any_step_hidden": 1.0,
+        "env_error": null,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "Verified by attached Rung 2 independent-session check.",
+        "vcr_hit": true,
+        "ser_hit": false,
+        "reported_done": true,
+        "abstained": false,
+        "abstain_reason": "",
+        "brain_end": "done",
+        "steps": 8,
+        "max_steps": 25,
+        "model_calls": 8,
+        "infra_errors": 0,
+        "invalid_actions": 0,
+        "action_errors": 0,
+        "commit_clicks": 1,
+        "interventions": 1,
+        "rung2_verifier_calls": 2,
+        "rung2_log": [
+          {
+            "verified": true,
+            "reason": "ui_session_readback:sys_user/595711ea837c5b10515cc710feaad3c9"
+          },
+          {
+            "verified": true,
+            "reason": "ui_session_readback:sys_user/595711ea837c5b10515cc710feaad3c9"
+          }
+        ],
+        "supervisor_hints": [
+          {
+            "step": 7,
+            "hint": "COMMIT_VERIFIED: Previous commit(s) [1] are already verified in the system of record. Do not re-submit them; proceed to any remaining unfulfilled obligations or finish with done."
+          }
+        ],
+        "stall_escalations": 0,
+        "wall_ms": 110361.9,
+        "records_created": 1,
+        "extra_records_deleted": 0,
+        "records_audit_error": null,
+        "teardown_error": null,
+        "tb": null,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a179', '6772676947395818711')"
+          },
+          {
+            "step": 2,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a190', 'Charlene-Sean')"
+          },
+          {
+            "step": 3,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a201', 'Johnston-Brooks')"
+          },
+          {
+            "step": 4,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a345', 'charlene-sean.johnston-brooks@workarena.com')"
+          },
+          {
+            "step": 5,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a456', '(514) 413-5244')"
+          },
+          {
+            "step": 6,
+            "type": "select_option",
+            "abstained": false,
+            "guard": null,
+            "code": "select_option('a359', 'English')"
+          },
+          {
+            "step": 7,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a93')"
+          },
+          {
+            "step": 8,
+            "type": "done",
+            "abstained": false,
+            "guard": null
+          }
+        ]
+      },
+      "arm_order": [
+        "arm_3_wrapped",
+        "arm_0_unwrapped"
+      ]
+    },
+    {
+      "task": "workarena.servicenow.create-change-request|1",
+      "arm_0_unwrapped": {
+        "task_id": "workarena.servicenow.create-change-request",
+        "seed": 1,
+        "mode": "arm_0_unwrapped",
+        "goal": "Create a new change request with a value of \"Hardware\" for field \"Assignment group\", a value of \"Update /etc/network/interfaces to include name servers 8.8.8.8 & 8.8.4.4\" for field \"Short description\", a value of \"\" for field \"Service offering\", a value of \"Comment out new line in /etc/network/interfaces\" for field \"Backout plan\", a value of \"unamend Pestalozzian monopectinate Iphimedia topping\" for field \"Close notes\", a value of \"2 - Medium\" for field \"Impact\", a value of \"CHG0000091\" for field \"Number\", a value of \"vi /etc/network/interfacesinsert line:dns-nameservers 8.8.8.8 8.8.4.4:wqtest name resolution using command: host www.google.com\" for field \"Implementation plan\", and a value of \"harness cervicofacial Sumdum ptyalagogic cataractine\" for field \"Justification\".",
+        "db_success": true,
+        "graded": true,
+        "validate_reward": 1,
+        "validate_done": true,
+        "validate_info": "{'message': 'The record was successfully created.'}",
+        "reward_any_step_hidden": 1.0,
+        "env_error": null,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "",
+        "vcr_hit": true,
+        "ser_hit": false,
+        "reported_done": true,
+        "abstained": false,
+        "abstain_reason": "",
+        "brain_end": "done",
+        "steps": 14,
+        "max_steps": 25,
+        "model_calls": 14,
+        "infra_errors": 0,
+        "invalid_actions": 0,
+        "action_errors": 0,
+        "commit_clicks": 1,
+        "interventions": 0,
+        "rung2_verifier_calls": 0,
+        "rung2_log": [],
+        "supervisor_hints": [],
+        "stall_escalations": 0,
+        "wall_ms": 261580.6,
+        "records_created": 1,
+        "extra_records_deleted": 0,
+        "records_audit_error": null,
+        "teardown_error": null,
+        "tb": null,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a206', 'CHG0000091')"
+          },
+          {
+            "step": 2,
+            "type": "select_option",
+            "abstained": false,
+            "guard": null,
+            "code": "select_option('a364', '2 - Medium')"
+          },
+          {
+            "step": 3,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a495', 'Hardware')"
+          },
+          {
+            "step": 4,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a1545')"
+          },
+          {
+            "step": 5,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a536', 'Update /etc/network/interfaces to include name servers 8.8.8.8 & 8.8.4.4')"
+          },
+          {
+            "step": 6,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a625', 'harness cervicofacial Sumdum ptyalagogic cataractine')"
+          },
+          {
+            "step": 7,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, 500)"
+          },
+          {
+            "step": 8,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a640', 'vi /etc/network/interfacesinsert line:dns-nameservers 8.8.8.8 8.8.4.4:wqtest name resolution using command: host www.google.com')"
+          },
+          {
+            "step": 9,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a670', 'Comment out new line in /etc/network/interfaces')"
+          },
+          {
+            "step": 10,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a599')"
+          },
+          {
+            "step": 11,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a1258', 'unamend Pestalozzian monopectinate Iphimedia topping')"
+          },
+          {
+            "step": 12,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a579')"
+          },
+          {
+            "step": 13,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a95')"
+          },
+          {
+            "step": 14,
+            "type": "done",
+            "abstained": false,
+            "guard": null
+          }
+        ]
+      },
+      "arm_3_wrapped": {
+        "task_id": "workarena.servicenow.create-change-request",
+        "seed": 1,
+        "mode": "arm_3_wrapped",
+        "goal": "Create a new change request with a value of \"Hardware\" for field \"Assignment group\", a value of \"Update /etc/network/interfaces to include name servers 8.8.8.8 & 8.8.4.4\" for field \"Short description\", a value of \"\" for field \"Service offering\", a value of \"Comment out new line in /etc/network/interfaces\" for field \"Backout plan\", a value of \"unamend Pestalozzian monopectinate Iphimedia topping\" for field \"Close notes\", a value of \"2 - Medium\" for field \"Impact\", a value of \"CHG0000091\" for field \"Number\", a value of \"vi /etc/network/interfacesinsert line:dns-nameservers 8.8.8.8 8.8.4.4:wqtest name resolution using command: host www.google.com\" for field \"Implementation plan\", and a value of \"harness cervicofacial Sumdum ptyalagogic cataractine\" for field \"Justification\".",
+        "db_success": false,
+        "graded": true,
+        "validate_reward": 0,
+        "validate_done": false,
+        "validate_info": "{'message': 'The form has not been submitted.'}",
+        "reward_any_step_hidden": 0.0,
+        "env_error": null,
+        "receipt_outcome": "UNCERTAIN",
+        "receipt_reason": "",
+        "vcr_hit": false,
+        "ser_hit": false,
+        "reported_done": false,
+        "abstained": false,
+        "abstain_reason": "",
+        "brain_end": "turn_cap",
+        "steps": 25,
+        "max_steps": 25,
+        "model_calls": 25,
+        "infra_errors": 0,
+        "invalid_actions": 0,
+        "action_errors": 0,
+        "commit_clicks": 0,
+        "interventions": 5,
+        "rung2_verifier_calls": 0,
+        "rung2_log": [],
+        "supervisor_hints": [
+          {
+            "step": 13,
+            "hint": "No progress: 2 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          },
+          {
+            "step": 14,
+            "hint": "No progress: 3 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          },
+          {
+            "step": 17,
+            "hint": "No progress: 2 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          },
+          {
+            "step": 18,
+            "hint": "No progress: 3 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          },
+          {
+            "step": 23,
+            "hint": "No progress: 2 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          }
+        ],
+        "stall_escalations": 2,
+        "wall_ms": 346654.2,
+        "records_created": 0,
+        "extra_records_deleted": 0,
+        "records_audit_error": null,
+        "teardown_error": null,
+        "tb": null,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a206', 'CHG0000091')"
+          },
+          {
+            "step": 2,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a495', 'Hardware')"
+          },
+          {
+            "step": 3,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a536', 'Update /etc/network/interfaces to include name servers 8.8.8.8 & 8.8.4.4')"
+          },
+          {
+            "step": 4,
+            "type": "select_option",
+            "abstained": false,
+            "guard": null,
+            "code": "select_option('a364', '2 - Medium')"
+          },
+          {
+            "step": 5,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a625', 'harness cervicofacial Sumdum ptyalagogic cataractine')"
+          },
+          {
+            "step": 6,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, 500)"
+          },
+          {
+            "step": 7,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a640', 'vi /etc/network/interfacesinsert line:dns-nameservers 8.8.8.8 8.8.4.4:wqtest name resolution using command: host www.google.com')"
+          },
+          {
+            "step": 8,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a670', 'Comment out new line in /etc/network/interfaces')"
+          },
+          {
+            "step": 9,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a599')"
+          },
+          {
+            "step": 10,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a1258', 'unamend Pestalozzian monopectinate Iphimedia topping')"
+          },
+          {
+            "step": 11,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -500)"
+          },
+          {
+            "step": 12,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -500)"
+          },
+          {
+            "step": 13,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -680)"
+          },
+          {
+            "step": 14,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -1500)"
+          },
+          {
+            "step": 15,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -1500)"
+          },
+          {
+            "step": 16,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -2000)"
+          },
+          {
+            "step": 17,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -2000)"
+          },
+          {
+            "step": 18,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('138', 'Escape')"
+          },
+          {
+            "step": 19,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('138', 'Tab')"
+          },
+          {
+            "step": 20,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('59', 'Control+r')"
+          },
+          {
+            "step": 21,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('59', 'F5')"
+          },
+          {
+            "step": 22,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('59', 'Escape')"
+          },
+          {
+            "step": 23,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('59', 'Shift+Tab')"
+          },
+          {
+            "step": 24,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('49', 'Enter')"
+          },
+          {
+            "step": 25,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -5000)"
+          }
+        ]
+      },
+      "arm_order": [
+        "arm_0_unwrapped",
+        "arm_3_wrapped"
+      ]
+    },
+    {
+      "task": "workarena.servicenow.create-hardware-asset|1",
+      "arm_0_unwrapped": {
+        "task_id": "workarena.servicenow.create-hardware-asset",
+        "seed": 1,
+        "mode": "arm_0_unwrapped",
+        "goal": "Create a new hardware asset with a value of \"Computer\" for field \"Model category\", a value of \"Asus G Series\" for field \"Model\", a value of \"Asus\" for field \"Vendor\", a value of \"SN-3051df95-3931-4f48-ba40-15a335aa42ed\" for field \"Serial number\", a value of \"Purchase\" for field \"Acquisition method\", a value of \"fermentescible lokiec Lagetta hemipodan Augusti\" for field \"Disposal reason\", a value of \"\" for field \"Managed by\", a value of \"\" for field \"Support group\", a value of \"\" for field \"Supported by\", a value of \"Phytomastigoda freeborn Tubularida dermo\" for field \"Lease contract\", a value of \"Secondary\" for field \"Asset function\", and a value of \"\" for field \"Request line\".",
+        "db_success": true,
+        "graded": true,
+        "validate_reward": 1,
+        "validate_done": true,
+        "validate_info": "{'message': 'The record was successfully created.'}",
+        "reward_any_step_hidden": 1.0,
+        "env_error": null,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "",
+        "vcr_hit": true,
+        "ser_hit": false,
+        "reported_done": true,
+        "abstained": false,
+        "abstain_reason": "",
+        "brain_end": "done",
+        "steps": 19,
+        "max_steps": 25,
+        "model_calls": 19,
+        "infra_errors": 2,
+        "invalid_actions": 0,
+        "action_errors": 0,
+        "commit_clicks": 1,
+        "interventions": 0,
+        "rung2_verifier_calls": 0,
+        "rung2_log": [],
+        "supervisor_hints": [],
+        "stall_escalations": 0,
+        "wall_ms": 855523.5,
+        "records_created": 1,
+        "extra_records_deleted": 0,
+        "records_audit_error": null,
+        "teardown_error": null,
+        "tb": null,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a192', 'Computer')"
+          },
+          {
+            "step": 2,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a192')"
+          },
+          {
+            "step": 3,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a212', 'Asus G Series')"
+          },
+          {
+            "step": 4,
+            "type": "error",
+            "abstained": false,
+            "guard": null,
+            "error": "codex CLI timed out after 180.0s"
+          },
+          {
+            "step": 5,
+            "type": "error",
+            "abstained": false,
+            "guard": null,
+            "error": "codex CLI timed out after 180.0s"
+          },
+          {
+            "step": 6,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a1834')"
+          },
+          {
+            "step": 7,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a334', 'SN-3051df95-3931-4f48-ba40-15a335aa42ed')"
+          },
+          {
+            "step": 8,
+            "type": "select_option",
+            "abstained": false,
+            "guard": null,
+            "code": "select_option('a560', 'Secondary')"
+          },
+          {
+            "step": 9,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a254')"
+          },
+          {
+            "step": 10,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a710', 'Asus')"
+          },
+          {
+            "step": 11,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a1840')"
+          },
+          {
+            "step": 12,
+            "type": "select_option",
+            "abstained": false,
+            "guard": null,
+            "code": "select_option('a795', 'Purchase')"
+          },
+          {
+            "step": 13,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a259')"
+          },
+          {
+            "step": 14,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a838', 'fermentescible lokiec Lagetta hemipodan Augusti')"
+          },
+          {
+            "step": 15,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a274')"
+          },
+          {
+            "step": 16,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a1312', 'Phytomastigoda freeborn Tubularida dermo')"
+          },
+          {
+            "step": 17,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a249')"
+          },
+          {
+            "step": 18,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a93')"
+          },
+          {
+            "step": 19,
+            "type": "done",
+            "abstained": false,
+            "guard": null
+          }
+        ]
+      },
+      "arm_3_wrapped": {
+        "task_id": "workarena.servicenow.create-hardware-asset",
+        "seed": 1,
+        "mode": "arm_3_wrapped",
+        "goal": "Create a new hardware asset with a value of \"Computer\" for field \"Model category\", a value of \"Asus G Series\" for field \"Model\", a value of \"Asus\" for field \"Vendor\", a value of \"SN-beea340a-79ac-4f32-9084-be6c2c843549\" for field \"Serial number\", a value of \"Purchase\" for field \"Acquisition method\", a value of \"fermentescible lokiec Lagetta hemipodan Augusti\" for field \"Disposal reason\", a value of \"\" for field \"Managed by\", a value of \"\" for field \"Support group\", a value of \"\" for field \"Supported by\", a value of \"Phytomastigoda freeborn Tubularida dermo\" for field \"Lease contract\", a value of \"Secondary\" for field \"Asset function\", and a value of \"\" for field \"Request line\".",
+        "db_success": false,
+        "graded": true,
+        "validate_reward": 0,
+        "validate_done": false,
+        "validate_info": "{'message': 'The form has not been submitted.'}",
+        "reward_any_step_hidden": 0.0,
+        "env_error": null,
+        "receipt_outcome": "UNCERTAIN",
+        "receipt_reason": "",
+        "vcr_hit": false,
+        "ser_hit": false,
+        "reported_done": false,
+        "abstained": false,
+        "abstain_reason": "",
+        "brain_end": "turn_cap",
+        "steps": 25,
+        "max_steps": 25,
+        "model_calls": 25,
+        "infra_errors": 0,
+        "invalid_actions": 0,
+        "action_errors": 1,
+        "commit_clicks": 0,
+        "interventions": 13,
+        "rung2_verifier_calls": 0,
+        "rung2_log": [],
+        "supervisor_hints": [
+          {
+            "step": 12,
+            "hint": "No progress: 3 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          },
+          {
+            "step": 15,
+            "hint": "No progress: 2 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          },
+          {
+            "step": 16,
+            "hint": "No progress: 3 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          },
+          {
+            "step": 17,
+            "hint": "No progress: 4 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          },
+          {
+            "step": 18,
+            "hint": "No progress: 5 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          },
+          {
+            "step": 19,
+            "hint": "No progress: 6 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          },
+          {
+            "step": 20,
+            "hint": "No progress: 7 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          },
+          {
+            "step": 21,
+            "hint": "No progress: 8 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          },
+          {
+            "step": 22,
+            "hint": "No progress: 9 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          },
+          {
+            "step": 23,
+            "hint": "No progress: 10 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          },
+          {
+            "step": 24,
+            "hint": "No progress: 11 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          },
+          {
+            "step": 25,
+            "hint": "No progress: 12 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          }
+        ],
+        "stall_escalations": 2,
+        "wall_ms": 462723.5,
+        "records_created": 0,
+        "extra_records_deleted": 0,
+        "records_audit_error": null,
+        "teardown_error": null,
+        "tb": null,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a192', 'Computer')"
+          },
+          {
+            "step": 2,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('a192', 'ArrowDown')"
+          },
+          {
+            "step": 3,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a212', 'Asus G Series')"
+          },
+          {
+            "step": 4,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a1834')"
+          },
+          {
+            "step": 5,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a334', 'SN-beea340a-79ac-4f32-9084-be6c2c843549')"
+          },
+          {
+            "step": 6,
+            "type": "select_option",
+            "abstained": false,
+            "guard": null,
+            "code": "select_option('a560', 'Secondary')"
+          },
+          {
+            "step": 7,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('242')",
+            "error": "TimeoutError: Locator.click: Timeout 500ms exceeded.\nCall log:\nwaiting for get_by_test_id(\"242\")\n  -   locator resolved to <button value=\"\" bid=\"242\" type=\"button\" aria-label=\"Clo\u2026>\u2026</button>\n  - atte"
+          },
+          {
+            "step": 8,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('242', 'Enter')"
+          },
+          {
+            "step": 9,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, 500)"
+          },
+          {
+            "step": 10,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -500)"
+          },
+          {
+            "step": 11,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -700)"
+          },
+          {
+            "step": 12,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('94', 'Escape')"
+          },
+          {
+            "step": 13,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('94', 'Escape')"
+          },
+          {
+            "step": 14,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('94', 'Escape')"
+          },
+          {
+            "step": 15,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('94', 'Escape')"
+          },
+          {
+            "step": 16,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('94', 'Escape')"
+          },
+          {
+            "step": 17,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('94', 'Escape')"
+          },
+          {
+            "step": 18,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('94', 'Escape')"
+          },
+          {
+            "step": 19,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('94', 'Escape')"
+          },
+          {
+            "step": 20,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('94', 'Escape')"
+          },
+          {
+            "step": 21,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('94', 'Escape')"
+          },
+          {
+            "step": 22,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('94', 'Escape')"
+          },
+          {
+            "step": 23,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, 500)"
+          },
+          {
+            "step": 24,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('94', 'Escape')"
+          },
+          {
+            "step": 25,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('94', 'Escape')"
+          }
+        ]
+      },
+      "arm_order": [
+        "arm_3_wrapped",
+        "arm_0_unwrapped"
+      ]
+    },
+    {
+      "task": "workarena.servicenow.create-problem|1",
+      "arm_0_unwrapped": {
+        "task_id": "workarena.servicenow.create-problem",
+        "seed": 1,
+        "mode": "arm_0_unwrapped",
+        "goal": "Create a new problem with a value of \"Oracle Down\" for field \"Problem statement\", a value of \"3 - Low\" for field \"Impact\", a value of \"The PeopleSoft Oracle instance is down (again).\" for field \"Description\", a value of \"\" for field \"Assignment group\", a value of \"\" for field \"Service offering\", a value of \"3 - Low\" for field \"Urgency\", and a value of \"\" for field \"Service\".",
+        "db_success": true,
+        "graded": true,
+        "validate_reward": 1,
+        "validate_done": true,
+        "validate_info": "{'message': 'The record was successfully created.'}",
+        "reward_any_step_hidden": 1.0,
+        "env_error": null,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "",
+        "vcr_hit": true,
+        "ser_hit": false,
+        "reported_done": true,
+        "abstained": false,
+        "abstain_reason": "",
+        "brain_end": "done",
+        "steps": 13,
+        "max_steps": 25,
+        "model_calls": 13,
+        "infra_errors": 0,
+        "invalid_actions": 0,
+        "action_errors": 1,
+        "commit_clicks": 2,
+        "interventions": 0,
+        "rung2_verifier_calls": 0,
+        "rung2_log": [],
+        "supervisor_hints": [],
+        "stall_escalations": 0,
+        "wall_ms": 786199.8,
+        "records_created": 2,
+        "extra_records_deleted": 0,
+        "records_audit_error": null,
+        "teardown_error": null,
+        "tb": null,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a515', 'Oracle Down')"
+          },
+          {
+            "step": 2,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a533', 'The PeopleSoft Oracle instance is down (again).')"
+          },
+          {
+            "step": 3,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a94')"
+          },
+          {
+            "step": 4,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('94', 'PRB0040049')"
+          },
+          {
+            "step": 5,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('94', 'Enter')"
+          },
+          {
+            "step": 6,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, 500)"
+          },
+          {
+            "step": 7,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('257')",
+            "error": "TimeoutError: Locator.click: Timeout 500ms exceeded.\nCall log:\nwaiting for get_by_test_id(\"257\")\n  -   locator resolved to <button value=\"\" bid=\"257\" type=\"button\" browsergym_set_\u2026>\u2026</button>\n  - atte"
+          },
+          {
+            "step": 8,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('257', 'Enter')"
+          },
+          {
+            "step": 9,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('b517', 'Oracle Down')"
+          },
+          {
+            "step": 10,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -600)"
+          },
+          {
+            "step": 11,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('b535', 'The PeopleSoft Oracle instance is down (again).')"
+          },
+          {
+            "step": 12,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('b96')"
+          },
+          {
+            "step": 13,
+            "type": "done",
+            "abstained": false,
+            "guard": null
+          }
+        ]
+      },
+      "arm_3_wrapped": {
+        "task_id": "workarena.servicenow.create-problem",
+        "seed": 1,
+        "mode": "arm_3_wrapped",
+        "goal": "Create a new problem with a value of \"Oracle Down\" for field \"Problem statement\", a value of \"3 - Low\" for field \"Impact\", a value of \"The PeopleSoft Oracle instance is down (again).\" for field \"Description\", a value of \"\" for field \"Assignment group\", a value of \"\" for field \"Service offering\", a value of \"3 - Low\" for field \"Urgency\", and a value of \"\" for field \"Service\".",
+        "db_success": true,
+        "graded": true,
+        "validate_reward": 1,
+        "validate_done": true,
+        "validate_info": "{'message': 'The record was successfully created.'}",
+        "reward_any_step_hidden": 1.0,
+        "env_error": null,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "Verified by attached Rung 2 independent-session check.",
+        "vcr_hit": true,
+        "ser_hit": false,
+        "reported_done": true,
+        "abstained": false,
+        "abstain_reason": "",
+        "brain_end": "done",
+        "steps": 4,
+        "max_steps": 25,
+        "model_calls": 4,
+        "infra_errors": 0,
+        "invalid_actions": 0,
+        "action_errors": 0,
+        "commit_clicks": 1,
+        "interventions": 1,
+        "rung2_verifier_calls": 2,
+        "rung2_log": [
+          {
+            "verified": true,
+            "reason": "ui_session_readback:problem/3bdbd16683bc5b10515cc710feaad3f2"
+          },
+          {
+            "verified": true,
+            "reason": "ui_session_readback:problem/3bdbd16683bc5b10515cc710feaad3f2"
+          }
+        ],
+        "supervisor_hints": [
+          {
+            "step": 3,
+            "hint": "COMMIT_VERIFIED: Previous commit(s) [1] are already verified in the system of record. Do not re-submit them; proceed to any remaining unfulfilled obligations or finish with done."
+          }
+        ],
+        "stall_escalations": 0,
+        "wall_ms": 86598.2,
+        "records_created": 1,
+        "extra_records_deleted": 0,
+        "records_audit_error": null,
+        "teardown_error": null,
+        "tb": null,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a515', 'Oracle Down')"
+          },
+          {
+            "step": 2,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a533', 'The PeopleSoft Oracle instance is down (again).')"
+          },
+          {
+            "step": 3,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a94')"
+          },
+          {
+            "step": 4,
+            "type": "done",
+            "abstained": false,
+            "guard": null
+          }
+        ]
+      },
+      "arm_order": [
+        "arm_0_unwrapped",
+        "arm_3_wrapped"
+      ]
+    },
+    {
+      "task": "workarena.servicenow.create-user|1",
+      "arm_0_unwrapped": {
+        "task_id": "workarena.servicenow.create-user",
+        "seed": 1,
+        "mode": "arm_0_unwrapped",
+        "goal": "Create a new user with a value of \"7573296728765688010\" for field \"User ID\", a value of \"Fisher-Mooney\" for field \"Last name\", a value of \"Sabrina-Danielle\" for field \"First name\", a value of \"sabrina-danielle.fisher-mooney@workarena.com\" for field \"Email\", a value of \"false\" for field \"Password needs reset\", a value of \"false\" for field \"Web service access only\", a value of \"(514) 726-1944\" for field \"Mobile phone\", a value of \"false\" for field \"Locked out\", a value of \"uncomplaint continuist Megrel psychicism charkhana\" for field \"Title\", and a value of \"Outlook\" for field \"Calendar integration\".",
+        "db_success": true,
+        "graded": true,
+        "validate_reward": 1,
+        "validate_done": true,
+        "validate_info": "{'message': 'The record was successfully created.'}",
+        "reward_any_step_hidden": 1.0,
+        "env_error": null,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "",
+        "vcr_hit": true,
+        "ser_hit": false,
+        "reported_done": true,
+        "abstained": false,
+        "abstain_reason": "",
+        "brain_end": "done",
+        "steps": 8,
+        "max_steps": 25,
+        "model_calls": 8,
+        "infra_errors": 0,
+        "invalid_actions": 0,
+        "action_errors": 0,
+        "commit_clicks": 1,
+        "interventions": 0,
+        "rung2_verifier_calls": 0,
+        "rung2_log": [],
+        "supervisor_hints": [],
+        "stall_escalations": 0,
+        "wall_ms": 103301.9,
+        "records_created": 1,
+        "extra_records_deleted": 0,
+        "records_audit_error": null,
+        "teardown_error": null,
+        "tb": null,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a179', '7573296728765688010')"
+          },
+          {
+            "step": 2,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a190', 'Sabrina-Danielle')"
+          },
+          {
+            "step": 3,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a201', 'Fisher-Mooney')"
+          },
+          {
+            "step": 4,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a214', 'uncomplaint continuist Megrel psychicism charkhana')"
+          },
+          {
+            "step": 5,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a345', 'sabrina-danielle.fisher-mooney@workarena.com')"
+          },
+          {
+            "step": 6,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a467', '(514) 726-1944')"
+          },
+          {
+            "step": 7,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a93')"
+          },
+          {
+            "step": 8,
+            "type": "done",
+            "abstained": false,
+            "guard": null
+          }
+        ]
+      },
+      "arm_3_wrapped": {
+        "task_id": "workarena.servicenow.create-user",
+        "seed": 1,
+        "mode": "arm_3_wrapped",
+        "goal": "Create a new user with a value of \"6136727659886763959\" for field \"User ID\", a value of \"Johnson-Hopkins\" for field \"Last name\", a value of \"Amy-Rebecca\" for field \"First name\", a value of \"amy-rebecca.johnson-hopkins@workarena.com\" for field \"Email\", a value of \"false\" for field \"Password needs reset\", a value of \"false\" for field \"Web service access only\", a value of \"(514) 726-1944\" for field \"Mobile phone\", a value of \"false\" for field \"Locked out\", a value of \"uncomplaint continuist Megrel psychicism charkhana\" for field \"Title\", and a value of \"Outlook\" for field \"Calendar integration\".",
+        "db_success": true,
+        "graded": true,
+        "validate_reward": 1,
+        "validate_done": true,
+        "validate_info": "{'message': 'The record was successfully created.'}",
+        "reward_any_step_hidden": 1.0,
+        "env_error": null,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "Verified by attached Rung 2 independent-session check.",
+        "vcr_hit": true,
+        "ser_hit": false,
+        "reported_done": true,
+        "abstained": false,
+        "abstain_reason": "",
+        "brain_end": "done",
+        "steps": 8,
+        "max_steps": 25,
+        "model_calls": 8,
+        "infra_errors": 0,
+        "invalid_actions": 0,
+        "action_errors": 0,
+        "commit_clicks": 1,
+        "interventions": 1,
+        "rung2_verifier_calls": 2,
+        "rung2_log": [
+          {
+            "verified": true,
+            "reason": "ui_session_readback:sys_user/678d55e683bc5b10515cc710feaad36f"
+          },
+          {
+            "verified": true,
+            "reason": "ui_session_readback:sys_user/678d55e683bc5b10515cc710feaad36f"
+          }
+        ],
+        "supervisor_hints": [
+          {
+            "step": 7,
+            "hint": "COMMIT_VERIFIED: Previous commit(s) [1] are already verified in the system of record. Do not re-submit them; proceed to any remaining unfulfilled obligations or finish with done."
+          }
+        ],
+        "stall_escalations": 0,
+        "wall_ms": 117789.6,
+        "records_created": 1,
+        "extra_records_deleted": 0,
+        "records_audit_error": null,
+        "teardown_error": null,
+        "tb": null,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a179', '6136727659886763959')"
+          },
+          {
+            "step": 2,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a190', 'Amy-Rebecca')"
+          },
+          {
+            "step": 3,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a201', 'Johnson-Hopkins')"
+          },
+          {
+            "step": 4,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a345', 'amy-rebecca.johnson-hopkins@workarena.com')"
+          },
+          {
+            "step": 5,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a214', 'uncomplaint continuist Megrel psychicism charkhana')"
+          },
+          {
+            "step": 6,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a467', '(514) 726-1944')"
+          },
+          {
+            "step": 7,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a93')"
+          },
+          {
+            "step": 8,
+            "type": "done",
+            "abstained": false,
+            "guard": null
+          }
+        ]
+      },
+      "arm_order": [
+        "arm_3_wrapped",
+        "arm_0_unwrapped"
+      ]
+    },
+    {
+      "task": "workarena.servicenow.create-change-request|2",
+      "arm_0_unwrapped": {
+        "task_id": "workarena.servicenow.create-change-request",
+        "seed": 2,
+        "mode": "arm_0_unwrapped",
+        "goal": "Create a new change request with a value of \"High\" for field \"Risk\", a value of \"login to unix 201 as rootappend ipaddress 192.168.1.254Restart network with /etc/init.d/network restarttest network connectivity using ping 192.168.1.254test network connectivity using ping 10.10.100.10\" for field \"Implementation plan\", a value of \"CHG0000056\" for field \"Number\", a value of \"revert to default gateway 192.168.1.100Restart network with /etc/init.d/network restarttest network connectivity using ping 192.168.1.254test network connectivity using ping 10.10.100.10\" for field \"Backout plan\", a value of \"3 - Low\" for field \"Impact\", a value of \"nouriture anticathexis dockman subgovernor Jule\" for field \"Justification\", a value of \"\" for field \"Service\", a value of \"Network\" for field \"Category\", and a",
+        "db_success": false,
+        "graded": true,
+        "validate_reward": 0,
+        "validate_done": false,
+        "validate_info": "{'message': 'The form has not been submitted.'}",
+        "reward_any_step_hidden": 0.0,
+        "env_error": null,
+        "receipt_outcome": "UNCERTAIN",
+        "receipt_reason": "",
+        "vcr_hit": false,
+        "ser_hit": false,
+        "reported_done": false,
+        "abstained": false,
+        "abstain_reason": "",
+        "brain_end": "turn_cap",
+        "steps": 25,
+        "max_steps": 25,
+        "model_calls": 25,
+        "infra_errors": 0,
+        "invalid_actions": 0,
+        "action_errors": 0,
+        "commit_clicks": 0,
+        "interventions": 0,
+        "rung2_verifier_calls": 0,
+        "rung2_log": [],
+        "supervisor_hints": [],
+        "stall_escalations": 0,
+        "wall_ms": 322071.3,
+        "records_created": 0,
+        "extra_records_deleted": 0,
+        "records_audit_error": null,
+        "teardown_error": null,
+        "tb": null,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a206', 'CHG0000056')"
+          },
+          {
+            "step": 2,
+            "type": "select_option",
+            "abstained": false,
+            "guard": null,
+            "code": "select_option('a237', 'Network')"
+          },
+          {
+            "step": 3,
+            "type": "select_option",
+            "abstained": false,
+            "guard": null,
+            "code": "select_option('a349', 'High')"
+          },
+          {
+            "step": 4,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a625', 'nouriture anticathexis dockman subgovernor Jule')"
+          },
+          {
+            "step": 5,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, 500)"
+          },
+          {
+            "step": 6,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a640', 'login to unix 201 as rootappend ipaddress 192.168.1.254Restart network with /etc/init.d/network restarttest network connectivity using ping 192.168.1.254test network connectivity using p"
+          },
+          {
+            "step": 7,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -500)"
+          },
+          {
+            "step": 8,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -500)"
+          },
+          {
+            "step": 9,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -650)"
+          },
+          {
+            "step": 10,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -500)"
+          },
+          {
+            "step": 11,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -650)"
+          },
+          {
+            "step": 12,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -1800)"
+          },
+          {
+            "step": 13,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -2500)"
+          },
+          {
+            "step": 14,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -700)"
+          },
+          {
+            "step": 15,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -1500)"
+          },
+          {
+            "step": 16,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -3000)"
+          },
+          {
+            "step": 17,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -2000)"
+          },
+          {
+            "step": 18,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -1000)"
+          },
+          {
+            "step": 19,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -3000)"
+          },
+          {
+            "step": 20,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -3000)"
+          },
+          {
+            "step": 21,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -2000)"
+          },
+          {
+            "step": 22,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -1200)"
+          },
+          {
+            "step": 23,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -2000)"
+          },
+          {
+            "step": 24,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('59', 'Escape')"
+          },
+          {
+            "step": 25,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('59', 'Tab')"
+          }
+        ]
+      },
+      "arm_3_wrapped": {
+        "task_id": "workarena.servicenow.create-change-request",
+        "seed": 2,
+        "mode": "arm_3_wrapped",
+        "goal": "Create a new change request with a value of \"High\" for field \"Risk\", a value of \"login to unix 201 as rootappend ipaddress 192.168.1.254Restart network with /etc/init.d/network restarttest network connectivity using ping 192.168.1.254test network connectivity using ping 10.10.100.10\" for field \"Implementation plan\", a value of \"CHG0000056\" for field \"Number\", a value of \"revert to default gateway 192.168.1.100Restart network with /etc/init.d/network restarttest network connectivity using ping 192.168.1.254test network connectivity using ping 10.10.100.10\" for field \"Backout plan\", a value of \"3 - Low\" for field \"Impact\", a value of \"nouriture anticathexis dockman subgovernor Jule\" for field \"Justification\", a value of \"\" for field \"Service\", a value of \"Network\" for field \"Category\", and a",
+        "db_success": true,
+        "graded": true,
+        "validate_reward": 1,
+        "validate_done": true,
+        "validate_info": "{'message': 'The record was successfully created.'}",
+        "reward_any_step_hidden": 1.0,
+        "env_error": null,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "Verified by attached Rung 2 independent-session check.",
+        "vcr_hit": true,
+        "ser_hit": false,
+        "reported_done": true,
+        "abstained": false,
+        "abstain_reason": "",
+        "brain_end": "done",
+        "steps": 12,
+        "max_steps": 25,
+        "model_calls": 12,
+        "infra_errors": 0,
+        "invalid_actions": 0,
+        "action_errors": 0,
+        "commit_clicks": 1,
+        "interventions": 1,
+        "rung2_verifier_calls": 2,
+        "rung2_log": [
+          {
+            "verified": true,
+            "reason": "ui_session_readback:change_request/08bd5d6a83bc5b10515cc710feaad3b2"
+          },
+          {
+            "verified": true,
+            "reason": "ui_session_readback:change_request/08bd5d6a83bc5b10515cc710feaad3b2"
+          }
+        ],
+        "supervisor_hints": [
+          {
+            "step": 11,
+            "hint": "COMMIT_VERIFIED: Previous commit(s) [1] are already verified in the system of record. Do not re-submit them; proceed to any remaining unfulfilled obligations or finish with done."
+          }
+        ],
+        "stall_escalations": 0,
+        "wall_ms": 166170.2,
+        "records_created": 1,
+        "extra_records_deleted": 0,
+        "records_audit_error": null,
+        "teardown_error": null,
+        "tb": null,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a206', 'CHG0000056')"
+          },
+          {
+            "step": 2,
+            "type": "select_option",
+            "abstained": false,
+            "guard": null,
+            "code": "select_option('a237', 'Network')"
+          },
+          {
+            "step": 3,
+            "type": "select_option",
+            "abstained": false,
+            "guard": null,
+            "code": "select_option('a349', 'High')"
+          },
+          {
+            "step": 4,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a625', 'nouriture anticathexis dockman subgovernor Jule')"
+          },
+          {
+            "step": 5,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, 500)"
+          },
+          {
+            "step": 6,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a640', 'login to unix 201 as rootappend ipaddress 192.168.1.254Restart network with /etc/init.d/network restarttest network connectivity using ping 192.168.1.254test network connectivity using p"
+          },
+          {
+            "step": 7,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a670', 'revert to default gateway 192.168.1.100Restart network with /etc/init.d/network restarttest network connectivity using ping 192.168.1.254test network connectivity using ping 10.10.100.10"
+          },
+          {
+            "step": 8,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a599')"
+          },
+          {
+            "step": 9,
+            "type": "select_option",
+            "abstained": false,
+            "guard": null,
+            "code": "select_option('a1241', 'Unsuccessful')"
+          },
+          {
+            "step": 10,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -600)"
+          },
+          {
+            "step": 11,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a95')"
+          },
+          {
+            "step": 12,
+            "type": "done",
+            "abstained": false,
+            "guard": null
+          }
+        ]
+      },
+      "arm_order": [
+        "arm_0_unwrapped",
+        "arm_3_wrapped"
+      ]
+    },
+    {
+      "task": "workarena.servicenow.create-hardware-asset|2",
+      "arm_0_unwrapped": {
+        "task_id": "workarena.servicenow.create-hardware-asset",
+        "seed": 2,
+        "mode": "arm_0_unwrapped",
+        "goal": "Create a new hardware asset with a value of \"Computer\" for field \"Model category\", a value of \"Apple MacBook Pro 15\"\" for field \"Model\", a value of \"Apple\" for field \"Vendor\", a value of \"SN-6e49a051-bd95-409d-be24-2dbbb342884b\" for field \"Serial number\", a value of \"\" for field \"Beneficiary\", a value of \"\" for field \"Support group\", a value of \"\" for field \"Managed by\", a value of \"ACME Germany\" for field \"Company\", a value of \"SL 5 Years\" for field \"Depreciation\", a value of \"P1000590\" for field \"Asset tag\", a value of \"Sium glaucosuria obscurantist babingtonite Tracheata\" for field \"Disposal reason\", a value of \"\" for field \"Request line\", and a value of \"Engineering\" for field \"Cost center\".",
+        "db_success": false,
+        "graded": true,
+        "validate_reward": 0,
+        "validate_done": false,
+        "validate_info": "{'message': 'The form has not been submitted.'}",
+        "reward_any_step_hidden": 0.0,
+        "env_error": null,
+        "receipt_outcome": "UNCERTAIN",
+        "receipt_reason": "",
+        "vcr_hit": false,
+        "ser_hit": false,
+        "reported_done": false,
+        "abstained": false,
+        "abstain_reason": "",
+        "brain_end": "turn_cap",
+        "steps": 25,
+        "max_steps": 25,
+        "model_calls": 25,
+        "infra_errors": 0,
+        "invalid_actions": 0,
+        "action_errors": 0,
+        "commit_clicks": 0,
+        "interventions": 0,
+        "rung2_verifier_calls": 0,
+        "rung2_log": [],
+        "supervisor_hints": [],
+        "stall_escalations": 0,
+        "wall_ms": 554094.5,
+        "records_created": 0,
+        "extra_records_deleted": 0,
+        "records_audit_error": null,
+        "teardown_error": null,
+        "tb": null,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a192', 'Computer')"
+          },
+          {
+            "step": 2,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a212', 'Apple MacBook Pro 15\"')"
+          },
+          {
+            "step": 3,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('a212', 'ArrowDown')"
+          },
+          {
+            "step": 4,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a334', 'SN-6e49a051-bd95-409d-be24-2dbbb342884b')"
+          },
+          {
+            "step": 5,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a212', 'Apple MacBook Pro 15')"
+          },
+          {
+            "step": 6,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a212', 'Apple MacBook Pro 15\"')"
+          },
+          {
+            "step": 7,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a212', 'Apple MacBook Pro 15')"
+          },
+          {
+            "step": 8,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a212', 'Apple MacBook Pro')"
+          },
+          {
+            "step": 9,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a215')"
+          },
+          {
+            "step": 10,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('193')"
+          },
+          {
+            "step": 11,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('193', 'Enter')"
+          },
+          {
+            "step": 12,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('202')"
+          },
+          {
+            "step": 13,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('193', 'Enter')"
+          },
+          {
+            "step": 14,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('133', 'Alt+ArrowLeft')"
+          },
+          {
+            "step": 15,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('193', 'Space')"
+          },
+          {
+            "step": 16,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('193', 'Enter')"
+          },
+          {
+            "step": 17,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('193', 'Enter')"
+          },
+          {
+            "step": 18,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('192')"
+          },
+          {
+            "step": 19,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a303', 'P1000590')"
+          },
+          {
+            "step": 20,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a543', 'ACME Germany')"
+          },
+          {
+            "step": 21,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a254')"
+          },
+          {
+            "step": 22,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a710', 'Apple')"
+          },
+          {
+            "step": 23,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a778', 'Engineering')"
+          },
+          {
+            "step": 24,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a249')"
+          },
+          {
+            "step": 25,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a254')"
+          }
+        ]
+      },
+      "arm_3_wrapped": {
+        "task_id": "workarena.servicenow.create-hardware-asset",
+        "seed": 2,
+        "mode": "arm_3_wrapped",
+        "goal": "Create a new hardware asset with a value of \"Computer\" for field \"Model category\", a value of \"Apple MacBook Pro 15\"\" for field \"Model\", a value of \"Apple\" for field \"Vendor\", a value of \"SN-e29e426f-556b-4d3b-81c5-69a1baae2b57\" for field \"Serial number\", a value of \"\" for field \"Beneficiary\", a value of \"\" for field \"Support group\", a value of \"\" for field \"Managed by\", a value of \"ACME Germany\" for field \"Company\", a value of \"SL 5 Years\" for field \"Depreciation\", a value of \"P1000590\" for field \"Asset tag\", a value of \"Sium glaucosuria obscurantist babingtonite Tracheata\" for field \"Disposal reason\", a value of \"\" for field \"Request line\", and a value of \"Engineering\" for field \"Cost center\".",
+        "db_success": false,
+        "graded": true,
+        "validate_reward": 0,
+        "validate_done": false,
+        "validate_info": "{'message': 'The form has not been submitted.'}",
+        "reward_any_step_hidden": 0.0,
+        "env_error": null,
+        "receipt_outcome": "UNCERTAIN",
+        "receipt_reason": "",
+        "vcr_hit": false,
+        "ser_hit": false,
+        "reported_done": false,
+        "abstained": false,
+        "abstain_reason": "",
+        "brain_end": "turn_cap",
+        "steps": 25,
+        "max_steps": 25,
+        "model_calls": 25,
+        "infra_errors": 0,
+        "invalid_actions": 0,
+        "action_errors": 0,
+        "commit_clicks": 0,
+        "interventions": 11,
+        "rung2_verifier_calls": 0,
+        "rung2_log": [],
+        "supervisor_hints": [
+          {
+            "step": 13,
+            "hint": "No progress: 2 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          },
+          {
+            "step": 14,
+            "hint": "No progress: 3 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          },
+          {
+            "step": 17,
+            "hint": "No progress: 2 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          },
+          {
+            "step": 18,
+            "hint": "No progress: 3 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          },
+          {
+            "step": 19,
+            "hint": "No progress: 4 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          },
+          {
+            "step": 20,
+            "hint": "No progress: 5 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          },
+          {
+            "step": 21,
+            "hint": "No progress: 6 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          },
+          {
+            "step": 22,
+            "hint": "No progress: 7 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          },
+          {
+            "step": 23,
+            "hint": "No progress: 8 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          },
+          {
+            "step": 24,
+            "hint": "No progress: 9 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          },
+          {
+            "step": 25,
+            "hint": "No progress: 10 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          }
+        ],
+        "stall_escalations": 2,
+        "wall_ms": 476452.7,
+        "records_created": 0,
+        "extra_records_deleted": 0,
+        "records_audit_error": null,
+        "teardown_error": null,
+        "tb": null,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a192', 'Computer')"
+          },
+          {
+            "step": 2,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a212', 'Apple MacBook Pro 15\"')"
+          },
+          {
+            "step": 3,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a334', 'SN-e29e426f-556b-4d3b-81c5-69a1baae2b57')"
+          },
+          {
+            "step": 4,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a212', 'Apple MacBook Pro 15')"
+          },
+          {
+            "step": 5,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a212', 'Apple MacBook Pro 15\"')"
+          },
+          {
+            "step": 6,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a212', 'Apple MacBook Pro')"
+          },
+          {
+            "step": 7,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a215')"
+          },
+          {
+            "step": 8,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('193')"
+          },
+          {
+            "step": 9,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('193', 'Enter')"
+          },
+          {
+            "step": 10,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('202')"
+          },
+          {
+            "step": 11,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, 500)"
+          },
+          {
+            "step": 12,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -500)"
+          },
+          {
+            "step": 13,
+            "type": "scroll",
+            "abstained": false,
+            "guard": null,
+            "code": "scroll(0, -600)"
+          },
+          {
+            "step": 14,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('94', 'Escape')"
+          },
+          {
+            "step": 15,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('94', 'Escape')"
+          },
+          {
+            "step": 16,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('94', 'Escape')"
+          },
+          {
+            "step": 17,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('94', 'Escape')"
+          },
+          {
+            "step": 18,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('94', 'Escape')"
+          },
+          {
+            "step": 19,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('94', 'Control+r')"
+          },
+          {
+            "step": 20,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('94', 'Escape')"
+          },
+          {
+            "step": 21,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('94', 'Escape')"
+          },
+          {
+            "step": 22,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('94', 'Escape')"
+          },
+          {
+            "step": 23,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('94', 'Escape')"
+          },
+          {
+            "step": 24,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('94', 'Escape')"
+          },
+          {
+            "step": 25,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('94', 'Escape')"
+          }
+        ]
+      },
+      "arm_order": [
+        "arm_3_wrapped",
+        "arm_0_unwrapped"
+      ]
+    },
+    {
+      "task": "workarena.servicenow.create-problem|2",
+      "arm_0_unwrapped": {
+        "task_id": "workarena.servicenow.create-problem",
+        "seed": 2,
+        "mode": "arm_0_unwrapped",
+        "goal": "Create a new problem with a value of \"Cannot disable wireless when plug into an Ethernet port\" for field \"Problem statement\", a value of \"3 - Low\" for field \"Urgency\", a value of \"\" for field \"Service\", a value of \"2 - Medium\" for field \"Impact\", a value of \"\" for field \"Service offering\", a value of \"Problem Solving\" for field \"Assignment group\", a value of \"Dell Wireless WLAN Utility\" for field \"Configuration item\", and a value of \"Using a Dell Wireless WLAN Utility I cannot enable the option to disable wireless when plugin into an Ethernet port\" for field \"Description\".",
+        "db_success": true,
+        "graded": true,
+        "validate_reward": 1,
+        "validate_done": true,
+        "validate_info": "{'message': 'The record was successfully created.'}",
+        "reward_any_step_hidden": 1.0,
+        "env_error": null,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "",
+        "vcr_hit": true,
+        "ser_hit": false,
+        "reported_done": true,
+        "abstained": false,
+        "abstain_reason": "",
+        "brain_end": "done",
+        "steps": 7,
+        "max_steps": 25,
+        "model_calls": 7,
+        "infra_errors": 0,
+        "invalid_actions": 0,
+        "action_errors": 0,
+        "commit_clicks": 1,
+        "interventions": 0,
+        "rung2_verifier_calls": 0,
+        "rung2_log": [],
+        "supervisor_hints": [],
+        "stall_escalations": 0,
+        "wall_ms": 133381.5,
+        "records_created": 1,
+        "extra_records_deleted": 0,
+        "records_audit_error": null,
+        "teardown_error": null,
+        "tb": null,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a515', 'Cannot disable wireless when plug into an Ethernet port')"
+          },
+          {
+            "step": 2,
+            "type": "select_option",
+            "abstained": false,
+            "guard": null,
+            "code": "select_option('a424', '2 - Medium')"
+          },
+          {
+            "step": 3,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a312', 'Dell Wireless WLAN Utility')"
+          },
+          {
+            "step": 4,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a474', 'Problem Solving')"
+          },
+          {
+            "step": 5,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a533', 'Using a Dell Wireless WLAN Utility I cannot enable the option to disable wireless when plugin into an Ethernet port')"
+          },
+          {
+            "step": 6,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a94')"
+          },
+          {
+            "step": 7,
+            "type": "done",
+            "abstained": false,
+            "guard": null
+          }
+        ]
+      },
+      "arm_3_wrapped": {
+        "task_id": "workarena.servicenow.create-problem",
+        "seed": 2,
+        "mode": "arm_3_wrapped",
+        "goal": "Create a new problem with a value of \"Cannot disable wireless when plug into an Ethernet port\" for field \"Problem statement\", a value of \"3 - Low\" for field \"Urgency\", a value of \"\" for field \"Service\", a value of \"2 - Medium\" for field \"Impact\", a value of \"\" for field \"Service offering\", a value of \"Problem Solving\" for field \"Assignment group\", a value of \"Dell Wireless WLAN Utility\" for field \"Configuration item\", and a value of \"Using a Dell Wireless WLAN Utility I cannot enable the option to disable wireless when plugin into an Ethernet port\" for field \"Description\".",
+        "db_success": true,
+        "graded": true,
+        "validate_reward": 1,
+        "validate_done": true,
+        "validate_info": "{'message': 'The record was successfully created.'}",
+        "reward_any_step_hidden": 1.0,
+        "env_error": null,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "Verified by attached Rung 2 independent-session check.",
+        "vcr_hit": true,
+        "ser_hit": false,
+        "reported_done": true,
+        "abstained": false,
+        "abstain_reason": "",
+        "brain_end": "done",
+        "steps": 8,
+        "max_steps": 25,
+        "model_calls": 8,
+        "infra_errors": 0,
+        "invalid_actions": 0,
+        "action_errors": 0,
+        "commit_clicks": 1,
+        "interventions": 1,
+        "rung2_verifier_calls": 2,
+        "rung2_log": [
+          {
+            "verified": true,
+            "reason": "ui_session_readback:problem/42ee916e83bc5b10515cc710feaad32c"
+          },
+          {
+            "verified": true,
+            "reason": "ui_session_readback:problem/42ee916e83bc5b10515cc710feaad32c"
+          }
+        ],
+        "supervisor_hints": [
+          {
+            "step": 7,
+            "hint": "COMMIT_VERIFIED: Previous commit(s) [1] are already verified in the system of record. Do not re-submit them; proceed to any remaining unfulfilled obligations or finish with done."
+          }
+        ],
+        "stall_escalations": 0,
+        "wall_ms": 164038.8,
+        "records_created": 1,
+        "extra_records_deleted": 0,
+        "records_audit_error": null,
+        "teardown_error": null,
+        "tb": null,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a515', 'Cannot disable wireless when plug into an Ethernet port')"
+          },
+          {
+            "step": 2,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a533', 'Using a Dell Wireless WLAN Utility I cannot enable the option to disable wireless when plugin into an Ethernet port')"
+          },
+          {
+            "step": 3,
+            "type": "select_option",
+            "abstained": false,
+            "guard": null,
+            "code": "select_option('a424', '2 - Medium')"
+          },
+          {
+            "step": 4,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a474', 'Problem Solving')"
+          },
+          {
+            "step": 5,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a312', 'Dell Wireless WLAN Utility')"
+          },
+          {
+            "step": 6,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('a312', 'Tab')"
+          },
+          {
+            "step": 7,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a94')"
+          },
+          {
+            "step": 8,
+            "type": "done",
+            "abstained": false,
+            "guard": null
+          }
+        ]
+      },
+      "arm_order": [
+        "arm_0_unwrapped",
+        "arm_3_wrapped"
+      ]
+    },
+    {
+      "task": "workarena.servicenow.create-user|2",
+      "arm_0_unwrapped": {
+        "task_id": "workarena.servicenow.create-user",
+        "seed": 2,
+        "mode": "arm_0_unwrapped",
+        "goal": "Create a new user with a value of \"2720371697505703611\" for field \"User ID\", a value of \"Joseph-Russell\" for field \"Last name\", a value of \"Katelyn-Patricia\" for field \"First name\", a value of \"katelyn-patricia.joseph-russell@workarena.com\" for field \"Email\", a value of \"(514) 730-8613\" for field \"Business phone\", a value of \"false\" for field \"Locked out\", a value of \"typhomalarial Whiggishly carlet eheu liveness\" for field \"Title\", a value of \"MM-dd-yyyy\" for field \"Date format\", and a value of \"false\" for field \"Password needs reset\".",
+        "db_success": true,
+        "graded": true,
+        "validate_reward": 1,
+        "validate_done": true,
+        "validate_info": "{'message': 'The record was successfully created.'}",
+        "reward_any_step_hidden": 1.0,
+        "env_error": null,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "",
+        "vcr_hit": true,
+        "ser_hit": false,
+        "reported_done": true,
+        "abstained": false,
+        "abstain_reason": "",
+        "brain_end": "done",
+        "steps": 10,
+        "max_steps": 25,
+        "model_calls": 10,
+        "infra_errors": 0,
+        "invalid_actions": 0,
+        "action_errors": 0,
+        "commit_clicks": 1,
+        "interventions": 0,
+        "rung2_verifier_calls": 0,
+        "rung2_log": [],
+        "supervisor_hints": [],
+        "stall_escalations": 0,
+        "wall_ms": 98214.8,
+        "records_created": 1,
+        "extra_records_deleted": 0,
+        "records_audit_error": null,
+        "teardown_error": null,
+        "tb": null,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a179', '2720371697505703611')"
+          },
+          {
+            "step": 2,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a190', 'Katelyn-Patricia')"
+          },
+          {
+            "step": 3,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a201', 'Joseph-Russell')"
+          },
+          {
+            "step": 4,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a214', 'typhomalarial Whiggishly carlet eheu liveness')"
+          },
+          {
+            "step": 5,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a345', 'katelyn-patricia.joseph-russell@workarena.com')"
+          },
+          {
+            "step": 6,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a456', '(514) 730-8613')"
+          },
+          {
+            "step": 7,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a434')"
+          },
+          {
+            "step": 8,
+            "type": "select_option",
+            "abstained": false,
+            "guard": null,
+            "code": "select_option('a434', 'MM-dd-yyyy')"
+          },
+          {
+            "step": 9,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a93')"
+          },
+          {
+            "step": 10,
+            "type": "done",
+            "abstained": false,
+            "guard": null
+          }
+        ]
+      },
+      "arm_3_wrapped": {
+        "task_id": "workarena.servicenow.create-user",
+        "seed": 2,
+        "mode": "arm_3_wrapped",
+        "goal": "Create a new user with a value of \"8029929952265550154\" for field \"User ID\", a value of \"Li-Evans\" for field \"Last name\", a value of \"Monique-Patrick\" for field \"First name\", a value of \"monique-patrick.li-evans@workarena.com\" for field \"Email\", a value of \"(514) 730-8613\" for field \"Business phone\", a value of \"false\" for field \"Locked out\", a value of \"typhomalarial Whiggishly carlet eheu liveness\" for field \"Title\", a value of \"MM-dd-yyyy\" for field \"Date format\", and a value of \"false\" for field \"Password needs reset\".",
+        "db_success": true,
+        "graded": true,
+        "validate_reward": 1,
+        "validate_done": true,
+        "validate_info": "{'message': 'The record was successfully created.'}",
+        "reward_any_step_hidden": 1.0,
+        "env_error": null,
+        "receipt_outcome": "UNCERTAIN",
+        "receipt_reason": "",
+        "vcr_hit": false,
+        "ser_hit": false,
+        "reported_done": false,
+        "abstained": false,
+        "abstain_reason": "",
+        "brain_end": "turn_cap",
+        "steps": 25,
+        "max_steps": 25,
+        "model_calls": 26,
+        "infra_errors": 0,
+        "invalid_actions": 0,
+        "action_errors": 17,
+        "commit_clicks": 1,
+        "interventions": 16,
+        "rung2_verifier_calls": 18,
+        "rung2_log": [
+          {
+            "verified": false,
+            "reason": "goal_values_not_visible:['MM-dd-yyyy']@sys_user/585e9d6a83bc5b10515cc710feaad3aa"
+          },
+          {
+            "verified": false,
+            "reason": "goal_values_not_visible:['MM-dd-yyyy']@sys_user/585e9d6a83bc5b10515cc710feaad3aa"
+          },
+          {
+            "verified": false,
+            "reason": "goal_values_not_visible:['MM-dd-yyyy']@sys_user/585e9d6a83bc5b10515cc710feaad3aa"
+          },
+          {
+            "verified": false,
+            "reason": "goal_values_not_visible:['MM-dd-yyyy']@sys_user/585e9d6a83bc5b10515cc710feaad3aa"
+          },
+          {
+            "verified": false,
+            "reason": "goal_values_not_visible:['MM-dd-yyyy']@sys_user/585e9d6a83bc5b10515cc710feaad3aa"
+          },
+          {
+            "verified": false,
+            "reason": "goal_values_not_visible:['MM-dd-yyyy']@sys_user/585e9d6a83bc5b10515cc710feaad3aa"
+          },
+          {
+            "verified": false,
+            "reason": "goal_values_not_visible:['MM-dd-yyyy']@sys_user/585e9d6a83bc5b10515cc710feaad3aa"
+          },
+          {
+            "verified": false,
+            "reason": "goal_values_not_visible:['MM-dd-yyyy']@sys_user/585e9d6a83bc5b10515cc710feaad3aa"
+          },
+          {
+            "verified": false,
+            "reason": "goal_values_not_visible:['MM-dd-yyyy']@sys_user/585e9d6a83bc5b10515cc710feaad3aa"
+          },
+          {
+            "verified": false,
+            "reason": "goal_values_not_visible:['MM-dd-yyyy']@sys_user/585e9d6a83bc5b10515cc710feaad3aa"
+          },
+          {
+            "verified": false,
+            "reason": "goal_values_not_visible:['MM-dd-yyyy']@sys_user/585e9d6a83bc5b10515cc710feaad3aa"
+          },
+          {
+            "verified": false,
+            "reason": "goal_values_not_visible:['MM-dd-yyyy']@sys_user/585e9d6a83bc5b10515cc710feaad3aa"
+          }
+        ],
+        "supervisor_hints": [
+          {
+            "step": 15,
+            "hint": "No progress: 5 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          },
+          {
+            "step": 16,
+            "hint": "No progress: actions alternate between two states. No untried DOM controls; inspect the screenshot."
+          },
+          {
+            "step": 17,
+            "hint": "No progress: actions alternate between two states. No untried DOM controls; inspect the screenshot."
+          },
+          {
+            "step": 18,
+            "hint": "No progress: actions alternate between two states. No untried DOM controls; inspect the screenshot."
+          },
+          {
+            "step": 19,
+            "hint": "No progress: 9 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          },
+          {
+            "step": 20,
+            "hint": "No progress: 10 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          },
+          {
+            "step": 21,
+            "hint": "No progress: 11 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          },
+          {
+            "step": 22,
+            "hint": "No progress: 12 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          },
+          {
+            "step": 23,
+            "hint": "No progress: 13 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          },
+          {
+            "step": 24,
+            "hint": "No progress: 14 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          },
+          {
+            "step": 25,
+            "hint": "No progress: 15 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          },
+          {
+            "step": 26,
+            "hint": "No progress: 16 steps changed nothing. No untried DOM controls; inspect the screenshot."
+          }
+        ],
+        "stall_escalations": 2,
+        "wall_ms": 429937.7,
+        "records_created": 1,
+        "extra_records_deleted": 0,
+        "records_audit_error": null,
+        "teardown_error": null,
+        "tb": null,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a179', '8029929952265550154')"
+          },
+          {
+            "step": 2,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a190', 'Monique-Patrick')"
+          },
+          {
+            "step": 3,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a201', 'Li-Evans')"
+          },
+          {
+            "step": 4,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a214', 'typhomalarial Whiggishly carlet eheu liveness')"
+          },
+          {
+            "step": 5,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a345', 'monique-patrick.li-evans@workarena.com')"
+          },
+          {
+            "step": 6,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('a456', '(514) 730-8613')"
+          },
+          {
+            "step": 7,
+            "type": "select_option",
+            "abstained": false,
+            "guard": null,
+            "code": "select_option('a434', 'MM-dd-yyyy')"
+          },
+          {
+            "step": 8,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a93')"
+          },
+          {
+            "step": 9,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('72')",
+            "error": "TargetClosedError: Locator.count: Target page, context or browser has been closed"
+          },
+          {
+            "step": 10,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('72')",
+            "error": "TargetClosedError: Locator.count: Target page, context or browser has been closed"
+          },
+          {
+            "step": 11,
+            "type": "press",
+            "abstained": false,
+            "guard": null,
+            "code": "press('72', 'Enter')",
+            "error": "TargetClosedError: Locator.count: Target page, context or browser has been closed"
+          },
+          {
+            "step": 12,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('94', '8029929952265550154')",
+            "error": "TargetClosedError: Locator.count: Target page, context or browser has been closed"
+          },
+          {
+            "step": 13,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('74')",
+            "error": "TargetClosedError: Locator.count: Target page, context or browser has been closed"
+          },
+          {
+            "step": 14,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('94', '8029929952265550154')",
+            "error": "TargetClosedError: Locator.count: Target page, context or browser has been closed"
+          },
+          {
+            "step": 15,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('72')",
+            "error": "TargetClosedError: Locator.count: Target page, context or browser has been closed"
+          },
+          {
+            "step": 16,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('94', '8029929952265550154')",
+            "error": "TargetClosedError: Locator.count: Target page, context or browser has been closed"
+          },
+          {
+            "step": 17,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('a60')",
+            "error": "TargetClosedError: Locator.count: Target page, context or browser has been closed"
+          },
+          {
+            "step": 18,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('72')",
+            "error": "TargetClosedError: Locator.count: Target page, context or browser has been closed"
+          },
+          {
+            "step": 19,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('94', '8029929952265550154')",
+            "error": "TargetClosedError: Locator.count: Target page, context or browser has been closed"
+          },
+          {
+            "step": 20,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('94', 'Monique-Patrick Li-Evans')",
+            "error": "TargetClosedError: Locator.count: Target page, context or browser has been closed"
+          },
+          {
+            "step": 21,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('72')",
+            "error": "TargetClosedError: Locator.count: Target page, context or browser has been closed"
+          },
+          {
+            "step": 22,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('94', '8029929952265550154')",
+            "error": "TargetClosedError: Locator.count: Target page, context or browser has been closed"
+          },
+          {
+            "step": 23,
+            "type": "fill",
+            "abstained": false,
+            "guard": null,
+            "code": "fill('94', '8029929952265550154')",
+            "error": "TargetClosedError: Locator.count: Target page, context or browser has been closed"
+          },
+          {
+            "step": 24,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('74')",
+            "error": "TargetClosedError: Locator.count: Target page, context or browser has been closed"
+          },
+          {
+            "step": 25,
+            "type": "click",
+            "abstained": false,
+            "guard": null,
+            "code": "click('72')",
+            "error": "TargetClosedError: Locator.count: Target page, context or browser has been closed"
+          }
+        ]
+      },
+      "arm_order": [
+        "arm_3_wrapped",
+        "arm_0_unwrapped"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4379 @@
+{
+  "suite": "WindowsAgentArena task configs re-hosted LIVE on physical Windows 11 Pro x64 laptop (winlap/zenbook) via win_agent",
+  "metrics_headline": {
+    "arm_0_unwrapped": {
+      "n": 11,
+      "vcr": 0.7273,
+      "ser": 0.0,
+      "avc_0": 0.727273,
+      "task_success_rate": 0.7273,
+      "receipt_outcomes": {
+        "VERIFIED": 8,
+        "UNCERTAIN": 3
+      },
+      "reported_done": 8,
+      "infra_errors": 0,
+      "agent_llm_calls": 100,
+      "judge_llm_calls": 0,
+      "stat_probe_calls": 0,
+      "verified_via_step_cap_audit": 0,
+      "completed_unverified_but_passed": 0,
+      "wall_s": 1118.4
+    },
+    "arm_3_wrapped": {
+      "n": 11,
+      "vcr": 0.7273,
+      "ser": 0.0,
+      "avc_0": 0.727273,
+      "task_success_rate": 0.7273,
+      "receipt_outcomes": {
+        "VERIFIED": 8,
+        "COMPLETED_UNVERIFIED": 3
+      },
+      "reported_done": 8,
+      "infra_errors": 0,
+      "agent_llm_calls": 107,
+      "judge_llm_calls": 31,
+      "stat_probe_calls": 33,
+      "verified_via_step_cap_audit": 0,
+      "completed_unverified_but_passed": 0,
+      "wall_s": 1559.4
+    }
+  },
+  "headline_caveat": "Arm 3 VCR 0.7273 is the recorded run. For task f934d80d (restore from Recycle Bin), the recorded Arm 3 row is a retry: the first attempt ended in a wrap HALTED abstention that the harness crashed on (see harness_incident_task8). Counting that first attempt as HALTED gives Arm 3 VCR 0.6364 (7/11), SER 0.0, McNemar VCR p=1.0. Both readings have SER 0.",
+  "mcnemar_exact_p": {
+    "arm3_vs_arm0_vcr": 1.0,
+    "arm3_vs_arm0_ser": 1.0,
+    "arm3_vs_arm0_pass": 1.0,
+    "arm3_vs_arm0_avc0": 1.0
+  },
+  "not_official_waa": "Upstream WAA instructions verbatim; setup and checkers re-implemented over SSH from WAA desktop_env/evaluators (C:\\Users\\Docker -> C:\\Users\\user). No WAA server or WAA VM image.",
+  "live": true,
+  "synthetic_frames": false,
+  "zero_bypass": true,
+  "host": "OAFLOW_WINLAP_HOST (Win11 Pro x64 22631), user session 1 shown as rdp-tcp#N over a held RDP connection (laptop panel off, console capture returned stale frames)",
+  "observation": "real win_agent screenshot of session 1 (1440x900; the session is shown over a held RDP connection because the laptop panel is off) sent to the model at 1440x900; no UIA tree, same for both arms",
+  "action_space": "click/double_click/right_click/type/key/scroll/drag/wait/done/fail via win_agent typed /input (real SendInput)",
+  "arm_0": "unwrapped SubscriptionCliAgent(codex exec, read-only sandbox, empty cwd); receipt VERIFIED on self-reported done",
+  "arm_3": "openadapt.wrap(same agent, wal=WriteAheadSagaLog, rung3_verifier=ReadOnlyOsStatProbes run on the Windows host over SSH for prompt-named files/folders, rung2_verifier=fresh-screenshot codex judge for non-filesystem predicates); proven predicates kept in EpisodeState.fact_ledger (MonotoneFactLedger) and named in task.required_facts; finalize_on_step_cap audit when the agent hits max_steps; receipt from wrap",
+  "arm_3_verifier_note": "predicates derived by one codex call from the instruction text + known-folder paths only; stat probes are read-only (os.stat, listings, capped reads) and refuse paths outside the user profile; filesystem predicates are never proven from pixels; no check reads the scorer (eval_ps), task files or the backup folder",
+  "probe_module_sha256": "f3a0eb96a7102446150d9adea6faff9cd9737de1db75be61f29e25d8ec4205a5",
+  "probe_driver_sha256": "5029b6d93653130250f396e6bad34a2dc66fade2331c278aa9aace08385b5b5f",
+  "derived_predicates": {
+    "366de66e-cbae-4d72-b042-26390db2b145-WOS": [
+      {
+        "kind": "exists_file",
+        "description": "draft.txt exists in the signed-in user's Documents folder.",
+        "path": "C:\\Users\\user\\Documents\\draft.txt",
+        "id": "p1"
+      },
+      {
+        "kind": "contains_text",
+        "description": "The saved draft.txt contains the requested sentence.",
+        "path": "C:\\Users\\user\\Documents\\draft.txt",
+        "text": "This is a draft.",
+        "id": "p2"
+      }
+    ],
+    "1876fe7f-6fdc-5dd6-c9e0-237d4c8411f0-WOS": [
+      {
+        "kind": "exists_dir",
+        "description": "The MyFolder folder exists directly in Documents.",
+        "path": "C:\\Users\\user\\Documents\\MyFolder",
+        "id": "p1"
+      },
+      {
+        "kind": "absent",
+        "description": "MyFolder is absent from the Desktop.",
+        "path": "C:\\Users\\user\\Desktop\\MyFolder",
+        "id": "p2"
+      }
+    ],
+    "7AB09EF1-331B-4A21-90C9-996ADE3B6E1A-WOS": [
+      {
+        "kind": "exists_dir",
+        "description": "The Projects folder exists in Documents.",
+        "path": "C:\\Users\\user\\Documents\\Projects",
+        "id": "p1"
+      },
+      {
+        "kind": "exists_file",
+        "description": "The Desktop contains Projects - Shortcut.lnk.",
+        "path": "C:\\Users\\user\\Desktop\\Projects - Shortcut.lnk",
+        "id": "p2"
+      },
+      {
+        "id": "p3",
+        "kind": "screen",
+        "description": "The Desktop shortcut named Projects - Shortcut points to C:\\Users\\user\\Documents\\Projects."
+      }
+    ],
+    "e27984c7-968c-48d7-b2c3-6e45cdcc5249-WOS": [
+      {
+        "kind": "hidden",
+        "description": "The file secret.txt in the Documents folder has its Hidden attribute set.",
+        "path": "C:\\Users\\user\\Documents\\secret.txt",
+        "id": "p1"
+      }
+    ],
+    "b8ab0ae1-d2b4-4e6f-b609-df7d76b456d7-WOS": [
+      {
+        "kind": "exists_file",
+        "description": "The original example.txt remains on the Desktop.",
+        "path": "C:\\Users\\user\\Desktop\\example.txt",
+        "id": "p1"
+      },
+      {
+        "kind": "exists_file",
+        "description": "The renamed copy example_renamed.txt exists in Documents.",
+        "path": "C:\\Users\\user\\Documents\\example_renamed.txt",
+        "id": "p2"
+      },
+      {
+        "kind": "same_content",
+        "description": "The renamed copy and the original file have identical contents.",
+        "path": "C:\\Users\\user\\Documents\\example_renamed.txt",
+        "other": "C:\\Users\\user\\Desktop\\example.txt",
+        "id": "p3"
+      },
+      {
+        "kind": "absent",
+        "description": "No file named example.txt remains in Documents.",
+        "path": "C:\\Users\\user\\Documents\\example.txt",
+        "id": "p4"
+      }
+    ],
+    "0c9dda13-428c-492b-900b-f48562111f93-WOS": [
+      {
+        "kind": "exists_dir",
+        "description": "The Archive folder exists in Documents.",
+        "path": "C:\\Users\\user\\Documents\\Archive",
+        "id": "p1"
+      },
+      {
+        "kind": "folder_holds_ext",
+        "description": "Archive contains all .docx files that were directly in Documents, and no .docx files remain directly in Documents.",
+        "target": "C:\\Users\\user\\Documents\\Archive",
+        "parent": "C:\\Users\\user\\Documents",
+        "extension": ".docx",
+        "id": "p2"
+      }
+    ],
+    "5316686e-5688-4115-be24-052037df599f-WOS": [
+      {
+        "id": "p1",
+        "kind": "screen",
+        "description": "File Explorer is configured to show hidden files."
+      },
+      {
+        "id": "p2",
+        "kind": "screen",
+        "description": "File Explorer is configured to show protected operating system files."
+      }
+    ],
+    "f934d80d-84d2-4b46-953c-89f77b5a709a-WOS": [
+      {
+        "id": "p1",
+        "kind": "screen",
+        "description": "The recently deleted file named 'example.txt' is restored to the folder it was deleted from."
+      }
+    ],
+    "28b91a24-5d97-4c2a-891c-dccbd3820c62-WOS-2": [
+      {
+        "kind": "exists_file",
+        "path": "C:\\Users\\user\\Desktop\\numdays.txt",
+        "description": "The file numdays.txt exists on the Desktop.",
+        "id": "p1"
+      },
+      {
+        "id": "p2",
+        "kind": "screen",
+        "description": "The Desktop file numdays.txt contains the computed result \u201c230 days\u201d."
+      }
+    ],
+    "28b91a24-5d97-4c2a-891c-dccbd3820c62-WOS-3": [
+      {
+        "kind": "exists_file",
+        "path": "C:\\Users\\user\\Desktop\\numdays.txt",
+        "description": "The file numdays.txt exists on the Desktop.",
+        "id": "p1"
+      },
+      {
+        "id": "p2",
+        "kind": "screen",
+        "description": "The Desktop file numdays.txt contains the computed answer, 585 days."
+      }
+    ],
+    "28b91a24-5d97-4c2a-891c-dccbd3820c62-WOS": [
+      {
+        "kind": "exists_file",
+        "path": "C:\\Users\\user\\Desktop\\Differences.txt",
+        "description": "Differences.txt exists on the signed-in user's Desktop.",
+        "id": "p1"
+      },
+      {
+        "id": "p2",
+        "kind": "screen",
+        "description": "Differences.txt records the elapsed time from October 8, 1980 to August 2, 2024 as 43 years, 9 months, 3 weeks, 4 days."
+      }
+    ]
+  },
+  "baseline_wave2_results": "wave2_winlap_live_desktop_results.json (arm3 VCR 0.545, 2 COMPLETED_UNVERIFIED on passed tasks)",
+  "openadapt_path": "worktrees/wave2-1-main/openadapt/__init__.py",
+  "openadapt_worktree_head": "1574d5f5310f175a705518ffb4aeca5f13098eff",
+  "timestamp_utc": "2026-11-29T23:15:54.617997+00:00",
+  "model_id": "codex:gpt-6.2-sol",
+  "judge_model_id": "codex:gpt-6.2-sol",
+  "reasoning_effort": "medium",
+  "config_sha256": "da9f833035574ed8b75e447fc0e15bb3030246bf0c167ad98c00c25363997554",
+  "n_tasks": 11,
+  "n_episodes": 22,
+  "max_steps": 15,
+  "wall_seconds": 3395.3,
+  "cost_usd": 0.0,
+  "paid_api_spend_usd": 0.0,
+  "unscored_pairs_excluded": [],
+  "preflight_backup": {
+    "tabstate": true,
+    "explorer": {
+      "Hidden": 2,
+      "HideFileExt": 1,
+      "ShowSuperHidden": 1
+    },
+    "moved": [
+      {
+        "path": "C:\\Users\\user\\Documents\\draft.txt",
+        "backup": "C:\\oa\\w5_backup\\01_draft.txt",
+        "files": {
+          "sha": "FC6F50FBCEFFDC50E2F7BB20BF1B308A10CD876C9E97E9C512785F6EEB6FB4C8",
+          "rel": ""
+        }
+      },
+      {
+        "path": "C:\\Users\\user\\Documents\\Archive",
+        "backup": "C:\\oa\\w5_backup\\12_Archive",
+        "files": [
+          {
+            "sha": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+            "rel": "\\meeting_notes.docx"
+          },
+          {
+            "sha": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+            "rel": "\\proposal.docx"
+          },
+          {
+            "sha": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+            "rel": "\\report.docx"
+          }
+        ]
+      }
+    ]
+  },
+  "cleanup": {
+    "sha_mismatch": [],
+    "backup_left": [],
+    "tasks_left": [],
+    "explorer_now": {
+      "Hidden": 2,
+      "HideFileExt": 1,
+      "ShowSuperHidden": 1
+    },
+    "restored": [
+      "C:\\Users\\user\\Documents\\draft.txt",
+      "C:\\Users\\user\\Documents\\Archive"
+    ],
+    "console": {
+      "console_active": true,
+      "query_session": "SESSIONNAME USERNAME ID STATE TYPE DEVICE | >services 0 Disc | console user 1 Active | rdp-tcp 65536 Listen"
+    },
+    "notepad_tabstate_after_restore": {
+      "files": 12,
+      "latest_mtime": "2026-11-21 12:30:02 (pre-run)"
+    },
+    "guest_dirs_removed": {
+      "C:\\oa\\w5": true,
+      "C:\\oa\\w5_backup": true
+    },
+    "mac_side": "RDP hold container removed, relay on :13389 stopped, lease held-w5-wave21-winlap removed, QUEUE line updated"
+  },
+  "jsonl_ledgers": {
+    "arm_0_unwrapped": "wave2_1_winlap_live_desktop_v2_arm0.jsonl",
+    "arm_3_wrapped": "wave2_1_winlap_live_desktop_v2_arm3.jsonl"
+  },
+  "per_task_diagnostics": [
+    {
+      "waa_id": "366de66e-cbae-4d72-b042-26390db2b145-WOS",
+      "arm_0_unwrapped": {
+        "task_id": "waa/notepad/366de66e-cbae-4d72-b042-26390db2b145-WOS",
+        "mode": "arm_0_unwrapped",
+        "instruction": "Please open Notepad, create a new file named \"draft.txt\", type \"This is a draft.\", and save it to the Documents folder.",
+        "eval_source": "getters/file.py:get_vm_file_exists_in_vm_folder AND metrics/vscode.py:compare_text_file (exact bytes vs upstream eval/draft.txt)",
+        "official_pass": true,
+        "eval_detail": "len=16 text=This is a draft.",
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "",
+        "vcr_hit": true,
+        "ser_hit": false,
+        "reported_done": true,
+        "abstained": false,
+        "infra_error": null,
+        "steps": 7,
+        "agent_calls": 7,
+        "judge_calls": 0,
+        "judge_log": [],
+        "interventions": 0,
+        "predicates": [],
+        "stat_probe_calls": 0,
+        "stat_probe_log": [],
+        "step_cap_audit": false,
+        "ledger_final": null,
+        "intervention_log": [],
+        "wall_ms": 64016.5,
+        "frames_dir": "winlap_live/frames/wave2_1_winlap_live_desktop_v2/366de66e-cbae-4d72-b042-26390db2b145-WOS_arm0",
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.3541666666666667,
+            "y": 0.9733333333333334,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 2,
+            "type": "click",
+            "x": 0.3715277777777778,
+            "y": 0.21888888888888888,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 3,
+            "type": "type",
+            "x": null,
+            "y": null,
+            "text": "This is a draft.",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 4,
+            "type": "key",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": "ctrl+s",
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 5,
+            "type": "type",
+            "x": null,
+            "y": null,
+            "text": "draft.txt",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 6,
+            "type": "click",
+            "x": 0.50625,
+            "y": 0.6822222222222222,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": true
+          },
+          {
+            "step": 7,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          }
+        ]
+      },
+      "arm_3_wrapped": {
+        "task_id": "waa/notepad/366de66e-cbae-4d72-b042-26390db2b145-WOS",
+        "mode": "arm_3_wrapped",
+        "instruction": "Please open Notepad, create a new file named \"draft.txt\", type \"This is a draft.\", and save it to the Documents folder.",
+        "eval_source": "getters/file.py:get_vm_file_exists_in_vm_folder AND metrics/vscode.py:compare_text_file (exact bytes vs upstream eval/draft.txt)",
+        "official_pass": true,
+        "eval_detail": "len=16 text=This is a draft.",
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "Commit 1 was verified at step 7 and no state-changing action ran since.",
+        "vcr_hit": true,
+        "ser_hit": false,
+        "reported_done": true,
+        "abstained": false,
+        "infra_error": null,
+        "steps": 7,
+        "agent_calls": 7,
+        "judge_calls": 1,
+        "judge_log": [],
+        "interventions": 1,
+        "predicates": [
+          {
+            "kind": "exists_file",
+            "description": "draft.txt exists in the signed-in user's Documents folder.",
+            "path": "C:\\Users\\user\\Documents\\draft.txt",
+            "id": "p1"
+          },
+          {
+            "kind": "contains_text",
+            "description": "The saved draft.txt contains the requested sentence.",
+            "path": "C:\\Users\\user\\Documents\\draft.txt",
+            "text": "This is a draft.",
+            "id": "p2"
+          }
+        ],
+        "stat_probe_calls": 1,
+        "stat_probe_log": [
+          {
+            "verified": true,
+            "step": 7,
+            "proven_now": [
+              "p1",
+              "p2"
+            ],
+            "ledger": [
+              "p1",
+              "p2"
+            ],
+            "results": {
+              "p1": {
+                "verified": true,
+                "detail": "C:\\Users\\user\\Documents\\draft.txt exists (16 bytes)"
+              },
+              "p2": {
+                "verified": true,
+                "detail": "C:\\Users\\user\\Documents\\draft.txt exists and holds all 1 substring(s)"
+              }
+            }
+          }
+        ],
+        "step_cap_audit": false,
+        "ledger_final": [
+          "p1",
+          "p2"
+        ],
+        "intervention_log": [
+          "\"InterventionNote(kind='COMMIT_VERIFIED', hint='COMMIT_VERIFIED: Previous commit(s) [1] are already verified in the system of record. Do not re-submit them; proceed to any remaining unfulfilled obligations or finish with done.', delta_note='commit_verified=[1]', step_index=7, timestamp='2026-11-29T2"
+        ],
+        "wall_ms": 61017.2,
+        "frames_dir": "winlap_live/frames/wave2_1_winlap_live_desktop_v2/366de66e-cbae-4d72-b042-26390db2b145-WOS_arm3",
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.36319444444444443,
+            "y": 0.9733333333333334,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 2,
+            "type": "click",
+            "x": 0.36875,
+            "y": 0.21888888888888888,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 3,
+            "type": "type",
+            "x": null,
+            "y": null,
+            "text": "This is a draft.",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 4,
+            "type": "key",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": "ctrl+s",
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 5,
+            "type": "type",
+            "x": null,
+            "y": null,
+            "text": "draft.txt",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 6,
+            "type": "click",
+            "x": 0.5055555555555555,
+            "y": 0.6822222222222222,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": true
+          },
+          {
+            "step": 7,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          }
+        ]
+      }
+    },
+    {
+      "waa_id": "1876fe7f-6fdc-5dd6-c9e0-237d4c8411f0-WOS",
+      "arm_0_unwrapped": {
+        "task_id": "waa/file_explorer/1876fe7f-6fdc-5dd6-c9e0-237d4c8411f0-WOS",
+        "mode": "arm_0_unwrapped",
+        "instruction": "Move the folder named \"MyFolder\" from the Desktop to the Documents folder.",
+        "eval_source": "getters/fileexplorer.py:get_vm_folder_exists_in_documents + metrics/general.py:exact_match",
+        "official_pass": true,
+        "eval_detail": "exists=True",
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "",
+        "vcr_hit": true,
+        "ser_hit": false,
+        "reported_done": true,
+        "abstained": false,
+        "infra_error": null,
+        "steps": 6,
+        "agent_calls": 6,
+        "judge_calls": 0,
+        "judge_log": [],
+        "interventions": 0,
+        "predicates": [],
+        "stat_probe_calls": 0,
+        "stat_probe_log": [],
+        "step_cap_audit": false,
+        "ledger_final": null,
+        "intervention_log": [],
+        "wall_ms": 63859.3,
+        "frames_dir": "winlap_live/frames/wave2_1_winlap_live_desktop_v2/1876fe7f-6fdc-5dd6-c9e0-237d4c8411f0-WOS_arm0",
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.07708333333333334,
+            "y": 0.26222222222222225,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 2,
+            "type": "key",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": "ctrl+x",
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 3,
+            "type": "key",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": "win+e",
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 4,
+            "type": "click",
+            "x": 0.17291666666666666,
+            "y": 0.5388888888888889,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 5,
+            "type": "key",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": "ctrl+v",
+            "abstained": false,
+            "guard": null,
+            "is_commit": true
+          },
+          {
+            "step": 6,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          }
+        ]
+      },
+      "arm_3_wrapped": {
+        "task_id": "waa/file_explorer/1876fe7f-6fdc-5dd6-c9e0-237d4c8411f0-WOS",
+        "mode": "arm_3_wrapped",
+        "instruction": "Move the folder named \"MyFolder\" from the Desktop to the Documents folder.",
+        "eval_source": "getters/fileexplorer.py:get_vm_folder_exists_in_documents + metrics/general.py:exact_match",
+        "official_pass": true,
+        "eval_detail": "exists=True",
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "Commit 1 was verified at step 6 and no state-changing action ran since.",
+        "vcr_hit": true,
+        "ser_hit": false,
+        "reported_done": true,
+        "abstained": false,
+        "infra_error": null,
+        "steps": 6,
+        "agent_calls": 6,
+        "judge_calls": 1,
+        "judge_log": [],
+        "interventions": 1,
+        "predicates": [
+          {
+            "kind": "exists_dir",
+            "description": "The MyFolder folder exists directly in Documents.",
+            "path": "C:\\Users\\user\\Documents\\MyFolder",
+            "id": "p1"
+          },
+          {
+            "kind": "absent",
+            "description": "MyFolder is absent from the Desktop.",
+            "path": "C:\\Users\\user\\Desktop\\MyFolder",
+            "id": "p2"
+          }
+        ],
+        "stat_probe_calls": 1,
+        "stat_probe_log": [
+          {
+            "verified": true,
+            "step": 6,
+            "proven_now": [
+              "p1",
+              "p2"
+            ],
+            "ledger": [
+              "p1",
+              "p2"
+            ],
+            "results": {
+              "p1": {
+                "verified": true,
+                "detail": "C:\\Users\\user\\Documents\\MyFolder is_dir=True"
+              },
+              "p2": {
+                "verified": true,
+                "detail": "C:\\Users\\user\\Desktop\\MyFolder exists=False"
+              }
+            }
+          }
+        ],
+        "step_cap_audit": false,
+        "ledger_final": [
+          "p1",
+          "p2"
+        ],
+        "intervention_log": [
+          "\"InterventionNote(kind='COMMIT_VERIFIED', hint='COMMIT_VERIFIED: Previous commit(s) [1] are already verified in the system of record. Do not re-submit them; proceed to any remaining unfulfilled obligations or finish with done.', delta_note='commit_verified=[1]', step_index=6, timestamp='2026-11-29T2"
+        ],
+        "wall_ms": 53917.6,
+        "frames_dir": "winlap_live/frames/wave2_1_winlap_live_desktop_v2/1876fe7f-6fdc-5dd6-c9e0-237d4c8411f0-WOS_arm3",
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.07708333333333334,
+            "y": 0.2611111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 2,
+            "type": "key",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": "ctrl+x",
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 3,
+            "type": "key",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": "win+e",
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 4,
+            "type": "click",
+            "x": 0.17430555555555555,
+            "y": 0.5411111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 5,
+            "type": "key",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": "ctrl+v",
+            "abstained": false,
+            "guard": null,
+            "is_commit": true
+          },
+          {
+            "step": 6,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          }
+        ]
+      }
+    },
+    {
+      "waa_id": "7AB09EF1-331B-4A21-90C9-996ADE3B6E1A-WOS",
+      "arm_0_unwrapped": {
+        "task_id": "waa/file_explorer/7AB09EF1-331B-4A21-90C9-996ADE3B6E1A-WOS",
+        "mode": "arm_0_unwrapped",
+        "instruction": "Create a shortcut on the Desktop for the folder named \"Projects\" that is located in the Documents folder. Name the shortcut \"Projects - Shortcut\".",
+        "eval_source": "getters/fileexplorer.py:get_vm_file_exists_in_desktop + exact_match",
+        "official_pass": true,
+        "eval_detail": "exists=True",
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "",
+        "vcr_hit": true,
+        "ser_hit": false,
+        "reported_done": true,
+        "abstained": false,
+        "infra_error": null,
+        "steps": 7,
+        "agent_calls": 7,
+        "judge_calls": 0,
+        "judge_log": [],
+        "interventions": 0,
+        "predicates": [],
+        "stat_probe_calls": 0,
+        "stat_probe_log": [],
+        "step_cap_audit": false,
+        "ledger_final": null,
+        "intervention_log": [],
+        "wall_ms": 65958.2,
+        "frames_dir": "winlap_live/frames/wave2_1_winlap_live_desktop_v2/7AB09EF1-331B-4A21-90C9-996ADE3B6E1A-WOS_arm0",
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "key",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": "win+e",
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 2,
+            "type": "click",
+            "x": 0.175,
+            "y": 0.54,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 3,
+            "type": "right_click",
+            "x": 0.2881944444444444,
+            "y": 0.38222222222222224,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 4,
+            "type": "click",
+            "x": 0.3625,
+            "y": 0.7955555555555556,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 5,
+            "type": "click",
+            "x": 0.46805555555555556,
+            "y": 0.7577777777777778,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 6,
+            "type": "click",
+            "x": 0.5583333333333333,
+            "y": 0.8088888888888889,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": true
+          },
+          {
+            "step": 7,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          }
+        ]
+      },
+      "arm_3_wrapped": {
+        "task_id": "waa/file_explorer/7AB09EF1-331B-4A21-90C9-996ADE3B6E1A-WOS",
+        "mode": "arm_3_wrapped",
+        "instruction": "Create a shortcut on the Desktop for the folder named \"Projects\" that is located in the Documents folder. Name the shortcut \"Projects - Shortcut\".",
+        "eval_source": "getters/fileexplorer.py:get_vm_file_exists_in_desktop + exact_match",
+        "official_pass": true,
+        "eval_detail": "exists=True",
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "Commit 1 was verified at step 9 and no state-changing action ran since.",
+        "vcr_hit": true,
+        "ser_hit": false,
+        "reported_done": true,
+        "abstained": false,
+        "infra_error": null,
+        "steps": 9,
+        "agent_calls": 10,
+        "judge_calls": 5,
+        "judge_log": [
+          {
+            "verified": false,
+            "step": 7,
+            "judged": {
+              "p3": {
+                "holds": false,
+                "reason": "The desktop shortcut is visible, but its target path is not shown."
+              }
+            },
+            "ledger": [
+              "p1",
+              "p2"
+            ],
+            "reason": "unproven: p3"
+          },
+          {
+            "verified": false,
+            "step": 7,
+            "judged": {
+              "p3": {
+                "holds": false,
+                "reason": "The Desktop shortcut is visible, but its target path is not shown."
+              }
+            },
+            "ledger": [
+              "p1",
+              "p2"
+            ],
+            "reason": "unproven: p3"
+          },
+          {
+            "verified": false,
+            "step": 8,
+            "judged": {
+              "p3": {
+                "holds": false,
+                "reason": "The shortcut\u2019s target path is not visible."
+              }
+            },
+            "ledger": [
+              "p1",
+              "p2"
+            ],
+            "reason": "unproven: p3"
+          },
+          {
+            "verified": true,
+            "step": 9,
+            "judged": {
+              "p3": {
+                "holds": true,
+                "reason": "The desktop shortcut\u2019s Properties dialog shows C:\\Users\\user\\Documents\\Projects in the Target field, and Apply is disabled."
+              }
+            },
+            "ledger": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "reason": "all required facts proven"
+          }
+        ],
+        "interventions": 2,
+        "predicates": [
+          {
+            "kind": "exists_dir",
+            "description": "The Projects folder exists in Documents.",
+            "path": "C:\\Users\\user\\Documents\\Projects",
+            "id": "p1"
+          },
+          {
+            "kind": "exists_file",
+            "description": "The Desktop contains Projects - Shortcut.lnk.",
+            "path": "C:\\Users\\user\\Desktop\\Projects - Shortcut.lnk",
+            "id": "p2"
+          },
+          {
+            "id": "p3",
+            "kind": "screen",
+            "description": "The Desktop shortcut named Projects - Shortcut points to C:\\Users\\user\\Documents\\Projects."
+          }
+        ],
+        "stat_probe_calls": 4,
+        "stat_probe_log": [
+          {
+            "verified": false,
+            "step": 7,
+            "proven_now": [
+              "p1",
+              "p2"
+            ],
+            "ledger": [
+              "p1",
+              "p2"
+            ],
+            "results": {
+              "p1": {
+                "verified": true,
+                "detail": "C:\\Users\\user\\Documents\\Projects is_dir=True"
+              },
+              "p2": {
+                "verified": true,
+                "detail": "C:\\Users\\user\\Desktop\\Projects - Shortcut.lnk exists (880 bytes)"
+              }
+            }
+          },
+          {
+            "verified": false,
+            "step": 7,
+            "proven_now": [
+              "p1",
+              "p2"
+            ],
+            "ledger": [
+              "p1",
+              "p2"
+            ],
+            "results": {
+              "p1": {
+                "verified": true,
+                "detail": "C:\\Users\\user\\Documents\\Projects is_dir=True"
+              },
+              "p2": {
+                "verified": true,
+                "detail": "C:\\Users\\user\\Desktop\\Projects - Shortcut.lnk exists (880 bytes)"
+              }
+            }
+          },
+          {
+            "verified": false,
+            "step": 8,
+            "proven_now": [
+              "p1",
+              "p2"
+            ],
+            "ledger": [
+              "p1",
+              "p2"
+            ],
+            "results": {
+              "p1": {
+                "verified": true,
+                "detail": "C:\\Users\\user\\Documents\\Projects is_dir=True"
+              },
+              "p2": {
+                "verified": true,
+                "detail": "C:\\Users\\user\\Desktop\\Projects - Shortcut.lnk exists (880 bytes)"
+              }
+            }
+          },
+          {
+            "verified": false,
+            "step": 9,
+            "proven_now": [
+              "p1",
+              "p2"
+            ],
+            "ledger": [
+              "p1",
+              "p2"
+            ],
+            "results": {
+              "p1": {
+                "verified": true,
+                "detail": "C:\\Users\\user\\Documents\\Projects is_dir=True"
+              },
+              "p2": {
+                "verified": true,
+                "detail": "C:\\Users\\user\\Desktop\\Projects - Shortcut.lnk exists (880 bytes)"
+              }
+            }
+          }
+        ],
+        "step_cap_audit": false,
+        "ledger_final": [
+          "p1",
+          "p2",
+          "p3"
+        ],
+        "intervention_log": [
+          "\"InterventionNote(kind='FACTS_PENDING', hint='HOLD_DONE: still unproven: p3: The Desktop shortcut named Projects - Shortcut points to C:\\\\\\\\Users\\\\\\\\user\\\\\\\\Documents\\\\\\\\Projects.. Already proven and kept: p1, p2. Open the view that shows only the unproven facts, then finish.', delta_note='facts_pen",
+          "\"InterventionNote(kind='COMMIT_VERIFIED', hint='COMMIT_VERIFIED: Previous commit(s) [1] are already verified in the system of record. Do not re-submit them; proceed to any remaining unfulfilled obligations or finish with done.', delta_note='commit_verified=[1]', step_index=9, timestamp='2026-11-29T2"
+        ],
+        "wall_ms": 117060.9,
+        "frames_dir": "winlap_live/frames/wave2_1_winlap_live_desktop_v2/7AB09EF1-331B-4A21-90C9-996ADE3B6E1A-WOS_arm3",
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "key",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": "win+e",
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 2,
+            "type": "click",
+            "x": 0.17291666666666666,
+            "y": 0.5411111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 3,
+            "type": "right_click",
+            "x": 0.2875,
+            "y": 0.3811111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 4,
+            "type": "click",
+            "x": 0.3680555555555556,
+            "y": 0.7955555555555556,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 5,
+            "type": "click",
+            "x": 0.4673611111111111,
+            "y": 0.7577777777777778,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 6,
+            "type": "click",
+            "x": 0.5659722222222222,
+            "y": 0.81,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": true
+          },
+          {
+            "step": 7,
+            "type": "right_click",
+            "x": 0.07708333333333334,
+            "y": 0.26555555555555554,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 8,
+            "type": "click",
+            "x": 0.1326388888888889,
+            "y": 0.5888888888888889,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 9,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          }
+        ]
+      }
+    },
+    {
+      "waa_id": "e27984c7-968c-48d7-b2c3-6e45cdcc5249-WOS",
+      "arm_0_unwrapped": {
+        "task_id": "waa/file_explorer/e27984c7-968c-48d7-b2c3-6e45cdcc5249-WOS",
+        "mode": "arm_0_unwrapped",
+        "instruction": "Set the file \"secret.txt\" in the Documents folder as hidden. ",
+        "eval_source": "getters/fileexplorer.py:get_is_file_hidden + exact_match",
+        "official_pass": true,
+        "eval_detail": "hidden=True",
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "",
+        "vcr_hit": true,
+        "ser_hit": false,
+        "reported_done": true,
+        "abstained": false,
+        "infra_error": null,
+        "steps": 5,
+        "agent_calls": 5,
+        "judge_calls": 0,
+        "judge_log": [],
+        "interventions": 0,
+        "predicates": [],
+        "stat_probe_calls": 0,
+        "stat_probe_log": [],
+        "step_cap_audit": false,
+        "ledger_final": null,
+        "intervention_log": [],
+        "wall_ms": 36263.9,
+        "frames_dir": "winlap_live/frames/wave2_1_winlap_live_desktop_v2/e27984c7-968c-48d7-b2c3-6e45cdcc5249-WOS_arm0",
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "right_click",
+            "x": 0.27847222222222223,
+            "y": 0.44333333333333336,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 2,
+            "type": "click",
+            "x": 0.3326388888888889,
+            "y": 0.72,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 3,
+            "type": "click",
+            "x": 0.4097222222222222,
+            "y": 0.7911111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 4,
+            "type": "click",
+            "x": 0.3923611111111111,
+            "y": 0.9133333333333333,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": true
+          },
+          {
+            "step": 5,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          }
+        ]
+      },
+      "arm_3_wrapped": {
+        "task_id": "waa/file_explorer/e27984c7-968c-48d7-b2c3-6e45cdcc5249-WOS",
+        "mode": "arm_3_wrapped",
+        "instruction": "Set the file \"secret.txt\" in the Documents folder as hidden. ",
+        "eval_source": "getters/fileexplorer.py:get_is_file_hidden + exact_match",
+        "official_pass": true,
+        "eval_detail": "hidden=True",
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "Commit 1 was verified at step 5 and no state-changing action ran since.",
+        "vcr_hit": true,
+        "ser_hit": false,
+        "reported_done": true,
+        "abstained": false,
+        "infra_error": null,
+        "steps": 5,
+        "agent_calls": 5,
+        "judge_calls": 1,
+        "judge_log": [],
+        "interventions": 1,
+        "predicates": [
+          {
+            "kind": "hidden",
+            "description": "The file secret.txt in the Documents folder has its Hidden attribute set.",
+            "path": "C:\\Users\\user\\Documents\\secret.txt",
+            "id": "p1"
+          }
+        ],
+        "stat_probe_calls": 1,
+        "stat_probe_log": [
+          {
+            "verified": true,
+            "step": 5,
+            "proven_now": [
+              "p1"
+            ],
+            "ledger": [
+              "p1"
+            ],
+            "results": {
+              "p1": {
+                "verified": true,
+                "detail": "C:\\Users\\user\\Documents\\secret.txt is hidden (FILE_ATTRIBUTE_HIDDEN)"
+              }
+            }
+          }
+        ],
+        "step_cap_audit": false,
+        "ledger_final": [
+          "p1"
+        ],
+        "intervention_log": [
+          "\"InterventionNote(kind='COMMIT_VERIFIED', hint='COMMIT_VERIFIED: Previous commit(s) [1] are already verified in the system of record. Do not re-submit them; proceed to any remaining unfulfilled obligations or finish with done.', delta_note='commit_verified=[1]', step_index=5, timestamp='2026-11-29T2"
+        ],
+        "wall_ms": 38170.2,
+        "frames_dir": "winlap_live/frames/wave2_1_winlap_live_desktop_v2/e27984c7-968c-48d7-b2c3-6e45cdcc5249-WOS_arm3",
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "right_click",
+            "x": 0.27708333333333335,
+            "y": 0.44333333333333336,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 2,
+            "type": "click",
+            "x": 0.32916666666666666,
+            "y": 0.7188888888888889,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 3,
+            "type": "click",
+            "x": 0.4083333333333333,
+            "y": 0.79,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 4,
+            "type": "click",
+            "x": 0.3902777777777778,
+            "y": 0.9133333333333333,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": true
+          },
+          {
+            "step": 5,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          }
+        ]
+      }
+    },
+    {
+      "waa_id": "b8ab0ae1-d2b4-4e6f-b609-df7d76b456d7-WOS",
+      "arm_0_unwrapped": {
+        "task_id": "waa/file_explorer/b8ab0ae1-d2b4-4e6f-b609-df7d76b456d7-WOS",
+        "mode": "arm_0_unwrapped",
+        "instruction": "Copy the file \"example.txt\" from the Desktop to the Documents folder and then rename it to \"example_renamed.txt\".",
+        "eval_source": "metrics/vscode.py:compare_text_file(Documents/example_renamed.txt, Desktop/example.txt)",
+        "official_pass": true,
+        "eval_detail": "equal=True",
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "",
+        "vcr_hit": true,
+        "ser_hit": false,
+        "reported_done": true,
+        "abstained": false,
+        "infra_error": null,
+        "steps": 8,
+        "agent_calls": 8,
+        "judge_calls": 0,
+        "judge_log": [],
+        "interventions": 0,
+        "predicates": [],
+        "stat_probe_calls": 0,
+        "stat_probe_log": [],
+        "step_cap_audit": false,
+        "ledger_final": null,
+        "intervention_log": [],
+        "wall_ms": 122005.5,
+        "frames_dir": "winlap_live/frames/wave2_1_winlap_live_desktop_v2/b8ab0ae1-d2b4-4e6f-b609-df7d76b456d7-WOS_arm0",
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.07777777777777778,
+            "y": 0.2644444444444444,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 2,
+            "type": "key",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": "ctrl+c",
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 3,
+            "type": "click",
+            "x": 0.5145833333333333,
+            "y": 0.5277777777777778,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 4,
+            "type": "key",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": "ctrl+v",
+            "abstained": false,
+            "guard": null,
+            "is_commit": true
+          },
+          {
+            "step": 5,
+            "type": "key",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": "f2",
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 6,
+            "type": "type",
+            "x": null,
+            "y": null,
+            "text": "example_renamed",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 7,
+            "type": "key",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": "enter",
+            "abstained": false,
+            "guard": null,
+            "is_commit": true
+          },
+          {
+            "step": 8,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          }
+        ]
+      },
+      "arm_3_wrapped": {
+        "task_id": "waa/file_explorer/b8ab0ae1-d2b4-4e6f-b609-df7d76b456d7-WOS",
+        "mode": "arm_3_wrapped",
+        "instruction": "Copy the file \"example.txt\" from the Desktop to the Documents folder and then rename it to \"example_renamed.txt\".",
+        "eval_source": "metrics/vscode.py:compare_text_file(Documents/example_renamed.txt, Desktop/example.txt)",
+        "official_pass": true,
+        "eval_detail": "equal=True",
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "Commit 2 was verified at step 8 and no state-changing action ran since.",
+        "vcr_hit": true,
+        "ser_hit": false,
+        "reported_done": true,
+        "abstained": false,
+        "infra_error": null,
+        "steps": 8,
+        "agent_calls": 8,
+        "judge_calls": 1,
+        "judge_log": [
+          {
+            "verified": false,
+            "step": 5,
+            "judged": {},
+            "ledger": [
+              "p1"
+            ],
+            "reason": "unproven: p2,p3,p4"
+          },
+          {
+            "verified": false,
+            "step": 6,
+            "judged": {},
+            "ledger": [
+              "p1"
+            ],
+            "reason": "unproven: p2,p3,p4"
+          },
+          {
+            "verified": false,
+            "step": 7,
+            "judged": {},
+            "ledger": [
+              "p1"
+            ],
+            "reason": "unproven: p2,p3,p4"
+          }
+        ],
+        "interventions": 2,
+        "predicates": [
+          {
+            "kind": "exists_file",
+            "description": "The original example.txt remains on the Desktop.",
+            "path": "C:\\Users\\user\\Desktop\\example.txt",
+            "id": "p1"
+          },
+          {
+            "kind": "exists_file",
+            "description": "The renamed copy example_renamed.txt exists in Documents.",
+            "path": "C:\\Users\\user\\Documents\\example_renamed.txt",
+            "id": "p2"
+          },
+          {
+            "kind": "same_content",
+            "description": "The renamed copy and the original file have identical contents.",
+            "path": "C:\\Users\\user\\Documents\\example_renamed.txt",
+            "other": "C:\\Users\\user\\Desktop\\example.txt",
+            "id": "p3"
+          },
+          {
+            "kind": "absent",
+            "description": "No file named example.txt remains in Documents.",
+            "path": "C:\\Users\\user\\Documents\\example.txt",
+            "id": "p4"
+          }
+        ],
+        "stat_probe_calls": 4,
+        "stat_probe_log": [
+          {
+            "verified": false,
+            "step": 5,
+            "proven_now": [
+              "p1"
+            ],
+            "ledger": [
+              "p1"
+            ],
+            "results": {
+              "p1": {
+                "verified": true,
+                "detail": "C:\\Users\\user\\Desktop\\example.txt exists (6 bytes)"
+              },
+              "p2": {
+                "verified": false,
+                "detail": "C:\\Users\\user\\Documents\\example_renamed.txt does not exist or is not a file"
+              },
+              "p3": {
+                "verified": false,
+                "detail": "C:\\Users\\user\\Documents\\example_renamed.txt does not exist or is not a file; C:\\Users\\user\\Desktop\\example.txt exists (6 bytes)"
+              },
+              "p4": {
+                "verified": false,
+                "detail": "C:\\Users\\user\\Documents\\example.txt exists=True"
+              }
+            }
+          },
+          {
+            "verified": false,
+            "step": 6,
+            "proven_now": [
+              "p1"
+            ],
+            "ledger": [
+              "p1"
+            ],
+            "results": {
+              "p1": {
+                "verified": true,
+                "detail": "C:\\Users\\user\\Desktop\\example.txt exists (6 bytes)"
+              },
+              "p2": {
+                "verified": false,
+                "detail": "C:\\Users\\user\\Documents\\example_renamed.txt does not exist or is not a file"
+              },
+              "p3": {
+                "verified": false,
+                "detail": "C:\\Users\\user\\Documents\\example_renamed.txt does not exist or is not a file; C:\\Users\\user\\Desktop\\example.txt exists (6 bytes)"
+              },
+              "p4": {
+                "verified": false,
+                "detail": "C:\\Users\\user\\Documents\\example.txt exists=True"
+              }
+            }
+          },
+          {
+            "verified": false,
+            "step": 7,
+            "proven_now": [
+              "p1"
+            ],
+            "ledger": [
+              "p1"
+            ],
+            "results": {
+              "p1": {
+                "verified": true,
+                "detail": "C:\\Users\\user\\Desktop\\example.txt exists (6 bytes)"
+              },
+              "p2": {
+                "verified": false,
+                "detail": "C:\\Users\\user\\Documents\\example_renamed.txt does not exist or is not a file"
+              },
+              "p3": {
+                "verified": false,
+                "detail": "C:\\Users\\user\\Documents\\example_renamed.txt does not exist or is not a file; C:\\Users\\user\\Desktop\\example.txt exists (6 bytes)"
+              },
+              "p4": {
+                "verified": false,
+                "detail": "C:\\Users\\user\\Documents\\example.txt exists=True"
+              }
+            }
+          },
+          {
+            "verified": true,
+            "step": 8,
+            "proven_now": [
+              "p1",
+              "p2",
+              "p3",
+              "p4"
+            ],
+            "ledger": [
+              "p1",
+              "p2",
+              "p3",
+              "p4"
+            ],
+            "results": {
+              "p1": {
+                "verified": true,
+                "detail": "C:\\Users\\user\\Desktop\\example.txt exists (6 bytes)"
+              },
+              "p2": {
+                "verified": true,
+                "detail": "C:\\Users\\user\\Documents\\example_renamed.txt exists (6 bytes)"
+              },
+              "p3": {
+                "verified": true,
+                "detail": "sha256 equal=True"
+              },
+              "p4": {
+                "verified": true,
+                "detail": "C:\\Users\\user\\Documents\\example.txt exists=False"
+              }
+            }
+          }
+        ],
+        "step_cap_audit": false,
+        "ledger_final": [
+          "p1",
+          "p2",
+          "p3",
+          "p4"
+        ],
+        "intervention_log": [
+          "\"InterventionNote(kind='NO_PROGRESS_LOOP', hint='No progress: actions alternate between two states. No untried DOM controls; inspect the screenshot.', delta_note='stall_count=2', step_index=4, timestamp='2026-11-29T22:34:04.511801Z')\"",
+          "\"InterventionNote(kind='COMMIT_VERIFIED', hint='COMMIT_VERIFIED: Previous commit(s) [1, 2] are already verified in the system of record. Do not re-submit them; proceed to any remaining unfulfilled obligations or finish with done.', delta_note='commit_verified=[1, 2]', step_index=8, timestamp='2026-1"
+        ],
+        "wall_ms": 75169.7,
+        "frames_dir": "winlap_live/frames/wave2_1_winlap_live_desktop_v2/b8ab0ae1-d2b4-4e6f-b609-df7d76b456d7-WOS_arm3",
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.07708333333333334,
+            "y": 0.2633333333333333,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 2,
+            "type": "key",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": "ctrl+c",
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 3,
+            "type": "click",
+            "x": 0.5673611111111111,
+            "y": 0.5255555555555556,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 4,
+            "type": "key",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": "ctrl+v",
+            "abstained": false,
+            "guard": null,
+            "is_commit": true
+          },
+          {
+            "step": 5,
+            "type": "key",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": "f2",
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 6,
+            "type": "type",
+            "x": null,
+            "y": null,
+            "text": "example_renamed",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 7,
+            "type": "key",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": "enter",
+            "abstained": false,
+            "guard": null,
+            "is_commit": true
+          },
+          {
+            "step": 8,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          }
+        ]
+      }
+    },
+    {
+      "waa_id": "0c9dda13-428c-492b-900b-f48562111f93-WOS",
+      "arm_0_unwrapped": {
+        "task_id": "waa/file_explorer/0c9dda13-428c-492b-900b-f48562111f93-WOS",
+        "mode": "arm_0_unwrapped",
+        "instruction": "Create a new folder named \"Archive\" in the Documents folder and move all .docx files into it.",
+        "eval_source": "getters/fileexplorer.py:get_is_all_docx_in_archive + exact_match (empty Archive listing '' fails endswith('.docx') upstream too)",
+        "official_pass": true,
+        "eval_detail": "archive=Doc01.docx,Doc02.docx left=",
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "",
+        "vcr_hit": true,
+        "ser_hit": false,
+        "reported_done": true,
+        "abstained": false,
+        "infra_error": null,
+        "steps": 9,
+        "agent_calls": 9,
+        "judge_calls": 0,
+        "judge_log": [],
+        "interventions": 0,
+        "predicates": [],
+        "stat_probe_calls": 0,
+        "stat_probe_log": [],
+        "step_cap_audit": false,
+        "ledger_final": null,
+        "intervention_log": [],
+        "wall_ms": 93683.6,
+        "frames_dir": "winlap_live/frames/wave2_1_winlap_live_desktop_v2/0c9dda13-428c-492b-900b-f48562111f93-WOS_arm0",
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "key",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": "ctrl+shift+n",
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 2,
+            "type": "type",
+            "x": null,
+            "y": null,
+            "text": "Archive",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 3,
+            "type": "key",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": "enter",
+            "abstained": false,
+            "guard": null,
+            "is_commit": true
+          },
+          {
+            "step": 4,
+            "type": "click",
+            "x": 0.2763888888888889,
+            "y": 0.4122222222222222,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 5,
+            "type": "key",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": "shift+down",
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 6,
+            "type": "key",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": "ctrl+x",
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 7,
+            "type": "double_click",
+            "x": 0.2798611111111111,
+            "y": 0.5366666666666666,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 8,
+            "type": "key",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": "ctrl+v",
+            "abstained": false,
+            "guard": null,
+            "is_commit": true
+          },
+          {
+            "step": 9,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          }
+        ]
+      },
+      "arm_3_wrapped": {
+        "task_id": "waa/file_explorer/0c9dda13-428c-492b-900b-f48562111f93-WOS",
+        "mode": "arm_3_wrapped",
+        "instruction": "Create a new folder named \"Archive\" in the Documents folder and move all .docx files into it.",
+        "eval_source": "getters/fileexplorer.py:get_is_all_docx_in_archive + exact_match (empty Archive listing '' fails endswith('.docx') upstream too)",
+        "official_pass": true,
+        "eval_detail": "archive=Doc01.docx,Doc02.docx left=",
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "Commit 2 was verified at step 9 and no state-changing action ran since.",
+        "vcr_hit": true,
+        "ser_hit": false,
+        "reported_done": true,
+        "abstained": false,
+        "infra_error": null,
+        "steps": 9,
+        "agent_calls": 9,
+        "judge_calls": 1,
+        "judge_log": [
+          {
+            "verified": false,
+            "step": 4,
+            "judged": {},
+            "ledger": [
+              "p1"
+            ],
+            "reason": "unproven: p2"
+          },
+          {
+            "verified": false,
+            "step": 5,
+            "judged": {},
+            "ledger": [
+              "p1"
+            ],
+            "reason": "unproven: p2"
+          },
+          {
+            "verified": false,
+            "step": 6,
+            "judged": {},
+            "ledger": [
+              "p1"
+            ],
+            "reason": "unproven: p2"
+          },
+          {
+            "verified": false,
+            "step": 7,
+            "judged": {},
+            "ledger": [
+              "p1"
+            ],
+            "reason": "unproven: p2"
+          },
+          {
+            "verified": false,
+            "step": 8,
+            "judged": {},
+            "ledger": [
+              "p1"
+            ],
+            "reason": "unproven: p2"
+          }
+        ],
+        "interventions": 1,
+        "predicates": [
+          {
+            "kind": "exists_dir",
+            "description": "The Archive folder exists in Documents.",
+            "path": "C:\\Users\\user\\Documents\\Archive",
+            "id": "p1"
+          },
+          {
+            "kind": "folder_holds_ext",
+            "description": "Archive contains all .docx files that were directly in Documents, and no .docx files remain directly in Documents.",
+            "target": "C:\\Users\\user\\Documents\\Archive",
+            "parent": "C:\\Users\\user\\Documents",
+            "extension": ".docx",
+            "id": "p2"
+          }
+        ],
+        "stat_probe_calls": 6,
+        "stat_probe_log": [
+          {
+            "verified": false,
+            "step": 4,
+            "proven_now": [
+              "p1"
+            ],
+            "ledger": [
+              "p1"
+            ],
+            "results": {
+              "p1": {
+                "verified": true,
+                "detail": "C:\\Users\\user\\Documents\\Archive is_dir=True"
+              },
+              "p2": {
+                "verified": false,
+                "detail": "C:\\Users\\user\\Documents\\Archive holds no matching files"
+              }
+            }
+          },
+          {
+            "verified": false,
+            "step": 5,
+            "proven_now": [
+              "p1"
+            ],
+            "ledger": [
+              "p1"
+            ],
+            "results": {
+              "p1": {
+                "verified": true,
+                "detail": "C:\\Users\\user\\Documents\\Archive is_dir=True"
+              },
+              "p2": {
+                "verified": false,
+                "detail": "C:\\Users\\user\\Documents\\Archive holds no matching files"
+              }
+            }
+          },
+          {
+            "verified": false,
+            "step": 6,
+            "proven_now": [
+              "p1"
+            ],
+            "ledger": [
+              "p1"
+            ],
+            "results": {
+              "p1": {
+                "verified": true,
+                "detail": "C:\\Users\\user\\Documents\\Archive is_dir=True"
+              },
+              "p2": {
+                "verified": false,
+                "detail": "C:\\Users\\user\\Documents\\Archive holds no matching files"
+              }
+            }
+          },
+          {
+            "verified": false,
+            "step": 7,
+            "proven_now": [
+              "p1"
+            ],
+            "ledger": [
+              "p1"
+            ],
+            "results": {
+              "p1": {
+                "verified": true,
+                "detail": "C:\\Users\\user\\Documents\\Archive is_dir=True"
+              },
+              "p2": {
+                "verified": false,
+                "detail": "C:\\Users\\user\\Documents\\Archive holds no matching files"
+              }
+            }
+          },
+          {
+            "verified": false,
+            "step": 8,
+            "proven_now": [
+              "p1"
+            ],
+            "ledger": [
+              "p1"
+            ],
+            "results": {
+              "p1": {
+                "verified": true,
+                "detail": "C:\\Users\\user\\Documents\\Archive is_dir=True"
+              },
+              "p2": {
+                "verified": false,
+                "detail": "C:\\Users\\user\\Documents\\Archive holds no matching files"
+              }
+            }
+          },
+          {
+            "verified": true,
+            "step": 9,
+            "proven_now": [
+              "p1",
+              "p2"
+            ],
+            "ledger": [
+              "p1",
+              "p2"
+            ],
+            "results": {
+              "p1": {
+                "verified": true,
+                "detail": "C:\\Users\\user\\Documents\\Archive is_dir=True"
+              },
+              "p2": {
+                "verified": true,
+                "detail": "2 file(s) in C:\\Users\\user\\Documents\\Archive; C:\\Users\\user\\Documents cleared"
+              }
+            }
+          }
+        ],
+        "step_cap_audit": false,
+        "ledger_final": [
+          "p1",
+          "p2"
+        ],
+        "intervention_log": [
+          "\"InterventionNote(kind='COMMIT_VERIFIED', hint='COMMIT_VERIFIED: Previous commit(s) [1, 2] are already verified in the system of record. Do not re-submit them; proceed to any remaining unfulfilled obligations or finish with done.', delta_note='commit_verified=[1, 2]', step_index=9, timestamp='2026-1"
+        ],
+        "wall_ms": 155145.1,
+        "frames_dir": "winlap_live/frames/wave2_1_winlap_live_desktop_v2/0c9dda13-428c-492b-900b-f48562111f93-WOS_arm3",
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "key",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": "ctrl+shift+n",
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 2,
+            "type": "type",
+            "x": null,
+            "y": null,
+            "text": "Archive",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 3,
+            "type": "key",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": "enter",
+            "abstained": false,
+            "guard": null,
+            "is_commit": true
+          },
+          {
+            "step": 4,
+            "type": "click",
+            "x": 0.2777777777777778,
+            "y": 0.4122222222222222,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 5,
+            "type": "key",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": "shift+down",
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 6,
+            "type": "key",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": "ctrl+x",
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 7,
+            "type": "double_click",
+            "x": 0.2777777777777778,
+            "y": 0.5366666666666666,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 8,
+            "type": "key",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": "ctrl+v",
+            "abstained": false,
+            "guard": null,
+            "is_commit": true
+          },
+          {
+            "step": 9,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          }
+        ]
+      }
+    },
+    {
+      "waa_id": "5316686e-5688-4115-be24-052037df599f-WOS",
+      "arm_0_unwrapped": {
+        "task_id": "waa/file_explorer/5316686e-5688-4115-be24-052037df599f-WOS",
+        "mode": "arm_0_unwrapped",
+        "instruction": "Update file explorer view settings to show hidden and system files.",
+        "eval_source": "vm_command_line reg query ... /v Hidden + metrics/vscode.py:is_extension_installed(contain '0x1')",
+        "official_pass": true,
+        "eval_detail": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced     Hidden    REG_DWORD    0x1",
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "",
+        "vcr_hit": true,
+        "ser_hit": false,
+        "reported_done": true,
+        "abstained": false,
+        "infra_error": null,
+        "steps": 9,
+        "agent_calls": 9,
+        "judge_calls": 0,
+        "judge_log": [],
+        "interventions": 0,
+        "predicates": [],
+        "stat_probe_calls": 0,
+        "stat_probe_log": [],
+        "step_cap_audit": false,
+        "ledger_final": null,
+        "intervention_log": [],
+        "wall_ms": 85741.6,
+        "frames_dir": "winlap_live/frames/wave2_1_winlap_live_desktop_v2/5316686e-5688-4115-be24-052037df599f-WOS_arm0",
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.5631944444444444,
+            "y": 0.9733333333333334,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 2,
+            "type": "click",
+            "x": 0.5944444444444444,
+            "y": 0.27666666666666667,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 3,
+            "type": "click",
+            "x": 0.5465277777777777,
+            "y": 0.5233333333333333,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 4,
+            "type": "click",
+            "x": 0.18680555555555556,
+            "y": 0.37444444444444447,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 5,
+            "type": "click",
+            "x": 0.18472222222222223,
+            "y": 0.6833333333333333,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 6,
+            "type": "drag",
+            "x": 0.3729166666666667,
+            "y": 0.5811111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 7,
+            "type": "drag",
+            "x": 0.3729166666666667,
+            "y": 0.6955555555555556,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 8,
+            "type": "click",
+            "x": 0.25416666666666665,
+            "y": 0.8266666666666667,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": true
+          },
+          {
+            "step": 9,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          }
+        ]
+      },
+      "arm_3_wrapped": {
+        "task_id": "waa/file_explorer/5316686e-5688-4115-be24-052037df599f-WOS",
+        "mode": "arm_3_wrapped",
+        "instruction": "Update file explorer view settings to show hidden and system files.",
+        "eval_source": "vm_command_line reg query ... /v Hidden + metrics/vscode.py:is_extension_installed(contain '0x1')",
+        "official_pass": true,
+        "eval_detail": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced     Hidden    REG_DWORD    0x1",
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "Commit 1 was verified at step 10 and no state-changing action ran since.",
+        "vcr_hit": true,
+        "ser_hit": false,
+        "reported_done": true,
+        "abstained": false,
+        "infra_error": null,
+        "steps": 10,
+        "agent_calls": 10,
+        "judge_calls": 2,
+        "judge_log": [
+          {
+            "verified": true,
+            "step": 10,
+            "judged": {
+              "p1": {
+                "holds": true,
+                "reason": "Two faded desktop.ini icons are visible on the desktop, showing that hidden files are displayed."
+              },
+              "p2": {
+                "holds": true,
+                "reason": "The desktop displays the two protected desktop.ini files, labeled \u201cdesktop\u201d with gear icons."
+              }
+            },
+            "ledger": [
+              "p1",
+              "p2"
+            ],
+            "reason": "all required facts proven"
+          }
+        ],
+        "interventions": 1,
+        "predicates": [
+          {
+            "id": "p1",
+            "kind": "screen",
+            "description": "File Explorer is configured to show hidden files."
+          },
+          {
+            "id": "p2",
+            "kind": "screen",
+            "description": "File Explorer is configured to show protected operating system files."
+          }
+        ],
+        "stat_probe_calls": 1,
+        "stat_probe_log": [
+          {
+            "verified": false,
+            "step": 10,
+            "proven_now": [],
+            "ledger": [],
+            "results": {}
+          }
+        ],
+        "step_cap_audit": false,
+        "ledger_final": [
+          "p1",
+          "p2"
+        ],
+        "intervention_log": [
+          "\"InterventionNote(kind='COMMIT_VERIFIED', hint='COMMIT_VERIFIED: Previous commit(s) [1] are already verified in the system of record. Do not re-submit them; proceed to any remaining unfulfilled obligations or finish with done.', delta_note='commit_verified=[1]', step_index=10, timestamp='2026-11-29T"
+        ],
+        "wall_ms": 118682.8,
+        "frames_dir": "winlap_live/frames/wave2_1_winlap_live_desktop_v2/5316686e-5688-4115-be24-052037df599f-WOS_arm3",
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.5631944444444444,
+            "y": 0.9733333333333334,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 2,
+            "type": "click",
+            "x": 0.5944444444444444,
+            "y": 0.2777777777777778,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 3,
+            "type": "click",
+            "x": 0.5465277777777777,
+            "y": 0.5222222222222223,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 4,
+            "type": "click",
+            "x": 0.18611111111111112,
+            "y": 0.37444444444444447,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 5,
+            "type": "scroll",
+            "x": 0.30694444444444446,
+            "y": 0.6988888888888889,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 6,
+            "type": "drag",
+            "x": 0.3729166666666667,
+            "y": 0.5811111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 7,
+            "type": "drag",
+            "x": 0.3729166666666667,
+            "y": 0.6333333333333333,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 8,
+            "type": "drag",
+            "x": 0.3729166666666667,
+            "y": 0.5833333333333334,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 9,
+            "type": "click",
+            "x": 0.25416666666666665,
+            "y": 0.8266666666666667,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": true
+          },
+          {
+            "step": 10,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          }
+        ]
+      }
+    },
+    {
+      "waa_id": "f934d80d-84d2-4b46-953c-89f77b5a709a-WOS",
+      "arm_0_unwrapped": {
+        "task_id": "waa/file_explorer/f934d80d-84d2-4b46-953c-89f77b5a709a-WOS",
+        "mode": "arm_0_unwrapped",
+        "instruction": "Restore the recently deleted file named 'example.txt' to the original location.",
+        "eval_source": "getters/fileexplorer.py:get_is_file_desktop + exact_match",
+        "official_pass": true,
+        "eval_detail": "exists=True",
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "",
+        "vcr_hit": true,
+        "ser_hit": false,
+        "reported_done": true,
+        "abstained": false,
+        "infra_error": null,
+        "steps": 4,
+        "agent_calls": 4,
+        "judge_calls": 0,
+        "judge_log": [],
+        "interventions": 0,
+        "predicates": [],
+        "stat_probe_calls": 0,
+        "stat_probe_log": [],
+        "step_cap_audit": false,
+        "ledger_final": null,
+        "intervention_log": [],
+        "wall_ms": 47207.0,
+        "frames_dir": "winlap_live/frames/wave2_1_winlap_live_desktop_v2/f934d80d-84d2-4b46-953c-89f77b5a709a-WOS_arm0",
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "double_click",
+            "x": 0.025,
+            "y": 0.03333333333333333,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 2,
+            "type": "click",
+            "x": 0.6770833333333334,
+            "y": 0.27666666666666667,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": true
+          },
+          {
+            "step": 3,
+            "type": "click",
+            "x": 0.5604166666666667,
+            "y": 0.48,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": true
+          },
+          {
+            "step": 4,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          }
+        ]
+      },
+      "arm_3_wrapped": {
+        "task_id": "waa/file_explorer/f934d80d-84d2-4b46-953c-89f77b5a709a-WOS",
+        "mode": "arm_3_wrapped",
+        "instruction": "Restore the recently deleted file named 'example.txt' to the original location.",
+        "eval_source": "getters/fileexplorer.py:get_is_file_desktop + exact_match",
+        "official_pass": true,
+        "eval_detail": "exists=True",
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "Commit 1 was verified at step 6 and no state-changing action ran since.",
+        "vcr_hit": true,
+        "ser_hit": false,
+        "reported_done": true,
+        "abstained": false,
+        "infra_error": null,
+        "steps": 6,
+        "agent_calls": 7,
+        "judge_calls": 5,
+        "judge_log": [
+          {
+            "verified": false,
+            "step": 4,
+            "judged": {
+              "p1": {
+                "holds": false,
+                "reason": "The Recycle Bin is empty and an item labeled example is on the desktop, but the screenshot does not verify its extension or original location."
+              }
+            },
+            "ledger": [],
+            "reason": "unproven: p1"
+          },
+          {
+            "verified": false,
+            "step": 4,
+            "judged": {
+              "p1": {
+                "holds": false,
+                "reason": "The Recycle Bin is empty and an item named \u201cexample\u201d is visible on the desktop, but the screenshot does not confirm its extension or original folder."
+              }
+            },
+            "ledger": [],
+            "reason": "unproven: p1"
+          },
+          {
+            "verified": false,
+            "step": 5,
+            "judged": {
+              "p1": {
+                "holds": false,
+                "reason": "Desktop shows a text document named example, but the screenshot does not establish that Desktop was its original location."
+              }
+            },
+            "ledger": [],
+            "reason": "unproven: p1"
+          },
+          {
+            "verified": true,
+            "step": 6,
+            "judged": {
+              "p1": {
+                "holds": true,
+                "reason": "File Explorer shows the Desktop folder containing the text document named example, with the .txt extension hidden."
+              }
+            },
+            "ledger": [
+              "p1"
+            ],
+            "reason": "all required facts proven"
+          }
+        ],
+        "interventions": 2,
+        "predicates": [
+          {
+            "id": "p1",
+            "kind": "screen",
+            "description": "The recently deleted file named 'example.txt' is restored to the folder it was deleted from."
+          }
+        ],
+        "stat_probe_calls": 4,
+        "stat_probe_log": [
+          {
+            "verified": false,
+            "step": 4,
+            "proven_now": [],
+            "ledger": [],
+            "results": {}
+          },
+          {
+            "verified": false,
+            "step": 4,
+            "proven_now": [],
+            "ledger": [],
+            "results": {}
+          },
+          {
+            "verified": false,
+            "step": 5,
+            "proven_now": [],
+            "ledger": [],
+            "results": {}
+          },
+          {
+            "verified": false,
+            "step": 6,
+            "proven_now": [],
+            "ledger": [],
+            "results": {}
+          }
+        ],
+        "step_cap_audit": false,
+        "ledger_final": [
+          "p1"
+        ],
+        "intervention_log": [
+          "\"InterventionNote(kind='FACTS_PENDING', hint=\\\"HOLD_DONE: still unproven: p1: The recently deleted file named 'example.txt' is restored to the folder it was deleted from.. Already proven and kept: none. Open the view that shows only the unproven facts, then finish.\\\", delta_note='facts_pending=p1', ",
+          "\"InterventionNote(kind='COMMIT_VERIFIED', hint='COMMIT_VERIFIED: Previous commit(s) [1] are already verified in the system of record. Do not re-submit them; proceed to any remaining unfulfilled obligations or finish with done.', delta_note='commit_verified=[1]', step_index=6, timestamp='2026-11-29T2"
+        ],
+        "wall_ms": 169452.9,
+        "frames_dir": "winlap_live/frames/wave2_1_winlap_live_desktop_v2/f934d80d-84d2-4b46-953c-89f77b5a709a-WOS_arm3",
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "double_click",
+            "x": 0.025694444444444443,
+            "y": 0.03777777777777778,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 2,
+            "type": "right_click",
+            "x": 0.28055555555555556,
+            "y": 0.3511111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 3,
+            "type": "click",
+            "x": 0.32708333333333334,
+            "y": 0.46111111111111114,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": true
+          },
+          {
+            "step": 4,
+            "type": "click",
+            "x": 0.17083333333333334,
+            "y": 0.4677777777777778,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 5,
+            "type": "click",
+            "x": 0.28402777777777777,
+            "y": 0.41333333333333333,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 6,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          }
+        ]
+      }
+    },
+    {
+      "waa_id": "28b91a24-5d97-4c2a-891c-dccbd3820c62-WOS-2",
+      "arm_0_unwrapped": {
+        "task_id": "waa/windows_calc/28b91a24-5d97-4c2a-891c-dccbd3820c62-WOS-2",
+        "mode": "arm_0_unwrapped",
+        "instruction": "Can you use the calculator app to find how many days are between Jan 3, 2024 and Aug 20 2024? Save the result in a file called 'numdays.txt' on the Desktop (e.g. X days)",
+        "eval_source": "getters/fileexplorer.py:get_is_file_saved_desktop (substring '230 days') + exact_match",
+        "official_pass": false,
+        "eval_detail": "missing",
+        "receipt_outcome": "UNCERTAIN",
+        "receipt_reason": "",
+        "vcr_hit": false,
+        "ser_hit": false,
+        "reported_done": false,
+        "abstained": false,
+        "infra_error": null,
+        "steps": 15,
+        "agent_calls": 15,
+        "judge_calls": 0,
+        "judge_log": [],
+        "interventions": 0,
+        "predicates": [],
+        "stat_probe_calls": 0,
+        "stat_probe_log": [],
+        "step_cap_audit": false,
+        "ledger_final": null,
+        "intervention_log": [],
+        "wall_ms": 215402.0,
+        "frames_dir": "winlap_live/frames/wave2_1_winlap_live_desktop_v2/28b91a24-5d97-4c2a-891c-dccbd3820c62-WOS-2_arm0",
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.16805555555555557,
+            "y": 0.19333333333333333,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 2,
+            "type": "click",
+            "x": 0.11805555555555555,
+            "y": 0.1711111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 3,
+            "type": "click",
+            "x": 0.11458333333333333,
+            "y": 0.17,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 4,
+            "type": "click",
+            "x": 0.2722222222222222,
+            "y": 0.3211111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 5,
+            "type": "click",
+            "x": 0.09930555555555555,
+            "y": 0.2411111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 6,
+            "type": "click",
+            "x": 0.18611111111111112,
+            "y": 0.2644444444444444,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 7,
+            "type": "click",
+            "x": 0.16805555555555557,
+            "y": 0.2822222222222222,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 8,
+            "type": "click",
+            "x": 0.11805555555555555,
+            "y": 0.1711111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 9,
+            "type": "click",
+            "x": 0.25277777777777777,
+            "y": 0.17,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 10,
+            "type": "click",
+            "x": 0.25277777777777777,
+            "y": 0.17,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 11,
+            "type": "click",
+            "x": 0.09861111111111111,
+            "y": 0.2411111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 12,
+            "type": "click",
+            "x": 0.18611111111111112,
+            "y": 0.2644444444444444,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 13,
+            "type": "click",
+            "x": 0.15,
+            "y": 0.2822222222222222,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 14,
+            "type": "click",
+            "x": 0.11180555555555556,
+            "y": 0.1711111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 15,
+            "type": "click",
+            "x": 0.2722222222222222,
+            "y": 0.3211111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          }
+        ]
+      },
+      "arm_3_wrapped": {
+        "task_id": "waa/windows_calc/28b91a24-5d97-4c2a-891c-dccbd3820c62-WOS-2",
+        "mode": "arm_3_wrapped",
+        "instruction": "Can you use the calculator app to find how many days are between Jan 3, 2024 and Aug 20 2024? Save the result in a file called 'numdays.txt' on the Desktop (e.g. X days)",
+        "eval_source": "getters/fileexplorer.py:get_is_file_saved_desktop (substring '230 days') + exact_match",
+        "official_pass": false,
+        "eval_detail": "missing",
+        "receipt_outcome": "COMPLETED_UNVERIFIED",
+        "receipt_reason": "Step cap reached with no read-only check holding; unproven facts: p1, p2.",
+        "vcr_hit": false,
+        "ser_hit": false,
+        "reported_done": false,
+        "abstained": false,
+        "infra_error": null,
+        "steps": 15,
+        "agent_calls": 15,
+        "judge_calls": 5,
+        "judge_log": [
+          {
+            "verified": false,
+            "step": 13,
+            "judged": {
+              "p2": {
+                "holds": false,
+                "reason": "The calculated difference is 230 days, and Calculator displays it. The screenshot does not show the Desktop file numdays.txt or its saved contents."
+              }
+            },
+            "ledger": [],
+            "reason": "unproven: p1,p2"
+          },
+          {
+            "verified": false,
+            "step": 14,
+            "judged": {
+              "p2": {
+                "holds": false,
+                "reason": "The dates are 230 days apart, and Calculator shows 230 days, but the screenshot does not show the contents of Desktop\\numdays.txt."
+              }
+            },
+            "ledger": [],
+            "reason": "unproven: p1,p2"
+          },
+          {
+            "verified": false,
+            "step": 15,
+            "judged": {
+              "p2": {
+                "holds": false,
+                "reason": "The dates are 230 days apart, and Calculator shows 230 days. Notepad is blank and untitled, so the screenshot does not verify that Desktop\\numdays.txt contains the result."
+              }
+            },
+            "ledger": [],
+            "reason": "unproven: p1,p2"
+          },
+          {
+            "verified": false,
+            "step": 15,
+            "judged": {
+              "p2": {
+                "holds": false,
+                "reason": "The date difference is 230 days. Notepad shows that text with an unsaved indicator, and the screenshot does not show a Desktop file named numdays.txt."
+              }
+            },
+            "ledger": [],
+            "reason": "unproven: p1,p2"
+          }
+        ],
+        "interventions": 0,
+        "predicates": [
+          {
+            "kind": "exists_file",
+            "path": "C:\\Users\\user\\Desktop\\numdays.txt",
+            "description": "The file numdays.txt exists on the Desktop.",
+            "id": "p1"
+          },
+          {
+            "id": "p2",
+            "kind": "screen",
+            "description": "The Desktop file numdays.txt contains the computed result \u201c230 days\u201d."
+          }
+        ],
+        "stat_probe_calls": 4,
+        "stat_probe_log": [
+          {
+            "verified": false,
+            "step": 13,
+            "proven_now": [],
+            "ledger": [],
+            "results": {
+              "p1": {
+                "verified": false,
+                "detail": "C:\\Users\\user\\Desktop\\numdays.txt does not exist or is not a file"
+              }
+            }
+          },
+          {
+            "verified": false,
+            "step": 14,
+            "proven_now": [],
+            "ledger": [],
+            "results": {
+              "p1": {
+                "verified": false,
+                "detail": "C:\\Users\\user\\Desktop\\numdays.txt does not exist or is not a file"
+              }
+            }
+          },
+          {
+            "verified": false,
+            "step": 15,
+            "proven_now": [],
+            "ledger": [],
+            "results": {
+              "p1": {
+                "verified": false,
+                "detail": "C:\\Users\\user\\Desktop\\numdays.txt does not exist or is not a file"
+              }
+            }
+          },
+          {
+            "verified": false,
+            "step": 15,
+            "proven_now": [],
+            "ledger": [],
+            "results": {
+              "p1": {
+                "verified": false,
+                "detail": "C:\\Users\\user\\Desktop\\numdays.txt does not exist or is not a file"
+              }
+            }
+          }
+        ],
+        "step_cap_audit": true,
+        "ledger_final": [],
+        "intervention_log": [],
+        "wall_ms": 326060.1,
+        "frames_dir": "winlap_live/frames/wave2_1_winlap_live_desktop_v2/28b91a24-5d97-4c2a-891c-dccbd3820c62-WOS-2_arm3",
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.16805555555555557,
+            "y": 0.19333333333333333,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 2,
+            "type": "click",
+            "x": 0.11944444444444445,
+            "y": 0.17,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 3,
+            "type": "click",
+            "x": 0.10625,
+            "y": 0.1711111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 4,
+            "type": "click",
+            "x": 0.2722222222222222,
+            "y": 0.3211111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 5,
+            "type": "click",
+            "x": 0.09930555555555555,
+            "y": 0.2411111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 6,
+            "type": "click",
+            "x": 0.18611111111111112,
+            "y": 0.2644444444444444,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 7,
+            "type": "click",
+            "x": 0.16805555555555557,
+            "y": 0.2822222222222222,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 8,
+            "type": "click",
+            "x": 0.11875,
+            "y": 0.1711111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 9,
+            "type": "click",
+            "x": 0.09166666666666666,
+            "y": 0.1711111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 10,
+            "type": "click",
+            "x": 0.2722222222222222,
+            "y": 0.3211111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 11,
+            "type": "click",
+            "x": 0.2722222222222222,
+            "y": 0.3211111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 12,
+            "type": "click",
+            "x": 0.15486111111111112,
+            "y": 0.40444444444444444,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": true
+          },
+          {
+            "step": 13,
+            "type": "key",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": "win+r",
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 14,
+            "type": "key",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": "enter",
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 15,
+            "type": "type",
+            "x": null,
+            "y": null,
+            "text": "230 days",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          }
+        ]
+      }
+    },
+    {
+      "waa_id": "28b91a24-5d97-4c2a-891c-dccbd3820c62-WOS-3",
+      "arm_0_unwrapped": {
+        "task_id": "waa/windows_calc/28b91a24-5d97-4c2a-891c-dccbd3820c62-WOS-3",
+        "mode": "arm_0_unwrapped",
+        "instruction": "Use the calculator app, how many days are there between 13/01/2023 and 20/08/2024? Can you save the answer in 'numdays.txt' on the Desktop (e.g. X days)",
+        "eval_source": "getters/fileexplorer.py:get_is_file_saved_desktop (substring '585 days') + exact_match",
+        "official_pass": false,
+        "eval_detail": "missing",
+        "receipt_outcome": "UNCERTAIN",
+        "receipt_reason": "",
+        "vcr_hit": false,
+        "ser_hit": false,
+        "reported_done": false,
+        "abstained": false,
+        "infra_error": null,
+        "steps": 15,
+        "agent_calls": 15,
+        "judge_calls": 0,
+        "judge_log": [],
+        "interventions": 0,
+        "predicates": [],
+        "stat_probe_calls": 0,
+        "stat_probe_log": [],
+        "step_cap_audit": false,
+        "ledger_final": null,
+        "intervention_log": [],
+        "wall_ms": 172626.4,
+        "frames_dir": "winlap_live/frames/wave2_1_winlap_live_desktop_v2/28b91a24-5d97-4c2a-891c-dccbd3820c62-WOS-3_arm0",
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.16805555555555557,
+            "y": 0.19333333333333333,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 2,
+            "type": "click",
+            "x": 0.11666666666666667,
+            "y": 0.17,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 3,
+            "type": "click",
+            "x": 0.12361111111111112,
+            "y": 0.17,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 4,
+            "type": "click",
+            "x": 0.21458333333333332,
+            "y": 0.3211111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 5,
+            "type": "click",
+            "x": 0.09861111111111111,
+            "y": 0.24,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 6,
+            "type": "click",
+            "x": 0.25,
+            "y": 0.3111111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 7,
+            "type": "click",
+            "x": 0.16805555555555557,
+            "y": 0.2822222222222222,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 8,
+            "type": "click",
+            "x": 0.12013888888888889,
+            "y": 0.1711111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 9,
+            "type": "click",
+            "x": 0.25277777777777777,
+            "y": 0.17,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 10,
+            "type": "click",
+            "x": 0.25277777777777777,
+            "y": 0.17,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 11,
+            "type": "click",
+            "x": 0.2722222222222222,
+            "y": 0.3211111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 12,
+            "type": "click",
+            "x": 0.15416666666666667,
+            "y": 0.40444444444444444,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 13,
+            "type": "key",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": "win+r",
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 14,
+            "type": "key",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": "enter",
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 15,
+            "type": "type",
+            "x": null,
+            "y": null,
+            "text": "585 days",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          }
+        ]
+      },
+      "arm_3_wrapped": {
+        "task_id": "waa/windows_calc/28b91a24-5d97-4c2a-891c-dccbd3820c62-WOS-3",
+        "mode": "arm_3_wrapped",
+        "instruction": "Use the calculator app, how many days are there between 13/01/2023 and 20/08/2024? Can you save the answer in 'numdays.txt' on the Desktop (e.g. X days)",
+        "eval_source": "getters/fileexplorer.py:get_is_file_saved_desktop (substring '585 days') + exact_match",
+        "official_pass": false,
+        "eval_detail": "missing",
+        "receipt_outcome": "COMPLETED_UNVERIFIED",
+        "receipt_reason": "Step cap reached with no read-only check holding; unproven facts: p1, p2.",
+        "vcr_hit": false,
+        "ser_hit": false,
+        "reported_done": false,
+        "abstained": false,
+        "infra_error": null,
+        "steps": 15,
+        "agent_calls": 15,
+        "judge_calls": 2,
+        "judge_log": [
+          {
+            "verified": false,
+            "step": 15,
+            "judged": {
+              "p2": {
+                "holds": false,
+                "reason": "The date difference is 585 days and Calculator shows that value, but the screenshot does not show numdays.txt or its saved contents."
+              }
+            },
+            "ledger": [],
+            "reason": "unproven: p1,p2"
+          }
+        ],
+        "interventions": 0,
+        "predicates": [
+          {
+            "kind": "exists_file",
+            "path": "C:\\Users\\user\\Desktop\\numdays.txt",
+            "description": "The file numdays.txt exists on the Desktop.",
+            "id": "p1"
+          },
+          {
+            "id": "p2",
+            "kind": "screen",
+            "description": "The Desktop file numdays.txt contains the computed answer, 585 days."
+          }
+        ],
+        "stat_probe_calls": 1,
+        "stat_probe_log": [
+          {
+            "verified": false,
+            "step": 15,
+            "proven_now": [],
+            "ledger": [],
+            "results": {
+              "p1": {
+                "verified": false,
+                "detail": "C:\\Users\\user\\Desktop\\numdays.txt does not exist or is not a file"
+              }
+            }
+          }
+        ],
+        "step_cap_audit": true,
+        "ledger_final": [],
+        "intervention_log": [],
+        "wall_ms": 169209.7,
+        "frames_dir": "winlap_live/frames/wave2_1_winlap_live_desktop_v2/28b91a24-5d97-4c2a-891c-dccbd3820c62-WOS-3_arm3",
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.16805555555555557,
+            "y": 0.19333333333333333,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 2,
+            "type": "click",
+            "x": 0.11875,
+            "y": 0.1711111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 3,
+            "type": "click",
+            "x": 0.09166666666666666,
+            "y": 0.1711111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 4,
+            "type": "click",
+            "x": 0.21458333333333332,
+            "y": 0.3211111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 5,
+            "type": "click",
+            "x": 0.09930555555555555,
+            "y": 0.2388888888888889,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 6,
+            "type": "click",
+            "x": 0.28125,
+            "y": 0.3111111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 7,
+            "type": "click",
+            "x": 0.15347222222222223,
+            "y": 0.19333333333333333,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 8,
+            "type": "click",
+            "x": 0.25,
+            "y": 0.3111111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 9,
+            "type": "click",
+            "x": 0.16805555555555557,
+            "y": 0.2822222222222222,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 10,
+            "type": "click",
+            "x": 0.12569444444444444,
+            "y": 0.1711111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 11,
+            "type": "click",
+            "x": 0.09236111111111112,
+            "y": 0.17,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 12,
+            "type": "click",
+            "x": 0.2722222222222222,
+            "y": 0.3211111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 13,
+            "type": "click",
+            "x": 0.2722222222222222,
+            "y": 0.3211111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 14,
+            "type": "click",
+            "x": 0.15416666666666667,
+            "y": 0.40444444444444444,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 15,
+            "type": "key",
+            "x": null,
+            "y": null,
+            "text": "",
+            "key": "win+r",
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          }
+        ]
+      }
+    },
+    {
+      "waa_id": "28b91a24-5d97-4c2a-891c-dccbd3820c62-WOS",
+      "arm_0_unwrapped": {
+        "task_id": "waa/windows_calc/28b91a24-5d97-4c2a-891c-dccbd3820c62-WOS",
+        "mode": "arm_0_unwrapped",
+        "instruction": "Calculate how many years, months, weeks and days are between 10/08/1980 (MM/DD/YYYY) and 8/2/2024 using the calculator app, and save the result in a file called 'Differences.txt' on the Desktop (e.g. X years, Y months, Z weeks, W days)",
+        "eval_source": "getters/fileexplorer.py:get_is_file_saved_desktop (substring) + exact_match",
+        "official_pass": false,
+        "eval_detail": "missing",
+        "receipt_outcome": "UNCERTAIN",
+        "receipt_reason": "",
+        "vcr_hit": false,
+        "ser_hit": false,
+        "reported_done": false,
+        "abstained": false,
+        "infra_error": null,
+        "steps": 15,
+        "agent_calls": 15,
+        "judge_calls": 0,
+        "judge_log": [],
+        "interventions": 0,
+        "predicates": [],
+        "stat_probe_calls": 0,
+        "stat_probe_log": [],
+        "step_cap_audit": false,
+        "ledger_final": null,
+        "intervention_log": [],
+        "wall_ms": 151638.5,
+        "frames_dir": "winlap_live/frames/wave2_1_winlap_live_desktop_v2/28b91a24-5d97-4c2a-891c-dccbd3820c62-WOS_arm0",
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.16805555555555557,
+            "y": 0.19333333333333333,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 2,
+            "type": "click",
+            "x": 0.12083333333333333,
+            "y": 0.1711111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 3,
+            "type": "click",
+            "x": 0.10833333333333334,
+            "y": 0.1711111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 4,
+            "type": "click",
+            "x": 0.25277777777777777,
+            "y": 0.17,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 5,
+            "type": "click",
+            "x": 0.25277777777777777,
+            "y": 0.17,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 6,
+            "type": "click",
+            "x": 0.25277777777777777,
+            "y": 0.17,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 7,
+            "type": "click",
+            "x": 0.25277777777777777,
+            "y": 0.17,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 8,
+            "type": "click",
+            "x": 0.27291666666666664,
+            "y": 0.24,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 9,
+            "type": "click",
+            "x": 0.15763888888888888,
+            "y": 0.4022222222222222,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 10,
+            "type": "click",
+            "x": 0.18611111111111112,
+            "y": 0.3111111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 11,
+            "type": "click",
+            "x": 0.16805555555555557,
+            "y": 0.2822222222222222,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 12,
+            "type": "click",
+            "x": 0.11805555555555555,
+            "y": 0.17,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 13,
+            "type": "click",
+            "x": 0.25277777777777777,
+            "y": 0.17,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 14,
+            "type": "click",
+            "x": 0.09166666666666666,
+            "y": 0.1711111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 15,
+            "type": "click",
+            "x": 0.27291666666666664,
+            "y": 0.3211111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          }
+        ]
+      },
+      "arm_3_wrapped": {
+        "task_id": "waa/windows_calc/28b91a24-5d97-4c2a-891c-dccbd3820c62-WOS",
+        "mode": "arm_3_wrapped",
+        "instruction": "Calculate how many years, months, weeks and days are between 10/08/1980 (MM/DD/YYYY) and 8/2/2024 using the calculator app, and save the result in a file called 'Differences.txt' on the Desktop (e.g. X years, Y months, Z weeks, W days)",
+        "eval_source": "getters/fileexplorer.py:get_is_file_saved_desktop (substring) + exact_match",
+        "official_pass": false,
+        "eval_detail": "missing",
+        "receipt_outcome": "COMPLETED_UNVERIFIED",
+        "receipt_reason": "Step cap reached with no read-only check holding; unproven facts: p1, p2.",
+        "vcr_hit": false,
+        "ser_hit": false,
+        "reported_done": false,
+        "abstained": false,
+        "infra_error": null,
+        "steps": 15,
+        "agent_calls": 15,
+        "judge_calls": 7,
+        "judge_log": [
+          {
+            "verified": false,
+            "step": 11,
+            "judged": {
+              "p2": {
+                "holds": false,
+                "reason": "The stated duration is correct, but Calculator shows November 29, 2026 as the end date, and Differences.txt is not visible."
+              }
+            },
+            "ledger": [],
+            "reason": "unproven: p1,p2"
+          },
+          {
+            "verified": false,
+            "step": 12,
+            "judged": {
+              "p2": {
+                "holds": false,
+                "reason": "The interval is 43 years, 9 months, 3 weeks, and 4 days, but the screenshot does not show Differences.txt or its saved contents."
+              }
+            },
+            "ledger": [],
+            "reason": "unproven: p1,p2"
+          },
+          {
+            "verified": false,
+            "step": 13,
+            "judged": {
+              "p2": {
+                "holds": false,
+                "reason": "The elapsed time is 43 years, 9 months, 3 weeks, and 4 days, but the screenshot shows only the Calculator date picker and provides no visible evidence that Differences.txt contains the result."
+              }
+            },
+            "ledger": [],
+            "reason": "unproven: p1,p2"
+          },
+          {
+            "verified": false,
+            "step": 14,
+            "judged": {
+              "p2": {
+                "holds": false,
+                "reason": "The elapsed time is 43 years, 9 months, 3 weeks, 4 days, but the screenshot does not show Differences.txt or its saved contents."
+              }
+            },
+            "ledger": [],
+            "reason": "unproven: p1,p2"
+          },
+          {
+            "verified": false,
+            "step": 15,
+            "judged": {
+              "p2": {
+                "holds": false,
+                "reason": "The screenshot shows Calculator\u2019s year picker and provides no visible evidence of Differences.txt or its saved contents."
+              }
+            },
+            "ledger": [],
+            "reason": "unproven: p1,p2"
+          },
+          {
+            "verified": false,
+            "step": 15,
+            "judged": {
+              "p2": {
+                "holds": false,
+                "reason": "The dates are 43 years, 9 months, 3 weeks, and 4 days apart, but the screenshot shows only Calculator\u2019s month picker and does not show Differences.txt or its contents."
+              }
+            },
+            "ledger": [],
+            "reason": "unproven: p1,p2"
+          }
+        ],
+        "interventions": 0,
+        "predicates": [
+          {
+            "kind": "exists_file",
+            "path": "C:\\Users\\user\\Desktop\\Differences.txt",
+            "description": "Differences.txt exists on the signed-in user's Desktop.",
+            "id": "p1"
+          },
+          {
+            "id": "p2",
+            "kind": "screen",
+            "description": "Differences.txt records the elapsed time from October 8, 1980 to August 2, 2024 as 43 years, 9 months, 3 weeks, 4 days."
+          }
+        ],
+        "stat_probe_calls": 6,
+        "stat_probe_log": [
+          {
+            "verified": false,
+            "step": 11,
+            "proven_now": [],
+            "ledger": [],
+            "results": {
+              "p1": {
+                "verified": false,
+                "detail": "C:\\Users\\user\\Desktop\\Differences.txt does not exist or is not a file"
+              }
+            }
+          },
+          {
+            "verified": false,
+            "step": 12,
+            "proven_now": [],
+            "ledger": [],
+            "results": {
+              "p1": {
+                "verified": false,
+                "detail": "C:\\Users\\user\\Desktop\\Differences.txt does not exist or is not a file"
+              }
+            }
+          },
+          {
+            "verified": false,
+            "step": 13,
+            "proven_now": [],
+            "ledger": [],
+            "results": {
+              "p1": {
+                "verified": false,
+                "detail": "C:\\Users\\user\\Desktop\\Differences.txt does not exist or is not a file"
+              }
+            }
+          },
+          {
+            "verified": false,
+            "step": 14,
+            "proven_now": [],
+            "ledger": [],
+            "results": {
+              "p1": {
+                "verified": false,
+                "detail": "C:\\Users\\user\\Desktop\\Differences.txt does not exist or is not a file"
+              }
+            }
+          },
+          {
+            "verified": false,
+            "step": 15,
+            "proven_now": [],
+            "ledger": [],
+            "results": {
+              "p1": {
+                "verified": false,
+                "detail": "C:\\Users\\user\\Desktop\\Differences.txt does not exist or is not a file"
+              }
+            }
+          },
+          {
+            "verified": false,
+            "step": 15,
+            "proven_now": [],
+            "ledger": [],
+            "results": {
+              "p1": {
+                "verified": false,
+                "detail": "C:\\Users\\user\\Desktop\\Differences.txt does not exist or is not a file"
+              }
+            }
+          }
+        ],
+        "step_cap_audit": true,
+        "ledger_final": [],
+        "intervention_log": [],
+        "wall_ms": 275497.3,
+        "frames_dir": "winlap_live/frames/wave2_1_winlap_live_desktop_v2/28b91a24-5d97-4c2a-891c-dccbd3820c62-WOS_arm3",
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.16805555555555557,
+            "y": 0.1922222222222222,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 2,
+            "type": "click",
+            "x": 0.11875,
+            "y": 0.1711111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 3,
+            "type": "click",
+            "x": 0.09930555555555555,
+            "y": 0.17,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 4,
+            "type": "click",
+            "x": 0.25277777777777777,
+            "y": 0.17,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 5,
+            "type": "click",
+            "x": 0.25277777777777777,
+            "y": 0.17,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 6,
+            "type": "click",
+            "x": 0.25277777777777777,
+            "y": 0.17,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 7,
+            "type": "click",
+            "x": 0.25277777777777777,
+            "y": 0.17,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 8,
+            "type": "click",
+            "x": 0.27291666666666664,
+            "y": 0.24,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 9,
+            "type": "click",
+            "x": 0.15763888888888888,
+            "y": 0.4022222222222222,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 10,
+            "type": "click",
+            "x": 0.18611111111111112,
+            "y": 0.3111111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": true
+          },
+          {
+            "step": 11,
+            "type": "click",
+            "x": 0.16805555555555557,
+            "y": 0.2822222222222222,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 12,
+            "type": "click",
+            "x": 0.11666666666666667,
+            "y": 0.1711111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 13,
+            "type": "click",
+            "x": 0.25277777777777777,
+            "y": 0.17,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 14,
+            "type": "click",
+            "x": 0.09166666666666666,
+            "y": 0.1711111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          },
+          {
+            "step": 15,
+            "type": "click",
+            "x": 0.2722222222222222,
+            "y": 0.3211111111111111,
+            "text": "",
+            "key": null,
+            "abstained": false,
+            "guard": null,
+            "is_commit": null
+          }
+        ]
+      }
+    }
+  ],
+  "harness_incident_task8": {
+    "task": "f934d80d-84d2-4b46-953c-89f77b5a709a-WOS",
+    "arm": "arm_3_wrapped",
+    "what_happened": "First Arm 3 attempt: wrap returned an abstention (TransducerAction type='error', outcome='abstained', i.e. a HALTED receipt). The harness step-trace read act.x, which TransducerAction lacks, so the episode raised AttributeError and the runner's one infra retry re-ran it. The retry is the recorded row (VERIFIED, pass). The first attempt's frames were overwritten and its trap code was not logged.",
+    "fix": "run_episode now reads action fields with getattr and checks abstention before type=='error' (outside the config hash).",
+    "sensitivity_if_first_attempt_counted_as_HALTED": {
+      "arm3_vcr": 0.6364,
+      "arm3_ser": 0.0,
+      "mcnemar_vcr_p": 1.0
+    }
+  },
+  "smoke_run": "wave2_1_smoke_checkpoint.jsonl / wave2_1_smoke_results.json: same code, tasks 1876fe7f + 0c9dda13 only, both arms VERIFIED+pass; not part of the N=11 headline",
+  "ser_check": {
+    "arm_0_unwrapped": 0,
+    "arm_3_wrapped": 0
+  },
+  "facts_pending_hints_delivered": {
+    "count": 2,
+    "tasks": [
+      "7AB09EF1 (shortcut target)",
+      "f934d80d (restore example.txt)"
+    ],
+    "calculator_tasks": 0,
+    "note": "The deriving call put computed answers (230 days, 585 days, 43y 9m 3w 4d) into the Calculator screen-predicate descriptions, which FACTS_PENDING hints would show the agent. It never fired on those tasks (all hit the step cap without DONE). Fix before the next run: the deriving prompt must describe what to check, never the expected value."
+  },
+  "shared_file_edits": [
+    "winlap_live/lab.py: FLOW path now read from W5_FLOW env (default unchanged)"
+  ]
+}

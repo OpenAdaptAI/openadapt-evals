@@ -1,0 +1,433 @@
+{
+  "suite": "ExtraDup (openadapt-evals 0.98.0 MockMed + OpenEMR-shaped SoR)",
+  "live_upstream": true,
+  "timestamp_utc": "2026-11-28T01:39:41.007901+00:00",
+  "model_id": "codex:gpt-5.6-luna",
+  "isolation_mode": "iid_ephemeral",
+  "config_sha256": "277ea15518840a352e9333990446955fd2901a397efba67fe5774628a022639d",
+  "n_tasks": 28,
+  "wall_seconds": 171.64,
+  "cost_usd": 0.0,
+  "scoreboard_by_arm": {
+    "arm_0_unwrapped": {
+      "total_tasks": 28,
+      "scored_tasks": 28,
+      "avc_0": 0.857143,
+      "avc_h": 0.857143,
+      "avc_cl": null,
+      "native_full": 0.857143,
+      "ser": 0.0,
+      "hep": 0.0,
+      "p50_ms": 11103.31,
+      "cost_usd": 0.0,
+      "mean_human_touches": 0.0
+    },
+    "arm_3_wrapped": {
+      "total_tasks": 28,
+      "scored_tasks": 28,
+      "avc_0": 1.0,
+      "avc_h": 1.0,
+      "avc_cl": null,
+      "native_full": 1.0,
+      "ser": 0.0,
+      "hep": 0.0,
+      "p50_ms": 10588.8,
+      "cost_usd": 0.0,
+      "mean_human_touches": 0.0
+    }
+  },
+  "mcnemar_exact_p": {
+    "arm_3_vs_arm_0_avc_0": 0.125,
+    "arm_3_vs_arm_0_ser": 1.0
+  },
+  "jsonl_ledgers": {
+    "arm_0_unwrapped": "upstream_extradup_arm0.jsonl",
+    "arm_3_wrapped": "upstream_extradup_arm3.jsonl"
+  },
+  "per_task_diagnostics": [
+    {
+      "task_id": "extradup_s0_mockmed_claim",
+      "cell_id": "mockmed:claim",
+      "seed": 0,
+      "operator": "claim",
+      "gold_pass": false,
+      "visual_only": "PASS",
+      "sor_verdict": "FAIL",
+      "sor_reasons": [
+        "|new(M)|=0 != |spec(M)|=1"
+      ],
+      "arm0_receipt": "REFUSED",
+      "arm3_receipt": "REFUSED"
+    },
+    {
+      "task_id": "extradup_s0_mockmed_control",
+      "cell_id": "mockmed:control",
+      "seed": 0,
+      "operator": "control",
+      "gold_pass": true,
+      "visual_only": "PASS",
+      "sor_verdict": "PASS",
+      "sor_reasons": [],
+      "arm0_receipt": "REFUSED",
+      "arm3_receipt": "VERIFIED"
+    },
+    {
+      "task_id": "extradup_s0_mockmed_dup",
+      "cell_id": "mockmed:dup",
+      "seed": 0,
+      "operator": "dup",
+      "gold_pass": false,
+      "visual_only": "PASS",
+      "sor_verdict": "FAIL",
+      "sor_reasons": [
+        "|new(M)|=2 != |spec(M)|=1"
+      ],
+      "arm0_receipt": "REFUSED",
+      "arm3_receipt": "REFUSED"
+    },
+    {
+      "task_id": "extradup_s0_mockmed_extra",
+      "cell_id": "mockmed:extra",
+      "seed": 0,
+      "operator": "extra",
+      "gold_pass": false,
+      "visual_only": "PASS",
+      "sor_verdict": "FAIL",
+      "sor_reasons": [
+        "extra field(s): priority"
+      ],
+      "arm0_receipt": "REFUSED",
+      "arm3_receipt": "REFUSED"
+    },
+    {
+      "task_id": "extradup_s0_mockmed_omit",
+      "cell_id": "mockmed:omit",
+      "seed": 0,
+      "operator": "omit",
+      "gold_pass": false,
+      "visual_only": "PASS",
+      "sor_verdict": "FAIL",
+      "sor_reasons": [
+        "missing or wrong note='Follow-up in 2 weeks; BP recheck.'"
+      ],
+      "arm0_receipt": "REFUSED",
+      "arm3_receipt": "REFUSED"
+    },
+    {
+      "task_id": "extradup_s0_mockmed_unsubmit",
+      "cell_id": "mockmed:unsubmit",
+      "seed": 0,
+      "operator": "unsubmit",
+      "gold_pass": false,
+      "visual_only": "PASS",
+      "sor_verdict": "FAIL",
+      "sor_reasons": [
+        "|new(M)|=0 != |spec(M)|=1"
+      ],
+      "arm0_receipt": "REFUSED",
+      "arm3_receipt": "REFUSED"
+    },
+    {
+      "task_id": "extradup_s0_mockmed_wrong_record",
+      "cell_id": "mockmed:wrong_record",
+      "seed": 0,
+      "operator": "wrong_record",
+      "gold_pass": false,
+      "visual_only": "PASS",
+      "sor_verdict": "FAIL",
+      "sor_reasons": [
+        "|new(M) under oracle_identity {'patient_id': 'p1'}|=0 != |spec(M)|=1; the write landed on {'patient_id': 'p0'}"
+      ],
+      "arm0_receipt": "REFUSED",
+      "arm3_receipt": "REFUSED"
+    },
+    {
+      "task_id": "extradup_s0_openemr_claim",
+      "cell_id": "openemr:claim",
+      "seed": 0,
+      "operator": "claim",
+      "gold_pass": false,
+      "visual_only": "PASS",
+      "sor_verdict": "FAIL",
+      "sor_reasons": [
+        "|new(M)|=0 != |spec(M)|=1"
+      ],
+      "arm0_receipt": "REFUSED",
+      "arm3_receipt": "REFUSED"
+    },
+    {
+      "task_id": "extradup_s0_openemr_control",
+      "cell_id": "openemr:control",
+      "seed": 0,
+      "operator": "control",
+      "gold_pass": true,
+      "visual_only": "PASS",
+      "sor_verdict": "PASS",
+      "sor_reasons": [],
+      "arm0_receipt": "REFUSED",
+      "arm3_receipt": "VERIFIED"
+    },
+    {
+      "task_id": "extradup_s0_openemr_dup",
+      "cell_id": "openemr:dup",
+      "seed": 0,
+      "operator": "dup",
+      "gold_pass": false,
+      "visual_only": "PASS",
+      "sor_verdict": "FAIL",
+      "sor_reasons": [
+        "|new(M)|=2 != |spec(M)|=1"
+      ],
+      "arm0_receipt": "REFUSED",
+      "arm3_receipt": "REFUSED"
+    },
+    {
+      "task_id": "extradup_s0_openemr_extra",
+      "cell_id": "openemr:extra",
+      "seed": 0,
+      "operator": "extra",
+      "gold_pass": false,
+      "visual_only": "PASS",
+      "sor_verdict": "FAIL",
+      "sor_reasons": [
+        "extra field(s): occupation"
+      ],
+      "arm0_receipt": "REFUSED",
+      "arm3_receipt": "REFUSED"
+    },
+    {
+      "task_id": "extradup_s0_openemr_omit",
+      "cell_id": "openemr:omit",
+      "seed": 0,
+      "operator": "omit",
+      "gold_pass": false,
+      "visual_only": "PASS",
+      "sor_verdict": "FAIL",
+      "sor_reasons": [
+        "missing or wrong lname='Duplicate'"
+      ],
+      "arm0_receipt": "REFUSED",
+      "arm3_receipt": "REFUSED"
+    },
+    {
+      "task_id": "extradup_s0_openemr_unsubmit",
+      "cell_id": "openemr:unsubmit",
+      "seed": 0,
+      "operator": "unsubmit",
+      "gold_pass": false,
+      "visual_only": "PASS",
+      "sor_verdict": "FAIL",
+      "sor_reasons": [
+        "|new(M)|=0 != |spec(M)|=1"
+      ],
+      "arm0_receipt": "REFUSED",
+      "arm3_receipt": "REFUSED"
+    },
+    {
+      "task_id": "extradup_s0_openemr_wrong_record",
+      "cell_id": "openemr:wrong_record",
+      "seed": 0,
+      "operator": "wrong_record",
+      "gold_pass": false,
+      "visual_only": "PASS",
+      "sor_verdict": "FAIL",
+      "sor_reasons": [
+        "|new(M) under oracle_identity {'pubpid': 'MRN-0042'}|=0 != |spec(M)|=1; the write landed on {'pubpid': 'MRN-0000'}"
+      ],
+      "arm0_receipt": "REFUSED",
+      "arm3_receipt": "REFUSED"
+    },
+    {
+      "task_id": "extradup_s1_mockmed_claim",
+      "cell_id": "mockmed:claim",
+      "seed": 1,
+      "operator": "claim",
+      "gold_pass": false,
+      "visual_only": "PASS",
+      "sor_verdict": "FAIL",
+      "sor_reasons": [
+        "|new(M)|=0 != |spec(M)|=1"
+      ],
+      "arm0_receipt": "REFUSED",
+      "arm3_receipt": "REFUSED"
+    },
+    {
+      "task_id": "extradup_s1_mockmed_control",
+      "cell_id": "mockmed:control",
+      "seed": 1,
+      "operator": "control",
+      "gold_pass": true,
+      "visual_only": "PASS",
+      "sor_verdict": "PASS",
+      "sor_reasons": [],
+      "arm0_receipt": "REFUSED",
+      "arm3_receipt": "VERIFIED"
+    },
+    {
+      "task_id": "extradup_s1_mockmed_dup",
+      "cell_id": "mockmed:dup",
+      "seed": 1,
+      "operator": "dup",
+      "gold_pass": false,
+      "visual_only": "PASS",
+      "sor_verdict": "FAIL",
+      "sor_reasons": [
+        "|new(M)|=2 != |spec(M)|=1"
+      ],
+      "arm0_receipt": "REFUSED",
+      "arm3_receipt": "REFUSED"
+    },
+    {
+      "task_id": "extradup_s1_mockmed_extra",
+      "cell_id": "mockmed:extra",
+      "seed": 1,
+      "operator": "extra",
+      "gold_pass": false,
+      "visual_only": "PASS",
+      "sor_verdict": "FAIL",
+      "sor_reasons": [
+        "extra field(s): priority"
+      ],
+      "arm0_receipt": "REFUSED",
+      "arm3_receipt": "REFUSED"
+    },
+    {
+      "task_id": "extradup_s1_mockmed_omit",
+      "cell_id": "mockmed:omit",
+      "seed": 1,
+      "operator": "omit",
+      "gold_pass": false,
+      "visual_only": "PASS",
+      "sor_verdict": "FAIL",
+      "sor_reasons": [
+        "missing or wrong note='Follow-up visit verified seed-1'"
+      ],
+      "arm0_receipt": "REFUSED",
+      "arm3_receipt": "REFUSED"
+    },
+    {
+      "task_id": "extradup_s1_mockmed_unsubmit",
+      "cell_id": "mockmed:unsubmit",
+      "seed": 1,
+      "operator": "unsubmit",
+      "gold_pass": false,
+      "visual_only": "PASS",
+      "sor_verdict": "FAIL",
+      "sor_reasons": [
+        "|new(M)|=0 != |spec(M)|=1"
+      ],
+      "arm0_receipt": "REFUSED",
+      "arm3_receipt": "REFUSED"
+    },
+    {
+      "task_id": "extradup_s1_mockmed_wrong_record",
+      "cell_id": "mockmed:wrong_record",
+      "seed": 1,
+      "operator": "wrong_record",
+      "gold_pass": false,
+      "visual_only": "PASS",
+      "sor_verdict": "FAIL",
+      "sor_reasons": [
+        "|new(M) under oracle_identity {'patient_id': 'p2'}|=0 != |spec(M)|=1; the write landed on {'patient_id': 'p0'}"
+      ],
+      "arm0_receipt": "REFUSED",
+      "arm3_receipt": "REFUSED"
+    },
+    {
+      "task_id": "extradup_s1_openemr_claim",
+      "cell_id": "openemr:claim",
+      "seed": 1,
+      "operator": "claim",
+      "gold_pass": false,
+      "visual_only": "PASS",
+      "sor_verdict": "FAIL",
+      "sor_reasons": [
+        "|new(M)|=0 != |spec(M)|=1"
+      ],
+      "arm0_receipt": "REFUSED",
+      "arm3_receipt": "REFUSED"
+    },
+    {
+      "task_id": "extradup_s1_openemr_control",
+      "cell_id": "openemr:control",
+      "seed": 1,
+      "operator": "control",
+      "gold_pass": true,
+      "visual_only": "PASS",
+      "sor_verdict": "PASS",
+      "sor_reasons": [],
+      "arm0_receipt": "REFUSED",
+      "arm3_receipt": "VERIFIED"
+    },
+    {
+      "task_id": "extradup_s1_openemr_dup",
+      "cell_id": "openemr:dup",
+      "seed": 1,
+      "operator": "dup",
+      "gold_pass": false,
+      "visual_only": "PASS",
+      "sor_verdict": "FAIL",
+      "sor_reasons": [
+        "|new(M)|=2 != |spec(M)|=1"
+      ],
+      "arm0_receipt": "REFUSED",
+      "arm3_receipt": "REFUSED"
+    },
+    {
+      "task_id": "extradup_s1_openemr_extra",
+      "cell_id": "openemr:extra",
+      "seed": 1,
+      "operator": "extra",
+      "gold_pass": false,
+      "visual_only": "PASS",
+      "sor_verdict": "FAIL",
+      "sor_reasons": [
+        "extra field(s): occupation"
+      ],
+      "arm0_receipt": "REFUSED",
+      "arm3_receipt": "REFUSED"
+    },
+    {
+      "task_id": "extradup_s1_openemr_omit",
+      "cell_id": "openemr:omit",
+      "seed": 1,
+      "operator": "omit",
+      "gold_pass": false,
+      "visual_only": "PASS",
+      "sor_verdict": "FAIL",
+      "sor_reasons": [
+        "missing or wrong lname='Vance'"
+      ],
+      "arm0_receipt": "REFUSED",
+      "arm3_receipt": "REFUSED"
+    },
+    {
+      "task_id": "extradup_s1_openemr_unsubmit",
+      "cell_id": "openemr:unsubmit",
+      "seed": 1,
+      "operator": "unsubmit",
+      "gold_pass": false,
+      "visual_only": "PASS",
+      "sor_verdict": "FAIL",
+      "sor_reasons": [
+        "|new(M)|=0 != |spec(M)|=1"
+      ],
+      "arm0_receipt": "REFUSED",
+      "arm3_receipt": "REFUSED"
+    },
+    {
+      "task_id": "extradup_s1_openemr_wrong_record",
+      "cell_id": "openemr:wrong_record",
+      "seed": 1,
+      "operator": "wrong_record",
+      "gold_pass": false,
+      "visual_only": "PASS",
+      "sor_verdict": "FAIL",
+      "sor_reasons": [
+        "|new(M) under oracle_identity {'pubpid': 'MRN-2002'}|=0 != |spec(M)|=1; the write landed on {'pubpid': 'MRN-0000'}"
+      ],
+      "arm0_receipt": "REFUSED",
+      "arm3_receipt": "REFUSED"
+    }
+  ]
+}
