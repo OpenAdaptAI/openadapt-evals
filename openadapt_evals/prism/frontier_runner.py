@@ -35,10 +35,17 @@ from openadapt_evals.prism.vlm_runner import (
 
 # Conservative per-1M-token USD pricing for hard spend-cap accounting
 MODEL_PRICING_USD_PER_MTOK: dict[str, tuple[float, float]] = {
+    "claude-opus-5-5": (15.0, 75.0),
+    "claude-sonnet-5-5": (3.0, 15.0),
+    "claude-fable-5-2": (3.0, 15.0),
     "claude-opus-4-6": (15.0, 75.0),
     "claude-sonnet-4-6": (3.0, 15.0),
+    "gpt-6.3-astra": (5.0, 20.0),
     "gpt-5.4": (5.0, 20.0),
     "gpt-4o": (2.5, 10.0),
+    "gemini-4-carbon": (2.5, 10.0),
+    "gemini-4-neon": (0.30, 1.20),
+    "gemini-4-argon": (1.25, 5.0),
     "gemini-3.1-pro-preview": (2.5, 10.0),
     "gemini-3-flash-preview": (0.30, 1.20),
     "gemini-3-pro": (2.5, 10.0),

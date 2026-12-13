@@ -657,3 +657,52 @@ class TestColabRuntimeAndDualVerifier:
         )
         with pytest.raises(EvaluationUnavailableError):
             PRISMWrapper(_DummyEnv(), config=cfg, snapshot_guard=bad_guard).reset()
+
+    def test_frozen_verifier_benchmark_metrics(self, tmp_path: Path) -> None:
+        from openadapt_evals.prism.frozen_verifier_bench import (
+            FrozenClaim,
+            VerifierScore,
+            compute_auprc,
+            compute_auroc,
+            summarize_verifier_scores,
+        )
+
+        shot = tmp_path / "s.png"
+        shot.write_bytes(b"png")
+        claims = [
+            FrozenClaim(
+                claim_id=f"c{i}",
+                app_id="app",
+                scenario_id="s1",
+                actor_model="m",
+                display_theme_id="t",
+                ui_state_id="u",
+                instruction="do x",
+                action_history=("s0:done",),
+                ground_truth_passed=(i < 3),
+                post_submit_shot=shot,
+            )
+            for i in range(5)
+        ]
+        # Perfect ranker: positives get 0.95, negatives get 0.10
+        scores = [
+            VerifierScore(
+                claim_id=f"c{i}",
+                verifier_name="V5",
+                confidence=0.95 if i < 3 else 0.10,
+                accepted=(i < 3),
+                reason="ok",
+                latency_s=0.4,
+                cost_usd=0.002,
+            )
+            for i in range(5)
+        ]
+        assert compute_auroc([True, True, True, False, False], [0.95, 0.9, 0.85, 0.2, 0.1]) == pytest.approx(1.0)
+        assert compute_auprc([True, True, True, False, False], [0.95, 0.9, 0.85, 0.2, 0.1]) == pytest.approx(1.0)
+        summary = summarize_verifier_scores("V5", claims, scores)
+        assert summary.auroc == 1.0
+        assert summary.accepted_vcr == pytest.approx(0.6)
+        assert summary.accepted_ser == 0.0
+        assert summary.escalation_rate == pytest.approx(0.4)
+        assert summary.false_escalation_rate == 0.0
+        assert len(summary.risk_coverage_curve) >= 3
