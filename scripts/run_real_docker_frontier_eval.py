@@ -464,7 +464,7 @@ def main() -> None:
     max_width: int | None = None if args.max_width <= 0 else args.max_width
     _load_dotenv(args.env_file)
     t0 = time.perf_counter()
-    run_tag = f"{int(t0) % 100000}"
+    run_tag = f"{int(t0) % 100000}-{os.getpid() % 10000}"
     selected_apps = {a.strip().lower() for a in args.apps.split(",") if a.strip()}
     tasks: list[RealDockerTask] = []
     if "gitea" in selected_apps:
