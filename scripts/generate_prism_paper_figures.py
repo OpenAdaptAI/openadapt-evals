@@ -83,7 +83,7 @@ def main() -> None:
         ax2.text(x[i] + 0.18, br_varied[i] + 1.5, f"{br_varied[i]:.1f}%", ha="center", fontsize=8, fontweight="bold")
     ax2.set_xticks(x)
     ax2.set_xticklabels(labels, fontsize=9)
-    ax2.set_ylim(0, 115)
+    ax2.set_ylim(0, 130)
     ax2.set_ylabel("Blind Replay Success (%)")
     ax2.set_title("B. Live Screen-Blind Replay Collapse (~2.5–3.5 KB Policies)")
     ax2.legend(frameon=False, fontsize=8, loc="upper right")
