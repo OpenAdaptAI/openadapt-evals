@@ -271,10 +271,11 @@ def query_calibrated_verifier(
         payload = {
             "model": model,
             "max_tokens": 256,
-            "temperature": 0.0,
             "system": sys_msg,
             "messages": [{"role": "user", "content": blocks}],
         }
+        if not any(tag in model for tag in ("-5", "fable")):
+            payload["temperature"] = 0.0
         req = urllib.request.Request(
             "https://api.anthropic.com/v1/messages",
             data=json.dumps(payload).encode("utf-8"),
