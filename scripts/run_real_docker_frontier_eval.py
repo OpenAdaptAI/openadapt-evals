@@ -381,6 +381,7 @@ def _oracle_free_careful_operator_gate(
     *,
     app_id: str,
     entry_url: str,
+    last_url: str,
     instruction: str,
     provider: str,
     model: str,
@@ -395,15 +396,26 @@ def _oracle_free_careful_operator_gate(
 ) -> tuple[bool, str]:
     """Oracle-free careful-operator post-reload verification gate (openadapt.wrap).
 
-    Opens a fresh BrowserContext at the app's generic entry URL (NEVER verify_url
-    and NEVER expected_token) and asks an independent VLM pass whether the
-    post-reload screenshot visibly confirms the instructed change persisted.
+    Opens a fresh BrowserContext (zero unsaved DOM/JS draft state) at the
+    agent's own post-submit URL (or entry URL if still on a /new or /auth
+    form, NEVER benchmark verify_url and NEVER expected_token), reloads from
+    the server, and asks an independent VLM pass whether the post-reload
+    screenshot visibly confirms the instructed change persisted.
     """
+    # Prefer the agent's own landed URL (if not an unsaved /new or /auth form)
+    # so reloading checks the actual record/list view the operator landed on,
+    # without ever touching the benchmark's private verify_url.
+    reopen_target = (
+        last_url
+        if last_url
+        and not any(tok in last_url for tok in ("/new", "/auth", "/login", "about:blank"))
+        else entry_url
+    )
     ctx = browser.new_context(viewport={"width": 1280, "height": 720})
     try:
         page = ctx.new_page()
         _login_app(page, app_id, gitea_url, memos_url, vikunja_url)
-        page.goto(entry_url, wait_until="domcontentloaded", timeout=20000)
+        page.goto(reopen_target, wait_until="domcontentloaded", timeout=20000)
         page.wait_for_timeout(1400)
         reopen_shot = work_dir / shot_name
         page.screenshot(path=str(reopen_shot))
@@ -558,6 +570,7 @@ def main() -> None:
                                         browser,
                                         app_id=r_task.app_id,
                                         entry_url=r_task.start_url,
+                                        last_url=page.url,
                                         instruction=r_task.instruction,
                                         provider=args.provider,
                                         model=args.model,
