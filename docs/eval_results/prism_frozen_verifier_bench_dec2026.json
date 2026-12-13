@@ -1,0 +1,2646 @@
+{
+  "wall_s": 11399.82,
+  "api_spend_usd": 7.719,
+  "api_calls": 2315,
+  "n_frozen_claims": 144,
+  "n_positive": 115,
+  "n_negative": 29,
+  "actors": [
+    "anthropic:claude-sonnet-5-5:unfused=0",
+    "gemini:gemini-4-neon:unfused=0",
+    "gemini:gemini-4-neon:unfused=1",
+    "anthropic:claude-sonnet-4-6:unfused=0"
+  ],
+  "verifiers": {
+    "gemini-4-neon": {
+      "V1_same_session": {
+        "verifier_name": "V1_same_session",
+        "n_claims": 144,
+        "n_positive": 115,
+        "n_negative": 29,
+        "auroc": 0.7697,
+        "auprc": 0.9717,
+        "accepted_vcr": 0.4653,
+        "accepted_ser": 0.0,
+        "escalation_rate": 0.5347,
+        "false_escalation_rate": 0.6234,
+        "mean_cost_usd": 0.000488,
+        "mean_latency_s": 6.591,
+        "risk_coverage_curve": [
+          {
+            "threshold": 0.0,
+            "coverage": 1.0,
+            "selective_ser": 0.2014,
+            "precision": 0.7986,
+            "recall": 1.0,
+            "verified_per_reviewer_hour": 6900.0
+          },
+          {
+            "threshold": 0.01,
+            "coverage": 0.4861,
+            "selective_ser": 0.0208,
+            "precision": 0.9571,
+            "recall": 0.5826,
+            "verified_per_reviewer_hour": 36.22
+          },
+          {
+            "threshold": 0.25,
+            "coverage": 0.4653,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.5826,
+            "verified_per_reviewer_hour": 34.81
+          },
+          {
+            "threshold": 0.5,
+            "coverage": 0.4653,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.5826,
+            "verified_per_reviewer_hour": 34.81
+          },
+          {
+            "threshold": 0.7,
+            "coverage": 0.4653,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.5826,
+            "verified_per_reviewer_hour": 34.81
+          },
+          {
+            "threshold": 0.85,
+            "coverage": 0.4653,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.5826,
+            "verified_per_reviewer_hour": 34.81
+          },
+          {
+            "threshold": 0.95,
+            "coverage": 0.4653,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.5826,
+            "verified_per_reviewer_hour": 34.81
+          },
+          {
+            "threshold": 0.96,
+            "coverage": 0.4236,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.5304,
+            "verified_per_reviewer_hour": 29.4
+          },
+          {
+            "threshold": 0.97,
+            "coverage": 0.3889,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.487,
+            "verified_per_reviewer_hour": 25.45
+          },
+          {
+            "threshold": 0.98,
+            "coverage": 0.3403,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.4261,
+            "verified_per_reviewer_hour": 20.63
+          },
+          {
+            "threshold": 0.99,
+            "coverage": 0.2014,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.2522,
+            "verified_per_reviewer_hour": 10.09
+          },
+          {
+            "threshold": 1.01,
+            "coverage": 0.0,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.0,
+            "verified_per_reviewer_hour": 0.0
+          }
+        ]
+      },
+      "V2_action_diff": {
+        "verifier_name": "V2_action_diff",
+        "n_claims": 144,
+        "n_positive": 115,
+        "n_negative": 29,
+        "auroc": 0.7174,
+        "auprc": 0.98,
+        "accepted_vcr": 0.3472,
+        "accepted_ser": 0.0,
+        "escalation_rate": 0.6528,
+        "false_escalation_rate": 0.6915,
+        "mean_cost_usd": 0.000824,
+        "mean_latency_s": 6.92,
+        "risk_coverage_curve": [
+          {
+            "threshold": 0.0,
+            "coverage": 1.0,
+            "selective_ser": 0.2014,
+            "precision": 0.7986,
+            "recall": 1.0,
+            "verified_per_reviewer_hour": 6900.0
+          },
+          {
+            "threshold": 0.25,
+            "coverage": 0.3472,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.4348,
+            "verified_per_reviewer_hour": 21.28
+          },
+          {
+            "threshold": 0.5,
+            "coverage": 0.3472,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.4348,
+            "verified_per_reviewer_hour": 21.28
+          },
+          {
+            "threshold": 0.7,
+            "coverage": 0.3472,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.4348,
+            "verified_per_reviewer_hour": 21.28
+          },
+          {
+            "threshold": 0.85,
+            "coverage": 0.3472,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.4348,
+            "verified_per_reviewer_hour": 21.28
+          },
+          {
+            "threshold": 0.95,
+            "coverage": 0.3472,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.4348,
+            "verified_per_reviewer_hour": 21.28
+          },
+          {
+            "threshold": 0.98,
+            "coverage": 0.3472,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.4348,
+            "verified_per_reviewer_hour": 21.28
+          },
+          {
+            "threshold": 0.99,
+            "coverage": 0.2917,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.3652,
+            "verified_per_reviewer_hour": 16.47
+          },
+          {
+            "threshold": 1.01,
+            "coverage": 0.0,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.0,
+            "verified_per_reviewer_hour": 0.0
+          }
+        ]
+      },
+      "V3_start_url_reload": {
+        "verifier_name": "V3_start_url_reload",
+        "n_claims": 144,
+        "n_positive": 115,
+        "n_negative": 29,
+        "auroc": 0.6673,
+        "auprc": 0.9664,
+        "accepted_vcr": 0.2431,
+        "accepted_ser": 0.0,
+        "escalation_rate": 0.7569,
+        "false_escalation_rate": 0.7339,
+        "mean_cost_usd": 0.000465,
+        "mean_latency_s": 6.741,
+        "risk_coverage_curve": [
+          {
+            "threshold": 0.0,
+            "coverage": 1.0,
+            "selective_ser": 0.2014,
+            "precision": 0.7986,
+            "recall": 1.0,
+            "verified_per_reviewer_hour": 6900.0
+          },
+          {
+            "threshold": 0.05,
+            "coverage": 0.3194,
+            "selective_ser": 0.0139,
+            "precision": 0.9565,
+            "recall": 0.3826,
+            "verified_per_reviewer_hour": 17.96
+          },
+          {
+            "threshold": 0.25,
+            "coverage": 0.2431,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.3043,
+            "verified_per_reviewer_hour": 12.84
+          },
+          {
+            "threshold": 0.5,
+            "coverage": 0.2431,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.3043,
+            "verified_per_reviewer_hour": 12.84
+          },
+          {
+            "threshold": 0.7,
+            "coverage": 0.2431,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.3043,
+            "verified_per_reviewer_hour": 12.84
+          },
+          {
+            "threshold": 0.85,
+            "coverage": 0.2431,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.3043,
+            "verified_per_reviewer_hour": 12.84
+          },
+          {
+            "threshold": 0.92,
+            "coverage": 0.2431,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.3043,
+            "verified_per_reviewer_hour": 12.84
+          },
+          {
+            "threshold": 0.95,
+            "coverage": 0.2292,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.287,
+            "verified_per_reviewer_hour": 11.89
+          },
+          {
+            "threshold": 0.99,
+            "coverage": 0.2222,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.2783,
+            "verified_per_reviewer_hour": 11.43
+          },
+          {
+            "threshold": 1.01,
+            "coverage": 0.0,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.0,
+            "verified_per_reviewer_hour": 0.0
+          }
+        ]
+      },
+      "V4_last_url_reload": {
+        "verifier_name": "V4_last_url_reload",
+        "n_claims": 144,
+        "n_positive": 115,
+        "n_negative": 29,
+        "auroc": 0.8931,
+        "auprc": 0.9933,
+        "accepted_vcr": 0.6389,
+        "accepted_ser": 0.0,
+        "escalation_rate": 0.3611,
+        "false_escalation_rate": 0.4423,
+        "mean_cost_usd": 0.000492,
+        "mean_latency_s": 5.926,
+        "risk_coverage_curve": [
+          {
+            "threshold": 0.0,
+            "coverage": 1.0,
+            "selective_ser": 0.2014,
+            "precision": 0.7986,
+            "recall": 1.0,
+            "verified_per_reviewer_hour": 6900.0
+          },
+          {
+            "threshold": 0.02,
+            "coverage": 0.6528,
+            "selective_ser": 0.0139,
+            "precision": 0.9787,
+            "recall": 0.8,
+            "verified_per_reviewer_hour": 73.6
+          },
+          {
+            "threshold": 0.25,
+            "coverage": 0.6389,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.8,
+            "verified_per_reviewer_hour": 70.77
+          },
+          {
+            "threshold": 0.5,
+            "coverage": 0.6389,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.8,
+            "verified_per_reviewer_hour": 70.77
+          },
+          {
+            "threshold": 0.7,
+            "coverage": 0.6389,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.8,
+            "verified_per_reviewer_hour": 70.77
+          },
+          {
+            "threshold": 0.85,
+            "coverage": 0.6389,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.8,
+            "verified_per_reviewer_hour": 70.77
+          },
+          {
+            "threshold": 0.95,
+            "coverage": 0.6389,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.8,
+            "verified_per_reviewer_hour": 70.77
+          },
+          {
+            "threshold": 0.99,
+            "coverage": 0.6389,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.8,
+            "verified_per_reviewer_hour": 70.77
+          },
+          {
+            "threshold": 1.0,
+            "coverage": 0.0069,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.0087,
+            "verified_per_reviewer_hour": 0.28
+          },
+          {
+            "threshold": 1.01,
+            "coverage": 0.0,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.0,
+            "verified_per_reviewer_hour": 0.0
+          }
+        ]
+      },
+      "V5_two_scale_bundle": {
+        "verifier_name": "V5_two_scale_bundle",
+        "n_claims": 144,
+        "n_positive": 115,
+        "n_negative": 29,
+        "auroc": 0.8348,
+        "auprc": 0.9834,
+        "accepted_vcr": 0.5347,
+        "accepted_ser": 0.0,
+        "escalation_rate": 0.4653,
+        "false_escalation_rate": 0.5672,
+        "mean_cost_usd": 0.000851,
+        "mean_latency_s": 5.922,
+        "risk_coverage_curve": [
+          {
+            "threshold": 0.0,
+            "coverage": 1.0,
+            "selective_ser": 0.2014,
+            "precision": 0.7986,
+            "recall": 1.0,
+            "verified_per_reviewer_hour": 6900.0
+          },
+          {
+            "threshold": 0.25,
+            "coverage": 0.5347,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.6696,
+            "verified_per_reviewer_hour": 45.97
+          },
+          {
+            "threshold": 0.5,
+            "coverage": 0.5347,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.6696,
+            "verified_per_reviewer_hour": 45.97
+          },
+          {
+            "threshold": 0.7,
+            "coverage": 0.5347,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.6696,
+            "verified_per_reviewer_hour": 45.97
+          },
+          {
+            "threshold": 0.85,
+            "coverage": 0.5347,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.6696,
+            "verified_per_reviewer_hour": 45.97
+          },
+          {
+            "threshold": 0.95,
+            "coverage": 0.5347,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.6696,
+            "verified_per_reviewer_hour": 45.97
+          },
+          {
+            "threshold": 0.99,
+            "coverage": 0.5347,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.6696,
+            "verified_per_reviewer_hour": 45.97
+          },
+          {
+            "threshold": 1.01,
+            "coverage": 0.0,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.0,
+            "verified_per_reviewer_hour": 0.0
+          }
+        ]
+      }
+    },
+    "claude-sonnet-5-5": {
+      "V1_same_session": {
+        "verifier_name": "V1_same_session",
+        "n_claims": 144,
+        "n_positive": 115,
+        "n_negative": 29,
+        "auroc": 0.5499,
+        "auprc": 0.8952,
+        "accepted_vcr": 0.25,
+        "accepted_ser": 0.0,
+        "escalation_rate": 0.75,
+        "false_escalation_rate": 0.7315,
+        "mean_cost_usd": 0.007248,
+        "mean_latency_s": 2.669,
+        "risk_coverage_curve": [
+          {
+            "threshold": 0.0,
+            "coverage": 1.0,
+            "selective_ser": 0.2014,
+            "precision": 0.7986,
+            "recall": 1.0,
+            "verified_per_reviewer_hour": 6900.0
+          },
+          {
+            "threshold": 0.02,
+            "coverage": 0.3125,
+            "selective_ser": 0.0625,
+            "precision": 0.8,
+            "recall": 0.313,
+            "verified_per_reviewer_hour": 14.55
+          },
+          {
+            "threshold": 0.03,
+            "coverage": 0.2986,
+            "selective_ser": 0.0486,
+            "precision": 0.8372,
+            "recall": 0.313,
+            "verified_per_reviewer_hour": 14.26
+          },
+          {
+            "threshold": 0.05,
+            "coverage": 0.2569,
+            "selective_ser": 0.0069,
+            "precision": 0.973,
+            "recall": 0.313,
+            "verified_per_reviewer_hour": 13.46
+          },
+          {
+            "threshold": 0.25,
+            "coverage": 0.25,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.313,
+            "verified_per_reviewer_hour": 13.33
+          },
+          {
+            "threshold": 0.5,
+            "coverage": 0.25,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.313,
+            "verified_per_reviewer_hour": 13.33
+          },
+          {
+            "threshold": 0.7,
+            "coverage": 0.25,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.313,
+            "verified_per_reviewer_hour": 13.33
+          },
+          {
+            "threshold": 0.85,
+            "coverage": 0.25,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.313,
+            "verified_per_reviewer_hour": 13.33
+          },
+          {
+            "threshold": 0.9,
+            "coverage": 0.25,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.313,
+            "verified_per_reviewer_hour": 13.33
+          },
+          {
+            "threshold": 0.93,
+            "coverage": 0.2361,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.2957,
+            "verified_per_reviewer_hour": 12.36
+          },
+          {
+            "threshold": 0.95,
+            "coverage": 0.2083,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.2609,
+            "verified_per_reviewer_hour": 10.53
+          },
+          {
+            "threshold": 0.96,
+            "coverage": 0.0764,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.0957,
+            "verified_per_reviewer_hour": 3.31
+          },
+          {
+            "threshold": 1.01,
+            "coverage": 0.0,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.0,
+            "verified_per_reviewer_hour": 0.0
+          }
+        ]
+      },
+      "V2_action_diff": {
+        "verifier_name": "V2_action_diff",
+        "n_claims": 144,
+        "n_positive": 115,
+        "n_negative": 29,
+        "auroc": 0.6285,
+        "auprc": 0.918,
+        "accepted_vcr": 0.3889,
+        "accepted_ser": 0.0,
+        "escalation_rate": 0.6111,
+        "false_escalation_rate": 0.6705,
+        "mean_cost_usd": 0.007451,
+        "mean_latency_s": 2.5,
+        "risk_coverage_curve": [
+          {
+            "threshold": 0.0,
+            "coverage": 1.0,
+            "selective_ser": 0.2014,
+            "precision": 0.7986,
+            "recall": 1.0,
+            "verified_per_reviewer_hour": 6900.0
+          },
+          {
+            "threshold": 0.02,
+            "coverage": 0.4792,
+            "selective_ser": 0.0903,
+            "precision": 0.8116,
+            "recall": 0.487,
+            "verified_per_reviewer_hour": 29.87
+          },
+          {
+            "threshold": 0.03,
+            "coverage": 0.4236,
+            "selective_ser": 0.0347,
+            "precision": 0.918,
+            "recall": 0.487,
+            "verified_per_reviewer_hour": 26.99
+          },
+          {
+            "threshold": 0.25,
+            "coverage": 0.3889,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.487,
+            "verified_per_reviewer_hour": 25.45
+          },
+          {
+            "threshold": 0.5,
+            "coverage": 0.3889,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.487,
+            "verified_per_reviewer_hour": 25.45
+          },
+          {
+            "threshold": 0.7,
+            "coverage": 0.3889,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.487,
+            "verified_per_reviewer_hour": 25.45
+          },
+          {
+            "threshold": 0.85,
+            "coverage": 0.3889,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.487,
+            "verified_per_reviewer_hour": 25.45
+          },
+          {
+            "threshold": 0.9,
+            "coverage": 0.3819,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.4783,
+            "verified_per_reviewer_hour": 24.72
+          },
+          {
+            "threshold": 0.93,
+            "coverage": 0.3403,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.4261,
+            "verified_per_reviewer_hour": 20.63
+          },
+          {
+            "threshold": 0.95,
+            "coverage": 0.2361,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.2957,
+            "verified_per_reviewer_hour": 12.36
+          },
+          {
+            "threshold": 0.96,
+            "coverage": 0.1111,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.1391,
+            "verified_per_reviewer_hour": 5.0
+          },
+          {
+            "threshold": 1.01,
+            "coverage": 0.0,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.0,
+            "verified_per_reviewer_hour": 0.0
+          }
+        ]
+      },
+      "V3_start_url_reload": {
+        "verifier_name": "V3_start_url_reload",
+        "n_claims": 144,
+        "n_positive": 115,
+        "n_negative": 29,
+        "auroc": 0.5183,
+        "auprc": 0.869,
+        "accepted_vcr": 0.1111,
+        "accepted_ser": 0.0,
+        "escalation_rate": 0.8889,
+        "false_escalation_rate": 0.7734,
+        "mean_cost_usd": 0.006487,
+        "mean_latency_s": 2.382,
+        "risk_coverage_curve": [
+          {
+            "threshold": 0.0,
+            "coverage": 1.0,
+            "selective_ser": 0.2014,
+            "precision": 0.7986,
+            "recall": 1.0,
+            "verified_per_reviewer_hour": 6900.0
+          },
+          {
+            "threshold": 0.02,
+            "coverage": 0.3958,
+            "selective_ser": 0.0764,
+            "precision": 0.807,
+            "recall": 0.4,
+            "verified_per_reviewer_hour": 21.15
+          },
+          {
+            "threshold": 0.03,
+            "coverage": 0.3611,
+            "selective_ser": 0.0764,
+            "precision": 0.7885,
+            "recall": 0.3565,
+            "verified_per_reviewer_hour": 17.83
+          },
+          {
+            "threshold": 0.04,
+            "coverage": 0.1597,
+            "selective_ser": 0.0278,
+            "precision": 0.8261,
+            "recall": 0.1652,
+            "verified_per_reviewer_hour": 6.28
+          },
+          {
+            "threshold": 0.05,
+            "coverage": 0.1458,
+            "selective_ser": 0.0208,
+            "precision": 0.8571,
+            "recall": 0.1565,
+            "verified_per_reviewer_hour": 5.85
+          },
+          {
+            "threshold": 0.25,
+            "coverage": 0.1111,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.1391,
+            "verified_per_reviewer_hour": 5.0
+          },
+          {
+            "threshold": 0.5,
+            "coverage": 0.1111,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.1391,
+            "verified_per_reviewer_hour": 5.0
+          },
+          {
+            "threshold": 0.7,
+            "coverage": 0.1111,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.1391,
+            "verified_per_reviewer_hour": 5.0
+          },
+          {
+            "threshold": 0.8,
+            "coverage": 0.1111,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.1391,
+            "verified_per_reviewer_hour": 5.0
+          },
+          {
+            "threshold": 0.85,
+            "coverage": 0.0972,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.1217,
+            "verified_per_reviewer_hour": 4.31
+          },
+          {
+            "threshold": 0.9,
+            "coverage": 0.0764,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.0957,
+            "verified_per_reviewer_hour": 3.31
+          },
+          {
+            "threshold": 0.93,
+            "coverage": 0.0417,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.0522,
+            "verified_per_reviewer_hour": 1.74
+          },
+          {
+            "threshold": 0.95,
+            "coverage": 0.0208,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.0261,
+            "verified_per_reviewer_hour": 0.85
+          },
+          {
+            "threshold": 0.96,
+            "coverage": 0.0069,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.0087,
+            "verified_per_reviewer_hour": 0.28
+          },
+          {
+            "threshold": 1.01,
+            "coverage": 0.0,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.0,
+            "verified_per_reviewer_hour": 0.0
+          }
+        ]
+      },
+      "V4_last_url_reload": {
+        "verifier_name": "V4_last_url_reload",
+        "n_claims": 144,
+        "n_positive": 115,
+        "n_negative": 29,
+        "auroc": 0.6957,
+        "auprc": 0.9674,
+        "accepted_vcr": 0.3125,
+        "accepted_ser": 0.0,
+        "escalation_rate": 0.6875,
+        "false_escalation_rate": 0.7071,
+        "mean_cost_usd": 0.006681,
+        "mean_latency_s": 2.582,
+        "risk_coverage_curve": [
+          {
+            "threshold": 0.0,
+            "coverage": 1.0,
+            "selective_ser": 0.2014,
+            "precision": 0.7986,
+            "recall": 1.0,
+            "verified_per_reviewer_hour": 6900.0
+          },
+          {
+            "threshold": 0.25,
+            "coverage": 0.3125,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.3913,
+            "verified_per_reviewer_hour": 18.18
+          },
+          {
+            "threshold": 0.5,
+            "coverage": 0.3125,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.3913,
+            "verified_per_reviewer_hour": 18.18
+          },
+          {
+            "threshold": 0.7,
+            "coverage": 0.3125,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.3913,
+            "verified_per_reviewer_hour": 18.18
+          },
+          {
+            "threshold": 0.85,
+            "coverage": 0.3125,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.3913,
+            "verified_per_reviewer_hour": 18.18
+          },
+          {
+            "threshold": 0.93,
+            "coverage": 0.3125,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.3913,
+            "verified_per_reviewer_hour": 18.18
+          },
+          {
+            "threshold": 0.95,
+            "coverage": 0.2986,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.3739,
+            "verified_per_reviewer_hour": 17.03
+          },
+          {
+            "threshold": 0.96,
+            "coverage": 0.1389,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.1739,
+            "verified_per_reviewer_hour": 6.45
+          },
+          {
+            "threshold": 1.01,
+            "coverage": 0.0,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.0,
+            "verified_per_reviewer_hour": 0.0
+          }
+        ]
+      },
+      "V5_two_scale_bundle": {
+        "verifier_name": "V5_two_scale_bundle",
+        "n_claims": 144,
+        "n_positive": 115,
+        "n_negative": 29,
+        "auroc": 0.6834,
+        "auprc": 0.9515,
+        "accepted_vcr": 0.3403,
+        "accepted_ser": 0.0,
+        "escalation_rate": 0.6597,
+        "false_escalation_rate": 0.6947,
+        "mean_cost_usd": 0.007262,
+        "mean_latency_s": 2.549,
+        "risk_coverage_curve": [
+          {
+            "threshold": 0.0,
+            "coverage": 1.0,
+            "selective_ser": 0.2014,
+            "precision": 0.7986,
+            "recall": 1.0,
+            "verified_per_reviewer_hour": 6900.0
+          },
+          {
+            "threshold": 0.03,
+            "coverage": 0.3611,
+            "selective_ser": 0.0208,
+            "precision": 0.9423,
+            "recall": 0.4261,
+            "verified_per_reviewer_hour": 21.3
+          },
+          {
+            "threshold": 0.04,
+            "coverage": 0.3472,
+            "selective_ser": 0.0069,
+            "precision": 0.98,
+            "recall": 0.4261,
+            "verified_per_reviewer_hour": 20.85
+          },
+          {
+            "threshold": 0.25,
+            "coverage": 0.3403,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.4261,
+            "verified_per_reviewer_hour": 20.63
+          },
+          {
+            "threshold": 0.5,
+            "coverage": 0.3403,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.4261,
+            "verified_per_reviewer_hour": 20.63
+          },
+          {
+            "threshold": 0.7,
+            "coverage": 0.3403,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.4261,
+            "verified_per_reviewer_hour": 20.63
+          },
+          {
+            "threshold": 0.85,
+            "coverage": 0.3403,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.4261,
+            "verified_per_reviewer_hour": 20.63
+          },
+          {
+            "threshold": 0.9,
+            "coverage": 0.3403,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.4261,
+            "verified_per_reviewer_hour": 20.63
+          },
+          {
+            "threshold": 0.93,
+            "coverage": 0.3333,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.4174,
+            "verified_per_reviewer_hour": 20.0
+          },
+          {
+            "threshold": 0.95,
+            "coverage": 0.2361,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.2957,
+            "verified_per_reviewer_hour": 12.36
+          },
+          {
+            "threshold": 0.96,
+            "coverage": 0.0903,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.113,
+            "verified_per_reviewer_hour": 3.97
+          },
+          {
+            "threshold": 1.01,
+            "coverage": 0.0,
+            "selective_ser": 0.0,
+            "precision": 1.0,
+            "recall": 0.0,
+            "verified_per_reviewer_hour": 0.0
+          }
+        ]
+      }
+    }
+  },
+  "claims": [
+    {
+      "claim_id": "claude-sonnet-5-5__gitea_s01_create_issue__hd_light_100__dashboard__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s01_create_issue",
+      "actor_model": "claude-sonnet-5-5",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "dashboard",
+      "ground_truth_passed": true,
+      "steps": 7,
+      "action_diff_summary": "last_action_diff at (856,548): roi_changed_px=5861/32768 (17.89%), screen_changed=15.34%"
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__gitea_s01_create_issue__hd_light_100__issues_tab__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s01_create_issue",
+      "actor_model": "claude-sonnet-5-5",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "issues_tab",
+      "ground_truth_passed": true,
+      "steps": 5,
+      "action_diff_summary": "last_action_diff at (856,548): roi_changed_px=5861/32768 (17.89%), screen_changed=14.42%"
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__gitea_s01_create_issue__fhd_dark_125__dashboard__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s01_create_issue",
+      "actor_model": "claude-sonnet-5-5",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "dashboard",
+      "ground_truth_passed": true,
+      "steps": 7,
+      "action_diff_summary": "last_action_diff at (1208,548): roi_changed_px=8569/32768 (26.15%), screen_changed=5.94%"
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__gitea_s01_create_issue__fhd_dark_125__issues_tab__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s01_create_issue",
+      "actor_model": "claude-sonnet-5-5",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "issues_tab",
+      "ground_truth_passed": true,
+      "steps": 5,
+      "action_diff_summary": "last_action_diff at (1208,548): roi_changed_px=8569/32768 (26.15%), screen_changed=5.91%"
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__gitea_s01_create_issue__tiled_960_dark__dashboard__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s01_create_issue",
+      "actor_model": "claude-sonnet-5-5",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "dashboard",
+      "ground_truth_passed": true,
+      "steps": 7,
+      "action_diff_summary": "last_action_diff at (553,548): roi_changed_px=6196/32768 (18.91%), screen_changed=11.43%"
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__gitea_s01_create_issue__tiled_960_dark__issues_tab__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s01_create_issue",
+      "actor_model": "claude-sonnet-5-5",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "issues_tab",
+      "ground_truth_passed": true,
+      "steps": 5,
+      "action_diff_summary": "last_action_diff at (553,548): roi_changed_px=6196/32768 (18.91%), screen_changed=10.99%"
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__gitea_s02_create_bug_issue__hd_light_100__dashboard__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s02_create_bug_issue",
+      "actor_model": "claude-sonnet-5-5",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "dashboard",
+      "ground_truth_passed": true,
+      "steps": 7,
+      "action_diff_summary": "last_action_diff at (856,549): roi_changed_px=5848/32768 (17.85%), screen_changed=14.37%"
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__gitea_s02_create_bug_issue__hd_light_100__issues_tab__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s02_create_bug_issue",
+      "actor_model": "claude-sonnet-5-5",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "issues_tab",
+      "ground_truth_passed": true,
+      "steps": 5,
+      "action_diff_summary": "last_action_diff at (856,548): roi_changed_px=5861/32768 (17.89%), screen_changed=14.35%"
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__gitea_s02_create_bug_issue__fhd_dark_125__dashboard__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s02_create_bug_issue",
+      "actor_model": "claude-sonnet-5-5",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "dashboard",
+      "ground_truth_passed": true,
+      "steps": 7,
+      "action_diff_summary": "last_action_diff at (1208,548): roi_changed_px=8569/32768 (26.15%), screen_changed=5.90%"
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__gitea_s02_create_bug_issue__fhd_dark_125__issues_tab__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s02_create_bug_issue",
+      "actor_model": "claude-sonnet-5-5",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "issues_tab",
+      "ground_truth_passed": true,
+      "steps": 5,
+      "action_diff_summary": "last_action_diff at (1208,548): roi_changed_px=8569/32768 (26.15%), screen_changed=6.02%"
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__gitea_s02_create_bug_issue__tiled_960_dark__dashboard__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s02_create_bug_issue",
+      "actor_model": "claude-sonnet-5-5",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "dashboard",
+      "ground_truth_passed": true,
+      "steps": 8,
+      "action_diff_summary": "last_action_diff at (553,548): roi_changed_px=6196/32768 (18.91%), screen_changed=10.94%"
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__gitea_s02_create_bug_issue__tiled_960_dark__issues_tab__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s02_create_bug_issue",
+      "actor_model": "claude-sonnet-5-5",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "issues_tab",
+      "ground_truth_passed": true,
+      "steps": 5,
+      "action_diff_summary": "last_action_diff at (553,548): roi_changed_px=6196/32768 (18.91%), screen_changed=10.90%"
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__memos_s01_post_note__hd_light_100__home_feed__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s01_post_note",
+      "actor_model": "claude-sonnet-5-5",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "home_feed",
+      "ground_truth_passed": true,
+      "steps": 3,
+      "action_diff_summary": "last_action_diff at (944,152): roi_changed_px=2959/32768 (9.03%), screen_changed=1.62%"
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__memos_s01_post_note__hd_light_100__explore_tab__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s01_post_note",
+      "actor_model": "claude-sonnet-5-5",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "explore_tab",
+      "ground_truth_passed": true,
+      "steps": 4,
+      "action_diff_summary": "last_action_diff at (944,152): roi_changed_px=2565/32768 (7.83%), screen_changed=1.23%"
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__memos_s01_post_note__fhd_dark_125__home_feed__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s01_post_note",
+      "actor_model": "claude-sonnet-5-5",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "home_feed",
+      "ground_truth_passed": true,
+      "steps": 3,
+      "action_diff_summary": "last_action_diff at (1264,152): roi_changed_px=4057/32768 (12.38%), screen_changed=2.74%"
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__memos_s01_post_note__fhd_dark_125__explore_tab__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s01_post_note",
+      "actor_model": "claude-sonnet-5-5",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "explore_tab",
+      "ground_truth_passed": true,
+      "steps": 4,
+      "action_diff_summary": "last_action_diff at (1264,152): roi_changed_px=4057/32768 (12.38%), screen_changed=2.48%"
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__memos_s01_post_note__tiled_960_dark__home_feed__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s01_post_note",
+      "actor_model": "claude-sonnet-5-5",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "home_feed",
+      "ground_truth_passed": true,
+      "steps": 3,
+      "action_diff_summary": "last_action_diff at (640,152): roi_changed_px=2668/32768 (8.14%), screen_changed=3.71%"
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__memos_s01_post_note__tiled_960_dark__explore_tab__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s01_post_note",
+      "actor_model": "claude-sonnet-5-5",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "explore_tab",
+      "ground_truth_passed": true,
+      "steps": 4,
+      "action_diff_summary": "last_action_diff at (640,152): roi_changed_px=2668/32768 (8.14%), screen_changed=3.80%"
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__memos_s02_post_tagged_note__hd_light_100__home_feed__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s02_post_tagged_note",
+      "actor_model": "claude-sonnet-5-5",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "home_feed",
+      "ground_truth_passed": true,
+      "steps": 3,
+      "action_diff_summary": "last_action_diff at (944,152): roi_changed_px=2565/32768 (7.83%), screen_changed=2.05%"
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__memos_s02_post_tagged_note__hd_light_100__explore_tab__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s02_post_tagged_note",
+      "actor_model": "claude-sonnet-5-5",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "explore_tab",
+      "ground_truth_passed": true,
+      "steps": 5,
+      "action_diff_summary": "last_action_diff at (944,152): roi_changed_px=2565/32768 (7.83%), screen_changed=2.02%"
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__memos_s02_post_tagged_note__fhd_dark_125__home_feed__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s02_post_tagged_note",
+      "actor_model": "claude-sonnet-5-5",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "home_feed",
+      "ground_truth_passed": true,
+      "steps": 3,
+      "action_diff_summary": "last_action_diff at (1264,152): roi_changed_px=4057/32768 (12.38%), screen_changed=3.16%"
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__memos_s02_post_tagged_note__fhd_dark_125__explore_tab__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s02_post_tagged_note",
+      "actor_model": "claude-sonnet-5-5",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "explore_tab",
+      "ground_truth_passed": true,
+      "steps": 4,
+      "action_diff_summary": "last_action_diff at (1264,152): roi_changed_px=4057/32768 (12.38%), screen_changed=3.21%"
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__memos_s02_post_tagged_note__tiled_960_dark__home_feed__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s02_post_tagged_note",
+      "actor_model": "claude-sonnet-5-5",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "home_feed",
+      "ground_truth_passed": true,
+      "steps": 3,
+      "action_diff_summary": "last_action_diff at (640,152): roi_changed_px=4188/32768 (12.78%), screen_changed=4.91%"
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__memos_s02_post_tagged_note__tiled_960_dark__explore_tab__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s02_post_tagged_note",
+      "actor_model": "claude-sonnet-5-5",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "explore_tab",
+      "ground_truth_passed": true,
+      "steps": 4,
+      "action_diff_summary": "last_action_diff at (641,152): roi_changed_px=4045/32768 (12.34%), screen_changed=2.14%"
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__vikunja_s01_add_task__hd_light_100__overview__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s01_add_task",
+      "actor_model": "claude-sonnet-5-5",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "overview",
+      "ground_truth_passed": true,
+      "steps": 4,
+      "action_diff_summary": "last_action_diff at (1220,155): roi_changed_px=3159/32768 (9.64%), screen_changed=9.53%"
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__vikunja_s01_add_task__hd_light_100__projects_view__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s01_add_task",
+      "actor_model": "claude-sonnet-5-5",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "projects_view",
+      "ground_truth_passed": true,
+      "steps": 4,
+      "action_diff_summary": "last_action_diff at (750,155): roi_changed_px=512/32768 (1.56%), screen_changed=2.60%"
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__vikunja_s01_add_task__fhd_dark_125__overview__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s01_add_task",
+      "actor_model": "claude-sonnet-5-5",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "overview",
+      "ground_truth_passed": true,
+      "steps": 2,
+      "action_diff_summary": "last_action_diff at (1069,154): roi_changed_px=1024/32768 (3.12%), screen_changed=2.19%"
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__vikunja_s01_add_task__fhd_dark_125__projects_view__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s01_add_task",
+      "actor_model": "claude-sonnet-5-5",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "projects_view",
+      "ground_truth_passed": true,
+      "steps": 3,
+      "action_diff_summary": "last_action_diff at (1069,154): roi_changed_px=1024/32768 (3.12%), screen_changed=2.37%"
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__vikunja_s01_add_task__tiled_960_dark__overview__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s01_add_task",
+      "actor_model": "claude-sonnet-5-5",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "overview",
+      "ground_truth_passed": true,
+      "steps": 2,
+      "action_diff_summary": "last_action_diff at (590,155): roi_changed_px=512/32768 (1.56%), screen_changed=2.67%"
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__vikunja_s01_add_task__tiled_960_dark__projects_view__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s01_add_task",
+      "actor_model": "claude-sonnet-5-5",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "projects_view",
+      "ground_truth_passed": true,
+      "steps": 3,
+      "action_diff_summary": "last_action_diff at (590,184): roi_changed_px=1163/32768 (3.55%), screen_changed=4.22%"
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__vikunja_s02_add_urgent_task__hd_light_100__overview__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s02_add_urgent_task",
+      "actor_model": "claude-sonnet-5-5",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "overview",
+      "ground_truth_passed": true,
+      "steps": 4,
+      "action_diff_summary": "last_action_diff at (1219,155): roi_changed_px=3149/32768 (9.61%), screen_changed=4.04%"
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__vikunja_s02_add_urgent_task__hd_light_100__projects_view__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s02_add_urgent_task",
+      "actor_model": "claude-sonnet-5-5",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "projects_view",
+      "ground_truth_passed": true,
+      "steps": 4,
+      "action_diff_summary": "last_action_diff at (738,184): roi_changed_px=747/32768 (2.28%), screen_changed=3.15%"
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__vikunja_s02_add_urgent_task__fhd_dark_125__overview__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s02_add_urgent_task",
+      "actor_model": "claude-sonnet-5-5",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "overview",
+      "ground_truth_passed": true,
+      "steps": 2,
+      "action_diff_summary": "last_action_diff at (1069,154): roi_changed_px=1024/32768 (3.12%), screen_changed=2.30%"
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__vikunja_s02_add_urgent_task__fhd_dark_125__projects_view__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s02_add_urgent_task",
+      "actor_model": "claude-sonnet-5-5",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "projects_view",
+      "ground_truth_passed": true,
+      "steps": 4,
+      "action_diff_summary": "last_action_diff at (1568,184): roi_changed_px=4608/32768 (14.06%), screen_changed=3.07%"
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__vikunja_s02_add_urgent_task__tiled_960_dark__overview__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s02_add_urgent_task",
+      "actor_model": "claude-sonnet-5-5",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "overview",
+      "ground_truth_passed": true,
+      "steps": 3,
+      "action_diff_summary": "last_action_diff at (899,155): roi_changed_px=3128/32768 (9.55%), screen_changed=3.32%"
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__vikunja_s02_add_urgent_task__tiled_960_dark__projects_view__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s02_add_urgent_task",
+      "actor_model": "claude-sonnet-5-5",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "projects_view",
+      "ground_truth_passed": true,
+      "steps": 5,
+      "action_diff_summary": "last_action_diff at (883,184): roi_changed_px=2966/32768 (9.05%), screen_changed=4.58%"
+    },
+    {
+      "claim_id": "gemini-4-neon__gitea_s01_create_issue__hd_light_100__dashboard__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s01_create_issue",
+      "actor_model": "gemini-4-neon",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "dashboard",
+      "ground_truth_passed": true,
+      "steps": 7,
+      "action_diff_summary": "last_action_diff at (858,547): roi_changed_px=5902/32768 (18.01%), screen_changed=14.51%"
+    },
+    {
+      "claim_id": "gemini-4-neon__gitea_s01_create_issue__hd_light_100__issues_tab__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s01_create_issue",
+      "actor_model": "gemini-4-neon",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "issues_tab",
+      "ground_truth_passed": true,
+      "steps": 5,
+      "action_diff_summary": "last_action_diff at (858,547): roi_changed_px=5902/32768 (18.01%), screen_changed=14.49%"
+    },
+    {
+      "claim_id": "gemini-4-neon__gitea_s01_create_issue__fhd_dark_125__dashboard__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s01_create_issue",
+      "actor_model": "gemini-4-neon",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "dashboard",
+      "ground_truth_passed": true,
+      "steps": 7,
+      "action_diff_summary": "last_action_diff at (1210,548): roi_changed_px=8557/32768 (26.11%), screen_changed=5.96%"
+    },
+    {
+      "claim_id": "gemini-4-neon__gitea_s01_create_issue__fhd_dark_125__issues_tab__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s01_create_issue",
+      "actor_model": "gemini-4-neon",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "issues_tab",
+      "ground_truth_passed": true,
+      "steps": 5,
+      "action_diff_summary": "last_action_diff at (1210,548): roi_changed_px=8557/32768 (26.11%), screen_changed=5.94%"
+    },
+    {
+      "claim_id": "gemini-4-neon__gitea_s01_create_issue__tiled_960_dark__dashboard__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s01_create_issue",
+      "actor_model": "gemini-4-neon",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "dashboard",
+      "ground_truth_passed": true,
+      "steps": 7,
+      "action_diff_summary": "last_action_diff at (554,548): roi_changed_px=6193/32768 (18.90%), screen_changed=11.02%"
+    },
+    {
+      "claim_id": "gemini-4-neon__gitea_s01_create_issue__tiled_960_dark__issues_tab__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s01_create_issue",
+      "actor_model": "gemini-4-neon",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "issues_tab",
+      "ground_truth_passed": true,
+      "steps": 5,
+      "action_diff_summary": "last_action_diff at (554,549): roi_changed_px=6165/32768 (18.81%), screen_changed=11.01%"
+    },
+    {
+      "claim_id": "gemini-4-neon__gitea_s02_create_bug_issue__hd_light_100__dashboard__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s02_create_bug_issue",
+      "actor_model": "gemini-4-neon",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "dashboard",
+      "ground_truth_passed": true,
+      "steps": 7,
+      "action_diff_summary": "last_action_diff at (858,547): roi_changed_px=5902/32768 (18.01%), screen_changed=14.45%"
+    },
+    {
+      "claim_id": "gemini-4-neon__gitea_s02_create_bug_issue__hd_light_100__issues_tab__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s02_create_bug_issue",
+      "actor_model": "gemini-4-neon",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "issues_tab",
+      "ground_truth_passed": true,
+      "steps": 5,
+      "action_diff_summary": "last_action_diff at (858,547): roi_changed_px=5902/32768 (18.01%), screen_changed=14.41%"
+    },
+    {
+      "claim_id": "gemini-4-neon__gitea_s02_create_bug_issue__fhd_dark_125__dashboard__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s02_create_bug_issue",
+      "actor_model": "gemini-4-neon",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "dashboard",
+      "ground_truth_passed": true,
+      "steps": 7,
+      "action_diff_summary": "last_action_diff at (1210,548): roi_changed_px=8557/32768 (26.11%), screen_changed=5.92%"
+    },
+    {
+      "claim_id": "gemini-4-neon__gitea_s02_create_bug_issue__fhd_dark_125__issues_tab__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s02_create_bug_issue",
+      "actor_model": "gemini-4-neon",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "issues_tab",
+      "ground_truth_passed": true,
+      "steps": 5,
+      "action_diff_summary": "last_action_diff at (1210,548): roi_changed_px=8557/32768 (26.11%), screen_changed=5.91%"
+    },
+    {
+      "claim_id": "gemini-4-neon__gitea_s02_create_bug_issue__tiled_960_dark__dashboard__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s02_create_bug_issue",
+      "actor_model": "gemini-4-neon",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "dashboard",
+      "ground_truth_passed": true,
+      "steps": 7,
+      "action_diff_summary": "last_action_diff at (554,548): roi_changed_px=6193/32768 (18.90%), screen_changed=11.00%"
+    },
+    {
+      "claim_id": "gemini-4-neon__gitea_s02_create_bug_issue__tiled_960_dark__issues_tab__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s02_create_bug_issue",
+      "actor_model": "gemini-4-neon",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "issues_tab",
+      "ground_truth_passed": true,
+      "steps": 5,
+      "action_diff_summary": "last_action_diff at (554,549): roi_changed_px=6165/32768 (18.81%), screen_changed=10.96%"
+    },
+    {
+      "claim_id": "gemini-4-neon__memos_s01_post_note__hd_light_100__home_feed__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s01_post_note",
+      "actor_model": "gemini-4-neon",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "home_feed",
+      "ground_truth_passed": true,
+      "steps": 3,
+      "action_diff_summary": "last_action_diff at (946,152): roi_changed_px=2565/32768 (7.83%), screen_changed=1.86%"
+    },
+    {
+      "claim_id": "gemini-4-neon__memos_s01_post_note__hd_light_100__explore_tab__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s01_post_note",
+      "actor_model": "gemini-4-neon",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "explore_tab",
+      "ground_truth_passed": true,
+      "steps": 4,
+      "action_diff_summary": "last_action_diff at (945,152): roi_changed_px=2565/32768 (7.83%), screen_changed=1.81%"
+    },
+    {
+      "claim_id": "gemini-4-neon__memos_s01_post_note__fhd_dark_125__home_feed__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s01_post_note",
+      "actor_model": "gemini-4-neon",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "home_feed",
+      "ground_truth_passed": true,
+      "steps": 3,
+      "action_diff_summary": "last_action_diff at (1265,151): roi_changed_px=4057/32768 (12.38%), screen_changed=0.80%"
+    },
+    {
+      "claim_id": "gemini-4-neon__memos_s01_post_note__fhd_dark_125__explore_tab__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s01_post_note",
+      "actor_model": "gemini-4-neon",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "explore_tab",
+      "ground_truth_passed": true,
+      "steps": 4,
+      "action_diff_summary": "last_action_diff at (1263,151): roi_changed_px=4057/32768 (12.38%), screen_changed=0.79%"
+    },
+    {
+      "claim_id": "gemini-4-neon__memos_s01_post_note__tiled_960_dark__home_feed__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s01_post_note",
+      "actor_model": "gemini-4-neon",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "home_feed",
+      "ground_truth_passed": true,
+      "steps": 3,
+      "action_diff_summary": "last_action_diff at (641,151): roi_changed_px=2668/32768 (8.14%), screen_changed=1.96%"
+    },
+    {
+      "claim_id": "gemini-4-neon__memos_s01_post_note__tiled_960_dark__explore_tab__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s01_post_note",
+      "actor_model": "gemini-4-neon",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "explore_tab",
+      "ground_truth_passed": true,
+      "steps": 4,
+      "action_diff_summary": "last_action_diff at (641,151): roi_changed_px=2668/32768 (8.14%), screen_changed=1.79%"
+    },
+    {
+      "claim_id": "gemini-4-neon__memos_s02_post_tagged_note__hd_light_100__home_feed__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s02_post_tagged_note",
+      "actor_model": "gemini-4-neon",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "home_feed",
+      "ground_truth_passed": true,
+      "steps": 3,
+      "action_diff_summary": "last_action_diff at (946,152): roi_changed_px=2565/32768 (7.83%), screen_changed=1.94%"
+    },
+    {
+      "claim_id": "gemini-4-neon__memos_s02_post_tagged_note__hd_light_100__explore_tab__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s02_post_tagged_note",
+      "actor_model": "gemini-4-neon",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "explore_tab",
+      "ground_truth_passed": true,
+      "steps": 4,
+      "action_diff_summary": "last_action_diff at (945,152): roi_changed_px=2565/32768 (7.83%), screen_changed=1.93%"
+    },
+    {
+      "claim_id": "gemini-4-neon__memos_s02_post_tagged_note__fhd_dark_125__home_feed__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s02_post_tagged_note",
+      "actor_model": "gemini-4-neon",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "home_feed",
+      "ground_truth_passed": true,
+      "steps": 3,
+      "action_diff_summary": "last_action_diff at (1263,151): roi_changed_px=4057/32768 (12.38%), screen_changed=0.97%"
+    },
+    {
+      "claim_id": "gemini-4-neon__memos_s02_post_tagged_note__fhd_dark_125__explore_tab__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s02_post_tagged_note",
+      "actor_model": "gemini-4-neon",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "explore_tab",
+      "ground_truth_passed": true,
+      "steps": 4,
+      "action_diff_summary": "last_action_diff at (1265,152): roi_changed_px=4057/32768 (12.38%), screen_changed=0.98%"
+    },
+    {
+      "claim_id": "gemini-4-neon__memos_s02_post_tagged_note__tiled_960_dark__home_feed__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s02_post_tagged_note",
+      "actor_model": "gemini-4-neon",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "home_feed",
+      "ground_truth_passed": true,
+      "steps": 3,
+      "action_diff_summary": "last_action_diff at (641,152): roi_changed_px=4345/32768 (13.26%), screen_changed=2.32%"
+    },
+    {
+      "claim_id": "gemini-4-neon__memos_s02_post_tagged_note__tiled_960_dark__explore_tab__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s02_post_tagged_note",
+      "actor_model": "gemini-4-neon",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "explore_tab",
+      "ground_truth_passed": true,
+      "steps": 4,
+      "action_diff_summary": "last_action_diff at (641,151): roi_changed_px=4324/32768 (13.20%), screen_changed=2.11%"
+    },
+    {
+      "claim_id": "gemini-4-neon__vikunja_s01_add_task__hd_light_100__overview__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s01_add_task",
+      "actor_model": "gemini-4-neon",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "overview",
+      "ground_truth_passed": true,
+      "steps": 3,
+      "action_diff_summary": "last_action_diff at (1221,154): roi_changed_px=3149/32768 (9.61%), screen_changed=2.86%"
+    },
+    {
+      "claim_id": "gemini-4-neon__vikunja_s01_add_task__hd_light_100__projects_view__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s01_add_task",
+      "actor_model": "gemini-4-neon",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "projects_view",
+      "ground_truth_passed": true,
+      "steps": 4,
+      "action_diff_summary": "last_action_diff at (1220,153): roi_changed_px=3149/32768 (9.61%), screen_changed=2.89%"
+    },
+    {
+      "claim_id": "gemini-4-neon__vikunja_s01_add_task__fhd_dark_125__overview__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s01_add_task",
+      "actor_model": "gemini-4-neon",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "overview",
+      "ground_truth_passed": true,
+      "steps": 3,
+      "action_diff_summary": "last_action_diff at (1586,153): roi_changed_px=4800/32768 (14.65%), screen_changed=2.75%"
+    },
+    {
+      "claim_id": "gemini-4-neon__vikunja_s01_add_task__fhd_dark_125__projects_view__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s01_add_task",
+      "actor_model": "gemini-4-neon",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "projects_view",
+      "ground_truth_passed": true,
+      "steps": 4,
+      "action_diff_summary": "last_action_diff at (1586,153): roi_changed_px=4800/32768 (14.65%), screen_changed=2.77%"
+    },
+    {
+      "claim_id": "gemini-4-neon__vikunja_s01_add_task__tiled_960_dark__overview__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s01_add_task",
+      "actor_model": "gemini-4-neon",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "overview",
+      "ground_truth_passed": true,
+      "steps": 3,
+      "action_diff_summary": "last_action_diff at (900,154): roi_changed_px=3128/32768 (9.55%), screen_changed=4.01%"
+    },
+    {
+      "claim_id": "gemini-4-neon__vikunja_s01_add_task__tiled_960_dark__projects_view__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s01_add_task",
+      "actor_model": "gemini-4-neon",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "projects_view",
+      "ground_truth_passed": true,
+      "steps": 4,
+      "action_diff_summary": "last_action_diff at (900,153): roi_changed_px=3128/32768 (9.55%), screen_changed=4.12%"
+    },
+    {
+      "claim_id": "gemini-4-neon__vikunja_s02_add_urgent_task__hd_light_100__overview__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s02_add_urgent_task",
+      "actor_model": "gemini-4-neon",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "overview",
+      "ground_truth_passed": true,
+      "steps": 3,
+      "action_diff_summary": "last_action_diff at (1221,154): roi_changed_px=3149/32768 (9.61%), screen_changed=2.99%"
+    },
+    {
+      "claim_id": "gemini-4-neon__vikunja_s02_add_urgent_task__hd_light_100__projects_view__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s02_add_urgent_task",
+      "actor_model": "gemini-4-neon",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "projects_view",
+      "ground_truth_passed": true,
+      "steps": 4,
+      "action_diff_summary": "last_action_diff at (1203,183): roi_changed_px=3129/32768 (9.55%), screen_changed=3.36%"
+    },
+    {
+      "claim_id": "gemini-4-neon__vikunja_s02_add_urgent_task__fhd_dark_125__overview__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s02_add_urgent_task",
+      "actor_model": "gemini-4-neon",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "overview",
+      "ground_truth_passed": true,
+      "steps": 3,
+      "action_diff_summary": "last_action_diff at (1586,153): roi_changed_px=4800/32768 (14.65%), screen_changed=1.23%"
+    },
+    {
+      "claim_id": "gemini-4-neon__vikunja_s02_add_urgent_task__fhd_dark_125__projects_view__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s02_add_urgent_task",
+      "actor_model": "gemini-4-neon",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "projects_view",
+      "ground_truth_passed": true,
+      "steps": 4,
+      "action_diff_summary": "last_action_diff at (1569,181): roi_changed_px=4604/32768 (14.05%), screen_changed=1.74%"
+    },
+    {
+      "claim_id": "gemini-4-neon__vikunja_s02_add_urgent_task__tiled_960_dark__overview__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s02_add_urgent_task",
+      "actor_model": "gemini-4-neon",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "overview",
+      "ground_truth_passed": true,
+      "steps": 3,
+      "action_diff_summary": "last_action_diff at (900,153): roi_changed_px=3128/32768 (9.55%), screen_changed=2.43%"
+    },
+    {
+      "claim_id": "gemini-4-neon__vikunja_s02_add_urgent_task__tiled_960_dark__projects_view__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s02_add_urgent_task",
+      "actor_model": "gemini-4-neon",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "projects_view",
+      "ground_truth_passed": true,
+      "steps": 4,
+      "action_diff_summary": "last_action_diff at (883,183): roi_changed_px=2966/32768 (9.05%), screen_changed=3.52%"
+    },
+    {
+      "claim_id": "gemini-4-neon_unfused__gitea_s01_create_issue__hd_light_100__dashboard__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s01_create_issue",
+      "actor_model": "gemini-4-neon_unfused",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "dashboard",
+      "ground_truth_passed": true,
+      "steps": 8,
+      "action_diff_summary": "last_action_diff at (858,547): roi_changed_px=5902/32768 (18.01%), screen_changed=14.57%"
+    },
+    {
+      "claim_id": "gemini-4-neon_unfused__gitea_s01_create_issue__hd_light_100__issues_tab__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s01_create_issue",
+      "actor_model": "gemini-4-neon_unfused",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "issues_tab",
+      "ground_truth_passed": true,
+      "steps": 6,
+      "action_diff_summary": "last_action_diff at (858,547): roi_changed_px=5902/32768 (18.01%), screen_changed=14.64%"
+    },
+    {
+      "claim_id": "gemini-4-neon_unfused__gitea_s01_create_issue__fhd_dark_125__dashboard__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s01_create_issue",
+      "actor_model": "gemini-4-neon_unfused",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "dashboard",
+      "ground_truth_passed": true,
+      "steps": 8,
+      "action_diff_summary": "last_action_diff at (1210,549): roi_changed_px=8558/32768 (26.12%), screen_changed=5.98%"
+    },
+    {
+      "claim_id": "gemini-4-neon_unfused__gitea_s01_create_issue__fhd_dark_125__issues_tab__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s01_create_issue",
+      "actor_model": "gemini-4-neon_unfused",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "issues_tab",
+      "ground_truth_passed": true,
+      "steps": 6,
+      "action_diff_summary": "last_action_diff at (1210,548): roi_changed_px=8557/32768 (26.11%), screen_changed=5.97%"
+    },
+    {
+      "claim_id": "gemini-4-neon_unfused__gitea_s01_create_issue__tiled_960_dark__dashboard__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s01_create_issue",
+      "actor_model": "gemini-4-neon_unfused",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "dashboard",
+      "ground_truth_passed": true,
+      "steps": 8,
+      "action_diff_summary": "last_action_diff at (554,548): roi_changed_px=6193/32768 (18.90%), screen_changed=11.08%"
+    },
+    {
+      "claim_id": "gemini-4-neon_unfused__gitea_s01_create_issue__tiled_960_dark__issues_tab__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s01_create_issue",
+      "actor_model": "gemini-4-neon_unfused",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "issues_tab",
+      "ground_truth_passed": true,
+      "steps": 6,
+      "action_diff_summary": "last_action_diff at (554,548): roi_changed_px=6193/32768 (18.90%), screen_changed=11.03%"
+    },
+    {
+      "claim_id": "gemini-4-neon_unfused__gitea_s02_create_bug_issue__hd_light_100__dashboard__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s02_create_bug_issue",
+      "actor_model": "gemini-4-neon_unfused",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "dashboard",
+      "ground_truth_passed": true,
+      "steps": 8,
+      "action_diff_summary": "last_action_diff at (858,548): roi_changed_px=5880/32768 (17.94%), screen_changed=14.48%"
+    },
+    {
+      "claim_id": "gemini-4-neon_unfused__gitea_s02_create_bug_issue__hd_light_100__issues_tab__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s02_create_bug_issue",
+      "actor_model": "gemini-4-neon_unfused",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "issues_tab",
+      "ground_truth_passed": true,
+      "steps": 6,
+      "action_diff_summary": "last_action_diff at (858,547): roi_changed_px=5902/32768 (18.01%), screen_changed=14.45%"
+    },
+    {
+      "claim_id": "gemini-4-neon_unfused__gitea_s02_create_bug_issue__fhd_dark_125__dashboard__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s02_create_bug_issue",
+      "actor_model": "gemini-4-neon_unfused",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "dashboard",
+      "ground_truth_passed": true,
+      "steps": 8,
+      "action_diff_summary": "last_action_diff at (1210,548): roi_changed_px=8557/32768 (26.11%), screen_changed=5.95%"
+    },
+    {
+      "claim_id": "gemini-4-neon_unfused__gitea_s02_create_bug_issue__fhd_dark_125__issues_tab__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s02_create_bug_issue",
+      "actor_model": "gemini-4-neon_unfused",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "issues_tab",
+      "ground_truth_passed": true,
+      "steps": 6,
+      "action_diff_summary": "last_action_diff at (1210,548): roi_changed_px=8557/32768 (26.11%), screen_changed=5.91%"
+    },
+    {
+      "claim_id": "gemini-4-neon_unfused__gitea_s02_create_bug_issue__tiled_960_dark__dashboard__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s02_create_bug_issue",
+      "actor_model": "gemini-4-neon_unfused",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "dashboard",
+      "ground_truth_passed": true,
+      "steps": 8,
+      "action_diff_summary": "last_action_diff at (554,548): roi_changed_px=6193/32768 (18.90%), screen_changed=11.03%"
+    },
+    {
+      "claim_id": "gemini-4-neon_unfused__gitea_s02_create_bug_issue__tiled_960_dark__issues_tab__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s02_create_bug_issue",
+      "actor_model": "gemini-4-neon_unfused",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "issues_tab",
+      "ground_truth_passed": true,
+      "steps": 6,
+      "action_diff_summary": "last_action_diff at (554,548): roi_changed_px=6193/32768 (18.90%), screen_changed=10.99%"
+    },
+    {
+      "claim_id": "gemini-4-neon_unfused__memos_s01_post_note__hd_light_100__home_feed__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s01_post_note",
+      "actor_model": "gemini-4-neon_unfused",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "home_feed",
+      "ground_truth_passed": false,
+      "steps": 10,
+      "action_diff_summary": "last_action_diff at (384,58): roi_changed_px=0/32768 (0.00%), screen_changed=0.03%"
+    },
+    {
+      "claim_id": "gemini-4-neon_unfused__memos_s01_post_note__hd_light_100__explore_tab__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s01_post_note",
+      "actor_model": "gemini-4-neon_unfused",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "explore_tab",
+      "ground_truth_passed": false,
+      "steps": 10,
+      "action_diff_summary": "last_action_diff at (333,58): roi_changed_px=0/32768 (0.00%), screen_changed=0.00%"
+    },
+    {
+      "claim_id": "gemini-4-neon_unfused__memos_s01_post_note__fhd_dark_125__home_feed__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s01_post_note",
+      "actor_model": "gemini-4-neon_unfused",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "home_feed",
+      "ground_truth_passed": false,
+      "steps": 10,
+      "action_diff_summary": "last_action_diff at (768,59): roi_changed_px=0/32768 (0.00%), screen_changed=0.00%"
+    },
+    {
+      "claim_id": "gemini-4-neon_unfused__memos_s01_post_note__fhd_dark_125__explore_tab__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s01_post_note",
+      "actor_model": "gemini-4-neon_unfused",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "explore_tab",
+      "ground_truth_passed": false,
+      "steps": 10,
+      "action_diff_summary": "last_action_diff at (768,59): roi_changed_px=0/32768 (0.00%), screen_changed=0.00%"
+    },
+    {
+      "claim_id": "gemini-4-neon_unfused__memos_s01_post_note__tiled_960_dark__home_feed__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s01_post_note",
+      "actor_model": "gemini-4-neon_unfused",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "home_feed",
+      "ground_truth_passed": true,
+      "steps": 4,
+      "action_diff_summary": "last_action_diff at (641,151): roi_changed_px=2668/32768 (8.14%), screen_changed=1.90%"
+    },
+    {
+      "claim_id": "gemini-4-neon_unfused__memos_s01_post_note__tiled_960_dark__explore_tab__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s01_post_note",
+      "actor_model": "gemini-4-neon_unfused",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "explore_tab",
+      "ground_truth_passed": true,
+      "steps": 5,
+      "action_diff_summary": "last_action_diff at (641,152): roi_changed_px=2668/32768 (8.14%), screen_changed=1.81%"
+    },
+    {
+      "claim_id": "gemini-4-neon_unfused__memos_s02_post_tagged_note__hd_light_100__home_feed__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s02_post_tagged_note",
+      "actor_model": "gemini-4-neon_unfused",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "home_feed",
+      "ground_truth_passed": false,
+      "steps": 10,
+      "action_diff_summary": "last_action_diff at (333,59): roi_changed_px=0/32768 (0.00%), screen_changed=0.00%"
+    },
+    {
+      "claim_id": "gemini-4-neon_unfused__memos_s02_post_tagged_note__hd_light_100__explore_tab__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s02_post_tagged_note",
+      "actor_model": "gemini-4-neon_unfused",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "explore_tab",
+      "ground_truth_passed": false,
+      "steps": 10,
+      "action_diff_summary": "last_action_diff at (358,59): roi_changed_px=0/32768 (0.00%), screen_changed=0.04%"
+    },
+    {
+      "claim_id": "gemini-4-neon_unfused__memos_s02_post_tagged_note__fhd_dark_125__home_feed__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s02_post_tagged_note",
+      "actor_model": "gemini-4-neon_unfused",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "home_feed",
+      "ground_truth_passed": false,
+      "steps": 10,
+      "action_diff_summary": "last_action_diff at (768,59): roi_changed_px=0/32768 (0.00%), screen_changed=0.00%"
+    },
+    {
+      "claim_id": "gemini-4-neon_unfused__memos_s02_post_tagged_note__fhd_dark_125__explore_tab__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s02_post_tagged_note",
+      "actor_model": "gemini-4-neon_unfused",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "explore_tab",
+      "ground_truth_passed": false,
+      "steps": 10,
+      "action_diff_summary": "last_action_diff at (768,59): roi_changed_px=0/32768 (0.00%), screen_changed=0.00%"
+    },
+    {
+      "claim_id": "gemini-4-neon_unfused__memos_s02_post_tagged_note__tiled_960_dark__home_feed__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s02_post_tagged_note",
+      "actor_model": "gemini-4-neon_unfused",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "home_feed",
+      "ground_truth_passed": true,
+      "steps": 4,
+      "action_diff_summary": "last_action_diff at (641,152): roi_changed_px=4445/32768 (13.57%), screen_changed=2.40%"
+    },
+    {
+      "claim_id": "gemini-4-neon_unfused__memos_s02_post_tagged_note__tiled_960_dark__explore_tab__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s02_post_tagged_note",
+      "actor_model": "gemini-4-neon_unfused",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "explore_tab",
+      "ground_truth_passed": true,
+      "steps": 5,
+      "action_diff_summary": "last_action_diff at (641,152): roi_changed_px=4325/32768 (13.20%), screen_changed=2.45%"
+    },
+    {
+      "claim_id": "gemini-4-neon_unfused__vikunja_s01_add_task__hd_light_100__overview__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s01_add_task",
+      "actor_model": "gemini-4-neon_unfused",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "overview",
+      "ground_truth_passed": false,
+      "steps": 10,
+      "action_diff_summary": "last_action_diff at (576,154): roi_changed_px=0/32768 (0.00%), screen_changed=0.00%"
+    },
+    {
+      "claim_id": "gemini-4-neon_unfused__vikunja_s01_add_task__hd_light_100__projects_view__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s01_add_task",
+      "actor_model": "gemini-4-neon_unfused",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "projects_view",
+      "ground_truth_passed": true,
+      "steps": 5,
+      "action_diff_summary": "last_action_diff at (1221,154): roi_changed_px=3149/32768 (9.61%), screen_changed=2.90%"
+    },
+    {
+      "claim_id": "gemini-4-neon_unfused__vikunja_s01_add_task__fhd_dark_125__overview__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s01_add_task",
+      "actor_model": "gemini-4-neon_unfused",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "overview",
+      "ground_truth_passed": false,
+      "steps": 10,
+      "action_diff_summary": "last_action_diff at (864,153): roi_changed_px=0/32768 (0.00%), screen_changed=0.00%"
+    },
+    {
+      "claim_id": "gemini-4-neon_unfused__vikunja_s01_add_task__fhd_dark_125__projects_view__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s01_add_task",
+      "actor_model": "gemini-4-neon_unfused",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "projects_view",
+      "ground_truth_passed": false,
+      "steps": 10,
+      "action_diff_summary": "last_action_diff at (864,153): roi_changed_px=0/32768 (0.00%), screen_changed=0.00%"
+    },
+    {
+      "claim_id": "gemini-4-neon_unfused__vikunja_s01_add_task__tiled_960_dark__overview__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s01_add_task",
+      "actor_model": "gemini-4-neon_unfused",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "overview",
+      "ground_truth_passed": true,
+      "steps": 4,
+      "action_diff_summary": "last_action_diff at (900,153): roi_changed_px=3128/32768 (9.55%), screen_changed=2.57%"
+    },
+    {
+      "claim_id": "gemini-4-neon_unfused__vikunja_s01_add_task__tiled_960_dark__projects_view__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s01_add_task",
+      "actor_model": "gemini-4-neon_unfused",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "projects_view",
+      "ground_truth_passed": true,
+      "steps": 5,
+      "action_diff_summary": "last_action_diff at (900,153): roi_changed_px=3128/32768 (9.55%), screen_changed=2.43%"
+    },
+    {
+      "claim_id": "gemini-4-neon_unfused__vikunja_s02_add_urgent_task__hd_light_100__overview__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s02_add_urgent_task",
+      "actor_model": "gemini-4-neon_unfused",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "overview",
+      "ground_truth_passed": true,
+      "steps": 7,
+      "action_diff_summary": "last_action_diff at (1220,154): roi_changed_px=3149/32768 (9.61%), screen_changed=3.12%"
+    },
+    {
+      "claim_id": "gemini-4-neon_unfused__vikunja_s02_add_urgent_task__hd_light_100__projects_view__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s02_add_urgent_task",
+      "actor_model": "gemini-4-neon_unfused",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "projects_view",
+      "ground_truth_passed": false,
+      "steps": 10,
+      "action_diff_summary": "last_action_diff at (576,183): roi_changed_px=0/32768 (0.00%), screen_changed=0.00%"
+    },
+    {
+      "claim_id": "gemini-4-neon_unfused__vikunja_s02_add_urgent_task__fhd_dark_125__overview__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s02_add_urgent_task",
+      "actor_model": "gemini-4-neon_unfused",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "overview",
+      "ground_truth_passed": false,
+      "steps": 10,
+      "action_diff_summary": "last_action_diff at (864,153): roi_changed_px=0/32768 (0.00%), screen_changed=0.00%"
+    },
+    {
+      "claim_id": "gemini-4-neon_unfused__vikunja_s02_add_urgent_task__fhd_dark_125__projects_view__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s02_add_urgent_task",
+      "actor_model": "gemini-4-neon_unfused",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "projects_view",
+      "ground_truth_passed": false,
+      "steps": 10,
+      "action_diff_summary": "last_action_diff at (864,183): roi_changed_px=0/32768 (0.00%), screen_changed=0.00%"
+    },
+    {
+      "claim_id": "gemini-4-neon_unfused__vikunja_s02_add_urgent_task__tiled_960_dark__overview__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s02_add_urgent_task",
+      "actor_model": "gemini-4-neon_unfused",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "overview",
+      "ground_truth_passed": true,
+      "steps": 4,
+      "action_diff_summary": "last_action_diff at (900,153): roi_changed_px=3128/32768 (9.55%), screen_changed=2.72%"
+    },
+    {
+      "claim_id": "gemini-4-neon_unfused__vikunja_s02_add_urgent_task__tiled_960_dark__projects_view__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s02_add_urgent_task",
+      "actor_model": "gemini-4-neon_unfused",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "projects_view",
+      "ground_truth_passed": true,
+      "steps": 5,
+      "action_diff_summary": "last_action_diff at (883,183): roi_changed_px=2966/32768 (9.05%), screen_changed=3.57%"
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__gitea_s01_create_issue__hd_light_100__dashboard__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s01_create_issue",
+      "actor_model": "claude-sonnet-4-6",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "dashboard",
+      "ground_truth_passed": false,
+      "steps": 10,
+      "action_diff_summary": "last_action_diff at (508,192): roi_changed_px=0/32768 (0.00%), screen_changed=0.00%"
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__gitea_s01_create_issue__hd_light_100__issues_tab__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s01_create_issue",
+      "actor_model": "claude-sonnet-4-6",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "issues_tab",
+      "ground_truth_passed": false,
+      "steps": 10,
+      "action_diff_summary": "last_action_diff at (508,192): roi_changed_px=0/32768 (0.00%), screen_changed=0.00%"
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__gitea_s01_create_issue__fhd_dark_125__dashboard__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s01_create_issue",
+      "actor_model": "claude-sonnet-4-6",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "dashboard",
+      "ground_truth_passed": false,
+      "steps": 10,
+      "action_diff_summary": "last_action_diff at (831,384): roi_changed_px=0/32768 (0.00%), screen_changed=0.00%"
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__gitea_s01_create_issue__fhd_dark_125__issues_tab__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s01_create_issue",
+      "actor_model": "claude-sonnet-4-6",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "issues_tab",
+      "ground_truth_passed": false,
+      "steps": 10,
+      "action_diff_summary": "last_action_diff at (827,189): roi_changed_px=0/32768 (0.00%), screen_changed=0.00%"
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__gitea_s01_create_issue__tiled_960_dark__dashboard__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s01_create_issue",
+      "actor_model": "claude-sonnet-4-6",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "dashboard",
+      "ground_truth_passed": true,
+      "steps": 10,
+      "action_diff_summary": "last_action_diff at (554,547): roi_changed_px=293/32768 (0.89%), screen_changed=0.47%"
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__gitea_s01_create_issue__tiled_960_dark__issues_tab__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s01_create_issue",
+      "actor_model": "claude-sonnet-4-6",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "issues_tab",
+      "ground_truth_passed": true,
+      "steps": 10,
+      "action_diff_summary": "last_action_diff at (554,547): roi_changed_px=0/32768 (0.00%), screen_changed=0.00%"
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__gitea_s02_create_bug_issue__hd_light_100__dashboard__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s02_create_bug_issue",
+      "actor_model": "claude-sonnet-4-6",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "dashboard",
+      "ground_truth_passed": false,
+      "steps": 10,
+      "action_diff_summary": "last_action_diff at (508,192): roi_changed_px=0/32768 (0.00%), screen_changed=0.33%"
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__gitea_s02_create_bug_issue__hd_light_100__issues_tab__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s02_create_bug_issue",
+      "actor_model": "claude-sonnet-4-6",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "issues_tab",
+      "ground_truth_passed": false,
+      "steps": 10,
+      "action_diff_summary": "last_action_diff at (508,192): roi_changed_px=0/32768 (0.00%), screen_changed=0.32%"
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__gitea_s02_create_bug_issue__fhd_dark_125__dashboard__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s02_create_bug_issue",
+      "actor_model": "claude-sonnet-4-6",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "dashboard",
+      "ground_truth_passed": false,
+      "steps": 10,
+      "action_diff_summary": "last_action_diff at (832,191): roi_changed_px=1024/32768 (3.12%), screen_changed=3.51%"
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__gitea_s02_create_bug_issue__fhd_dark_125__issues_tab__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s02_create_bug_issue",
+      "actor_model": "claude-sonnet-4-6",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "issues_tab",
+      "ground_truth_passed": false,
+      "steps": 10,
+      "action_diff_summary": "last_action_diff at (827,189): roi_changed_px=0/32768 (0.00%), screen_changed=0.00%"
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__gitea_s02_create_bug_issue__tiled_960_dark__dashboard__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s02_create_bug_issue",
+      "actor_model": "claude-sonnet-4-6",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "dashboard",
+      "ground_truth_passed": true,
+      "steps": 10,
+      "action_diff_summary": "last_action_diff at (554,547): roi_changed_px=293/32768 (0.89%), screen_changed=0.47%"
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__gitea_s02_create_bug_issue__tiled_960_dark__issues_tab__r0",
+      "app_id": "gitea_real_docker",
+      "scenario_id": "gitea_s02_create_bug_issue",
+      "actor_model": "claude-sonnet-4-6",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "issues_tab",
+      "ground_truth_passed": true,
+      "steps": 7,
+      "action_diff_summary": "last_action_diff at (554,547): roi_changed_px=6238/32768 (19.04%), screen_changed=10.93%"
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__memos_s01_post_note__hd_light_100__home_feed__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s01_post_note",
+      "actor_model": "claude-sonnet-4-6",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "home_feed",
+      "ground_truth_passed": true,
+      "steps": 5,
+      "action_diff_summary": "last_action_diff at (942,151): roi_changed_px=0/32768 (0.00%), screen_changed=0.00%"
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__memos_s01_post_note__hd_light_100__explore_tab__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s01_post_note",
+      "actor_model": "claude-sonnet-4-6",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "explore_tab",
+      "ground_truth_passed": true,
+      "steps": 10,
+      "action_diff_summary": "last_action_diff at (942,151): roi_changed_px=2565/32768 (7.83%), screen_changed=1.87%"
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__memos_s01_post_note__fhd_dark_125__home_feed__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s01_post_note",
+      "actor_model": "claude-sonnet-4-6",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "home_feed",
+      "ground_truth_passed": false,
+      "steps": 10,
+      "action_diff_summary": "last_action_diff at (943,94): roi_changed_px=0/32768 (0.00%), screen_changed=0.00%"
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__memos_s01_post_note__fhd_dark_125__explore_tab__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s01_post_note",
+      "actor_model": "claude-sonnet-4-6",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "explore_tab",
+      "ground_truth_passed": false,
+      "steps": 10,
+      "action_diff_summary": "last_action_diff at (945,54): roi_changed_px=0/32768 (0.00%), screen_changed=0.00%"
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__memos_s01_post_note__tiled_960_dark__home_feed__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s01_post_note",
+      "actor_model": "claude-sonnet-4-6",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "home_feed",
+      "ground_truth_passed": true,
+      "steps": 4,
+      "action_diff_summary": "last_action_diff at (641,151): roi_changed_px=2668/32768 (8.14%), screen_changed=2.05%"
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__memos_s01_post_note__tiled_960_dark__explore_tab__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s01_post_note",
+      "actor_model": "claude-sonnet-4-6",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "explore_tab",
+      "ground_truth_passed": true,
+      "steps": 5,
+      "action_diff_summary": "last_action_diff at (640,151): roi_changed_px=2668/32768 (8.14%), screen_changed=1.89%"
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__memos_s02_post_tagged_note__hd_light_100__home_feed__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s02_post_tagged_note",
+      "actor_model": "claude-sonnet-4-6",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "home_feed",
+      "ground_truth_passed": true,
+      "steps": 10,
+      "action_diff_summary": "last_action_diff at (632,56): roi_changed_px=3312/32768 (10.11%), screen_changed=1.24%"
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__memos_s02_post_tagged_note__hd_light_100__explore_tab__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s02_post_tagged_note",
+      "actor_model": "claude-sonnet-4-6",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "explore_tab",
+      "ground_truth_passed": true,
+      "steps": 10,
+      "action_diff_summary": "last_action_diff at (632,56): roi_changed_px=0/32768 (0.00%), screen_changed=0.00%"
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__memos_s02_post_tagged_note__fhd_dark_125__home_feed__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s02_post_tagged_note",
+      "actor_model": "claude-sonnet-4-6",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "home_feed",
+      "ground_truth_passed": false,
+      "steps": 10,
+      "action_diff_summary": "last_action_diff at (945,52): roi_changed_px=0/32768 (0.00%), screen_changed=0.00%"
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__memos_s02_post_tagged_note__fhd_dark_125__explore_tab__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s02_post_tagged_note",
+      "actor_model": "claude-sonnet-4-6",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "explore_tab",
+      "ground_truth_passed": false,
+      "steps": 10,
+      "action_diff_summary": "last_action_diff at (945,54): roi_changed_px=0/32768 (0.00%), screen_changed=0.00%"
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__memos_s02_post_tagged_note__tiled_960_dark__home_feed__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s02_post_tagged_note",
+      "actor_model": "claude-sonnet-4-6",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "home_feed",
+      "ground_truth_passed": true,
+      "steps": 4,
+      "action_diff_summary": "last_action_diff at (640,151): roi_changed_px=4492/32768 (13.71%), screen_changed=2.44%"
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__memos_s02_post_tagged_note__tiled_960_dark__explore_tab__r0",
+      "app_id": "memos_real_docker",
+      "scenario_id": "memos_s02_post_tagged_note",
+      "actor_model": "claude-sonnet-4-6",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "explore_tab",
+      "ground_truth_passed": true,
+      "steps": 5,
+      "action_diff_summary": "last_action_diff at (640,151): roi_changed_px=4366/32768 (13.32%), screen_changed=2.31%"
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__vikunja_s01_add_task__hd_light_100__overview__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s01_add_task",
+      "actor_model": "claude-sonnet-4-6",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "overview",
+      "ground_truth_passed": true,
+      "steps": 8,
+      "action_diff_summary": "last_action_diff at (750,154): roi_changed_px=0/32768 (0.00%), screen_changed=1.63%"
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__vikunja_s01_add_task__hd_light_100__projects_view__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s01_add_task",
+      "actor_model": "claude-sonnet-4-6",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "projects_view",
+      "ground_truth_passed": false,
+      "steps": 6,
+      "action_diff_summary": "last_action_diff at (1165,285): roi_changed_px=0/32768 (0.00%), screen_changed=5.51%"
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__vikunja_s01_add_task__fhd_dark_125__overview__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s01_add_task",
+      "actor_model": "claude-sonnet-4-6",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "overview",
+      "ground_truth_passed": false,
+      "steps": 10,
+      "action_diff_summary": "last_action_diff at (1071,152): roi_changed_px=0/32768 (0.00%), screen_changed=0.00%"
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__vikunja_s01_add_task__fhd_dark_125__projects_view__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s01_add_task",
+      "actor_model": "claude-sonnet-4-6",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "projects_view",
+      "ground_truth_passed": false,
+      "steps": 10,
+      "action_diff_summary": "last_action_diff at (1071,152): roi_changed_px=0/32768 (0.00%), screen_changed=0.00%"
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__vikunja_s01_add_task__tiled_960_dark__overview__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s01_add_task",
+      "actor_model": "claude-sonnet-4-6",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "overview",
+      "ground_truth_passed": true,
+      "steps": 4,
+      "action_diff_summary": "last_action_diff at (588,155): roi_changed_px=657/32768 (2.01%), screen_changed=3.19%"
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__vikunja_s01_add_task__tiled_960_dark__projects_view__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s01_add_task",
+      "actor_model": "claude-sonnet-4-6",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "projects_view",
+      "ground_truth_passed": true,
+      "steps": 5,
+      "action_diff_summary": "last_action_diff at (590,183): roi_changed_px=3057/32768 (9.33%), screen_changed=3.49%"
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__vikunja_s02_add_urgent_task__hd_light_100__overview__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s02_add_urgent_task",
+      "actor_model": "claude-sonnet-4-6",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "overview",
+      "ground_truth_passed": true,
+      "steps": 10,
+      "action_diff_summary": "last_action_diff at (1219,154): roi_changed_px=3149/32768 (9.61%), screen_changed=4.11%"
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__vikunja_s02_add_urgent_task__hd_light_100__projects_view__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s02_add_urgent_task",
+      "actor_model": "claude-sonnet-4-6",
+      "display_theme_id": "hd_light_100",
+      "ui_state_id": "projects_view",
+      "ground_truth_passed": true,
+      "steps": 5,
+      "action_diff_summary": "last_action_diff at (1200,181): roi_changed_px=3129/32768 (9.55%), screen_changed=4.23%"
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__vikunja_s02_add_urgent_task__fhd_dark_125__overview__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s02_add_urgent_task",
+      "actor_model": "claude-sonnet-4-6",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "overview",
+      "ground_truth_passed": true,
+      "steps": 6,
+      "action_diff_summary": "last_action_diff at (1110,152): roi_changed_px=0/32768 (0.00%), screen_changed=1.37%"
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__vikunja_s02_add_urgent_task__fhd_dark_125__projects_view__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s02_add_urgent_task",
+      "actor_model": "claude-sonnet-4-6",
+      "display_theme_id": "fhd_dark_125",
+      "ui_state_id": "projects_view",
+      "ground_truth_passed": true,
+      "steps": 8,
+      "action_diff_summary": "last_action_diff at (1568,182): roi_changed_px=4608/32768 (14.06%), screen_changed=2.27%"
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__vikunja_s02_add_urgent_task__tiled_960_dark__overview__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s02_add_urgent_task",
+      "actor_model": "claude-sonnet-4-6",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "overview",
+      "ground_truth_passed": true,
+      "steps": 4,
+      "action_diff_summary": "last_action_diff at (898,155): roi_changed_px=3128/32768 (9.55%), screen_changed=3.71%"
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__vikunja_s02_add_urgent_task__tiled_960_dark__projects_view__r0",
+      "app_id": "vikunja_real_docker",
+      "scenario_id": "vikunja_s02_add_urgent_task",
+      "actor_model": "claude-sonnet-4-6",
+      "display_theme_id": "tiled_960_dark",
+      "ui_state_id": "projects_view",
+      "ground_truth_passed": true,
+      "steps": 5,
+      "action_diff_summary": "last_action_diff at (882,182): roi_changed_px=2966/32768 (9.05%), screen_changed=4.60%"
+    }
+  ]
+}

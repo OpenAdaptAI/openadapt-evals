@@ -125,6 +125,62 @@ def main() -> None:
         fig2.savefig(fig2_path, dpi=200)
         plt.close(fig2)
 
+    # --- Figure 3: Dec 2026 Frozen-Trajectory Verifier Benchmark (AUROC & Ver/Rev-Hr @ 0% SER) ---
+    fb = _load(args.results_dir, "prism_frozen_verifier_bench_dec2026.json")
+    if fb and "verifiers" in fb:
+        view_order = [
+            ("V1_same_session", "V1\nSame-Session"),
+            ("V2_action_diff", "V2\n+ActionDiff"),
+            ("V3_start_url_reload", "V3\nstart_url"),
+            ("V4_last_url_reload", "V4\nlast_url"),
+            ("V5_two_scale_bundle", "V5\nTwo-Scale"),
+        ]
+        fig3, (cx1, cx2) = plt.subplots(1, 2, figsize=(12.0, 4.4), dpi=200)
+        xv = np.arange(len(view_order))
+        bw = 0.36
+        g_views = fb["verifiers"].get("gemini-4-neon", {})
+        c_views = fb["verifiers"].get("claude-sonnet-5-5", {})
+
+        g_auc = [g_views[k]["auroc"] for k, _ in view_order]
+        c_auc = [c_views[k]["auroc"] for k, _ in view_order]
+        cx1.bar(xv - bw / 2, g_auc, bw, label="Gemini 4 Neon ($0.0005/claim)", color="#2563eb")
+        cx1.bar(xv + bw / 2, c_auc, bw, label="Claude Sonnet 5.5 ($0.007/claim)", color="#7c3aed")
+        cx1.axhline(0.5, color="#dc2626", linestyle="--", linewidth=1.1, label="Random abstention (AUROC=0.50)")
+        for i in range(len(view_order)):
+            cx1.text(xv[i] - bw / 2, g_auc[i] + 0.015, f"{g_auc[i]:.3f}", ha="center", fontsize=8, fontweight="bold")
+            cx1.text(xv[i] + bw / 2, c_auc[i] + 0.015, f"{c_auc[i]:.3f}", ha="center", fontsize=8)
+        cx1.set_xticks(xv)
+        cx1.set_xticklabels([lbl for _, lbl in view_order], fontsize=8.5)
+        cx1.set_ylim(0.4, 1.05)
+        cx1.set_ylabel("AUROC (144 Identical Frozen Claims)")
+        cx1.set_title("A. Verification Discrimination Beyond Mere Abstention")
+        cx1.legend(frameon=False, fontsize=8, loc="upper left")
+        cx1.grid(axis="y", linestyle="--", alpha=0.35)
+
+        def _vhr_at_zero_ser(vdict: dict[str, Any]) -> float:
+            pts = [p for p in vdict.get("risk_coverage_curve", []) if p.get("selective_ser") == 0.0]
+            return max((p["verified_per_reviewer_hour"] for p in pts), default=0.0)
+
+        g_vhr = [_vhr_at_zero_ser(g_views[k]) for k, _ in view_order]
+        c_vhr = [_vhr_at_zero_ser(c_views[k]) for k, _ in view_order]
+        cx2.bar(xv - bw / 2, g_vhr, bw, label="Gemini 4 Neon", color="#059669")
+        cx2.bar(xv + bw / 2, c_vhr, bw, label="Claude Sonnet 5.5", color="#f59e0b")
+        for i in range(len(view_order)):
+            cx2.text(xv[i] - bw / 2, g_vhr[i] + 1.4, f"{g_vhr[i]:.1f}", ha="center", fontsize=8, fontweight="bold")
+            cx2.text(xv[i] + bw / 2, c_vhr[i] + 1.4, f"{c_vhr[i]:.1f}", ha="center", fontsize=8)
+        cx2.set_xticks(xv)
+        cx2.set_xticklabels([lbl for _, lbl in view_order], fontsize=8.5)
+        cx2.set_ylim(0, 84)
+        cx2.set_ylabel("Verified Completions / Reviewer-Hour (at 0.0% SER)")
+        cx2.set_title("B. Human-Review Economics at Zero Silent Errors")
+        cx2.legend(frameon=False, fontsize=8, loc="upper left")
+        cx2.grid(axis="y", linestyle="--", alpha=0.35)
+
+        plt.tight_layout()
+        fig3_path = args.out_dir / "fig3_frozen_verifier_auroc_and_economics.png"
+        fig3.savefig(fig3_path, dpi=200)
+        plt.close(fig3)
+
     print("Generated figures in:", args.out_dir)
     for p in sorted(args.out_dir.glob("*.png")):
         print(" ", p.name, p.stat().st_size, "bytes")
