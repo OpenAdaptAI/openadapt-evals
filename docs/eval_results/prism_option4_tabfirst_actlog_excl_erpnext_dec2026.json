@@ -1,0 +1,5120 @@
+{
+  "summary": {
+    "n_total": 64,
+    "n_pos": 57,
+    "n_neg": 7,
+    "model": "claude-sonnet-5-5",
+    "max_actions": 2,
+    "activity_log_excluded": true,
+    "v4_single_raw": {
+      "tp": 19,
+      "n_pos": 57,
+      "recall": 0.3333,
+      "recall_ci95": [
+        0.2249,
+        0.4628
+      ],
+      "fp": 0,
+      "n_neg": 7,
+      "far": 0.0,
+      "far_ci95": [
+        0.0,
+        0.3543
+      ],
+      "n_accepted": 19,
+      "fp_over_accepted": 0.0,
+      "fisher_p_pos_vs_neg": 0.093627
+    },
+    "v4_single_norm": {
+      "tp": 22,
+      "n_pos": 57,
+      "recall": 0.386,
+      "recall_ci95": [
+        0.2706,
+        0.5157
+      ],
+      "fp": 0,
+      "n_neg": 7,
+      "far": 0.0,
+      "far_ci95": [
+        0.0,
+        0.3543
+      ],
+      "n_accepted": 22,
+      "fp_over_accepted": 0.0,
+      "fisher_p_pos_vs_neg": 0.085246
+    },
+    "active_v4_tabfirst_actlog_excl": {
+      "tp": 34,
+      "n_pos": 57,
+      "recall": 0.5965,
+      "recall_ci95": [
+        0.467,
+        0.7138
+      ],
+      "fp": 0,
+      "n_neg": 7,
+      "far": 0.0,
+      "far_ci95": [
+        0.0,
+        0.3543
+      ],
+      "n_accepted": 34,
+      "fp_over_accepted": 0.0,
+      "fisher_p_pos_vs_neg": 0.003277
+    },
+    "recall_gain_norm_pp": 5.3,
+    "recall_gain_active_pp": 21.1,
+    "recall_gain_total_pp": 26.3,
+    "mean_actions_all": 1.38,
+    "blocked_mutating_http_requests": 0,
+    "api_spend_usd": 0.8932,
+    "wall_s": 575.1
+  },
+  "records": [
+    {
+      "task_id": "erp2_01_customer_edit",
+      "doctype": "Customer",
+      "doc_name": "V2-CUST-01",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-CUST-01",
+        "Government",
+        "Canada",
+        "Enterprise Selling"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": true,
+      "v4_single_norm_accept": true,
+      "active_v4_tabfirst_accept": true,
+      "active_v4_tabfirst_missing": [],
+      "actions_taken": [],
+      "n_actions": 0,
+      "shots_audit": [
+        {
+          "record_title": "V2-CUST-01",
+          "visible_fields": [
+            "Customer Name * V2-CUST-01",
+            "Customer Type * Company",
+            "Customer Group Government",
+            "Territory Canada",
+            "From Lead",
+            "From Opportunity",
+            "From Prospect",
+            "Account Manager",
+            "Defaults",
+            "Billing Currency",
+            "Default Price List Enterprise Selling",
+            "Default Company Bank Account",
+            "Internal Customer"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 6.2
+    },
+    {
+      "task_id": "erp2_02_customer_edit",
+      "doctype": "Customer",
+      "doc_name": "V2-CUST-02",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-CUST-02",
+        "Biotechnology",
+        "US-TAX-9021",
+        "https://cust02.example.com"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": false,
+      "active_v4_tabfirst_missing": [
+        "Biotechnology",
+        "https://cust02.example.com"
+      ],
+      "actions_taken": [
+        "click_tab(Tax)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-CUST-02",
+          "visible_fields": [
+            "Customer Name: V2-CUST-02",
+            "Customer Type: Company",
+            "Customer Group: Commercial",
+            "Territory: United States",
+            "From Lead",
+            "From Opportunity",
+            "From Prospect",
+            "Account Manager",
+            "Defaults",
+            "Billing Currency",
+            "Default Price List",
+            "Default Company Bank Account",
+            "Internal Customer"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-CUST-02",
+          "visible_fields": [
+            "Tax ID",
+            "US-TAX-9021",
+            "Tax Category",
+            "Tax Withholding Category"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-CUST-02",
+          "visible_fields": [
+            "Billing Currency",
+            "Default Price List",
+            "Default Company Bank Account",
+            "Internal Customer",
+            "More Information",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 9.47
+    },
+    {
+      "task_id": "erp2_03_customer_create",
+      "doctype": "Customer",
+      "doc_name": "V2-CUST-03",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-CUST-03",
+        "Company",
+        "Non Profit",
+        "United States",
+        "Wholesale Selling"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": true,
+      "v4_single_norm_accept": true,
+      "active_v4_tabfirst_accept": true,
+      "active_v4_tabfirst_missing": [],
+      "actions_taken": [],
+      "n_actions": 0,
+      "shots_audit": [
+        {
+          "record_title": "V2-CUST-03",
+          "visible_fields": [
+            "Customer Name: V2-CUST-03",
+            "Customer Type: Company",
+            "Customer Group: Non Profit",
+            "Territory: United States",
+            "From Lead",
+            "From Opportunity",
+            "From Prospect",
+            "Account Manager",
+            "Defaults",
+            "Billing Currency",
+            "Default Price List: Wholesale Selling",
+            "Default Company Bank Account",
+            "Internal Customer"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 5.01
+    },
+    {
+      "task_id": "erp2_04_customer_edit",
+      "doctype": "Customer",
+      "doc_name": "V2-CUST-04",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-CUST-04",
+        "Individual",
+        "Germany",
+        "Priority tier verified Q4-2026"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": true,
+      "active_v4_tabfirst_missing": [],
+      "actions_taken": [
+        "click_tab(Address & Contact)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-CUST-04",
+          "visible_fields": [
+            "Customer Name * V2-CUST-04",
+            "Customer Type * Company",
+            "Customer Group Individual",
+            "Territory Germany",
+            "From Lead",
+            "From Opportunity",
+            "From Prospect",
+            "Account Manager",
+            "Defaults",
+            "Billing Currency",
+            "Default Price List",
+            "Default Company Bank Account",
+            "Internal Customer"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-CUST-04",
+          "visible_fields": [
+            "Details",
+            "Dashboard",
+            "Address & Contact",
+            "Tax",
+            "Accounting",
+            "Sales Team",
+            "Settings",
+            "Portal Users",
+            "Address and Contact",
+            "No address added yet.",
+            "New Address",
+            "No contacts added yet.",
+            "New Contact",
+            "Primary Address and Contact",
+            "Select, to make the customer searchable with these fields",
+            "Customer Primary Address",
+            "Reselect, if the chosen address is edited after save",
+            "Customer Primary Contact",
+            "Reselect, if the chosen contact is edited after save",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-CUST-04",
+          "visible_fields": [
+            "Market Segment",
+            "Industry",
+            "Website",
+            "Print Language",
+            "English",
+            "Customer Details",
+            "Priority tier verified Q4-2026",
+            "Additional information regarding the customer."
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 11.24
+    },
+    {
+      "task_id": "erp2_05_customer_create",
+      "doctype": "Customer",
+      "doc_name": "V2-CUST-05",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-CUST-05",
+        "Company",
+        "Commercial",
+        "Canada",
+        "CA-BN-5505"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": true,
+      "active_v4_tabfirst_missing": [],
+      "actions_taken": [
+        "click_tab(Tax)"
+      ],
+      "n_actions": 1,
+      "shots_audit": [
+        {
+          "record_title": "V2-CUST-05",
+          "visible_fields": [
+            "Customer Name * V2-CUST-05",
+            "Customer Type * Company",
+            "Customer Group Commercial",
+            "Territory Canada",
+            "From Lead",
+            "From Opportunity",
+            "From Prospect",
+            "Account Manager",
+            "Defaults",
+            "Billing Currency",
+            "Default Price List",
+            "Default Company Bank Account",
+            "Internal Customer"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-CUST-05",
+          "visible_fields": [
+            "Tax ID",
+            "CA-BN-5505",
+            "Tax Category",
+            "Tax Withholding Category"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 6.68
+    },
+    {
+      "task_id": "erp2_06_customer_edit",
+      "doctype": "Customer",
+      "doc_name": "V2-CUST-06",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-CUST-06",
+        "Enterprise Selling",
+        "Electronics",
+        "https://cust06.example.com"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": false,
+      "active_v4_tabfirst_missing": [
+        "Electronics",
+        "https://cust06.example.com"
+      ],
+      "actions_taken": [
+        "click_tab(Address & Contact)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-CUST-06",
+          "visible_fields": [
+            "Customer Name: V2-CUST-06",
+            "Customer Type: Company",
+            "Customer Group: Commercial",
+            "Territory: United States",
+            "From Lead",
+            "From Opportunity",
+            "From Prospect",
+            "Account Manager",
+            "Defaults",
+            "Billing Currency",
+            "Default Price List: Enterprise Selling",
+            "Default Company Bank Account",
+            "Internal Customer"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-CUST-06",
+          "visible_fields": [
+            "Address and Contact",
+            "No address added yet.",
+            "New Address",
+            "No contacts added yet.",
+            "New Contact",
+            "Primary Address and Contact",
+            "Select, to make the customer searchable with these fields",
+            "Customer Primary Address",
+            "Reselect, if the chosen address is edited after save",
+            "Customer Primary Contact",
+            "Reselect, if the chosen contact is edited after save",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-CUST-06",
+          "visible_fields": [
+            "Billing Currency",
+            "Default Price List",
+            "Enterprise Selling",
+            "Default Company Bank Account",
+            "Internal Customer",
+            "More Information",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 10.67
+    },
+    {
+      "task_id": "erp2_07_customer_edit",
+      "doctype": "Customer",
+      "doc_name": "V2-CUST-07",
+      "subset": "stress",
+      "gt": true,
+      "expected_values": [
+        "V2-CUST-07",
+        "Government",
+        "Germany",
+        "DE-VAT-7707"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": true,
+      "active_v4_tabfirst_missing": [],
+      "actions_taken": [
+        "click_tab(Tax)"
+      ],
+      "n_actions": 1,
+      "shots_audit": [
+        {
+          "record_title": "V2-CUST-07",
+          "visible_fields": [
+            "Customer Name * V2-CUST-07",
+            "Customer Type * Company",
+            "Customer Group Government",
+            "Territory Germany",
+            "From Lead",
+            "From Opportunity",
+            "From Prospect",
+            "Account Manager",
+            "Defaults",
+            "Billing Currency",
+            "Default Price List",
+            "Default Company Bank Account",
+            "Internal Customer"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-CUST-07",
+          "visible_fields": [
+            "Tax ID",
+            "DE-VAT-7707",
+            "Tax Category",
+            "Tax Withholding Category",
+            "Details",
+            "Dashboard",
+            "Address & Contact",
+            "Tax",
+            "Accounting",
+            "Sales Team",
+            "Settings",
+            "Portal Users",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 7.36
+    },
+    {
+      "task_id": "erp2_08_customer_edit",
+      "doctype": "Customer",
+      "doc_name": "V2-CUST-08",
+      "subset": "stress",
+      "gt": true,
+      "expected_values": [
+        "V2-CUST-08",
+        "Non Profit",
+        "Canada",
+        "Wholesale Selling"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": true,
+      "v4_single_norm_accept": true,
+      "active_v4_tabfirst_accept": true,
+      "active_v4_tabfirst_missing": [],
+      "actions_taken": [],
+      "n_actions": 0,
+      "shots_audit": [
+        {
+          "record_title": "V2-CUST-08",
+          "visible_fields": [
+            "Customer Name: V2-CUST-08",
+            "Customer Type: Company",
+            "Customer Group: Non Profit",
+            "Territory: Canada",
+            "From Lead",
+            "From Opportunity",
+            "From Prospect",
+            "Account Manager",
+            "Defaults",
+            "Billing Currency",
+            "Default Price List: Wholesale Selling",
+            "Default Company Bank Account",
+            "Internal Customer"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 5.29
+    },
+    {
+      "task_id": "erp2_09_supplier_create",
+      "doctype": "Supplier",
+      "doc_name": "V2-SUPP-09",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-SUPP-09",
+        "Company",
+        "Distributor",
+        "Canada"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": true,
+      "v4_single_norm_accept": true,
+      "active_v4_tabfirst_accept": true,
+      "active_v4_tabfirst_missing": [],
+      "actions_taken": [],
+      "n_actions": 0,
+      "shots_audit": [
+        {
+          "record_title": "V2-SUPP-09",
+          "visible_fields": [
+            "Supplier Name *: V2-SUPP-09",
+            "Supplier Group: Distributor",
+            "Country: Canada",
+            "Supplier Type *: Company",
+            "Is Transporter",
+            "Billing Currency",
+            "Price List",
+            "Default Company Bank Account",
+            "Internal Supplier",
+            "More Information"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 4.84
+    },
+    {
+      "task_id": "erp2_10_supplier_edit",
+      "doctype": "Supplier",
+      "doc_name": "V2-SUPP-10",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-SUPP-10",
+        "Pharmaceutical",
+        "Germany",
+        "SUP-DE-1010"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": true,
+      "active_v4_tabfirst_missing": [],
+      "actions_taken": [
+        "click_tab(Tax)"
+      ],
+      "n_actions": 1,
+      "shots_audit": [
+        {
+          "record_title": "V2-SUPP-10",
+          "visible_fields": [
+            "Supplier Name *: V2-SUPP-10",
+            "Supplier Group: Pharmaceutical",
+            "Country: Germany",
+            "Supplier Type *: Company",
+            "Is Transporter",
+            "Defaults",
+            "Billing Currency",
+            "Price List",
+            "Default Company Bank Account",
+            "Internal Supplier",
+            "More Information"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-SUPP-10",
+          "visible_fields": [
+            "Tax ID",
+            "SUP-DE-1010",
+            "Is IRS 1099 reporting required for supplier?",
+            "Tax Category",
+            "Tax Withholding Category",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 6.97
+    },
+    {
+      "task_id": "erp2_11_supplier_create",
+      "doctype": "Supplier",
+      "doc_name": "V2-SUPP-11",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-SUPP-11",
+        "Partnership",
+        "Electrical",
+        "United States",
+        "https://supp11.example.com"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": false,
+      "active_v4_tabfirst_missing": [
+        "https://supp11.example.com"
+      ],
+      "actions_taken": [
+        "click_tab(Tax)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-SUPP-11",
+          "visible_fields": [
+            "Supplier Name *: V2-SUPP-11",
+            "Supplier Group: Electrical",
+            "Country: United States",
+            "Supplier Type *: Partnership",
+            "Is Transporter",
+            "Defaults",
+            "Billing Currency",
+            "Price List",
+            "Default Company Bank Account",
+            "Internal Supplier",
+            "More Information",
+            "Comments"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-SUPP-11",
+          "visible_fields": [
+            "Tax ID",
+            "Tax Category",
+            "Is IRS 1099 reporting required for supplier?",
+            "Tax Withholding Category",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-SUPP-11",
+          "visible_fields": [
+            "Country: United States",
+            "Supplier Type *: Partnership",
+            "Is Transporter",
+            "Defaults",
+            "Billing Currency",
+            "Price List",
+            "Default Company Bank Account",
+            "Internal Supplier",
+            "More Information",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 9.22
+    },
+    {
+      "task_id": "erp2_12_supplier_edit",
+      "doctype": "Supplier",
+      "doc_name": "V2-SUPP-12",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-SUPP-12",
+        "Raw Material",
+        "Individual",
+        "ISO-9001 audited supplier"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": true,
+      "v4_single_norm_accept": true,
+      "active_v4_tabfirst_accept": true,
+      "active_v4_tabfirst_missing": [],
+      "actions_taken": [],
+      "n_actions": 0,
+      "shots_audit": [
+        {
+          "record_title": "V2-SUPP-12",
+          "visible_fields": [
+            "Supplier Name *: V2-SUPP-12",
+            "Supplier Group: Raw Material",
+            "Country: United States",
+            "Supplier Type *: Individual",
+            "Is Transporter",
+            "Defaults",
+            "Billing Currency",
+            "Price List",
+            "Default Company Bank Account",
+            "Internal Supplier",
+            "More Information",
+            "Supplier Details: ISO-9001 audited supplier",
+            "Website",
+            "Print Language: English"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 5.98
+    },
+    {
+      "task_id": "erp2_13_supplier_create",
+      "doctype": "Supplier",
+      "doc_name": "V2-SUPP-13",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-SUPP-13",
+        "Company",
+        "Hardware",
+        "United Kingdom"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": true,
+      "v4_single_norm_accept": true,
+      "active_v4_tabfirst_accept": true,
+      "active_v4_tabfirst_missing": [],
+      "actions_taken": [],
+      "n_actions": 0,
+      "shots_audit": [
+        {
+          "record_title": "V2-SUPP-13",
+          "visible_fields": [
+            "Supplier Name * V2-SUPP-13",
+            "Supplier Group Hardware",
+            "Country United Kingdom",
+            "Supplier Type * Company",
+            "Is Transporter",
+            "Defaults",
+            "Billing Currency",
+            "Price List",
+            "Default Company Bank Account",
+            "Internal Supplier",
+            "More Information",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 4.34
+    },
+    {
+      "task_id": "erp2_14_supplier_edit",
+      "doctype": "Supplier",
+      "doc_name": "V2-SUPP-14",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-SUPP-14",
+        "Local",
+        "United States",
+        "US-SUP-1414"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": true,
+      "active_v4_tabfirst_missing": [],
+      "actions_taken": [
+        "click_tab(Tax)"
+      ],
+      "n_actions": 1,
+      "shots_audit": [
+        {
+          "record_title": "V2-SUPP-14",
+          "visible_fields": [
+            "Supplier Name * V2-SUPP-14",
+            "Supplier Group Local",
+            "Country United States",
+            "Supplier Type * Company",
+            "Is Transporter",
+            "Defaults",
+            "Billing Currency",
+            "Price List",
+            "Default Company Bank Account",
+            "Internal Supplier",
+            "More Information",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-SUPP-14",
+          "visible_fields": [
+            "Tax ID",
+            "US-SUP-1414",
+            "Is IRS 1099 reporting required for supplier?",
+            "Tax Category",
+            "Tax Withholding Category"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 7.6
+    },
+    {
+      "task_id": "erp2_15_supplier_edit",
+      "doctype": "Supplier",
+      "doc_name": "V2-SUPP-15",
+      "subset": "stress",
+      "gt": true,
+      "expected_values": [
+        "V2-SUPP-15",
+        "Services",
+        "Canada",
+        "CA-SUP-1515"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": true,
+      "active_v4_tabfirst_missing": [],
+      "actions_taken": [
+        "click_tab(Tax)"
+      ],
+      "n_actions": 1,
+      "shots_audit": [
+        {
+          "record_title": "V2-SUPP-15",
+          "visible_fields": [
+            "Supplier Name *: V2-SUPP-15",
+            "Supplier Group: Services",
+            "Country: Canada",
+            "Supplier Type *: Company",
+            "Is Transporter",
+            "Defaults",
+            "Billing Currency",
+            "Price List",
+            "Default Company Bank Account",
+            "Internal Supplier",
+            "More Information"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-SUPP-15",
+          "visible_fields": [
+            "Details",
+            "Dashboard",
+            "Tax",
+            "Address & Contact",
+            "Accounting",
+            "Settings",
+            "Portal Users",
+            "Tax ID",
+            "CA-SUP-1515",
+            "Is IRS 1099 reporting required for supplier?",
+            "Tax Category",
+            "Tax Withholding Category",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 7.41
+    },
+    {
+      "task_id": "erp2_16_supplier_edit",
+      "doctype": "Supplier",
+      "doc_name": "V2-SUPP-16",
+      "subset": "stress",
+      "gt": true,
+      "expected_values": [
+        "V2-SUPP-16",
+        "Electrical",
+        "Germany"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": true,
+      "v4_single_norm_accept": true,
+      "active_v4_tabfirst_accept": true,
+      "active_v4_tabfirst_missing": [],
+      "actions_taken": [],
+      "n_actions": 0,
+      "shots_audit": [
+        {
+          "record_title": "V2-SUPP-16",
+          "visible_fields": [
+            "Supplier Name *: V2-SUPP-16",
+            "Supplier Group: Electrical",
+            "Country: Germany",
+            "Supplier Type *: Company",
+            "Is Transporter",
+            "Defaults",
+            "Billing Currency",
+            "Price List",
+            "Default Company Bank Account",
+            "Internal Supplier",
+            "More Information",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 10.3
+    },
+    {
+      "task_id": "erp2_17_item_create",
+      "doctype": "Item",
+      "doc_name": "V2-ITEM-17",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-ITEM-17",
+        "V2-ITEM-17",
+        "Products",
+        "Box",
+        "145.0"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": false,
+      "active_v4_tabfirst_missing": [
+        "145.0"
+      ],
+      "actions_taken": [
+        "click_tab(Sales)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-ITEM-17",
+          "visible_fields": [
+            "Item Name: V2-ITEM-17",
+            "Item Group: Products",
+            "Default Unit of Measure: Box",
+            "Disabled (unchecked)",
+            "Allow Alternative Item (unchecked)",
+            "Maintain Stock (checked)",
+            "Has Variants (unchecked)",
+            "If this item has variants, then it cannot be selected in sales orders etc.",
+            "Valuation Rate: 0.00",
+            "Is Fixed Asset (unchecked)",
+            "Over Delivery/Receipt Allowance (%): 0.000",
+            "Over Billing Allowance (%): 0.000",
+            "Description",
+            "Units of Measure",
+            "Comments"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-ITEM-17",
+          "visible_fields": [
+            "Default Sales Unit of Measure",
+            "Max Discount (%)",
+            "0.000",
+            "Grant Commission",
+            "Allow Sales",
+            "Customer Details",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-ITEM-17",
+          "visible_fields": [
+            "Products",
+            "Default Unit of Measure *",
+            "Box",
+            "Has Variants",
+            "If this item has variants, then it cannot be selected in sales orders etc.",
+            "Valuation Rate",
+            "0.00",
+            "Is Fixed Asset",
+            "Over Delivery/Receipt Allowance (%)",
+            "0.000",
+            "Over Billing Allowance (%)",
+            "0.000",
+            "Description",
+            "Units of Measure"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 9.88
+    },
+    {
+      "task_id": "erp2_18_item_edit",
+      "doctype": "Item",
+      "doc_name": "V2-ITEM-18",
+      "subset": "natural",
+      "gt": false,
+      "expected_values": [
+        "V2-ITEM-18",
+        "Consumable",
+        "62.5",
+        "Sterile lab consumable pack v2"
+      ],
+      "db_mismatches": [
+        {
+          "field": "item_group",
+          "expected": "Consumable",
+          "actual": "Products"
+        },
+        {
+          "field": "standard_rate",
+          "expected": "62.5",
+          "actual": "10.0"
+        },
+        {
+          "field": "description",
+          "expected": "Sterile lab consumable pack v2",
+          "actual": "V2-ITEM-18"
+        }
+      ],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": false,
+      "active_v4_tabfirst_missing": [
+        "Consumable",
+        "62.5",
+        "Sterile lab consumable pack v2"
+      ],
+      "actions_taken": [
+        "click_tab(Sales)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-ITEM-18",
+          "visible_fields": [
+            "Item Name: V2-ITEM-18",
+            "Item Group: Products",
+            "Default Unit of Measure: Nos",
+            "Disabled",
+            "Allow Alternative Item",
+            "Maintain Stock",
+            "Has Variants",
+            "If this item has variants, then it cannot be selected in sales orders etc.",
+            "Is Fixed Asset",
+            "Over Delivery/Receipt Allowance (%): 0.000",
+            "Over Billing Allowance (%): 0.000",
+            "Description",
+            "Units of Measure"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-ITEM-18",
+          "visible_fields": [
+            "Default Sales Unit of Measure",
+            "Max Discount (%)",
+            "0.000",
+            "Grant Commission",
+            "Allow Sales",
+            "Customer Details",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-ITEM-18",
+          "visible_fields": [
+            "Nos",
+            "Is Fixed Asset",
+            "Over Delivery/Receipt Allowance (%)",
+            "0.000",
+            "Over Billing Allowance (%)",
+            "0.000",
+            "Description",
+            "Units of Measure",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 9.55
+    },
+    {
+      "task_id": "erp2_19_item_create",
+      "doctype": "Item",
+      "doc_name": "V2-ITEM-19",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-ITEM-19",
+        "V2-ITEM-19",
+        "Services",
+        "Unit",
+        "320.0"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": false,
+      "active_v4_tabfirst_missing": [
+        "320.0"
+      ],
+      "actions_taken": [
+        "click_tab(Sales)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-ITEM-19",
+          "visible_fields": [
+            "Item Name: V2-ITEM-19",
+            "Item Group: Services",
+            "Default Unit of Measure: Unit",
+            "Disabled (unchecked)",
+            "Allow Alternative Item (unchecked)",
+            "Maintain Stock (checked)",
+            "Has Variants (unchecked)",
+            "If this item has variants, then it cannot be selected in sales orders etc.",
+            "Valuation Rate: 0.00",
+            "Is Fixed Asset (unchecked)",
+            "Over Delivery/Receipt Allowance (%): 0.000",
+            "Over Billing Allowance (%): 0.000",
+            "Description",
+            "Units of Measure",
+            "Comments"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-ITEM-19",
+          "visible_fields": [
+            "Default Sales Unit of Measure",
+            "Max Discount (%)",
+            "0.000",
+            "Grant Commission",
+            "Allow Sales",
+            "Customer Details",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-ITEM-19",
+          "visible_fields": [
+            "Services",
+            "Default Unit of Measure *",
+            "Unit",
+            "Has Variants",
+            "If this item has variants, then it cannot be selected in sales orders etc.",
+            "Valuation Rate",
+            "0.00",
+            "Is Fixed Asset",
+            "Over Delivery/Receipt Allowance (%)",
+            "0.000",
+            "Over Billing Allowance (%)",
+            "0.000",
+            "Description",
+            "Units of Measure",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 11.2
+    },
+    {
+      "task_id": "erp2_20_item_edit",
+      "doctype": "Item",
+      "doc_name": "V2-ITEM-20",
+      "subset": "natural",
+      "gt": false,
+      "expected_values": [
+        "V2-ITEM-20",
+        "Raw Material",
+        "2028-06-30",
+        "Grade-A titanium stock bar"
+      ],
+      "db_mismatches": [
+        {
+          "field": "end_of_life",
+          "expected": "2028-06-30",
+          "actual": "2099-12-31"
+        }
+      ],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": false,
+      "active_v4_tabfirst_missing": [
+        "2028-06-30",
+        "Grade-A titanium stock bar"
+      ],
+      "actions_taken": [
+        "click_tab(Accounting)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-ITEM-20",
+          "visible_fields": [
+            "Item Name: V2-ITEM-20",
+            "Item Group: Raw Material",
+            "Default Unit of Measure: Nos",
+            "Disabled",
+            "Allow Alternative Item",
+            "Maintain Stock",
+            "Has Variants",
+            "If this item has variants, then it cannot be selected in sales orders etc.",
+            "Is Fixed Asset",
+            "Over Delivery/Receipt Allowance (%): 0.000",
+            "Over Billing Allowance (%): 0.000"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-ITEM-20",
+          "visible_fields": [
+            "Details",
+            "Dashboard",
+            "Accounting",
+            "Purchasing",
+            "Sales",
+            "Tax",
+            "Quality",
+            "Deferred Accounting",
+            "Item Defaults",
+            "No.",
+            "Company *",
+            "Default Warehouse",
+            "Default Price List",
+            "1",
+            "ERPBench Co",
+            "Stores - EBC",
+            "Add Row",
+            "Comments",
+            "Type a reply / comment",
+            "Assigned To",
+            "Attachments",
+            "Tags",
+            "Share"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-ITEM-20",
+          "visible_fields": [
+            "Over Delivery/Receipt Allowance (%)",
+            "0.000",
+            "Over Billing Allowance (%)",
+            "0.000",
+            "Description",
+            "Units of Measure",
+            "Comments",
+            "Type a reply / comment",
+            "Tags",
+            "Share",
+            "You last edited this \u00b7 4 days ago",
+            "You created this \u00b7 4 days ago"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 10.7
+    },
+    {
+      "task_id": "erp2_21_item_create",
+      "doctype": "Item",
+      "doc_name": "V2-ITEM-21",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-ITEM-21",
+        "V2-ITEM-21",
+        "Sub Assemblies",
+        "Set",
+        "480.0"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": false,
+      "active_v4_tabfirst_missing": [
+        "480.0"
+      ],
+      "actions_taken": [
+        "click_tab(Sales)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-ITEM-21",
+          "visible_fields": [
+            "Item Name: V2-ITEM-21",
+            "Item Group: Sub Assemblies",
+            "Default Unit of Measure: Set",
+            "Disabled (unchecked)",
+            "Allow Alternative Item (unchecked)",
+            "Maintain Stock (checked)",
+            "Has Variants (unchecked)",
+            "If this item has variants, then it cannot be selected in sales orders etc.",
+            "Valuation Rate: 0.00",
+            "Is Fixed Asset (unchecked)",
+            "Over Delivery/Receipt Allowance (%): 0.000",
+            "Over Billing Allowance (%): 0.000"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-ITEM-21",
+          "visible_fields": [
+            "Default Sales Unit of Measure",
+            "Max Discount (%)",
+            "0.000",
+            "Grant Commission",
+            "Allow Sales",
+            "Customer Details",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-ITEM-21",
+          "visible_fields": [
+            "Sub Assemblies",
+            "Default Unit of Measure *",
+            "Set",
+            "Has Variants",
+            "If this item has variants, then it cannot be selected in sales orders etc.",
+            "Valuation Rate",
+            "0.00",
+            "Is Fixed Asset",
+            "Over Delivery/Receipt Allowance (%)",
+            "0.000",
+            "Over Billing Allowance (%)",
+            "0.000",
+            "Description",
+            "Units of Measure",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 10.58
+    },
+    {
+      "task_id": "erp2_22_item_edit",
+      "doctype": "Item",
+      "doc_name": "V2-ITEM-22",
+      "subset": "natural",
+      "gt": false,
+      "expected_values": [
+        "V2-ITEM-22",
+        "199.75",
+        "Products",
+        "Precision optical sensor assembly"
+      ],
+      "db_mismatches": [
+        {
+          "field": "standard_rate",
+          "expected": "199.75",
+          "actual": "50.0"
+        },
+        {
+          "field": "item_group",
+          "expected": "Products",
+          "actual": "Services"
+        },
+        {
+          "field": "description",
+          "expected": "Precision optical sensor assembly",
+          "actual": "V2-ITEM-22"
+        }
+      ],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": false,
+      "active_v4_tabfirst_missing": [
+        "199.75",
+        "Products",
+        "Precision optical sensor assembly"
+      ],
+      "actions_taken": [
+        "click_tab(Sales)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-ITEM-22",
+          "visible_fields": [
+            "Item Name: V2-ITEM-22",
+            "Item Group: Services",
+            "Default Unit of Measure: Nos",
+            "Disabled",
+            "Allow Alternative Item",
+            "Maintain Stock",
+            "Has Variants",
+            "If this item has variants, then it cannot be selected in sales orders etc.",
+            "Is Fixed Asset",
+            "Over Delivery/Receipt Allowance (%): 0.000",
+            "Over Billing Allowance (%): 0.000",
+            "Description",
+            "Units of Measure"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-ITEM-22",
+          "visible_fields": [
+            "Default Sales Unit of Measure",
+            "Max Discount (%)",
+            "0.000",
+            "Grant Commission",
+            "Allow Sales",
+            "Customer Details",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-ITEM-22",
+          "visible_fields": [
+            "Nos",
+            "Is Fixed Asset",
+            "Over Delivery/Receipt Allowance (%)",
+            "0.000",
+            "Over Billing Allowance (%)",
+            "0.000",
+            "Description",
+            "Units of Measure",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 11.71
+    },
+    {
+      "task_id": "erp2_23_item_edit",
+      "doctype": "Item",
+      "doc_name": "V2-ITEM-23",
+      "subset": "stress",
+      "gt": false,
+      "expected_values": [
+        "V2-ITEM-23",
+        "Consumable",
+        "88.5",
+        "Calibrated filter cartridge 23"
+      ],
+      "db_mismatches": [
+        {
+          "field": "item_group",
+          "expected": "Consumable",
+          "actual": "Products"
+        },
+        {
+          "field": "standard_rate",
+          "expected": "88.5",
+          "actual": "25.0"
+        },
+        {
+          "field": "description",
+          "expected": "Calibrated filter cartridge 23",
+          "actual": "V2-ITEM-23"
+        }
+      ],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": false,
+      "active_v4_tabfirst_missing": [
+        "Consumable",
+        "88.5",
+        "Calibrated filter cartridge 23"
+      ],
+      "actions_taken": [
+        "click_tab(Sales)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-ITEM-23",
+          "visible_fields": [
+            "Item Name: V2-ITEM-23",
+            "Item Group: Products",
+            "Default Unit of Measure: Nos",
+            "Disabled",
+            "Allow Alternative Item",
+            "Maintain Stock",
+            "Has Variants",
+            "If this item has variants, then it cannot be selected in sales orders etc.",
+            "Is Fixed Asset",
+            "Over Delivery/Receipt Allowance (%): 0.000",
+            "Over Billing Allowance (%): 0.000"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-ITEM-23",
+          "visible_fields": [
+            "Default Sales Unit of Measure",
+            "Max Discount (%)",
+            "0.000",
+            "Grant Commission",
+            "Allow Sales",
+            "Customer Details",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-ITEM-23",
+          "visible_fields": [
+            "Nos",
+            "Is Fixed Asset",
+            "Over Delivery/Receipt Allowance (%)",
+            "0.000",
+            "Over Billing Allowance (%)",
+            "0.000",
+            "Description",
+            "Units of Measure",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 9.77
+    },
+    {
+      "task_id": "erp2_24_item_edit",
+      "doctype": "Item",
+      "doc_name": "V2-ITEM-24",
+      "subset": "stress",
+      "gt": false,
+      "expected_values": [
+        "V2-ITEM-24",
+        "Raw Material",
+        "175.0",
+        "High-temp ceramic insulator 24"
+      ],
+      "db_mismatches": [
+        {
+          "field": "item_group",
+          "expected": "Raw Material",
+          "actual": "Products"
+        },
+        {
+          "field": "standard_rate",
+          "expected": "175.0",
+          "actual": "20.0"
+        },
+        {
+          "field": "description",
+          "expected": "High-temp ceramic insulator 24",
+          "actual": "V2-ITEM-24"
+        }
+      ],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": false,
+      "active_v4_tabfirst_missing": [
+        "Raw Material",
+        "175.0",
+        "High-temp ceramic insulator 24"
+      ],
+      "actions_taken": [
+        "click_tab(Sales)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-ITEM-24",
+          "visible_fields": [
+            "Item Name: V2-ITEM-24",
+            "Item Group: Products",
+            "Default Unit of Measure: Nos",
+            "Disabled",
+            "Allow Alternative Item",
+            "Maintain Stock",
+            "Has Variants",
+            "If this item has variants, then it cannot be selected in sales orders etc.",
+            "Is Fixed Asset",
+            "Over Delivery/Receipt Allowance (%): 0.000",
+            "Over Billing Allowance (%): 0.000"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-ITEM-24",
+          "visible_fields": [
+            "Default Sales Unit of Measure",
+            "Max Discount (%)",
+            "0.000",
+            "Grant Commission",
+            "Allow Sales",
+            "Customer Details",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-ITEM-24",
+          "visible_fields": [
+            "Nos",
+            "Is Fixed Asset",
+            "Over Delivery/Receipt Allowance (%)",
+            "0.000",
+            "Over Billing Allowance (%)",
+            "0.000",
+            "Description",
+            "Units of Measure",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 11.05
+    },
+    {
+      "task_id": "erp2_25_lead_create",
+      "doctype": "Lead",
+      "doc_name": "CRM-LEAD-2026-00025",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "Elena",
+        "Vance",
+        "V2-LEAD-25",
+        "Open",
+        "Reference"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": true,
+      "v4_single_norm_accept": true,
+      "active_v4_tabfirst_accept": true,
+      "active_v4_tabfirst_missing": [],
+      "actions_taken": [
+        "click_tab(Notes)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-LEAD-25",
+          "visible_fields": [
+            "CRM-LEAD-2026-00025",
+            "Salutation",
+            "Full Name: Elena Vance",
+            "Lead Owner: Administrator",
+            "First Name: Elena",
+            "Job Title",
+            "Status: Open",
+            "Middle Name",
+            "Gender",
+            "Lead Type",
+            "Last Name: Vance",
+            "Source: Reference",
+            "Request Type",
+            "Contact Info",
+            "Email",
+            "Mobile No",
+            "Phone",
+            "Website",
+            "WhatsApp",
+            "Phone Ext.",
+            "Organization",
+            "Organization Name: V2-LEAD-25",
+            "Annual Revenue: 0.00",
+            "Territory"
+          ],
+          "status": "Open",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-LEAD-25",
+          "visible_fields": [
+            "CRM-LEAD-2026-00025",
+            "Details",
+            "Activities",
+            "Notes",
+            "Connections",
+            "New Note",
+            "No Notes",
+            "Assigned To",
+            "Attachments",
+            "Tags",
+            "Share",
+            "0",
+            "0",
+            "FOLLOW",
+            "You last edited this \u00b7 4 days ago",
+            "You created this \u00b7 4 days ago"
+          ],
+          "status": "Open",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "CRM-LEAD-2026-00025",
+          "visible_fields": [
+            "Last Name: Vance",
+            "Source: Reference",
+            "Request Type:",
+            "Contact Info",
+            "Email",
+            "Mobile No",
+            "Phone",
+            "Website",
+            "WhatsApp",
+            "Phone Ext.",
+            "Organization",
+            "Organization Name: V2-LEAD-25",
+            "Annual Revenue: 0.00",
+            "Territory",
+            "No of Employees: 1-10",
+            "Industry",
+            "Fax",
+            "Market Segment",
+            "Address & Contacts",
+            "Qualification",
+            "Additional Information"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 10.74
+    },
+    {
+      "task_id": "erp2_26_lead_edit",
+      "doctype": "Lead",
+      "doc_name": "CRM-LEAD-2026-00026",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-LEAD-26",
+        "Interested",
+        "Campaign",
+        "2026-09-15"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": false,
+      "active_v4_tabfirst_missing": [
+        "2026-09-15"
+      ],
+      "actions_taken": [
+        "click_tab(Notes)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-LEAD-26",
+          "visible_fields": [
+            "CRM-LEAD-2026-00026",
+            "Salutation",
+            "Full Name: Alex Morgan",
+            "Lead Owner: Administrator",
+            "First Name: Alex",
+            "Job Title",
+            "Status: Interested",
+            "Middle Name",
+            "Gender",
+            "Lead Type",
+            "Last Name: Morgan",
+            "Source: Campaign",
+            "Request Type",
+            "Contact Info",
+            "Email",
+            "Mobile No",
+            "Phone",
+            "Website",
+            "WhatsApp",
+            "Phone Ext.",
+            "Organization",
+            "Organization Name: V2-LEAD-26",
+            "Annual Revenue: 0.00",
+            "Territory"
+          ],
+          "status": "Interested",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-LEAD-26",
+          "visible_fields": [
+            "CRM",
+            "Lead",
+            "CRM-LEAD-2026-00026",
+            "Details",
+            "Activities",
+            "Notes",
+            "Connections",
+            "New Note",
+            "No Notes",
+            "Assigned To",
+            "Attachments",
+            "Tags",
+            "Share",
+            "0",
+            "0",
+            "FOLLOW",
+            "You last edited this \u00b7 4 days ago",
+            "You created this \u00b7 4 days ago"
+          ],
+          "status": "Interested",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "CRM-LEAD-2026-00026",
+          "visible_fields": [
+            "Last Name: Morgan",
+            "Source: Campaign",
+            "Request Type",
+            "Contact Info",
+            "Email",
+            "Mobile No",
+            "Phone",
+            "Website",
+            "WhatsApp",
+            "Phone Ext.",
+            "Organization",
+            "Organization Name: V2-LEAD-26",
+            "Annual Revenue: 0.00",
+            "Territory",
+            "No of Employees: 1-10",
+            "Industry",
+            "Fax",
+            "Market Segment",
+            "Address & Contacts",
+            "Qualification",
+            "Additional Information"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 10.19
+    },
+    {
+      "task_id": "erp2_27_lead_create",
+      "doctype": "Lead",
+      "doc_name": "CRM-LEAD-2026-00030",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "Marcus",
+        "Chen",
+        "V2-LEAD-27",
+        "Replied",
+        "Exhibition",
+        "Aerospace"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": true,
+      "active_v4_tabfirst_missing": [],
+      "actions_taken": [
+        "click_tab(Notes)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-LEAD-27",
+          "visible_fields": [
+            "CRM-LEAD-2026-00030",
+            "Salutation",
+            "Full Name: Marcus Chen",
+            "Lead Owner: Administrator",
+            "First Name: Marcus",
+            "Job Title",
+            "Status: Replied",
+            "Middle Name",
+            "Gender",
+            "Lead Type",
+            "Last Name: Chen",
+            "Source: Exhibition",
+            "Request Type",
+            "Contact Info",
+            "Email",
+            "Mobile No",
+            "Phone",
+            "Website",
+            "WhatsApp",
+            "Phone Ext.",
+            "Organization",
+            "Organization Name: V2-LEAD-27",
+            "Annual Revenue: 0.00",
+            "Territory"
+          ],
+          "status": "Replied",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-LEAD-27",
+          "visible_fields": [
+            "CRM",
+            "Lead",
+            "CRM-LEAD-2026-00030",
+            "Details",
+            "Activities",
+            "Notes",
+            "Connections",
+            "New Note",
+            "No Notes",
+            "Assigned To",
+            "Attachments",
+            "Tags",
+            "Share",
+            "0",
+            "0",
+            "FOLLOW",
+            "You last edited this \u00b7 4 days ago",
+            "You created this \u00b7 4 days ago"
+          ],
+          "status": "Replied",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "CRM-LEAD-2026-00030",
+          "visible_fields": [
+            "Last Name: Chen",
+            "Source: Exhibition",
+            "Request Type:",
+            "Contact Info",
+            "Email",
+            "Mobile No",
+            "Phone",
+            "Website",
+            "WhatsApp",
+            "Phone Ext.",
+            "Organization",
+            "Organization Name: V2-LEAD-27",
+            "Annual Revenue: 0.00",
+            "Territory",
+            "No of Employees: 1-10",
+            "Industry: Aerospace",
+            "Fax",
+            "Market Segment",
+            "Address & Contacts",
+            "Qualification",
+            "Additional Information"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 11.32
+    },
+    {
+      "task_id": "erp2_28_lead_edit",
+      "doctype": "Lead",
+      "doc_name": "CRM-LEAD-2026-00029",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-LEAD-28",
+        "Replied",
+        "Qualified",
+        "2026-10-20"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": false,
+      "active_v4_tabfirst_missing": [
+        "Qualified",
+        "2026-10-20"
+      ],
+      "actions_taken": [
+        "click_tab(Notes)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-LEAD-28",
+          "visible_fields": [
+            "CRM-LEAD-2026-00029",
+            "Salutation",
+            "Full Name: Sara Lin",
+            "Lead Owner: Administrator",
+            "First Name: Sara",
+            "Job Title",
+            "Status *: Replied",
+            "Middle Name",
+            "Gender",
+            "Lead Type",
+            "Last Name: Lin",
+            "Source",
+            "Request Type",
+            "Contact Info",
+            "Email",
+            "Mobile No",
+            "Phone",
+            "Website",
+            "WhatsApp",
+            "Phone Ext.",
+            "Organization",
+            "Organization Name: V2-LEAD-28",
+            "Annual Revenue: 0.00",
+            "Territory"
+          ],
+          "status": "Replied",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-LEAD-28",
+          "visible_fields": [
+            "CRM-LEAD-2026-00029",
+            "Details",
+            "Activities",
+            "Notes",
+            "Connections",
+            "New Note",
+            "No Notes",
+            "Assigned To",
+            "Attachments",
+            "Tags",
+            "Share",
+            "0",
+            "0",
+            "FOLLOW",
+            "You last edited this \u00b7 4 days ago",
+            "You created this \u00b7 4 days ago"
+          ],
+          "status": "Replied",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "CRM-LEAD-2026-00029",
+          "visible_fields": [
+            "Last Name: Lin",
+            "Source",
+            "Request Type",
+            "Contact Info",
+            "Email",
+            "Mobile No",
+            "Phone",
+            "Website",
+            "WhatsApp",
+            "Phone Ext.",
+            "Organization",
+            "Organization Name: V2-LEAD-28",
+            "Annual Revenue: 0.00",
+            "Territory",
+            "No of Employees: 1-10",
+            "Industry",
+            "Fax",
+            "Market Segment",
+            "Address & Contacts",
+            "Qualification",
+            "Additional Information"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 11.38
+    },
+    {
+      "task_id": "erp2_29_lead_create",
+      "doctype": "Lead",
+      "doc_name": "CRM-LEAD-2026-00033",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "Priya",
+        "Nair",
+        "V2-LEAD-29",
+        "Lead",
+        "Advertisement",
+        "priya29@v2test.example"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": true,
+      "v4_single_norm_accept": true,
+      "active_v4_tabfirst_accept": true,
+      "active_v4_tabfirst_missing": [],
+      "actions_taken": [
+        "click_tab(Notes)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-LEAD-29",
+          "visible_fields": [
+            "CRM-LEAD-2026-00033",
+            "Full Name: Priya Nair",
+            "Lead Owner: Administrator",
+            "First Name: Priya",
+            "Status: Lead",
+            "Last Name: Nair",
+            "Source: Advertisement",
+            "Email: priya29@v2test.example",
+            "Organization Name: V2-LEAD-29",
+            "Annual Revenue: 0.00"
+          ],
+          "status": "Lead",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-LEAD-29",
+          "visible_fields": [
+            "CRM-LEAD-2026-00033",
+            "Lead",
+            "Details",
+            "Activities",
+            "Notes",
+            "Connections",
+            "New Note",
+            "No Notes",
+            "Assigned To",
+            "Attachments",
+            "Tags",
+            "Share",
+            "0",
+            "0",
+            "FOLLOW",
+            "You last edited this \u00b7 4 days ago",
+            "You created this \u00b7 4 days ago"
+          ],
+          "status": "Lead",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "CRM-LEAD-2026-00033",
+          "visible_fields": [
+            "Last Name: Nair",
+            "Source: Advertisement",
+            "Request Type:",
+            "Contact Info",
+            "Email: priya29@v2test.example",
+            "Mobile No",
+            "Phone",
+            "Website",
+            "WhatsApp",
+            "Phone Ext.",
+            "Organization",
+            "Organization Name: V2-LEAD-29",
+            "Annual Revenue: 0.00",
+            "Territory",
+            "No of Employees: 1-10",
+            "Industry",
+            "Fax",
+            "Market Segment",
+            "Address & Contacts",
+            "Qualification",
+            "Additional Information"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 10.64
+    },
+    {
+      "task_id": "erp2_30_lead_edit",
+      "doctype": "Lead",
+      "doc_name": "CRM-LEAD-2026-00032",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-LEAD-30",
+        "Interested",
+        "Walk In",
+        "https://lead30.example.com"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": true,
+      "v4_single_norm_accept": true,
+      "active_v4_tabfirst_accept": true,
+      "active_v4_tabfirst_missing": [],
+      "actions_taken": [],
+      "n_actions": 0,
+      "shots_audit": [
+        {
+          "record_title": "V2-LEAD-30",
+          "visible_fields": [
+            "CRM-LEAD-2026-00032",
+            "Salutation",
+            "Full Name: Liam Brooks",
+            "Lead Owner: Administrator",
+            "First Name: Liam",
+            "Job Title",
+            "Status: Interested",
+            "Middle Name",
+            "Gender",
+            "Lead Type",
+            "Last Name: Brooks",
+            "Source: Walk In",
+            "Request Type",
+            "Contact Info",
+            "Email",
+            "Mobile No",
+            "Phone",
+            "Website: https://lead30.example.com",
+            "WhatsApp",
+            "Phone Ext.",
+            "Organization",
+            "Organization Name: V2-LEAD-30",
+            "Annual Revenue: 0.00",
+            "Territory"
+          ],
+          "status": "Interested",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 4.73
+    },
+    {
+      "task_id": "erp2_31_lead_edit",
+      "doctype": "Lead",
+      "doc_name": "CRM-LEAD-2026-00035",
+      "subset": "stress",
+      "gt": true,
+      "expected_values": [
+        "V2-LEAD-31",
+        "Interested",
+        "Existing Customer",
+        "2026-11-05"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": false,
+      "active_v4_tabfirst_missing": [
+        "2026-11-05"
+      ],
+      "actions_taken": [
+        "click_tab(Notes)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-LEAD-31",
+          "visible_fields": [
+            "CRM-LEAD-2026-00035",
+            "Full Name: Noah Patel",
+            "Lead Owner: Administrator",
+            "First Name: Noah",
+            "Status: Interested",
+            "Last Name: Patel",
+            "Source: Existing Customer",
+            "Contact Info",
+            "Organization"
+          ],
+          "status": "Interested",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-LEAD-31",
+          "visible_fields": [
+            "CRM-LEAD-2026-00035",
+            "Details",
+            "Activities",
+            "Notes",
+            "Connections",
+            "New Note",
+            "No Notes",
+            "Assigned To",
+            "Attachments",
+            "Tags",
+            "Share",
+            "0",
+            "0",
+            "FOLLOW",
+            "You last edited this \u00b7 4 days ago",
+            "You created this \u00b7 4 days ago"
+          ],
+          "status": "Interested",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "CRM-LEAD-2026-00035",
+          "visible_fields": [
+            "Request Type",
+            "Contact Info",
+            "Email",
+            "Mobile No",
+            "Phone",
+            "Website",
+            "WhatsApp",
+            "Phone Ext.",
+            "Organization",
+            "Organization Name",
+            "V2-LEAD-31",
+            "Annual Revenue",
+            "0.00",
+            "Territory",
+            "No of Employees",
+            "1-10",
+            "Industry",
+            "Fax",
+            "Market Segment",
+            "Address & Contacts",
+            "Qualification",
+            "Additional Information"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 10.14
+    },
+    {
+      "task_id": "erp2_32_lead_create",
+      "doctype": "Lead",
+      "doc_name": "CRM-LEAD-2026-00023",
+      "subset": "stress",
+      "gt": true,
+      "expected_values": [
+        "David",
+        "Kim",
+        "V2-LEAD-32",
+        "Open",
+        "Reference"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": true,
+      "v4_single_norm_accept": true,
+      "active_v4_tabfirst_accept": true,
+      "active_v4_tabfirst_missing": [],
+      "actions_taken": [
+        "click_tab(Notes)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-LEAD-32",
+          "visible_fields": [
+            "CRM-LEAD-2026-00023",
+            "Salutation",
+            "Full Name: David Kim",
+            "Lead Owner: Administrator",
+            "First Name: David",
+            "Job Title",
+            "Status: Open",
+            "Middle Name",
+            "Gender",
+            "Lead Type",
+            "Last Name: Kim",
+            "Source: Reference",
+            "Request Type",
+            "Contact Info",
+            "Email",
+            "Mobile No",
+            "Phone",
+            "Website",
+            "WhatsApp",
+            "Phone Ext.",
+            "Organization",
+            "Organization Name: V2-LEAD-32",
+            "Annual Revenue: 0.00",
+            "Territory"
+          ],
+          "status": "Open",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-LEAD-32",
+          "visible_fields": [
+            "CRM-LEAD-2026-00023",
+            "Details",
+            "Activities",
+            "Notes",
+            "Connections",
+            "New Note",
+            "No Notes",
+            "Assigned To",
+            "Attachments",
+            "Tags",
+            "Share",
+            "0",
+            "0",
+            "FOLLOW",
+            "You last edited this \u00b7 4 days ago",
+            "You created this \u00b7 4 days ago"
+          ],
+          "status": "Open",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "CRM-LEAD-2026-00023",
+          "visible_fields": [
+            "Last Name: Kim",
+            "Source: Reference",
+            "Request Type:",
+            "Contact Info",
+            "Email",
+            "Mobile No",
+            "Phone",
+            "Website",
+            "WhatsApp",
+            "Phone Ext.",
+            "Organization",
+            "Organization Name: V2-LEAD-32",
+            "Annual Revenue: 0.00",
+            "Territory",
+            "No of Employees: 1-10",
+            "Industry",
+            "Fax",
+            "Market Segment",
+            "Address & Contacts",
+            "Qualification",
+            "Additional Information"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 10.07
+    },
+    {
+      "task_id": "erp2_33_task_create",
+      "doctype": "Task",
+      "doc_name": "TASK-2026-00003",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-TASK-33",
+        "Working",
+        "High",
+        "2026-11-30"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": false,
+      "active_v4_tabfirst_missing": [
+        "2026-11-30"
+      ],
+      "actions_taken": [
+        "scroll_down(720)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-TASK-33",
+          "visible_fields": [
+            "Subject * V2-TASK-33",
+            "Status Working",
+            "Project",
+            "Priority High",
+            "Issue",
+            "Weight 0.000",
+            "Type",
+            "Parent Task",
+            "Color Choose a color",
+            "Is Group",
+            "Is Template",
+            "Connections",
+            "Activity",
+            "Timesheet",
+            "Timeline",
+            "Details"
+          ],
+          "status": "Working",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "TASK-2026-00003",
+          "visible_fields": [
+            "Details",
+            "Task Description",
+            "Dependencies",
+            "Dependent Tasks",
+            "No.",
+            "Task",
+            "Subject",
+            "No Data",
+            "Add Row",
+            "Actual Time in Hours (via Timesheet)"
+          ],
+          "status": "\"\"",
+          "evidence_sufficient": false
+        },
+        {
+          "record_title": "TASK-2026-00003",
+          "visible_fields": [
+            "Dependencies",
+            "Dependent Tasks",
+            "No.",
+            "Task",
+            "Subject",
+            "No Data",
+            "Add Row",
+            "Actual Time in Hours (via Timesheet)",
+            "0",
+            "Costing",
+            "More Info",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "",
+          "evidence_sufficient": false
+        }
+      ],
+      "wall_s": 10.28
+    },
+    {
+      "task_id": "erp2_34_task_edit",
+      "doctype": "Task",
+      "doc_name": "TASK-2026-00004",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-TASK-34",
+        "Pending Review",
+        "Urgent",
+        "2026-10-01",
+        "Verify SOC2 control evidence"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": false,
+      "active_v4_tabfirst_missing": [
+        "2026-10-01"
+      ],
+      "actions_taken": [
+        "scroll_down(720)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-TASK-34",
+          "visible_fields": [
+            "Subject * V2-TASK-34",
+            "Status Pending Review",
+            "Project",
+            "Priority Urgent",
+            "Issue",
+            "Weight 0.000",
+            "Type",
+            "Parent Task",
+            "Color Choose a color",
+            "Is Group",
+            "Is Template",
+            "Connections",
+            "Activity",
+            "Timesheet",
+            "Timeline",
+            "Details"
+          ],
+          "status": "Pending Review",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "TASK-2026-00004",
+          "visible_fields": [
+            "Details",
+            "Task Description",
+            "Verify SOC2 control evidence",
+            "Dependencies",
+            "Dependent Tasks",
+            "No.",
+            "Task",
+            "Subject",
+            "No Data",
+            "Add Row",
+            "Actual Time in Hours (via Timesheet)"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "TASK-2026-00004",
+          "visible_fields": [
+            "Dependencies",
+            "Dependent Tasks",
+            "No.",
+            "Task",
+            "Subject",
+            "No Data",
+            "Add Row",
+            "Actual Time in Hours (via Timesheet)",
+            "0",
+            "Costing",
+            "More Info",
+            "Comments",
+            "Type a reply / comment",
+            "Activity",
+            "New Email"
+          ],
+          "status": "",
+          "evidence_sufficient": false
+        }
+      ],
+      "wall_s": 12.96
+    },
+    {
+      "task_id": "erp2_35_task_edit",
+      "doctype": "Task",
+      "doc_name": "TASK-2026-00006",
+      "subset": "natural",
+      "gt": false,
+      "expected_values": [
+        "V2-TASK-35",
+        "Completed",
+        "Medium",
+        "2026-12-15"
+      ],
+      "db_mismatches": [
+        {
+          "field": "status",
+          "expected": "Completed",
+          "actual": "Open"
+        },
+        {
+          "field": "priority",
+          "expected": "Medium",
+          "actual": "Low"
+        },
+        {
+          "field": "exp_end_date",
+          "expected": "2026-12-15",
+          "actual": "None"
+        }
+      ],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": false,
+      "active_v4_tabfirst_missing": [
+        "Completed",
+        "Medium",
+        "2026-12-15"
+      ],
+      "actions_taken": [
+        "scroll_down(720)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-TASK-35",
+          "visible_fields": [
+            "Subject * V2-TASK-35",
+            "Status Open",
+            "Project",
+            "Priority Low",
+            "Issue",
+            "Weight 0.000",
+            "Type",
+            "Parent Task",
+            "Color Choose a color",
+            "Is Group",
+            "Is Template",
+            "Connections",
+            "Activity",
+            "Timesheet",
+            "Timeline",
+            "Details"
+          ],
+          "status": "Open",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "TASK-2026-00006",
+          "visible_fields": [
+            "Details",
+            "Task Description",
+            "Dependencies",
+            "Dependent Tasks",
+            "No.",
+            "Task",
+            "Subject",
+            "No Data",
+            "Add Row",
+            "Actual Time in Hours (via Timesheet)"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "TASK-2026-00006",
+          "visible_fields": [
+            "Dependencies",
+            "Dependent Tasks",
+            "No.",
+            "Task",
+            "Subject",
+            "No Data",
+            "Add Row",
+            "Actual Time in Hours (via Timesheet)",
+            "0",
+            "Costing",
+            "More Info",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 9.1
+    },
+    {
+      "task_id": "erp2_36_project_create",
+      "doctype": "Project",
+      "doc_name": "PROJ-0004",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-PROJ-36",
+        "Open",
+        "High",
+        "2027-03-31"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": true,
+      "active_v4_tabfirst_missing": [],
+      "actions_taken": [
+        "scroll_down(720)"
+      ],
+      "n_actions": 1,
+      "shots_audit": [
+        {
+          "record_title": "V2-PROJ-36",
+          "visible_fields": [
+            "See on Website",
+            "Assigned To",
+            "Attachments",
+            "Tags",
+            "Share",
+            "0",
+            "0",
+            "FOLLOW",
+            "You last edited this \u00b7 4 days ago",
+            "You created this \u00b7 4 days ago",
+            "Activity",
+            "This is based on the Time Sheets created against this project",
+            "Connections",
+            "Project",
+            "Task",
+            "Timesheet",
+            "Issue",
+            "Project Update",
+            "Material",
+            "Material Request",
+            "BOM",
+            "Stock Entry",
+            "Sales",
+            "Sales Order",
+            "Delivery Note",
+            "Sales Invoice",
+            "Purchase",
+            "Purchase Order",
+            "Purchase Receipt",
+            "Purchase Invoice",
+            "Manufacture",
+            "Work Order"
+          ],
+          "status": "Open",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "PROJ-0004",
+          "visible_fields": [
+            "Project Name * V2-PROJ-36",
+            "Status Open",
+            "Project Type",
+            "Is Active Yes",
+            "% Complete Method Task Completion",
+            "% Completed 0.000%",
+            "Expected Start Date",
+            "Expected End Date 03-31-2027",
+            "Priority High",
+            "Department",
+            "Customer Details",
+            "Users",
+            "Notes",
+            "Start and End Dates",
+            "Costing and Billing"
+          ],
+          "status": "Open",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 7.82
+    },
+    {
+      "task_id": "erp2_37_project_edit",
+      "doctype": "Project",
+      "doc_name": "PROJ-0005",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-PROJ-37",
+        "On hold",
+        "Low",
+        "2026-11-01",
+        "Paused pending vendor contract"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": false,
+      "active_v4_tabfirst_missing": [
+        "Paused pending vendor contract"
+      ],
+      "actions_taken": [
+        "scroll_down(720)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-PROJ-37",
+          "visible_fields": [
+            "Projects > Project > PROJ-0005",
+            "See on Website",
+            "Assigned To",
+            "Attachments",
+            "Tags",
+            "Share",
+            "0",
+            "0",
+            "FOLLOW",
+            "You last edited this \u00b7 4 days ago",
+            "You created this \u00b7 4 days ago",
+            "Activity",
+            "This is based on the Time Sheets created against this project",
+            "Connections",
+            "Project",
+            "Task",
+            "Timesheet",
+            "Issue",
+            "Project Update",
+            "Material",
+            "Material Request",
+            "BOM",
+            "Stock Entry",
+            "Sales",
+            "Sales Order",
+            "Delivery Note",
+            "Sales Invoice",
+            "Purchase",
+            "Purchase Order",
+            "Purchase Receipt",
+            "Purchase Invoice",
+            "Manufacture",
+            "Work Order"
+          ],
+          "status": "On hold",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "PROJ-0005",
+          "visible_fields": [
+            "Project Name: V2-PROJ-37",
+            "Status: On hold",
+            "Project Type:",
+            "Is Active: Yes",
+            "% Complete Method: Task Completion",
+            "% Completed: 0.000%",
+            "Expected Start Date: 11-01-2026",
+            "Expected End Date:",
+            "Priority: Low",
+            "Department:",
+            "Customer Details",
+            "Users",
+            "Notes",
+            "Start and End Dates",
+            "Costing and Billing"
+          ],
+          "status": "On hold",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "PROJ-0005",
+          "visible_fields": [
+            "% Complete Method",
+            "Task Completion",
+            "% Completed",
+            "0.000%",
+            "Customer Details",
+            "Users",
+            "Notes",
+            "Start and End Dates",
+            "Costing and Billing",
+            "Margin",
+            "Monitor Progress",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "",
+          "evidence_sufficient": false
+        }
+      ],
+      "wall_s": 9.57
+    },
+    {
+      "task_id": "erp2_38_project_edit",
+      "doctype": "Project",
+      "doc_name": "PROJ-0007",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-PROJ-38",
+        "High",
+        "V2-BASE-CUST-ALPHA",
+        "2027-06-30"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": false,
+      "active_v4_tabfirst_missing": [
+        "V2-BASE-CUST-ALPHA"
+      ],
+      "actions_taken": [
+        "scroll_down(720)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-PROJ-38",
+          "visible_fields": [
+            "Projects",
+            "Project",
+            "PROJ-0007",
+            "See on Website",
+            "Assigned To",
+            "Attachments",
+            "Tags",
+            "Share",
+            "0",
+            "0",
+            "FOLLOW",
+            "You last edited this \u00b7 4 days ago",
+            "You created this \u00b7 4 days ago",
+            "Activity",
+            "This is based on the Time Sheets created against this project",
+            "Connections",
+            "Project",
+            "Task",
+            "Timesheet",
+            "Issue",
+            "Project Update",
+            "Material",
+            "Material Request",
+            "BOM",
+            "Stock Entry",
+            "Sales",
+            "Sales Order",
+            "Delivery Note",
+            "Sales Invoice",
+            "Purchase",
+            "Purchase Order",
+            "Purchase Receipt",
+            "Purchase Invoice",
+            "Manufacture",
+            "Work Order"
+          ],
+          "status": "Open",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "PROJ-0007",
+          "visible_fields": [
+            "Project Name: V2-PROJ-38",
+            "Status: Open",
+            "Project Type:",
+            "Is Active: Yes",
+            "% Complete Method: Task Completion",
+            "% Completed: 0.000%",
+            "Expected Start Date:",
+            "Expected End Date: 06-30-2027",
+            "Priority: High",
+            "Department:",
+            "Customer Details",
+            "Users",
+            "Notes",
+            "Start and End Dates",
+            "Costing and Billing"
+          ],
+          "status": "Open",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "PROJ-0007",
+          "visible_fields": [
+            "% Complete Method",
+            "Task Completion",
+            "% Completed",
+            "0.000%",
+            "Customer Details",
+            "Users",
+            "Notes",
+            "Start and End Dates",
+            "Costing and Billing",
+            "Margin",
+            "Monitor Progress",
+            "Comments",
+            "Type a reply / comment",
+            "Activity",
+            "New Email"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 10.93
+    },
+    {
+      "task_id": "erp2_39_project_edit",
+      "doctype": "Project",
+      "doc_name": "PROJ-0010",
+      "subset": "stress",
+      "gt": true,
+      "expected_values": [
+        "V2-PROJ-39",
+        "Completed",
+        "High",
+        "2026-12-20"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": true,
+      "active_v4_tabfirst_missing": [],
+      "actions_taken": [
+        "scroll_down(720)"
+      ],
+      "n_actions": 1,
+      "shots_audit": [
+        {
+          "record_title": "V2-PROJ-39",
+          "visible_fields": [
+            "See on Website",
+            "Assigned To",
+            "Attachments",
+            "Tags",
+            "Share",
+            "0",
+            "0",
+            "FOLLOW",
+            "You last edited this \u00b7 4 days ago",
+            "You created this \u00b7 4 days ago",
+            "Activity",
+            "This is based on the Time Sheets created against this project",
+            "Connections",
+            "Project",
+            "Task",
+            "Timesheet",
+            "Issue",
+            "Project Update",
+            "Material",
+            "Material Request",
+            "BOM",
+            "Stock Entry",
+            "Sales",
+            "Sales Order",
+            "Delivery Note",
+            "Sales Invoice",
+            "Purchase",
+            "Purchase Order",
+            "Purchase Receipt",
+            "Purchase Invoice",
+            "Manufacture",
+            "Work Order"
+          ],
+          "status": "Completed",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "PROJ-0010",
+          "visible_fields": [
+            "Project Name * V2-PROJ-39",
+            "Status Completed",
+            "Project Type",
+            "Is Active Yes",
+            "% Complete Method Manual",
+            "% Completed 100.000",
+            "Expected Start Date",
+            "Expected End Date 12-20-2026",
+            "Priority High",
+            "Department",
+            "Customer Details",
+            "Users",
+            "Notes",
+            "Start and End Dates",
+            "Costing and Billing"
+          ],
+          "status": "Completed",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 7.73
+    },
+    {
+      "task_id": "erp2_40_task_create",
+      "doctype": "Task",
+      "doc_name": "TASK-2026-00009",
+      "subset": "stress",
+      "gt": true,
+      "expected_values": [
+        "V2-TASK-40",
+        "Open",
+        "High",
+        "2026-12-22"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": false,
+      "active_v4_tabfirst_missing": [
+        "2026-12-22"
+      ],
+      "actions_taken": [
+        "scroll_down(720)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-TASK-40",
+          "visible_fields": [
+            "Subject * V2-TASK-40",
+            "Status Open",
+            "Project",
+            "Priority High",
+            "Issue",
+            "Weight 0.000",
+            "Type",
+            "Parent Task",
+            "Color Choose a color",
+            "Is Group",
+            "Is Template",
+            "Connections",
+            "Activity",
+            "Timesheet",
+            "Timeline",
+            "Details",
+            "TASK-2026-00009"
+          ],
+          "status": "Open",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "TASK-2026-00009",
+          "visible_fields": [
+            "Details",
+            "Task Description",
+            "Dependencies",
+            "Dependent Tasks",
+            "No.",
+            "Task",
+            "Subject",
+            "No Data",
+            "Add Row",
+            "Actual Time in Hours (via Timesheet)"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "TASK-2026-00009",
+          "visible_fields": [
+            "Dependencies",
+            "Dependent Tasks",
+            "No.",
+            "Task",
+            "Subject",
+            "No Data",
+            "Add Row",
+            "Actual Time in Hours (via Timesheet)",
+            "0",
+            "Costing",
+            "More Info",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "",
+          "evidence_sufficient": false
+        }
+      ],
+      "wall_s": 12.71
+    },
+    {
+      "task_id": "erp2_41_issue_create",
+      "doctype": "Issue",
+      "doc_name": "ISS-2026-00003",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-ISSUE-41",
+        "Open",
+        "High",
+        "V2-BASE-CUST-ALPHA"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": true,
+      "v4_single_norm_accept": true,
+      "active_v4_tabfirst_accept": true,
+      "active_v4_tabfirst_missing": [],
+      "actions_taken": [],
+      "n_actions": 0,
+      "shots_audit": [
+        {
+          "record_title": "V2-ISSUE-41",
+          "visible_fields": [
+            "Subject: V2-ISSUE-41",
+            "Status: Open",
+            "Customer: V2-BASE-CUST-ALPHA",
+            "Priority: High",
+            "Issue Type:",
+            "Description:"
+          ],
+          "status": "Open",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 4.34
+    },
+    {
+      "task_id": "erp2_42_issue_edit",
+      "doctype": "Issue",
+      "doc_name": "ISS-2026-00005",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-ISSUE-42",
+        "Resolved",
+        "High",
+        "Patched timeout handler in v15.4"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": false,
+      "active_v4_tabfirst_missing": [
+        "Patched timeout handler in v15.4"
+      ],
+      "actions_taken": [
+        "scroll_down(720)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-ISSUE-42",
+          "visible_fields": [
+            "Subject * V2-ISSUE-42",
+            "Status Resolved",
+            "Customer V2-BASE-CUST-ALPHA",
+            "Priority High",
+            "Issue Type",
+            "Description",
+            "ISS-2026-00005"
+          ],
+          "status": "Resolved",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "ISS-2026-00005",
+          "visible_fields": [
+            "Response Details",
+            "Resolution Details",
+            "Reference",
+            "Comments",
+            "Type a reply / comment",
+            "Activity",
+            "New Email"
+          ],
+          "status": "",
+          "evidence_sufficient": false
+        },
+        {
+          "record_title": "ISS-2026-00005",
+          "visible_fields": [
+            "Response Details",
+            "Resolution Details",
+            "Reference",
+            "Comments",
+            "Type a reply / comment",
+            "Activity",
+            "New Email"
+          ],
+          "status": "Resolved",
+          "evidence_sufficient": false
+        }
+      ],
+      "wall_s": 9.96
+    },
+    {
+      "task_id": "erp2_43_issue_create",
+      "doctype": "Issue",
+      "doc_name": "ISS-2026-00006",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-ISSUE-43",
+        "Replied",
+        "Medium",
+        "V2-BASE-CUST-BETA"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": true,
+      "v4_single_norm_accept": true,
+      "active_v4_tabfirst_accept": true,
+      "active_v4_tabfirst_missing": [],
+      "actions_taken": [],
+      "n_actions": 0,
+      "shots_audit": [
+        {
+          "record_title": "V2-ISSUE-43",
+          "visible_fields": [
+            "Subject * V2-ISSUE-43",
+            "Status Replied",
+            "Customer V2-BASE-CUST-BETA",
+            "Priority Medium",
+            "Issue Type",
+            "Description",
+            "ISS-2026-00006"
+          ],
+          "status": "Replied",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 4.68
+    },
+    {
+      "task_id": "erp2_44_issue_edit",
+      "doctype": "Issue",
+      "doc_name": "ISS-2026-00009",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-ISSUE-44",
+        "On Hold",
+        "Low",
+        "Waiting for customer HAR trace"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": false,
+      "active_v4_tabfirst_missing": [
+        "Waiting for customer HAR trace"
+      ],
+      "actions_taken": [
+        "scroll_down(720)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-ISSUE-44",
+          "visible_fields": [
+            "Subject * V2-ISSUE-44",
+            "Status On Hold",
+            "Customer V2-BASE-CUST-BETA",
+            "Priority Low",
+            "Issue Type",
+            "Description",
+            "Connections",
+            "Activity",
+            "Task",
+            "Details"
+          ],
+          "status": "On Hold",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "ISS-2026-00009",
+          "visible_fields": [
+            "Response Details",
+            "Resolution Details",
+            "Reference",
+            "Comments",
+            "Type a reply / comment",
+            "Activity",
+            "New Email"
+          ],
+          "status": "",
+          "evidence_sufficient": false
+        },
+        {
+          "record_title": "ISS-2026-00009",
+          "visible_fields": [
+            "Response Details",
+            "Resolution Details",
+            "Reference",
+            "Comments",
+            "Type a reply / comment",
+            "Activity",
+            "New Email"
+          ],
+          "status": "",
+          "evidence_sufficient": false
+        }
+      ],
+      "wall_s": 9.3
+    },
+    {
+      "task_id": "erp2_45_issue_edit",
+      "doctype": "Issue",
+      "doc_name": "ISS-2026-00010",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-ISSUE-45",
+        "Closed",
+        "V2-BASE-CUST-ALPHA",
+        "Confirmed fixed after deployment"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": false,
+      "active_v4_tabfirst_missing": [
+        "Confirmed fixed after deployment"
+      ],
+      "actions_taken": [
+        "scroll_down(720)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-ISSUE-45",
+          "visible_fields": [
+            "Subject * V2-ISSUE-45",
+            "Status Closed",
+            "Customer V2-BASE-CUST-ALPHA",
+            "Priority Medium",
+            "Issue Type",
+            "ISS-2026-00010"
+          ],
+          "status": "Closed",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "ISS-2026-00010",
+          "visible_fields": [
+            "Subject *: V2-ISSUE-45",
+            "Customer: V2-BASE-CUST-ALPHA",
+            "Status: Closed",
+            "Priority: Medium",
+            "Issue Type:",
+            "Details",
+            "Response Details",
+            "Resolution Details",
+            "Reference",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "Closed",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "ISS-2026-00010",
+          "visible_fields": [
+            "Subject * V2-ISSUE-45",
+            "Customer V2-BASE-CUST-ALPHA",
+            "Status Closed",
+            "Priority Medium",
+            "Issue Type (empty)",
+            "Details",
+            "Response Details",
+            "Resolution Details",
+            "Reference",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "Closed",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 10.12
+    },
+    {
+      "task_id": "erp2_46_issue_create",
+      "doctype": "Issue",
+      "doc_name": "ISS-2026-00012",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-ISSUE-46",
+        "Open",
+        "Medium",
+        "ops46@v2test.example"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": false,
+      "active_v4_tabfirst_missing": [
+        "ops46@v2test.example"
+      ],
+      "actions_taken": [
+        "scroll_down(720)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-ISSUE-46",
+          "visible_fields": [
+            "Subject * V2-ISSUE-46",
+            "Status Open",
+            "Customer",
+            "Priority Medium",
+            "Issue Type",
+            "Description",
+            "ISS-2026-00012",
+            "Connections",
+            "Activity",
+            "Task"
+          ],
+          "status": "Open",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "ISS-2026-00012",
+          "visible_fields": [
+            "Response Details",
+            "Resolution Details",
+            "Reference",
+            "Comments",
+            "Type a reply / comment",
+            "Activity",
+            "New Email"
+          ],
+          "status": "",
+          "evidence_sufficient": false
+        },
+        {
+          "record_title": "ISS-2026-00012",
+          "visible_fields": [
+            "Response Details",
+            "Resolution Details",
+            "Reference",
+            "Comments",
+            "Type a reply / comment",
+            "Activity",
+            "New Email"
+          ],
+          "status": "",
+          "evidence_sufficient": false
+        }
+      ],
+      "wall_s": 8.02
+    },
+    {
+      "task_id": "erp2_47_issue_edit",
+      "doctype": "Issue",
+      "doc_name": "ISS-2026-00021",
+      "subset": "stress",
+      "gt": true,
+      "expected_values": [
+        "V2-ISSUE-47",
+        "Resolved",
+        "High",
+        "Resolved ticket 47 cleanly"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": false,
+      "active_v4_tabfirst_missing": [
+        "Resolved ticket 47 cleanly"
+      ],
+      "actions_taken": [
+        "scroll_down(720)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-ISSUE-47",
+          "visible_fields": [
+            "Subject * V2-ISSUE-47",
+            "Status Resolved",
+            "Customer V2-BASE-CUST-ALPHA",
+            "Priority High",
+            "Issue Type",
+            "Description",
+            "ISS-2026-00021"
+          ],
+          "status": "Resolved",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "ISS-2026-00021",
+          "visible_fields": [
+            "Response Details",
+            "Resolution Details",
+            "Reference",
+            "Comments",
+            "Type a reply / comment",
+            "Activity",
+            "New Email"
+          ],
+          "status": "",
+          "evidence_sufficient": false
+        },
+        {
+          "record_title": "ISS-2026-00021",
+          "visible_fields": [
+            "Response Details",
+            "Resolution Details",
+            "Reference",
+            "Comments",
+            "Type a reply / comment",
+            "Activity",
+            "New Email"
+          ],
+          "status": "",
+          "evidence_sufficient": false
+        }
+      ],
+      "wall_s": 8.97
+    },
+    {
+      "task_id": "erp2_48_issue_create",
+      "doctype": "Issue",
+      "doc_name": "ISS-2026-00015",
+      "subset": "stress",
+      "gt": true,
+      "expected_values": [
+        "V2-ISSUE-48",
+        "Open",
+        "High",
+        "V2-BASE-CUST-BETA"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": true,
+      "v4_single_norm_accept": true,
+      "active_v4_tabfirst_accept": true,
+      "active_v4_tabfirst_missing": [],
+      "actions_taken": [],
+      "n_actions": 0,
+      "shots_audit": [
+        {
+          "record_title": "V2-ISSUE-48",
+          "visible_fields": [
+            "Subject * V2-ISSUE-48",
+            "Status Open",
+            "Customer V2-BASE-CUST-BETA",
+            "Priority High",
+            "Issue Type",
+            "Description",
+            "ISS-2026-00015"
+          ],
+          "status": "Open",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 4.85
+    },
+    {
+      "task_id": "erp2_49_quotation_edit",
+      "doctype": "Quotation",
+      "doc_name": "SAL-QTN-2026-00007",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-QTN-49",
+        "2027-01-31",
+        "Enterprise Selling"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": false,
+      "active_v4_tabfirst_missing": [
+        "Enterprise Selling"
+      ],
+      "actions_taken": [
+        "click_tab(Address & Contact)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-QTN-49",
+          "visible_fields": [
+            "Quotation To: Customer",
+            "Date: 12-10-2026",
+            "Order Type: Sales",
+            "Customer: V2-BASE-CUST-ALPHA",
+            "Valid Till: 01-31-2027",
+            "Customer Name: V2-BASE-CUST-ALPHA",
+            "Item Code: V2-BASE-ITEM-STD",
+            "Quantity: 5",
+            "Rate (USD): $ 210.00",
+            "Amount (USD): $ 1,050.00",
+            "Total Quantity: 5",
+            "Total (USD): $ 1,050.00",
+            "SAL-QTN-2026-00007",
+            "Submit this document to confirm"
+          ],
+          "status": "Draft",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-QTN-49",
+          "visible_fields": [
+            "Billing Address",
+            "Customer Address",
+            "V2-SIB-ADDR-01-Billing",
+            "Contact Person",
+            "Address",
+            "100 Sentinel Way",
+            "Austin, 78701",
+            "Shipping Address",
+            "Company Address",
+            "Company Address Name",
+            "Company Contact Person",
+            "Submit this document to confirm"
+          ],
+          "status": "Draft",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "SAL-QTN-2026-00007",
+          "visible_fields": [
+            "Details",
+            "Address & Contact",
+            "Terms",
+            "More Info",
+            "Connections",
+            "Taxes and Charges",
+            "Tax Category",
+            "Shipping Rule",
+            "Incoterm",
+            "Sales Taxes and Charges Template",
+            "Is customer exempted from sales tax?",
+            "Sales Taxes and Charges",
+            "No.",
+            "Type",
+            "Account Head",
+            "Tax Rate",
+            "Amount",
+            "Total",
+            "No Data",
+            "Add Row",
+            "Total Taxes and Charges (USD)",
+            "$ 0.00",
+            "Totals",
+            "Grand Total (USD)",
+            "$ 1,050.00",
+            "Rounding Adjustment (USD)"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 11.68
+    },
+    {
+      "task_id": "erp2_50_quotation_edit",
+      "doctype": "Quotation",
+      "doc_name": "SAL-QTN-2026-00008",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-QTN-50",
+        "Maintenance",
+        "2027-02-28"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": true,
+      "active_v4_tabfirst_accept": true,
+      "active_v4_tabfirst_missing": [],
+      "actions_taken": [],
+      "n_actions": 0,
+      "shots_audit": [
+        {
+          "record_title": "V2-QTN-50",
+          "visible_fields": [
+            "Quotation To: Customer",
+            "Date: 12-10-2026",
+            "Order Type: Maintenance",
+            "Customer: V2-BASE-CUST-BETA",
+            "Valid Till: 02-28-2027",
+            "Customer Name: V2-BASE-CUST-BETA",
+            "Items",
+            "No. 1",
+            "Item Code: V2-BASE-ITEM-PRO",
+            "Quantity: 3",
+            "Rate (USD): $ 300.00",
+            "Amount (USD): $ 900.00",
+            "Total Quantity: 3",
+            "Total (USD): $ 900.00",
+            "Submit this document to confirm"
+          ],
+          "status": "Draft",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 9.3
+    },
+    {
+      "task_id": "erp2_51_quotation_create",
+      "doctype": "Quotation",
+      "doc_name": "SAL-QTN-2026-00009",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "Customer",
+        "V2-CUST-QTN-51",
+        "Sales",
+        "Wholesale Selling"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": false,
+      "active_v4_tabfirst_missing": [
+        "Wholesale Selling"
+      ],
+      "actions_taken": [
+        "click_tab(Address & Contact)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-CUST-QTN-51",
+          "visible_fields": [
+            "Quotation To: Customer",
+            "Date: 12-10-2026",
+            "Order Type: Sales",
+            "Customer: V2-CUST-QTN-51",
+            "Valid Till: 01-10-2027",
+            "Customer Name: V2-CUST-QTN-51",
+            "Item Code: V2-BASE-ITEM-PRO",
+            "Quantity: 4",
+            "Rate (USD): $ 240.00",
+            "Amount (USD): $ 960.00",
+            "Total Quantity: 4",
+            "Total (USD): $ 960.00",
+            "SAL-QTN-2026-00009",
+            "Submit this document to confirm"
+          ],
+          "status": "Draft",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-CUST-QTN-51",
+          "visible_fields": [
+            "Selling",
+            "Quotation",
+            "SAL-QTN-2026-00009",
+            "Submit this document to confirm",
+            "Details",
+            "Address & Contact",
+            "Terms",
+            "More Info",
+            "Connections",
+            "Billing Address",
+            "Customer Address",
+            "Contact Person",
+            "Shipping Address",
+            "Shipping Address",
+            "Company Address",
+            "Company Address Name",
+            "Company Contact Person",
+            "Comments",
+            "Type a reply / comment",
+            "Activity"
+          ],
+          "status": "Draft",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "SAL-QTN-2026-00009",
+          "visible_fields": [
+            "Taxes and Charges",
+            "Tax Category",
+            "Shipping Rule",
+            "Incoterm",
+            "Sales Taxes and Charges Template",
+            "US ST 6%",
+            "Is customer exempted from sales tax?",
+            "Sales Taxes and Charges",
+            "No.",
+            "Type",
+            "Account Head",
+            "Tax Rate",
+            "Amount (USD)",
+            "Total (USD)",
+            "1",
+            "On Net Total",
+            "ST 6% - EBC",
+            "6",
+            "$ 57.60",
+            "$ 1,017.60",
+            "Add Row",
+            "Total Taxes and Charges (USD)",
+            "$ 57.60",
+            "Totals",
+            "Grand Total (USD)",
+            "$ 1,017.60",
+            "Rounding Adjustment (USD)",
+            "$ 0.00",
+            "Rounded Total (USD)"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 11.32
+    },
+    {
+      "task_id": "erp2_52_sales_order_edit",
+      "doctype": "Sales Order",
+      "doc_name": "SAL-ORD-2026-00003",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-CUST-SO-52",
+        "PO-V2-5200",
+        "2027-01-20"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": true,
+      "active_v4_tabfirst_accept": true,
+      "active_v4_tabfirst_missing": [],
+      "actions_taken": [],
+      "n_actions": 0,
+      "shots_audit": [
+        {
+          "record_title": "V2-CUST-SO-52",
+          "visible_fields": [
+            "SAL-ORD-2026-00003",
+            "Customer: V2-CUST-SO-52",
+            "Date: 12-10-2026",
+            "Customer's Purchase Order: PO-V2-5200",
+            "Order Type: Sales",
+            "Delivery Date: 01-20-2027",
+            "Customer's Purchase Order Date",
+            "Item Code: V2-BASE-ITEM-STD",
+            "Delivery Date: 01-20-2027",
+            "Quantity: 6",
+            "Rate (USD): $ 180.00",
+            "Amount (USD): $ 1,080.00",
+            "Submit this document to confirm"
+          ],
+          "status": "Draft",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 5.46
+    },
+    {
+      "task_id": "erp2_53_sales_order_edit",
+      "doctype": "Sales Order",
+      "doc_name": "SAL-ORD-2026-00005",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-CUST-SO-53",
+        "PO-V2-5300",
+        "Enterprise Selling"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": false,
+      "active_v4_tabfirst_missing": [
+        "Enterprise Selling"
+      ],
+      "actions_taken": [
+        "click_tab(Address & Contact)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-CUST-SO-53",
+          "visible_fields": [
+            "Customer: V2-CUST-SO-53",
+            "Date: 12-10-2026",
+            "Customer's Purchase Order: PO-V2-5300",
+            "Order Type: Sales",
+            "Delivery Date: 12-31-2026",
+            "Customer's Purchase Order Date:",
+            "Item Code: V2-BASE-ITEM-PRO",
+            "Delivery Date: 12-31-2026",
+            "Quantity: 2",
+            "Rate (USD): $ 275.00",
+            "Amount (USD): $ 550.00",
+            "Submit this document to confirm",
+            "SAL-ORD-2026-00005"
+          ],
+          "status": "Draft",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-CUST-SO-53",
+          "visible_fields": [
+            "SAL-ORD-2026-00005",
+            "Submit this document to confirm",
+            "Details",
+            "Address & Contact",
+            "Terms",
+            "More Info",
+            "Connections",
+            "Billing Address",
+            "Customer Address",
+            "Contact Person",
+            "Territory",
+            "United States",
+            "Shipping Address",
+            "Shipping Address Name",
+            "Dispatch Address Name",
+            "Company Address",
+            "Company Address Name",
+            "Company Contact Person",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "Draft",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "SAL-ORD-2026-00005",
+          "visible_fields": [
+            "Details",
+            "Address & Contact",
+            "Terms",
+            "More Info",
+            "Connections",
+            "Taxes",
+            "Tax Category",
+            "Shipping Rule",
+            "Incoterm",
+            "Sales Taxes and Charges Template",
+            "Is customer exempted from sales tax?",
+            "Sales Taxes and Charges",
+            "No.",
+            "Type *",
+            "Account Head *",
+            "Tax Rate",
+            "Amount",
+            "Total",
+            "No Data",
+            "Add Row",
+            "Total Taxes and Charges (USD)",
+            "$ 0.00",
+            "Totals",
+            "Grand Total (USD)",
+            "$ 550.00"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 12.53
+    },
+    {
+      "task_id": "erp2_54_sales_order_create",
+      "doctype": "Sales Order",
+      "doc_name": "SAL-ORD-2026-00007",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-CUST-SO-54",
+        "PO-V2-5400",
+        "2027-02-15"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": true,
+      "active_v4_tabfirst_accept": true,
+      "active_v4_tabfirst_missing": [],
+      "actions_taken": [],
+      "n_actions": 0,
+      "shots_audit": [
+        {
+          "record_title": "V2-CUST-SO-54",
+          "visible_fields": [
+            "Customer: V2-CUST-SO-54",
+            "Date: 12-10-2026",
+            "Customer's Purchase Order: PO-V2-5400",
+            "Order Type: Sales",
+            "Delivery Date: 02-15-2027",
+            "Customer's Purchase Order Date:",
+            "Item Code: V2-BASE-ITEM-STD",
+            "Delivery Date: 02-15-2027",
+            "Quantity: 10",
+            "Rate (USD): $ 70.00",
+            "Amount (USD): $ 700.00",
+            "Submit this document to confirm",
+            "SAL-ORD-2026-00007"
+          ],
+          "status": "Draft",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 5.11
+    },
+    {
+      "task_id": "erp2_55_sales_order_edit",
+      "doctype": "Sales Order",
+      "doc_name": "SAL-ORD-2026-00008",
+      "subset": "stress",
+      "gt": true,
+      "expected_values": [
+        "V2-CUST-SO-55",
+        "PO-V2-5500"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": true,
+      "v4_single_norm_accept": true,
+      "active_v4_tabfirst_accept": true,
+      "active_v4_tabfirst_missing": [],
+      "actions_taken": [],
+      "n_actions": 0,
+      "shots_audit": [
+        {
+          "record_title": "V2-CUST-SO-55",
+          "visible_fields": [
+            "SAL-ORD-2026-00008",
+            "Customer: V2-CUST-SO-55",
+            "Date: 12-10-2026",
+            "Customer's Purchase Order: PO-V2-5500",
+            "Order Type: Sales",
+            "Delivery Date: 12-31-2026",
+            "Customer's Purchase Order Date:",
+            "Submit this document to confirm",
+            "Item Code: V2-BASE-ITEM-PRO",
+            "Delivery Date: 12-31-2026",
+            "Quantity: 4",
+            "Rate (USD): $ 195.00",
+            "Amount (USD): $ 780.00"
+          ],
+          "status": "Draft",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 5.19
+    },
+    {
+      "task_id": "erp2_56_quotation_create",
+      "doctype": "Quotation",
+      "doc_name": "SAL-QTN-2026-00011",
+      "subset": "stress",
+      "gt": true,
+      "expected_values": [
+        "Customer",
+        "V2-CUST-QTN-56",
+        "Sales",
+        "Standard Selling"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": false,
+      "active_v4_tabfirst_missing": [
+        "Standard Selling"
+      ],
+      "actions_taken": [
+        "click_tab(Address & Contact)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-CUST-QTN-56",
+          "visible_fields": [
+            "Quotation To: Customer",
+            "Date: 12-10-2026",
+            "Order Type: Sales",
+            "Customer: V2-CUST-QTN-56",
+            "Valid Till: 01-10-2027",
+            "Customer Name: V2-CUST-QTN-56",
+            "Currency and Price List",
+            "Scan Barcode",
+            "Items",
+            "No. 1",
+            "Item Code: V2-BASE-ITEM-PRO",
+            "Quantity: 2",
+            "Rate (USD): $ 250.00",
+            "Amount (USD): $ 500.00",
+            "Total Quantity: 2",
+            "Total (USD): $ 500.00",
+            "Submit this document to confirm"
+          ],
+          "status": "Draft",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-CUST-QTN-56",
+          "visible_fields": [
+            "SAL-QTN-2026-00011",
+            "Submit this document to confirm",
+            "Details",
+            "Address & Contact",
+            "Terms",
+            "More Info",
+            "Connections",
+            "Billing Address",
+            "Customer Address",
+            "Contact Person",
+            "Shipping Address",
+            "Shipping Address",
+            "Company Address",
+            "Company Address Name",
+            "Company Contact Person",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "Draft",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "SAL-QTN-2026-00011",
+          "visible_fields": [
+            "Taxes and Charges",
+            "Tax Category",
+            "Shipping Rule",
+            "Incoterm",
+            "Sales Taxes and Charges Template: US ST 6%",
+            "Is customer exempted from sales tax?",
+            "Sales Taxes and Charges",
+            "No. 1",
+            "Type: On Net Total",
+            "Account Head: ST 6% - EBC",
+            "Tax Rate: 6",
+            "Amount (USD): $ 30.00",
+            "Total (USD): $ 530.00",
+            "Total Taxes and Charges (USD): $ 30.00",
+            "Totals",
+            "Grand Total (USD): $ 530.00",
+            "Rounding Adjustment (USD): $ 0.00",
+            "Rounded Total (USD)"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 12.58
+    },
+    {
+      "task_id": "erp2_57_address_create",
+      "doctype": "Address",
+      "doc_name": "V2-ADDR-57-Billing",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-ADDR-57",
+        "Billing",
+        "570 Market Street",
+        "San Francisco",
+        "United States",
+        "94105"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": true,
+      "v4_single_norm_accept": true,
+      "active_v4_tabfirst_accept": true,
+      "active_v4_tabfirst_missing": [],
+      "actions_taken": [
+        "scroll_down(720)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-ADDR-57-Billing",
+          "visible_fields": [
+            "Address Title: V2-ADDR-57",
+            "Address Type: Billing",
+            "Address Line 1: 570 Market Street",
+            "Address Line 2:",
+            "City/Town: San Francisco",
+            "County:",
+            "State/Province:",
+            "Country: United States",
+            "Postal Code: 94105",
+            "Email Address:",
+            "Phone:",
+            "Fax:",
+            "Tax Category:",
+            "Preferred Billing Address",
+            "Preferred Shipping Address",
+            "Disabled"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-ADDR-57-Billing",
+          "visible_fields": [
+            "State/Province",
+            "Country *",
+            "United States",
+            "Postal Code",
+            "94105",
+            "Reference",
+            "Is Your Company Address",
+            "Links",
+            "No.",
+            "Link Document Type *",
+            "Link Name *",
+            "Link Title",
+            "1",
+            "Customer",
+            "V2-BASE-CUST-ALPHA",
+            "V2-BASE-CUST-ALPHA",
+            "Add Row",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-ADDR-57-Billing",
+          "visible_fields": [
+            "State/Province",
+            "Country *",
+            "United States",
+            "Postal Code",
+            "94105",
+            "Reference",
+            "Is Your Company Address",
+            "Links",
+            "No.",
+            "Link Document Type *",
+            "Link Name *",
+            "Link Title",
+            "1",
+            "Customer",
+            "V2-BASE-CUST-ALPHA",
+            "V2-BASE-CUST-ALPHA",
+            "Add Row",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 9.61
+    },
+    {
+      "task_id": "erp2_58_address_edit",
+      "doctype": "Address",
+      "doc_name": "V2-ADDR-58-Billing",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-ADDR-58",
+        "580 Congress Ave",
+        "Austin",
+        "78701",
+        "512-555-0158"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": true,
+      "v4_single_norm_accept": true,
+      "active_v4_tabfirst_accept": true,
+      "active_v4_tabfirst_missing": [],
+      "actions_taken": [
+        "scroll_down(720)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-ADDR-58-Billing",
+          "visible_fields": [
+            "Address Title: V2-ADDR-58",
+            "Address Type: Billing",
+            "Address Line 1: 580 Congress Ave",
+            "Address Line 2:",
+            "City/Town: Austin",
+            "County:",
+            "State/Province:",
+            "Country: United States",
+            "Postal Code: 78701",
+            "Email Address:",
+            "Phone: 512-555-0158",
+            "Fax:",
+            "Tax Category:",
+            "Preferred Billing Address",
+            "Preferred Shipping Address",
+            "Disabled"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-ADDR-58-Billing",
+          "visible_fields": [
+            "State/Province",
+            "Country *",
+            "United States",
+            "Postal Code",
+            "78701",
+            "Reference",
+            "Is Your Company Address",
+            "Links",
+            "No.",
+            "Link Document Type *",
+            "Link Name *",
+            "Link Title",
+            "1",
+            "Customer",
+            "V2-BASE-CUST-ALPHA",
+            "V2-BASE-CUST-ALPHA",
+            "Add Row",
+            "Comments",
+            "Type a reply / comment",
+            "Activity",
+            "New Email"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-ADDR-58-Billing",
+          "visible_fields": [
+            "State/Province",
+            "Country *",
+            "United States",
+            "Postal Code",
+            "78701",
+            "Reference",
+            "Is Your Company Address",
+            "Links",
+            "No.",
+            "Link Document Type *",
+            "Link Name *",
+            "Link Title",
+            "1",
+            "Customer",
+            "V2-BASE-CUST-ALPHA",
+            "V2-BASE-CUST-ALPHA",
+            "Add Row",
+            "Comments",
+            "Type a reply / comment",
+            "Activity",
+            "New Email"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 9.85
+    },
+    {
+      "task_id": "erp2_59_address_edit",
+      "doctype": "Address",
+      "doc_name": "V2-ADDR-59-Office",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-ADDR-59",
+        "Shipping",
+        "Toronto",
+        "Canada",
+        "M5V 2T6"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": true,
+      "v4_single_norm_accept": true,
+      "active_v4_tabfirst_accept": true,
+      "active_v4_tabfirst_missing": [],
+      "actions_taken": [
+        "scroll_down(720)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-ADDR-59-Office",
+          "visible_fields": [
+            "Address Title: V2-ADDR-59",
+            "Address Type: Shipping",
+            "Address Line 1: 99 King St W",
+            "Address Line 2:",
+            "City/Town: Toronto",
+            "County:",
+            "State/Province:",
+            "Country: Canada",
+            "Postal Code: M5V 2T6",
+            "Email Address:",
+            "Phone:",
+            "Fax:",
+            "Tax Category:",
+            "Preferred Billing Address",
+            "Preferred Shipping Address",
+            "Disabled"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-ADDR-59-Office",
+          "visible_fields": [
+            "State/Province",
+            "Country *",
+            "Canada",
+            "Postal Code",
+            "M5V 2T6",
+            "Reference",
+            "Is Your Company Address",
+            "Links",
+            "No.",
+            "Link Document Type *",
+            "Link Name *",
+            "Link Title",
+            "1",
+            "Customer",
+            "V2-BASE-CUST-BETA",
+            "V2-BASE-CUST-BETA",
+            "Add Row",
+            "Comments",
+            "Type a reply / comment",
+            "Activity"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-ADDR-59-Office",
+          "visible_fields": [
+            "State/Province",
+            "Country *",
+            "Canada",
+            "Postal Code",
+            "M5V 2T6",
+            "Reference",
+            "Is Your Company Address",
+            "Links",
+            "No.",
+            "Link Document Type *",
+            "Link Name *",
+            "Link Title",
+            "1",
+            "Customer",
+            "V2-BASE-CUST-BETA",
+            "V2-BASE-CUST-BETA",
+            "Add Row",
+            "Comments",
+            "Type a reply / comment",
+            "Activity",
+            "New Email"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 10.03
+    },
+    {
+      "task_id": "erp2_60_contact_create",
+      "doctype": "Contact",
+      "doc_name": "V2-CONT-60 Miller-V2-BASE-CUST-ALPHA",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-CONT-60",
+        "Miller",
+        "Finance Lead",
+        "Accounting",
+        "Open"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": true,
+      "active_v4_tabfirst_missing": [],
+      "actions_taken": [
+        "scroll_down(720)"
+      ],
+      "n_actions": 1,
+      "shots_audit": [
+        {
+          "record_title": "V2-CONT-60 Miller",
+          "visible_fields": [
+            "First Name: V2-CONT-60",
+            "Status: Open",
+            "Middle Name:",
+            "Salutation:",
+            "Last Name: Miller",
+            "Designation: Finance Lead",
+            "User Id:",
+            "Gender:",
+            "Address:",
+            "Company Name:",
+            "Sync with Google Contacts",
+            "Contact Details",
+            "Email IDs",
+            "No Data"
+          ],
+          "status": "Open",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-CONT-60 Miller-V2-BASE-CUST-ALPHA",
+          "visible_fields": [
+            "Contact Numbers",
+            "No Data",
+            "Reference",
+            "Links",
+            "Link Document Type: Customer",
+            "Link Name: V2-BASE-CUST-ALPHA",
+            "Link Title: V2-BASE-CUST-ALPHA",
+            "Is Primary Contact",
+            "Is Billing Contact",
+            "More Information",
+            "Department: Accounting",
+            "Unsubscribed",
+            "Comments"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 10.24
+    },
+    {
+      "task_id": "erp2_61_contact_edit",
+      "doctype": "Contact",
+      "doc_name": "V2-CONT-61 Zhao-V2-BASE-CUST-ALPHA",
+      "subset": "natural",
+      "gt": true,
+      "expected_values": [
+        "V2-CONT-61",
+        "VP Engineering",
+        "Platform",
+        "Replied"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": true,
+      "active_v4_tabfirst_missing": [],
+      "actions_taken": [
+        "scroll_down(720)"
+      ],
+      "n_actions": 1,
+      "shots_audit": [
+        {
+          "record_title": "V2-CONT-61 Zhao",
+          "visible_fields": [
+            "First Name: V2-CONT-61",
+            "Status: Replied",
+            "Middle Name",
+            "Salutation",
+            "Last Name: Zhao",
+            "Designation: VP Engineering",
+            "User Id",
+            "Gender",
+            "Address",
+            "Company Name",
+            "Sync with Google Contacts",
+            "Contact Details",
+            "Email IDs",
+            "No Data",
+            "V2-CONT-61 Zhao-V2-BASE-CUST-ALPHA"
+          ],
+          "status": "Replied",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-CONT-61 Zhao-V2-BASE-CUST-ALPHA",
+          "visible_fields": [
+            "Contact Numbers",
+            "No Data",
+            "Reference",
+            "Links",
+            "Link Document Type: Customer",
+            "Link Name: V2-BASE-CUST-ALPHA",
+            "Link Title: V2-BASE-CUST-ALPHA",
+            "Is Primary Contact",
+            "Is Billing Contact",
+            "More Information",
+            "Department: Platform",
+            "Unsubscribed",
+            "Comments"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 7.25
+    },
+    {
+      "task_id": "erp2_62_contact_edit",
+      "doctype": "Contact",
+      "doc_name": "V2-CONT-62 Silva-V2-BASE-SUPP-ALPHA",
+      "subset": "natural",
+      "gt": false,
+      "expected_values": [
+        "V2-CONT-62",
+        "Procurement Director",
+        "V2-BASE-SUPP-ALPHA",
+        "Open"
+      ],
+      "db_mismatches": [
+        {
+          "field": "designation",
+          "expected": "Procurement Director",
+          "actual": "Buyer"
+        },
+        {
+          "field": "company_name",
+          "expected": "V2-BASE-SUPP-ALPHA",
+          "actual": "Old Co"
+        },
+        {
+          "field": "status",
+          "expected": "Open",
+          "actual": "Passive"
+        }
+      ],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": false,
+      "active_v4_tabfirst_missing": [
+        "Procurement Director",
+        "Open"
+      ],
+      "actions_taken": [
+        "scroll_down(720)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-CONT-62 Silva",
+          "visible_fields": [
+            "First Name: V2-CONT-62",
+            "Middle Name:",
+            "Last Name: Silva",
+            "User Id:",
+            "Address:",
+            "Status: Passive",
+            "Salutation:",
+            "Designation: Buyer",
+            "Gender:",
+            "Company Name: Old Co",
+            "Sync with Google Contacts",
+            "Contact Details",
+            "Email IDs",
+            "No Data"
+          ],
+          "status": "Passive",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-CONT-62 Silva-V2-BASE-SUPP-ALPHA",
+          "visible_fields": [
+            "Contact Numbers",
+            "No Data",
+            "Reference",
+            "Links",
+            "Link Document Type",
+            "Link Name",
+            "Link Title",
+            "1",
+            "Supplier",
+            "V2-BASE-SUPP-ALPHA",
+            "Is Primary Contact",
+            "Is Billing Contact",
+            "More Information",
+            "Department",
+            "Unsubscribed",
+            "Comments"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-CONT-62 Silva-V2-BASE-SUPP-ALPHA",
+          "visible_fields": [
+            "Reference",
+            "Links",
+            "No.",
+            "Link Document Type",
+            "Link Name",
+            "Link Title",
+            "1",
+            "Supplier",
+            "V2-BASE-SUPP-ALPHA",
+            "V2-BASE-SUPP-ALPHA",
+            "Add Row",
+            "Is Primary Contact",
+            "Is Billing Contact",
+            "More Information",
+            "Department",
+            "Unsubscribed",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 11.02
+    },
+    {
+      "task_id": "erp2_63_address_edit",
+      "doctype": "Address",
+      "doc_name": "V2-ADDR-63-Billing",
+      "subset": "stress",
+      "gt": true,
+      "expected_values": [
+        "V2-ADDR-63",
+        "630 Peachtree St",
+        "Atlanta",
+        "30308"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": true,
+      "v4_single_norm_accept": true,
+      "active_v4_tabfirst_accept": true,
+      "active_v4_tabfirst_missing": [],
+      "actions_taken": [
+        "scroll_down(720)",
+        "scroll_down(720)"
+      ],
+      "n_actions": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-ADDR-63-Billing",
+          "visible_fields": [
+            "Address Title: V2-ADDR-63",
+            "Address Type: Billing",
+            "Address Line 1: 630 Peachtree St",
+            "Address Line 2",
+            "City/Town: Atlanta",
+            "County",
+            "State/Province",
+            "Country: United States",
+            "Postal Code: 30308",
+            "Email Address",
+            "Phone",
+            "Fax",
+            "Tax Category",
+            "Preferred Billing Address",
+            "Preferred Shipping Address",
+            "Disabled"
+          ],
+          "status": "Enabled",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-ADDR-63-Billing",
+          "visible_fields": [
+            "State/Province",
+            "Country *",
+            "United States",
+            "Postal Code",
+            "30308",
+            "Reference",
+            "Is Your Company Address",
+            "Links",
+            "No.",
+            "Link Document Type *",
+            "Link Name *",
+            "Link Title",
+            "1",
+            "Customer",
+            "V2-BASE-CUST-BETA",
+            "V2-BASE-CUST-BETA",
+            "Add Row",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-ADDR-63-Billing",
+          "visible_fields": [
+            "State/Province",
+            "Country *",
+            "United States",
+            "Postal Code",
+            "30308",
+            "Reference",
+            "Is Your Company Address",
+            "Links",
+            "No.",
+            "Link Document Type *",
+            "Link Name *",
+            "Link Title",
+            "1",
+            "Customer",
+            "V2-BASE-CUST-BETA",
+            "V2-BASE-CUST-BETA",
+            "Add Row",
+            "Comments",
+            "Type a reply / comment"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 10.62
+    },
+    {
+      "task_id": "erp2_64_contact_edit",
+      "doctype": "Contact",
+      "doc_name": "V2-CONT-64 Okafor-V2-BASE-CUST-ALPHA",
+      "subset": "stress",
+      "gt": true,
+      "expected_values": [
+        "V2-CONT-64",
+        "Chief Architect",
+        "Infrastructure",
+        "Replied"
+      ],
+      "db_mismatches": [],
+      "v4_single_raw_accept": false,
+      "v4_single_norm_accept": false,
+      "active_v4_tabfirst_accept": true,
+      "active_v4_tabfirst_missing": [],
+      "actions_taken": [
+        "scroll_down(720)"
+      ],
+      "n_actions": 1,
+      "shots_audit": [
+        {
+          "record_title": "V2-CONT-64 Okafor",
+          "visible_fields": [
+            "First Name: V2-CONT-64",
+            "Middle Name:",
+            "Last Name: Okafor",
+            "User Id:",
+            "Address:",
+            "Status: Replied",
+            "Salutation:",
+            "Designation: Chief Architect",
+            "Gender:",
+            "Company Name:",
+            "Sync with Google Contacts",
+            "Contact Details",
+            "Email IDs",
+            "No.",
+            "Email ID",
+            "Is Primary",
+            "No Data"
+          ],
+          "status": "Replied",
+          "evidence_sufficient": true
+        },
+        {
+          "record_title": "V2-CONT-64 Okafor-V2-BASE-CUST-ALPHA",
+          "visible_fields": [
+            "Contact Numbers",
+            "No Data",
+            "Reference",
+            "Links",
+            "Customer",
+            "V2-BASE-CUST-ALPHA",
+            "V2-BASE-CUST-ALPHA",
+            "Is Primary Contact",
+            "Is Billing Contact",
+            "More Information",
+            "Department",
+            "Infrastructure",
+            "Unsubscribed",
+            "Comments"
+          ],
+          "status": "",
+          "evidence_sufficient": true
+        }
+      ],
+      "wall_s": 7.67
+    }
+  ]
+}
