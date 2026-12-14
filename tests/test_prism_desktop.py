@@ -795,3 +795,90 @@ class TestColabRuntimeAndDualVerifier:
         )
         assert ci["delta"] == pytest.approx(0.5)
         assert ci["ci_low"] is not None and ci["ci_low"] > 0.0
+
+    def test_options1234_blind_extractor_presave_gate_and_active_verifier(self, tmp_path: Path) -> None:
+        from openadapt_evals.prism.active_verifier import (
+            BeforeSaveIdentityGate,
+            BoundedActiveVerifier,
+        )
+        from openadapt_evals.prism.blind_extractor import (
+            BlindExtraction,
+            deterministic_field_match,
+        )
+        from openadapt_evals.prism.frozen_verifier_bench import _extract_quoted_literals
+        from openadapt_evals.prism.vlm_runner import parse_vlm_action
+
+        # 1. Apostrophe-safe literal extractor must not break on "task's"
+        lits = _extract_quoted_literals(
+            "Create a task titled 'VTASK-123', open that task's detail page and add 'Approver: Sora | Code: AUTH-1'."
+        )
+        assert lits == ["VTASK-123", "Approver: Sora | Code: AUTH-1"]
+
+        # 2. Strict actor done parser must never coerce string "false" to True
+        act_false = parse_vlm_action(
+            '{"kind": "done", "claimed_success": "false"}', screen_width=1280, screen_height=720
+        )
+        assert act_false.kind == "done" and act_false.claimed_success is False
+        act_true = parse_vlm_action(
+            '{"kind": "done", "claimed_success": true}', screen_width=1280, screen_height=720
+        )
+        assert act_true.kind == "done" and act_true.claimed_success is True
+
+        # 3. Blind extractor + deterministic diff catches Episode 15 wrong-record mismatch at $0
+        ep15_ext = BlindExtraction(
+            record_title="VTASK-66bc91-196-M1-hd_l-ove-R0",
+            visible_fields=("Approver: Elena | Code: AUTH-66bc91-196-M1-10",),
+            status="Saved",
+            evidence_sufficient=True,
+            raw_reply="{}",
+            parse_status="ok",
+            latency_s=1.2,
+        )
+        dec_rej = deterministic_field_match(
+            ep15_ext,
+            ["VTASK-66bc91-196-M1-fhd_-ove-R0", "Approver: Elena | Code: AUTH-66bc91-196-M1-10"],
+        )
+        assert dec_rej.action == "reject" and dec_rej.identity_mismatch is True
+
+        # Exact match auto-accepts at $0
+        dec_acc = deterministic_field_match(
+            ep15_ext,
+            ["VTASK-66bc91-196-M1-hd_l-ove-R0", "Approver: Elena | Code: AUTH-66bc91-196-M1-10"],
+        )
+        assert dec_acc.action == "accept" and dec_acc.confidence >= 0.95
+
+        # 4. Option 2: BeforeSaveIdentityGate blocks wrong record before Save
+        shot = tmp_path / "pre_save.png"
+        shot.write_bytes(b"png")
+        gate = BeforeSaveIdentityGate(lambda _p: ep15_ext, strict_require_visible_id=True)
+        b_bad = gate.check_before_save(shot, "VTASK-66bc91-196-M1-fhd_-ove-R0")
+        assert b_bad.allow_save is False and "blocked_wrong_record" in b_bad.reason
+        b_ok = gate.check_before_save(shot, "VTASK-66bc91-196-M1-hd_l-ove-R0")
+        assert b_ok.allow_save is True
+
+        # 5. Option 4: BoundedActiveVerifier resolves off-screen title in 1 read-only scroll & blocks writes
+        shot2 = tmp_path / "scrolled.png"
+        shot2.write_bytes(b"png")
+        ext_by_shot = {
+            shot: BlindExtraction("", ("AUDIT-ACK-1",), "Open", False, "{}", "ok", 0.5),
+            shot2: BlindExtraction("OPS-1", ("Owner: Maya",), "Open", True, "{}", "ok", 0.5),
+        }
+        av = BoundedActiveVerifier(extractor_fn=lambda p: ext_by_shot[p], max_actions=2)
+        res = av.verify_with_budget(
+            instruction="check OPS-1",
+            expected_literals=["OPS-1", "Owner: Maya", "AUDIT-ACK-1"],
+            initial_shot=shot,
+            read_only_step_fn=lambda act: shot2 if act == "scroll_up" else None,
+            action_plan=("scroll_up", "reopen_url"),
+        )
+        assert res.accepted is True and res.resolved_by_cascade is True
+        assert res.actions_used == ("scroll_up",) and res.cost_usd == 0.0
+
+        with pytest.raises(PermissionError, match="non-read-only"):
+            av.verify_with_budget(
+                instruction="check OPS-1",
+                expected_literals=["OPS-1", "MISSING"],
+                initial_shot=shot,
+                read_only_step_fn=lambda _a: shot2,
+                action_plan=("click_submit",),
+            )

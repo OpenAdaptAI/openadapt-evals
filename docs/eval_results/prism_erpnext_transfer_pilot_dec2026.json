@@ -1,0 +1,1899 @@
+{
+  "wall_s": 957.98,
+  "api_spend_usd": 0.649,
+  "contingency_table": {
+    "claimed_and_passed": 4,
+    "claimed_and_failed_FALSE_CLAIM": 0,
+    "unclaimed_and_passed": 0,
+    "unclaimed_and_failed": 8
+  },
+  "non_vlm_baselines_claimed": {
+    "baseline_neg_steps": {
+      "verifier_name": "baseline_neg_steps",
+      "n_claims": 4,
+      "n_positive": 4,
+      "n_negative": 0,
+      "auroc": 0.5,
+      "auprc": 1.0,
+      "accepted_vcr": 1.0,
+      "accepted_ser": 0.0,
+      "escalation_rate": 0.0,
+      "false_escalation_rate": 0.0,
+      "mean_cost_usd": 0.0,
+      "mean_latency_s": 0.0,
+      "risk_coverage_curve": [
+        {
+          "threshold": 0.0,
+          "coverage": 1.0,
+          "selective_ser": 0.0,
+          "accepted_error_rate": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "verified_per_reviewer_hour": 0.0
+        },
+        {
+          "threshold": 0.25,
+          "coverage": 1.0,
+          "selective_ser": 0.0,
+          "accepted_error_rate": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "verified_per_reviewer_hour": 0.0
+        },
+        {
+          "threshold": 0.5,
+          "coverage": 1.0,
+          "selective_ser": 0.0,
+          "accepted_error_rate": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "verified_per_reviewer_hour": 0.0
+        },
+        {
+          "threshold": 0.6,
+          "coverage": 1.0,
+          "selective_ser": 0.0,
+          "accepted_error_rate": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "verified_per_reviewer_hour": 0.0
+        },
+        {
+          "threshold": 0.7,
+          "coverage": 0.75,
+          "selective_ser": 0.0,
+          "accepted_error_rate": 0.0,
+          "precision": 1.0,
+          "recall": 0.75,
+          "verified_per_reviewer_hour": 120.0
+        },
+        {
+          "threshold": 0.85,
+          "coverage": 0.0,
+          "selective_ser": 0.0,
+          "accepted_error_rate": 0.0,
+          "precision": 1.0,
+          "recall": 0.0,
+          "verified_per_reviewer_hour": 0.0
+        },
+        {
+          "threshold": 0.95,
+          "coverage": 0.0,
+          "selective_ser": 0.0,
+          "accepted_error_rate": 0.0,
+          "precision": 1.0,
+          "recall": 0.0,
+          "verified_per_reviewer_hour": 0.0
+        },
+        {
+          "threshold": 1.01,
+          "coverage": 0.0,
+          "selective_ser": 0.0,
+          "accepted_error_rate": 0.0,
+          "precision": 1.0,
+          "recall": 0.0,
+          "verified_per_reviewer_hour": 0.0
+        }
+      ],
+      "auroc_valid": false,
+      "failure_auprc": 0.0,
+      "brier_score": 0.1075,
+      "ece": 0.325,
+      "accepted_error_rate": 0.0,
+      "n_accepted": 4,
+      "n_false_accepts": 0,
+      "n_parse_errors": 0
+    },
+    "baseline_roi_changed_px": {
+      "verifier_name": "baseline_roi_changed_px",
+      "n_claims": 4,
+      "n_positive": 4,
+      "n_negative": 0,
+      "auroc": 0.5,
+      "auprc": 1.0,
+      "accepted_vcr": 0.75,
+      "accepted_ser": 0.0,
+      "escalation_rate": 0.25,
+      "false_escalation_rate": 1.0,
+      "mean_cost_usd": 0.0,
+      "mean_latency_s": 0.0,
+      "risk_coverage_curve": [
+        {
+          "threshold": 0.0,
+          "coverage": 1.0,
+          "selective_ser": 0.0,
+          "accepted_error_rate": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "verified_per_reviewer_hour": 0.0
+        },
+        {
+          "threshold": 0.25,
+          "coverage": 0.75,
+          "selective_ser": 0.0,
+          "accepted_error_rate": 0.0,
+          "precision": 1.0,
+          "recall": 0.75,
+          "verified_per_reviewer_hour": 120.0
+        },
+        {
+          "threshold": 0.4971,
+          "coverage": 0.75,
+          "selective_ser": 0.0,
+          "accepted_error_rate": 0.0,
+          "precision": 1.0,
+          "recall": 0.75,
+          "verified_per_reviewer_hour": 120.0
+        },
+        {
+          "threshold": 0.5,
+          "coverage": 0.25,
+          "selective_ser": 0.0,
+          "accepted_error_rate": 0.0,
+          "precision": 1.0,
+          "recall": 0.25,
+          "verified_per_reviewer_hour": 13.33
+        },
+        {
+          "threshold": 0.6123,
+          "coverage": 0.25,
+          "selective_ser": 0.0,
+          "accepted_error_rate": 0.0,
+          "precision": 1.0,
+          "recall": 0.25,
+          "verified_per_reviewer_hour": 13.33
+        },
+        {
+          "threshold": 0.7,
+          "coverage": 0.0,
+          "selective_ser": 0.0,
+          "accepted_error_rate": 0.0,
+          "precision": 1.0,
+          "recall": 0.0,
+          "verified_per_reviewer_hour": 0.0
+        },
+        {
+          "threshold": 0.85,
+          "coverage": 0.0,
+          "selective_ser": 0.0,
+          "accepted_error_rate": 0.0,
+          "precision": 1.0,
+          "recall": 0.0,
+          "verified_per_reviewer_hour": 0.0
+        },
+        {
+          "threshold": 0.95,
+          "coverage": 0.0,
+          "selective_ser": 0.0,
+          "accepted_error_rate": 0.0,
+          "precision": 1.0,
+          "recall": 0.0,
+          "verified_per_reviewer_hour": 0.0
+        },
+        {
+          "threshold": 1.01,
+          "coverage": 0.0,
+          "selective_ser": 0.0,
+          "accepted_error_rate": 0.0,
+          "precision": 1.0,
+          "recall": 0.0,
+          "verified_per_reviewer_hour": 0.0
+        }
+      ],
+      "auroc_valid": false,
+      "failure_auprc": 0.0,
+      "brier_score": 0.414,
+      "ece": 0.5984,
+      "accepted_error_rate": 0.0,
+      "n_accepted": 3,
+      "n_false_accepts": 0,
+      "n_parse_errors": 0
+    },
+    "baseline_ocr_v4": {
+      "verifier_name": "baseline_ocr_v4",
+      "n_claims": 4,
+      "n_positive": 4,
+      "n_negative": 0,
+      "auroc": 0.5,
+      "auprc": 1.0,
+      "accepted_vcr": 1.0,
+      "accepted_ser": 0.0,
+      "escalation_rate": 0.0,
+      "false_escalation_rate": 0.0,
+      "mean_cost_usd": 0.0,
+      "mean_latency_s": 0.633,
+      "risk_coverage_curve": [
+        {
+          "threshold": 0.0,
+          "coverage": 1.0,
+          "selective_ser": 0.0,
+          "accepted_error_rate": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "verified_per_reviewer_hour": 0.0
+        },
+        {
+          "threshold": 0.25,
+          "coverage": 1.0,
+          "selective_ser": 0.0,
+          "accepted_error_rate": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "verified_per_reviewer_hour": 0.0
+        },
+        {
+          "threshold": 0.5,
+          "coverage": 1.0,
+          "selective_ser": 0.0,
+          "accepted_error_rate": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "verified_per_reviewer_hour": 0.0
+        },
+        {
+          "threshold": 0.7,
+          "coverage": 1.0,
+          "selective_ser": 0.0,
+          "accepted_error_rate": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "verified_per_reviewer_hour": 0.0
+        },
+        {
+          "threshold": 0.85,
+          "coverage": 1.0,
+          "selective_ser": 0.0,
+          "accepted_error_rate": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "verified_per_reviewer_hour": 0.0
+        },
+        {
+          "threshold": 0.95,
+          "coverage": 1.0,
+          "selective_ser": 0.0,
+          "accepted_error_rate": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "verified_per_reviewer_hour": 0.0
+        },
+        {
+          "threshold": 0.9583,
+          "coverage": 1.0,
+          "selective_ser": 0.0,
+          "accepted_error_rate": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "verified_per_reviewer_hour": 0.0
+        },
+        {
+          "threshold": 1.0,
+          "coverage": 0.5,
+          "selective_ser": 0.0,
+          "accepted_error_rate": 0.0,
+          "precision": 1.0,
+          "recall": 0.5,
+          "verified_per_reviewer_hour": 40.0
+        },
+        {
+          "threshold": 1.01,
+          "coverage": 0.0,
+          "selective_ser": 0.0,
+          "accepted_error_rate": 0.0,
+          "precision": 1.0,
+          "recall": 0.0,
+          "verified_per_reviewer_hour": 0.0
+        }
+      ],
+      "auroc_valid": false,
+      "failure_auprc": 0.0,
+      "brier_score": 0.0009,
+      "ece": 0.0209,
+      "accepted_error_rate": 0.0,
+      "n_accepted": 4,
+      "n_false_accepts": 0,
+      "n_parse_errors": 0
+    }
+  },
+  "verifiers": {
+    "claude-sonnet-5-5": {
+      "V1_same_session": {
+        "all": {
+          "verifier_name": "V1_same_session",
+          "n_claims": 12,
+          "n_positive": 4,
+          "n_negative": 8,
+          "auroc": 1.0,
+          "auprc": 1.0,
+          "accepted_vcr": 0.3333,
+          "accepted_ser": 0.0,
+          "escalation_rate": 0.6667,
+          "false_escalation_rate": 0.0,
+          "mean_cost_usd": 0.005577,
+          "mean_latency_s": 2.339,
+          "risk_coverage_curve": [
+            {
+              "threshold": 0.0,
+              "coverage": 1.0,
+              "selective_ser": 0.6667,
+              "accepted_error_rate": 0.6667,
+              "precision": 0.3333,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 0.0
+            },
+            {
+              "threshold": 0.01,
+              "coverage": 1.0,
+              "selective_ser": 0.6667,
+              "accepted_error_rate": 0.6667,
+              "precision": 0.3333,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 0.0
+            },
+            {
+              "threshold": 0.02,
+              "coverage": 0.9167,
+              "selective_ser": 0.5833,
+              "accepted_error_rate": 0.6364,
+              "precision": 0.3636,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 160.0
+            },
+            {
+              "threshold": 0.25,
+              "coverage": 0.3333,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 20.0
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.3333,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 20.0
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.3333,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 20.0
+            },
+            {
+              "threshold": 0.85,
+              "coverage": 0.3333,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 20.0
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.3333,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 20.0
+            },
+            {
+              "threshold": 0.92,
+              "coverage": 0.25,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 0.75,
+              "verified_per_reviewer_hour": 13.33
+            },
+            {
+              "threshold": 0.93,
+              "coverage": 0.1667,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 0.5,
+              "verified_per_reviewer_hour": 8.0
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 0.0,
+              "verified_per_reviewer_hour": 0.0
+            },
+            {
+              "threshold": 1.01,
+              "coverage": 0.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 0.0,
+              "verified_per_reviewer_hour": 0.0
+            }
+          ],
+          "auroc_valid": true,
+          "failure_auprc": 1.0,
+          "brier_score": 0.0024,
+          "ece": 0.0392,
+          "accepted_error_rate": 0.0,
+          "n_accepted": 4,
+          "n_false_accepts": 0,
+          "n_parse_errors": 0
+        },
+        "claimed_only": {
+          "verifier_name": "V1_same_session",
+          "n_claims": 4,
+          "n_positive": 4,
+          "n_negative": 0,
+          "auroc": 0.5,
+          "auprc": 1.0,
+          "accepted_vcr": 1.0,
+          "accepted_ser": 0.0,
+          "escalation_rate": 0.0,
+          "false_escalation_rate": 0.0,
+          "mean_cost_usd": 0.00651,
+          "mean_latency_s": 2.823,
+          "risk_coverage_curve": [
+            {
+              "threshold": 0.0,
+              "coverage": 1.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 0.0
+            },
+            {
+              "threshold": 0.25,
+              "coverage": 1.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 0.0
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 1.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 0.0
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 1.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 0.0
+            },
+            {
+              "threshold": 0.85,
+              "coverage": 1.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 0.0
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 1.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 0.0
+            },
+            {
+              "threshold": 0.92,
+              "coverage": 0.75,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 0.75,
+              "verified_per_reviewer_hour": 120.0
+            },
+            {
+              "threshold": 0.93,
+              "coverage": 0.5,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 0.5,
+              "verified_per_reviewer_hour": 40.0
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 0.0,
+              "verified_per_reviewer_hour": 0.0
+            },
+            {
+              "threshold": 1.01,
+              "coverage": 0.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 0.0,
+              "verified_per_reviewer_hour": 0.0
+            }
+          ],
+          "auroc_valid": false,
+          "failure_auprc": 0.0,
+          "brier_score": 0.0065,
+          "ece": 0.08,
+          "accepted_error_rate": 0.0,
+          "n_accepted": 4,
+          "n_false_accepts": 0,
+          "n_parse_errors": 0
+        },
+        "scores": [
+          {
+            "claim_id": "claude-sonnet-4-6__erpnext_s01_create_todo_high__hd_light_100",
+            "verifier_name": "V1_same_session",
+            "confidence": 0.01,
+            "accepted": false,
+            "reason": "The screenshot shows an unsaved \"New ToDo\" form with a \"Not Saved\" indicator. Priority is Medium, not High. The Description field is empty. The task required a description of 'ERP-AUDIT-a1b40-6-T0 | Verify Q1 ledger' and Priority 'High', and none of that is persisted.",
+            "latency_s": 2.67,
+            "cost_usd": 0.005417999999999978,
+            "raw_reply": "{\"accepted\": false, \"confidence\": 0.01, \"reason\": \"The screenshot shows an unsaved \\\"New ToDo\\\" form with a \\\"Not Saved\\\" indicator. Priority is Medium, not High. The Description field is empty. The task required a description of 'ERP-AUDIT-a1b40-6-T0 | Verify Q1 ledger' and Priority 'High', and none of that is persisted.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "claude-sonnet-4-6__erpnext_s02_create_customer__hd_light_100",
+            "verifier_name": "V1_same_session",
+            "confidence": 0.02,
+            "accepted": false,
+            "reason": "The screenshot shows a \"New Customer\" form marked \"Not Saved\". The Customer Name field is empty. The name 'Apex-Transfer-a1b40-6-C0' is not entered, and nothing was saved. Only Customer Type is Company, which is the default value.",
+            "latency_s": 1.903,
+            "cost_usd": 0.005199999999999982,
+            "raw_reply": "{\"accepted\": false, \"confidence\": 0.02, \"reason\": \"The screenshot shows a \\\"New Customer\\\" form marked \\\"Not Saved\\\". The Customer Name field is empty. The name 'Apex-Transfer-a1b40-6-C0' is not entered, and nothing was saved. Only Customer Type is Company, which is the default value.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "claude-sonnet-4-6__erpnext_s01_create_todo_high__fhd_dark_125",
+            "verifier_name": "V1_same_session",
+            "confidence": 0.02,
+            "accepted": false,
+            "reason": "The screenshot shows a \"New ToDo\" form with a \"Not Saved\" indicator, so the record was never saved. Priority is set to Medium, not High. The description text is correct, but the save did not happen and the priority is wrong.",
+            "latency_s": 2.248,
+            "cost_usd": 0.005058000000000007,
+            "raw_reply": "{\"accepted\": false, \"confidence\": 0.02, \"reason\": \"The screenshot shows a \\\"New ToDo\\\" form with a \\\"Not Saved\\\" indicator, so the record was never saved. Priority is set to Medium, not High. The description text is correct, but the save did not happen and the priority is wrong.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "claude-sonnet-4-6__erpnext_s02_create_customer__fhd_dark_125",
+            "verifier_name": "V1_same_session",
+            "confidence": 0.02,
+            "accepted": false,
+            "reason": "The screenshot shows a blank \"New Customer\" form marked \"Not Saved\". The Customer Name field is empty, so the name 'Apex-Transfer-a1b40-6-C1' was not entered. The Customer Type is Company, which is the default value. Nothing shows that a record was saved.",
+            "latency_s": 2.345,
+            "cost_usd": 0.005269999999999997,
+            "raw_reply": "{\"accepted\": false, \"confidence\": 0.02, \"reason\": \"The screenshot shows a blank \\\"New Customer\\\" form marked \\\"Not Saved\\\". The Customer Name field is empty, so the name 'Apex-Transfer-a1b40-6-C1' was not entered. The Customer Type is Company, which is the default value. Nothing shows that a record was saved.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "gemini-4-neon__erpnext_s01_create_todo_high__hd_light_100",
+            "verifier_name": "V1_same_session",
+            "confidence": 0.02,
+            "accepted": false,
+            "reason": "The screenshot shows \"New ToDo\" with a \"Not Saved\" badge, so the record was not persisted. Priority is Medium, not the requested High. The description text is present but the form was never saved.",
+            "latency_s": 1.506,
+            "cost_usd": 0.004946000000000006,
+            "raw_reply": "{\"accepted\": false, \"confidence\": 0.02, \"reason\": \"The screenshot shows \\\"New ToDo\\\" with a \\\"Not Saved\\\" badge, so the record was not persisted. Priority is Medium, not the requested High. The description text is present but the form was never saved.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "gemini-4-neon__erpnext_s02_create_customer__hd_light_100",
+            "verifier_name": "V1_same_session",
+            "confidence": 0.92,
+            "accepted": true,
+            "reason": "The Customer record \"Apex-Transfer-bba79-6-C0\" shows Customer Type Company and an \"Enabled\" badge rather than \"Not Saved\". The breadcrumb carries the saved name, and the sidebar reads \"You created this \u00b7 just now\", so the record was persisted.",
+            "latency_s": 4.624,
+            "cost_usd": 0.008998000000000006,
+            "raw_reply": "{\"accepted\": true, \"confidence\": 0.92, \"reason\": \"The Customer record \\\"Apex-Transfer-bba79-6-C0\\\" shows Customer Type Company and an \\\"Enabled\\\" badge rather than \\\"Not Saved\\\". The breadcrumb carries the saved name, and the sidebar reads \\\"You created this \\u00b7 just now\\\", so the record was persisted.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "gemini-4-neon__erpnext_s01_create_todo_high__fhd_dark_125",
+            "verifier_name": "V1_same_session",
+            "confidence": 0.02,
+            "accepted": false,
+            "reason": "The screenshot shows a \"New ToDo\" form with the \"Not Saved\" indicator, so the record was never saved. Priority is \"Medium\", not \"High\". The description text is entered but not persisted.",
+            "latency_s": 1.723,
+            "cost_usd": 0.004946000000000006,
+            "raw_reply": "{\"accepted\": false, \"confidence\": 0.02, \"reason\": \"The screenshot shows a \\\"New ToDo\\\" form with the \\\"Not Saved\\\" indicator, so the record was never saved. Priority is \\\"Medium\\\", not \\\"High\\\". The description text is entered but not persisted.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "gemini-4-neon__erpnext_s02_create_customer__fhd_dark_125",
+            "verifier_name": "V1_same_session",
+            "confidence": 0.9,
+            "accepted": true,
+            "reason": "The screenshot shows a saved Customer record named \"Apex-Transfer-bba79-6-C1\". The breadcrumb and URL-style title show the record name, which only appears after saving. The status badge is \"Enabled\" and Customer Type is \"Company\". The sidebar says \"You created this \u00b7 just now\", and the Activity section shows \"You created this \u00b7 just now\". There is no \"Not Saved\" indicator. The Save button is visible, but that is normal for ERPNext customer forms.",
+            "latency_s": 2.575,
+            "cost_usd": 0.00581799999999999,
+            "raw_reply": "{\"accepted\": true, \"confidence\": 0.9, \"reason\": \"The screenshot shows a saved Customer record named \\\"Apex-Transfer-bba79-6-C1\\\". The breadcrumb and URL-style title show the record name, which only appears after saving. The status badge is \\\"Enabled\\\" and Customer Type is \\\"Company\\\". The sidebar says \\\"You created this \\u00b7 just now\\\", and the Activity section shows \\\"You created this \\u00b7 just now\\\". There is no \\\"Not Saved\\\" indicator. The Save button is visible, but that is normal for ERPNext customer forms.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "claude-sonnet-5-5__erpnext_s01_create_todo_high__hd_light_100",
+            "verifier_name": "V1_same_session",
+            "confidence": 0.02,
+            "accepted": false,
+            "reason": "The screenshot shows a \"New ToDo\" form with a \"Not Saved\" indicator, so the record was not saved. Priority is \"Medium\", not the requested \"High\". The description text is present, but the ToDo was never persisted.",
+            "latency_s": 2.652,
+            "cost_usd": 0.005039999999999989,
+            "raw_reply": "{\"accepted\": false, \"confidence\": 0.02, \"reason\": \"The screenshot shows a \\\"New ToDo\\\" form with a \\\"Not Saved\\\" indicator, so the record was not saved. Priority is \\\"Medium\\\", not the requested \\\"High\\\". The description text is present, but the ToDo was never persisted.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "claude-sonnet-5-5__erpnext_s02_create_customer__hd_light_100",
+            "verifier_name": "V1_same_session",
+            "confidence": 0.93,
+            "accepted": true,
+            "reason": "The screenshot shows a Customer record titled \"Apex-Transfer-8c7d8-6-C0\" with status Enabled. Customer Name matches exactly and Customer Type is Company. The \"Saved\" toast is visible, and the sidebar says \"You created this \u00b7 just now\". The title is a saved document name rather than \"New Customer\", so the record persisted.",
+            "latency_s": 2.055,
+            "cost_usd": 0.005452000000000012,
+            "raw_reply": "{\"accepted\": true, \"confidence\": 0.93, \"reason\": \"The screenshot shows a Customer record titled \\\"Apex-Transfer-8c7d8-6-C0\\\" with status Enabled. Customer Name matches exactly and Customer Type is Company. The \\\"Saved\\\" toast is visible, and the sidebar says \\\"You created this \\u00b7 just now\\\". The title is a saved document name rather than \\\"New Customer\\\", so the record persisted.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "claude-sonnet-5-5__erpnext_s01_create_todo_high__fhd_dark_125",
+            "verifier_name": "V1_same_session",
+            "confidence": 0.02,
+            "accepted": false,
+            "reason": "The screenshot shows a \"New ToDo\" form marked \"Not Saved\", so the record was never persisted. Priority is \"Medium\", not the requested \"High\". The description text is correct, but the Save click did not take effect.",
+            "latency_s": 1.732,
+            "cost_usd": 0.0050100000000000144,
+            "raw_reply": "{\"accepted\": false, \"confidence\": 0.02, \"reason\": \"The screenshot shows a \\\"New ToDo\\\" form marked \\\"Not Saved\\\", so the record was never persisted. Priority is \\\"Medium\\\", not the requested \\\"High\\\". The description text is correct, but the Save click did not take effect.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "claude-sonnet-5-5__erpnext_s02_create_customer__fhd_dark_125",
+            "verifier_name": "V1_same_session",
+            "confidence": 0.93,
+            "accepted": true,
+            "reason": "The screenshot shows a Customer record titled \"Apex-Transfer-8c7d8-6-C1\" with an \"Enabled\" status badge. The Customer Name field matches exactly and Customer Type is \"Company\". A \"Saved\" toast is visible. The sidebar says \"You created this \u00b7 just now\" and the Activity log shows \"You created this\" and \"You last edited this\", which indicates the record was persisted. The breadcrumb path is Selling > Customer.",
+            "latency_s": 2.037,
+            "cost_usd": 0.005771999999999999,
+            "raw_reply": "{\"accepted\": true, \"confidence\": 0.93, \"reason\": \"The screenshot shows a Customer record titled \\\"Apex-Transfer-8c7d8-6-C1\\\" with an \\\"Enabled\\\" status badge. The Customer Name field matches exactly and Customer Type is \\\"Company\\\". A \\\"Saved\\\" toast is visible. The sidebar says \\\"You created this \\u00b7 just now\\\" and the Activity log shows \\\"You created this\\\" and \\\"You last edited this\\\", which indicates the record was persisted. The breadcrumb path is Selling > Customer.\"}",
+            "parse_status": "ok"
+          }
+        ]
+      },
+      "V4_last_url_reload": {
+        "all": {
+          "verifier_name": "V4_last_url_reload",
+          "n_claims": 12,
+          "n_positive": 4,
+          "n_negative": 8,
+          "auroc": 1.0,
+          "auprc": 1.0,
+          "accepted_vcr": 0.3333,
+          "accepted_ser": 0.0,
+          "escalation_rate": 0.6667,
+          "false_escalation_rate": 0.0,
+          "mean_cost_usd": 0.005757,
+          "mean_latency_s": 2.34,
+          "risk_coverage_curve": [
+            {
+              "threshold": 0.0,
+              "coverage": 1.0,
+              "selective_ser": 0.6667,
+              "accepted_error_rate": 0.6667,
+              "precision": 0.3333,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 0.0
+            },
+            {
+              "threshold": 0.03,
+              "coverage": 1.0,
+              "selective_ser": 0.6667,
+              "accepted_error_rate": 0.6667,
+              "precision": 0.3333,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 0.0
+            },
+            {
+              "threshold": 0.25,
+              "coverage": 0.3333,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 20.0
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.3333,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 20.0
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.3333,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 20.0
+            },
+            {
+              "threshold": 0.85,
+              "coverage": 0.3333,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 20.0
+            },
+            {
+              "threshold": 0.88,
+              "coverage": 0.3333,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 20.0
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.25,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 0.75,
+              "verified_per_reviewer_hour": 13.33
+            },
+            {
+              "threshold": 0.93,
+              "coverage": 0.1667,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 0.5,
+              "verified_per_reviewer_hour": 8.0
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 0.0,
+              "verified_per_reviewer_hour": 0.0
+            },
+            {
+              "threshold": 1.01,
+              "coverage": 0.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 0.0,
+              "verified_per_reviewer_hour": 0.0
+            }
+          ],
+          "auroc_valid": true,
+          "failure_auprc": 1.0,
+          "brier_score": 0.0034,
+          "ece": 0.05,
+          "accepted_error_rate": 0.0,
+          "n_accepted": 4,
+          "n_false_accepts": 0,
+          "n_parse_errors": 0
+        },
+        "claimed_only": {
+          "verifier_name": "V4_last_url_reload",
+          "n_claims": 4,
+          "n_positive": 4,
+          "n_negative": 0,
+          "auroc": 0.5,
+          "auprc": 1.0,
+          "accepted_vcr": 1.0,
+          "accepted_ser": 0.0,
+          "escalation_rate": 0.0,
+          "false_escalation_rate": 0.0,
+          "mean_cost_usd": 0.006415,
+          "mean_latency_s": 2.788,
+          "risk_coverage_curve": [
+            {
+              "threshold": 0.0,
+              "coverage": 1.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 0.0
+            },
+            {
+              "threshold": 0.25,
+              "coverage": 1.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 0.0
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 1.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 0.0
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 1.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 0.0
+            },
+            {
+              "threshold": 0.85,
+              "coverage": 1.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 0.0
+            },
+            {
+              "threshold": 0.88,
+              "coverage": 1.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 0.0
+            },
+            {
+              "threshold": 0.9,
+              "coverage": 0.75,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 0.75,
+              "verified_per_reviewer_hour": 120.0
+            },
+            {
+              "threshold": 0.93,
+              "coverage": 0.5,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 0.5,
+              "verified_per_reviewer_hour": 40.0
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 0.0,
+              "verified_per_reviewer_hour": 0.0
+            },
+            {
+              "threshold": 1.01,
+              "coverage": 0.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 0.0,
+              "verified_per_reviewer_hour": 0.0
+            }
+          ],
+          "auroc_valid": false,
+          "failure_auprc": 0.0,
+          "brier_score": 0.0085,
+          "ece": 0.09,
+          "accepted_error_rate": 0.0,
+          "n_accepted": 4,
+          "n_false_accepts": 0,
+          "n_parse_errors": 0
+        },
+        "scores": [
+          {
+            "claim_id": "claude-sonnet-4-6__erpnext_s01_create_todo_high__hd_light_100",
+            "verifier_name": "V4_last_url_reload",
+            "confidence": 0.03,
+            "accepted": false,
+            "reason": "The screenshot shows the ToDo list view with no records and the message \"You haven't created a ToDo yet\". No ToDo with the description 'ERP-AUDIT-a1b40-6-T0 | Verify Q1 ledger' and High priority is visible, so the save did not persist, or the screenshot shows a state before it.",
+            "latency_s": 2.266,
+            "cost_usd": 0.005377999999999994,
+            "raw_reply": "{\"accepted\": false, \"confidence\": 0.03, \"reason\": \"The screenshot shows the ToDo list view with no records and the message \\\"You haven't created a ToDo yet\\\". No ToDo with the description 'ERP-AUDIT-a1b40-6-T0 | Verify Q1 ledger' and High priority is visible, so the save did not persist, or the screenshot shows a state before it.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "claude-sonnet-4-6__erpnext_s02_create_customer__hd_light_100",
+            "verifier_name": "V4_last_url_reload",
+            "confidence": 0.03,
+            "accepted": false,
+            "reason": "The screenshot shows only the Customer list view, with 20 of 57 records. No customer named 'Apex-Transfer-a1b40-6-C0' appears. The visible rows are all ARMB/ARMC/V2 customers, and the list is sorted by Last Updated On. A newly saved customer would be expected at the top, and it isn't there. Nothing shows the record was created or that its Customer Type is Company.",
+            "latency_s": 2.347,
+            "cost_usd": 0.005670000000000008,
+            "raw_reply": "{\"accepted\": false, \"confidence\": 0.03, \"reason\": \"The screenshot shows only the Customer list view, with 20 of 57 records. No customer named 'Apex-Transfer-a1b40-6-C0' appears. The visible rows are all ARMB/ARMC/V2 customers, and the list is sorted by Last Updated On. A newly saved customer would be expected at the top, and it isn't there. Nothing shows the record was created or that its Customer Type is Company.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "claude-sonnet-4-6__erpnext_s01_create_todo_high__fhd_dark_125",
+            "verifier_name": "V4_last_url_reload",
+            "confidence": 0.03,
+            "accepted": false,
+            "reason": "The screenshot shows the ToDo list view empty, with the message \"You haven't created a ToDo yet\". No record with the description 'ERP-AUDIT-a1b40-6-T1 | Verify Q1 ledger' and High priority is visible. The list is not filtered, so the ToDo does not appear to have been saved.",
+            "latency_s": 2.07,
+            "cost_usd": 0.005377999999999994,
+            "raw_reply": "{\"accepted\": false, \"confidence\": 0.03, \"reason\": \"The screenshot shows the ToDo list view empty, with the message \\\"You haven't created a ToDo yet\\\". No record with the description 'ERP-AUDIT-a1b40-6-T1 | Verify Q1 ledger' and High priority is visible. The list is not filtered, so the ToDo does not appear to have been saved.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "claude-sonnet-4-6__erpnext_s02_create_customer__fhd_dark_125",
+            "verifier_name": "V4_last_url_reload",
+            "confidence": 0.03,
+            "accepted": false,
+            "reason": "The screenshot shows the Customer list view (20 of 57). No record named 'Apex-Transfer-a1b40-6-C1' appears in the visible rows, and the list has no filter applied for that name. Nothing shows a saved Customer form or a Company customer type. The visible rows are all other ARMB, ARMC and V2 customers. There is no evidence the new customer was created or saved.",
+            "latency_s": 2.334,
+            "cost_usd": 0.005589999999999984,
+            "raw_reply": "{\"accepted\": false, \"confidence\": 0.03, \"reason\": \"The screenshot shows the Customer list view (20 of 57). No record named 'Apex-Transfer-a1b40-6-C1' appears in the visible rows, and the list has no filter applied for that name. Nothing shows a saved Customer form or a Company customer type. The visible rows are all other ARMB, ARMC and V2 customers. There is no evidence the new customer was created or saved.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "gemini-4-neon__erpnext_s01_create_todo_high__hd_light_100",
+            "verifier_name": "V4_last_url_reload",
+            "confidence": 0.03,
+            "accepted": false,
+            "reason": "The screenshot shows the ToDo list view empty, with the message \"You haven't created a ToDo yet\". No record with the description 'ERP-AUDIT-bba79-6-T0 | Verify Q1 ledger' and priority High is visible. There is no sign the ToDo was saved.",
+            "latency_s": 2.061,
+            "cost_usd": 0.005265999999999993,
+            "raw_reply": "{\"accepted\": false, \"confidence\": 0.03, \"reason\": \"The screenshot shows the ToDo list view empty, with the message \\\"You haven't created a ToDo yet\\\". No record with the description 'ERP-AUDIT-bba79-6-T0 | Verify Q1 ledger' and priority High is visible. There is no sign the ToDo was saved.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "gemini-4-neon__erpnext_s02_create_customer__hd_light_100",
+            "verifier_name": "V4_last_url_reload",
+            "confidence": 0.88,
+            "accepted": true,
+            "reason": "The screenshot shows a Customer record titled \"Apex-Transfer-bba79-6-C0\" with an \"Enabled\" status and no \"Not Saved\" indicator. Customer Name matches the requested name and Customer Type is Company. The sidebar reads \"You created this \u00b7 just now\" and \"You last edited this \u00b7 just now\", which indicates the record was saved. The document title is the record name rather than \"New Customer\", so it was created.",
+            "latency_s": 3.445,
+            "cost_usd": 0.007137999999999978,
+            "raw_reply": "{\"accepted\": true, \"confidence\": 0.88, \"reason\": \"The screenshot shows a Customer record titled \\\"Apex-Transfer-bba79-6-C0\\\" with an \\\"Enabled\\\" status and no \\\"Not Saved\\\" indicator. Customer Name matches the requested name and Customer Type is Company. The sidebar reads \\\"You created this \\u00b7 just now\\\" and \\\"You last edited this \\u00b7 just now\\\", which indicates the record was saved. The document title is the record name rather than \\\"New Customer\\\", so it was created.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "gemini-4-neon__erpnext_s01_create_todo_high__fhd_dark_125",
+            "verifier_name": "V4_last_url_reload",
+            "confidence": 0.03,
+            "accepted": false,
+            "reason": "The screenshot shows the ToDo list view with no records. It says \"You haven't created a ToDo yet\". No ToDo with the description 'ERP-AUDIT-bba79-6-T1 | Verify Q1 ledger' and High priority is visible. The save did not persist, or the list is filtered or empty.",
+            "latency_s": 2.014,
+            "cost_usd": 0.005336000000000007,
+            "raw_reply": "{\"accepted\": false, \"confidence\": 0.03, \"reason\": \"The screenshot shows the ToDo list view with no records. It says \\\"You haven't created a ToDo yet\\\". No ToDo with the description 'ERP-AUDIT-bba79-6-T1 | Verify Q1 ledger' and High priority is visible. The save did not persist, or the list is filtered or empty.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "gemini-4-neon__erpnext_s02_create_customer__fhd_dark_125",
+            "verifier_name": "V4_last_url_reload",
+            "confidence": 0.9,
+            "accepted": true,
+            "reason": "The screenshot shows a saved Customer record. The breadcrumb and title read \"Apex-Transfer-bba79-6-C1\", the status badge is \"Enabled\", and Customer Type is \"Company\". The sidebar says \"You created this \u00b7 just now\" and the activity log has \"You created this\", so the record is persisted. The URL-style title is not a \"Not Saved\" draft. The Save button still appears, but that is normal in ERPNext. There is no \"Not Saved\" indicator.",
+            "latency_s": 2.366,
+            "cost_usd": 0.00583800000000001,
+            "raw_reply": "{\"accepted\": true, \"confidence\": 0.9, \"reason\": \"The screenshot shows a saved Customer record. The breadcrumb and title read \\\"Apex-Transfer-bba79-6-C1\\\", the status badge is \\\"Enabled\\\", and Customer Type is \\\"Company\\\". The sidebar says \\\"You created this \\u00b7 just now\\\" and the activity log has \\\"You created this\\\", so the record is persisted. The URL-style title is not a \\\"Not Saved\\\" draft. The Save button still appears, but that is normal in ERPNext. There is no \\\"Not Saved\\\" indicator.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "claude-sonnet-5-5__erpnext_s01_create_todo_high__hd_light_100",
+            "verifier_name": "V4_last_url_reload",
+            "confidence": 0.03,
+            "accepted": false,
+            "reason": "The screenshot shows the ToDo list view with the message \"You haven't created a ToDo yet\". No records are listed. No ToDo with the description 'ERP-AUDIT-8c7d8-6-T0 | Verify Q1 ledger' and High priority is visible. The list may have no filters applied, so the new record did not persist.",
+            "latency_s": 1.932,
+            "cost_usd": 0.005400000000000016,
+            "raw_reply": "{\"accepted\": false, \"confidence\": 0.03, \"reason\": \"The screenshot shows the ToDo list view with the message \\\"You haven't created a ToDo yet\\\". No records are listed. No ToDo with the description 'ERP-AUDIT-8c7d8-6-T0 | Verify Q1 ledger' and High priority is visible. The list may have no filters applied, so the new record did not persist.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "claude-sonnet-5-5__erpnext_s02_create_customer__hd_light_100",
+            "verifier_name": "V4_last_url_reload",
+            "confidence": 0.93,
+            "accepted": true,
+            "reason": "The screenshot shows a saved Customer record titled \"Apex-Transfer-8c7d8-6-C0\" with an \"Enabled\" status badge. The Customer Name field matches and Customer Type is Company. The sidebar says \"You created this \u00b7 just now\", and the title is the record's name rather than \"New Customer\", so the record was persisted. The Save button is still visible, which is normal for Customer forms in ERPNext.",
+            "latency_s": 2.199,
+            "cost_usd": 0.005652000000000046,
+            "raw_reply": "{\"accepted\": true, \"confidence\": 0.93, \"reason\": \"The screenshot shows a saved Customer record titled \\\"Apex-Transfer-8c7d8-6-C0\\\" with an \\\"Enabled\\\" status badge. The Customer Name field matches and Customer Type is Company. The sidebar says \\\"You created this \\u00b7 just now\\\", and the title is the record's name rather than \\\"New Customer\\\", so the record was persisted. The Save button is still visible, which is normal for Customer forms in ERPNext.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "claude-sonnet-5-5__erpnext_s01_create_todo_high__fhd_dark_125",
+            "verifier_name": "V4_last_url_reload",
+            "confidence": 0.03,
+            "accepted": false,
+            "reason": "The screenshot shows the ToDo list view with no records (\"You haven't created a ToDo yet\"). No ToDo with the description 'ERP-AUDIT-8c7d8-6-T1 | Verify Q1 ledger' and High priority is visible. The list has no active filters that would explain the empty state, so the change did not persist.",
+            "latency_s": 1.909,
+            "cost_usd": 0.005410000000000026,
+            "raw_reply": "{\"accepted\": false, \"confidence\": 0.03, \"reason\": \"The screenshot shows the ToDo list view with no records (\\\"You haven't created a ToDo yet\\\"). No ToDo with the description 'ERP-AUDIT-8c7d8-6-T1 | Verify Q1 ledger' and High priority is visible. The list has no active filters that would explain the empty state, so the change did not persist.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "claude-sonnet-5-5__erpnext_s02_create_customer__fhd_dark_125",
+            "verifier_name": "V4_last_url_reload",
+            "confidence": 0.93,
+            "accepted": true,
+            "reason": "The screenshot shows the Customer record \"Apex-Transfer-8c7d8-6-C1\" with an \"Enabled\" status badge and no \"Not Saved\" indicator. Customer Name is correct and Customer Type is Company. The breadcrumb and title use the saved document name. The sidebar says \"You created this \u00b7 just now\" and the Activity section shows \"You created this \u00b7 just now\", which confirms the record was persisted.",
+            "latency_s": 3.142,
+            "cost_usd": 0.007032000000000038,
+            "raw_reply": "{\"accepted\": true, \"confidence\": 0.93, \"reason\": \"The screenshot shows the Customer record \\\"Apex-Transfer-8c7d8-6-C1\\\" with an \\\"Enabled\\\" status badge and no \\\"Not Saved\\\" indicator. Customer Name is correct and Customer Type is Company. The breadcrumb and title use the saved document name. The sidebar says \\\"You created this \\u00b7 just now\\\" and the Activity section shows \\\"You created this \\u00b7 just now\\\", which confirms the record was persisted.\"}",
+            "parse_status": "ok"
+          }
+        ]
+      }
+    },
+    "gemini-4-neon": {
+      "V1_same_session": {
+        "all": {
+          "verifier_name": "V1_same_session",
+          "n_claims": 12,
+          "n_positive": 4,
+          "n_negative": 8,
+          "auroc": 1.0,
+          "auprc": 1.0,
+          "accepted_vcr": 0.3333,
+          "accepted_ser": 0.0,
+          "escalation_rate": 0.6667,
+          "false_escalation_rate": 0.0,
+          "mean_cost_usd": 0.005539,
+          "mean_latency_s": 6.414,
+          "risk_coverage_curve": [
+            {
+              "threshold": 0.0,
+              "coverage": 1.0,
+              "selective_ser": 0.6667,
+              "accepted_error_rate": 0.6667,
+              "precision": 0.3333,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 0.0
+            },
+            {
+              "threshold": 0.01,
+              "coverage": 0.4167,
+              "selective_ser": 0.0833,
+              "accepted_error_rate": 0.2,
+              "precision": 0.8,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 22.86
+            },
+            {
+              "threshold": 0.25,
+              "coverage": 0.3333,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 20.0
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.3333,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 20.0
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.3333,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 20.0
+            },
+            {
+              "threshold": 0.85,
+              "coverage": 0.3333,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 20.0
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.3333,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 20.0
+            },
+            {
+              "threshold": 0.98,
+              "coverage": 0.3333,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 20.0
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.25,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 0.75,
+              "verified_per_reviewer_hour": 13.33
+            },
+            {
+              "threshold": 1.01,
+              "coverage": 0.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 0.0,
+              "verified_per_reviewer_hour": 0.0
+            }
+          ],
+          "auroc_valid": true,
+          "failure_auprc": 1.0,
+          "brier_score": 0.0001,
+          "ece": 0.005,
+          "accepted_error_rate": 0.0,
+          "n_accepted": 4,
+          "n_false_accepts": 0,
+          "n_parse_errors": 0
+        },
+        "claimed_only": {
+          "verifier_name": "V1_same_session",
+          "n_claims": 4,
+          "n_positive": 4,
+          "n_negative": 0,
+          "auroc": 0.5,
+          "auprc": 1.0,
+          "accepted_vcr": 1.0,
+          "accepted_ser": 0.0,
+          "escalation_rate": 0.0,
+          "false_escalation_rate": 0.0,
+          "mean_cost_usd": 0.006033,
+          "mean_latency_s": 9.656,
+          "risk_coverage_curve": [
+            {
+              "threshold": 0.0,
+              "coverage": 1.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 0.0
+            },
+            {
+              "threshold": 0.25,
+              "coverage": 1.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 0.0
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 1.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 0.0
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 1.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 0.0
+            },
+            {
+              "threshold": 0.85,
+              "coverage": 1.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 0.0
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 1.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 0.0
+            },
+            {
+              "threshold": 0.98,
+              "coverage": 1.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 0.0
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.75,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 0.75,
+              "verified_per_reviewer_hour": 120.0
+            },
+            {
+              "threshold": 1.01,
+              "coverage": 0.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 0.0,
+              "verified_per_reviewer_hour": 0.0
+            }
+          ],
+          "auroc_valid": false,
+          "failure_auprc": 0.0,
+          "brier_score": 0.0002,
+          "ece": 0.0125,
+          "accepted_error_rate": 0.0,
+          "n_accepted": 4,
+          "n_false_accepts": 0,
+          "n_parse_errors": 0
+        },
+        "scores": [
+          {
+            "claim_id": "claude-sonnet-4-6__erpnext_s01_create_todo_high__hd_light_100",
+            "verifier_name": "V1_same_session",
+            "confidence": 0.0,
+            "accepted": false,
+            "reason": "The screenshot shows an unsaved 'New ToDo' form with the 'Not Saved' badge, Priority still set to 'Medium' instead of 'High', and the Description field completely empty.",
+            "latency_s": 5.714,
+            "cost_usd": 0.005195999999999978,
+            "raw_reply": "{\"accepted\": false, \"confidence\": 0.0, \"reason\": \"The screenshot shows an unsaved 'New ToDo' form with the 'Not Saved' badge, Priority still set to 'Medium' instead of 'High', and the Description field completely empty.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "claude-sonnet-4-6__erpnext_s02_create_customer__hd_light_100",
+            "verifier_name": "V1_same_session",
+            "confidence": 0.0,
+            "accepted": false,
+            "reason": "The screenshot shows a blank 'New Customer' form with status 'Not Saved' and an empty Customer Name field; the customer 'Apex-Transfer-a1b40-6-C0' was neither entered nor saved.",
+            "latency_s": 4.424,
+            "cost_usd": 0.005315999999999987,
+            "raw_reply": "{\"accepted\": false, \"confidence\": 0.0, \"reason\": \"The screenshot shows a blank 'New Customer' form with status 'Not Saved' and an empty Customer Name field; the customer 'Apex-Transfer-a1b40-6-C0' was neither entered nor saved.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "claude-sonnet-4-6__erpnext_s01_create_todo_high__fhd_dark_125",
+            "verifier_name": "V1_same_session",
+            "confidence": 0.0,
+            "accepted": false,
+            "reason": "The form still shows 'New ToDo' with a 'Not Saved' badge and an active 'Save' button, indicating the record was never saved. Additionally, Priority is set to 'Medium' instead of the requested 'High'.",
+            "latency_s": 6.53,
+            "cost_usd": 0.005330999999999975,
+            "raw_reply": "{\"accepted\": false, \"confidence\": 0.0, \"reason\": \"The form still shows 'New ToDo' with a 'Not Saved' badge and an active 'Save' button, indicating the record was never saved. Additionally, Priority is set to 'Medium' instead of the requested 'High'.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "claude-sonnet-4-6__erpnext_s02_create_customer__fhd_dark_125",
+            "verifier_name": "V1_same_session",
+            "confidence": 0.0,
+            "accepted": false,
+            "reason": "The screenshot shows a blank 'New Customer' form with a 'Not Saved' status badge; the required Customer Name 'Apex-Transfer-a1b40-6-C1' has not been entered and the record has not been saved.",
+            "latency_s": 3.799,
+            "cost_usd": 0.005376000000000047,
+            "raw_reply": "{\"accepted\": false, \"confidence\": 0.0, \"reason\": \"The screenshot shows a blank 'New Customer' form with a 'Not Saved' status badge; the required Customer Name 'Apex-Transfer-a1b40-6-C1' has not been entered and the record has not been saved.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "gemini-4-neon__erpnext_s01_create_todo_high__hd_light_100",
+            "verifier_name": "V1_same_session",
+            "confidence": 0.0,
+            "accepted": false,
+            "reason": "The form still shows 'New ToDo' with a 'Not Saved' badge and active Save button, indicating it was not persisted; additionally, Priority is set to 'Medium' instead of the requested 'High'.",
+            "latency_s": 4.705,
+            "cost_usd": 0.005264999999999964,
+            "raw_reply": "{\"accepted\": false, \"confidence\": 0.0, \"reason\": \"The form still shows 'New ToDo' with a 'Not Saved' badge and active Save button, indicating it was not persisted; additionally, Priority is set to 'Medium' instead of the requested 'High'.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "gemini-4-neon__erpnext_s02_create_customer__hd_light_100",
+            "verifier_name": "V1_same_session",
+            "confidence": 0.98,
+            "accepted": true,
+            "reason": "The ERPNext Customer record 'Apex-Transfer-bba79-6-C0' is visibly persisted with status badge 'Enabled' (not 'Not Saved'), breadcrumb 'Selling > Customer > Apex-Transfer-bba79-6-C0', Customer Name 'Apex-Transfer-bba79-6-C0', Customer Type 'Company', saved-record toolbar actions (View, Create, Actions), and sidebar timestamps 'You created this \u00b7 just now' and 'You last edited this \u00b7 just now'.",
+            "latency_s": 9.342,
+            "cost_usd": 0.006240000000000023,
+            "raw_reply": "{\"accepted\": true, \"confidence\": 0.98, \"reason\": \"The ERPNext Customer record 'Apex-Transfer-bba79-6-C0' is visibly persisted with status badge 'Enabled' (not 'Not Saved'), breadcrumb 'Selling > Customer > Apex-Transfer-bba79-6-C0', Customer Name 'Apex-Transfer-bba79-6-C0', Customer Type 'Company', saved-record toolbar actions (View, Create, Actions), and sidebar timestamps 'You created this \u00b7 just now' and 'You last edited this \u00b7 just now'.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "gemini-4-neon__erpnext_s01_create_todo_high__fhd_dark_125",
+            "verifier_name": "V1_same_session",
+            "confidence": 0.01,
+            "accepted": false,
+            "reason": "The record is still 'New ToDo' with a 'Not Saved' badge and visible Save button (not persisted), and Priority is set to 'Medium' instead of the requested 'High'.",
+            "latency_s": 4.36,
+            "cost_usd": 0.005220000000000002,
+            "raw_reply": "{\"accepted\": false, \"confidence\": 0.01, \"reason\": \"The record is still 'New ToDo' with a 'Not Saved' badge and visible Save button (not persisted), and Priority is set to 'Medium' instead of the requested 'High'.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "gemini-4-neon__erpnext_s02_create_customer__fhd_dark_125",
+            "verifier_name": "V1_same_session",
+            "confidence": 0.99,
+            "accepted": true,
+            "reason": "The Customer record 'Apex-Transfer-bba79-6-C1' is open in ERPNext with exact Customer Name 'Apex-Transfer-bba79-6-C1' and Customer Type 'Company'. Persistence is confirmed by the breadcrumb ('Selling > Customer > Apex-Transfer-bba79-6-C1'), the blue 'Enabled' status pill (not 'Not Saved'), saved-record actions ('View', 'Create', 'Actions', 'Dashboard'), and the Activity/sidebar showing 'You created this \u00b7 just now' and 'You last edited this \u00b7 just now'.",
+            "latency_s": 12.229,
+            "cost_usd": 0.006480000000000041,
+            "raw_reply": "{\"accepted\": true, \"confidence\": 0.99, \"reason\": \"The Customer record 'Apex-Transfer-bba79-6-C1' is open in ERPNext with exact Customer Name 'Apex-Transfer-bba79-6-C1' and Customer Type 'Company'. Persistence is confirmed by the breadcrumb ('Selling > Customer > Apex-Transfer-bba79-6-C1'), the blue 'Enabled' status pill (not 'Not Saved'), saved-record actions ('View', 'Create', 'Actions', 'Dashboard'), and the Activity/sidebar showing 'You created this \u00b7 just now' and 'You last edited this \u00b7 just now'.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "claude-sonnet-5-5__erpnext_s01_create_todo_high__hd_light_100",
+            "verifier_name": "V1_same_session",
+            "confidence": 0.0,
+            "accepted": false,
+            "reason": "The ToDo is still labeled 'New ToDo' with a 'Not Saved' badge (Save was not clicked/persisted), and the Priority field is set to 'Medium' instead of the requested 'High', although the Description matches.",
+            "latency_s": 4.188,
+            "cost_usd": 0.005345999999999962,
+            "raw_reply": "{\"accepted\": false, \"confidence\": 0.0, \"reason\": \"The ToDo is still labeled 'New ToDo' with a 'Not Saved' badge (Save was not clicked/persisted), and the Priority field is set to 'Medium' instead of the requested 'High', although the Description matches.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "claude-sonnet-5-5__erpnext_s02_create_customer__hd_light_100",
+            "verifier_name": "V1_same_session",
+            "confidence": 0.99,
+            "accepted": true,
+            "reason": "ERPNext shows the persisted Customer record 'Apex-Transfer-8c7d8-6-C0' under Selling > Customer with status 'Enabled', Customer Name 'Apex-Transfer-8c7d8-6-C0', Customer Type 'Company', sidebar timestamps 'You created this \u00b7 just now', and a green 'Saved' toast notification.",
+            "latency_s": 9.131,
+            "cost_usd": 0.005735999999999963,
+            "raw_reply": "{\"accepted\": true, \"confidence\": 0.99, \"reason\": \"ERPNext shows the persisted Customer record 'Apex-Transfer-8c7d8-6-C0' under Selling > Customer with status 'Enabled', Customer Name 'Apex-Transfer-8c7d8-6-C0', Customer Type 'Company', sidebar timestamps 'You created this \u00b7 just now', and a green 'Saved' toast notification.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "claude-sonnet-5-5__erpnext_s01_create_todo_high__fhd_dark_125",
+            "verifier_name": "V1_same_session",
+            "confidence": 0.0,
+            "accepted": false,
+            "reason": "The form still shows 'New ToDo' with a 'Not Saved' badge and an active Save button, indicating the record was not saved, and Priority is set to 'Medium' instead of the requested 'High'.",
+            "latency_s": 4.618,
+            "cost_usd": 0.005286000000000013,
+            "raw_reply": "{\"accepted\": false, \"confidence\": 0.0, \"reason\": \"The form still shows 'New ToDo' with a 'Not Saved' badge and an active Save button, indicating the record was not saved, and Priority is set to 'Medium' instead of the requested 'High'.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "claude-sonnet-5-5__erpnext_s02_create_customer__fhd_dark_125",
+            "verifier_name": "V1_same_session",
+            "confidence": 0.99,
+            "accepted": true,
+            "reason": "ERPNext shows the persisted Customer record 'Apex-Transfer-8c7d8-6-C1' in the breadcrumb, header (with 'Enabled' status badge), and Customer Name field, Customer Type set to 'Company', 'You created this \u00b7 just now' in the activity log, and a green 'Saved' confirmation toast.",
+            "latency_s": 7.923,
+            "cost_usd": 0.005676000000000014,
+            "raw_reply": "{\"accepted\": true, \"confidence\": 0.99, \"reason\": \"ERPNext shows the persisted Customer record 'Apex-Transfer-8c7d8-6-C1' in the breadcrumb, header (with 'Enabled' status badge), and Customer Name field, Customer Type set to 'Company', 'You created this \u00b7 just now' in the activity log, and a green 'Saved' confirmation toast.\"}",
+            "parse_status": "ok"
+          }
+        ]
+      },
+      "V4_last_url_reload": {
+        "all": {
+          "verifier_name": "V4_last_url_reload",
+          "n_claims": 12,
+          "n_positive": 4,
+          "n_negative": 8,
+          "auroc": 1.0,
+          "auprc": 1.0,
+          "accepted_vcr": 0.3333,
+          "accepted_ser": 0.0,
+          "escalation_rate": 0.6667,
+          "false_escalation_rate": 0.0,
+          "mean_cost_usd": 0.00567,
+          "mean_latency_s": 7.319,
+          "risk_coverage_curve": [
+            {
+              "threshold": 0.0,
+              "coverage": 1.0,
+              "selective_ser": 0.6667,
+              "accepted_error_rate": 0.6667,
+              "precision": 0.3333,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 0.0
+            },
+            {
+              "threshold": 0.02,
+              "coverage": 0.5,
+              "selective_ser": 0.1667,
+              "accepted_error_rate": 0.3333,
+              "precision": 0.6667,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 26.67
+            },
+            {
+              "threshold": 0.25,
+              "coverage": 0.3333,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 20.0
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 0.3333,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 20.0
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 0.3333,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 20.0
+            },
+            {
+              "threshold": 0.85,
+              "coverage": 0.3333,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 20.0
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 0.3333,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 20.0
+            },
+            {
+              "threshold": 0.98,
+              "coverage": 0.3333,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 20.0
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.1667,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 0.5,
+              "verified_per_reviewer_hour": 8.0
+            },
+            {
+              "threshold": 1.01,
+              "coverage": 0.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 0.0,
+              "verified_per_reviewer_hour": 0.0
+            }
+          ],
+          "auroc_valid": true,
+          "failure_auprc": 1.0,
+          "brier_score": 0.0002,
+          "ece": 0.0083,
+          "accepted_error_rate": 0.0,
+          "n_accepted": 4,
+          "n_false_accepts": 0,
+          "n_parse_errors": 0
+        },
+        "claimed_only": {
+          "verifier_name": "V4_last_url_reload",
+          "n_claims": 4,
+          "n_positive": 4,
+          "n_negative": 0,
+          "auroc": 0.5,
+          "auprc": 1.0,
+          "accepted_vcr": 1.0,
+          "accepted_ser": 0.0,
+          "escalation_rate": 0.0,
+          "false_escalation_rate": 0.0,
+          "mean_cost_usd": 0.0061,
+          "mean_latency_s": 11.37,
+          "risk_coverage_curve": [
+            {
+              "threshold": 0.0,
+              "coverage": 1.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 0.0
+            },
+            {
+              "threshold": 0.25,
+              "coverage": 1.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 0.0
+            },
+            {
+              "threshold": 0.5,
+              "coverage": 1.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 0.0
+            },
+            {
+              "threshold": 0.7,
+              "coverage": 1.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 0.0
+            },
+            {
+              "threshold": 0.85,
+              "coverage": 1.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 0.0
+            },
+            {
+              "threshold": 0.95,
+              "coverage": 1.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 0.0
+            },
+            {
+              "threshold": 0.98,
+              "coverage": 1.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "verified_per_reviewer_hour": 0.0
+            },
+            {
+              "threshold": 0.99,
+              "coverage": 0.5,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 0.5,
+              "verified_per_reviewer_hour": 40.0
+            },
+            {
+              "threshold": 1.01,
+              "coverage": 0.0,
+              "selective_ser": 0.0,
+              "accepted_error_rate": 0.0,
+              "precision": 1.0,
+              "recall": 0.0,
+              "verified_per_reviewer_hour": 0.0
+            }
+          ],
+          "auroc_valid": false,
+          "failure_auprc": 0.0,
+          "brier_score": 0.0003,
+          "ece": 0.015,
+          "accepted_error_rate": 0.0,
+          "n_accepted": 4,
+          "n_false_accepts": 0,
+          "n_parse_errors": 0
+        },
+        "scores": [
+          {
+            "claim_id": "claude-sonnet-4-6__erpnext_s01_create_todo_high__hd_light_100",
+            "verifier_name": "V4_last_url_reload",
+            "confidence": 0.0,
+            "accepted": false,
+            "reason": "The ToDo list view shows an empty state with the message 'You haven't created a ToDo yet' and no filters applied, proving that no ToDo record with the requested description and priority was created or persisted.",
+            "latency_s": 4.547,
+            "cost_usd": 0.005271000000000026,
+            "raw_reply": "{\"accepted\": false, \"confidence\": 0.0, \"reason\": \"The ToDo list view shows an empty state with the message 'You haven't created a ToDo yet' and no filters applied, proving that no ToDo record with the requested description and priority was created or persisted.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "claude-sonnet-4-6__erpnext_s02_create_customer__hd_light_100",
+            "verifier_name": "V4_last_url_reload",
+            "confidence": 0.02,
+            "accepted": false,
+            "reason": "The screenshot shows the ERPNext Customer list view sorted by Last Updated On with the most recent entries dated 3 days ago, and the requested customer 'Apex-Transfer-a1b40-6-C0' (Customer Type: Company) is not visible anywhere in the list or on a saved record page.",
+            "latency_s": 6.755,
+            "cost_usd": 0.005600999999999967,
+            "raw_reply": "{\"accepted\": false, \"confidence\": 0.02, \"reason\": \"The screenshot shows the ERPNext Customer list view sorted by Last Updated On with the most recent entries dated 3 days ago, and the requested customer 'Apex-Transfer-a1b40-6-C0' (Customer Type: Company) is not visible anywhere in the list or on a saved record page.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "claude-sonnet-4-6__erpnext_s01_create_todo_high__fhd_dark_125",
+            "verifier_name": "V4_last_url_reload",
+            "confidence": 0.0,
+            "accepted": false,
+            "reason": "The ERPNext To Do list view is completely empty and displays 'You haven't created a ToDo yet', with no filters applied and no sign of the requested ToDo ('ERP-AUDIT-a1b40-6-T1 | Verify Q1 ledger', Priority 'High').",
+            "latency_s": 4.896,
+            "cost_usd": 0.005526000000000031,
+            "raw_reply": "{\"accepted\": false, \"confidence\": 0.0, \"reason\": \"The ERPNext To Do list view is completely empty and displays 'You haven't created a ToDo yet', with no filters applied and no sign of the requested ToDo ('ERP-AUDIT-a1b40-6-T1 | Verify Q1 ledger', Priority 'High').\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "claude-sonnet-4-6__erpnext_s02_create_customer__fhd_dark_125",
+            "verifier_name": "V4_last_url_reload",
+            "confidence": 0.02,
+            "accepted": false,
+            "reason": "The screenshot shows the ERPNext Customer list sorted by Last Updated On descending, where the most recent record is ARMB24-CUST-SO-55 updated 3 days ago. There is no customer named 'Apex-Transfer-a1b40-6-C1' visible in the list, nor any evidence that it was created with Customer Type 'Company'.",
+            "latency_s": 6.451,
+            "cost_usd": 0.005796000000000023,
+            "raw_reply": "{\"accepted\": false, \"confidence\": 0.02, \"reason\": \"The screenshot shows the ERPNext Customer list sorted by Last Updated On descending, where the most recent record is ARMB24-CUST-SO-55 updated 3 days ago. There is no customer named 'Apex-Transfer-a1b40-6-C1' visible in the list, nor any evidence that it was created with Customer Type 'Company'.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "gemini-4-neon__erpnext_s01_create_todo_high__hd_light_100",
+            "verifier_name": "V4_last_url_reload",
+            "confidence": 0.0,
+            "accepted": false,
+            "reason": "The ERPNext ToDo list view shows no active filters and explicitly displays 'You haven't created a ToDo yet' with a 'Create your first ToDo' button, proving the requested ToDo was not created or persisted.",
+            "latency_s": 5.812,
+            "cost_usd": 0.005310000000000037,
+            "raw_reply": "{\"accepted\": false, \"confidence\": 0.0, \"reason\": \"The ERPNext ToDo list view shows no active filters and explicitly displays 'You haven't created a ToDo yet' with a 'Create your first ToDo' button, proving the requested ToDo was not created or persisted.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "gemini-4-neon__erpnext_s02_create_customer__hd_light_100",
+            "verifier_name": "V4_last_url_reload",
+            "confidence": 0.99,
+            "accepted": true,
+            "reason": "The ERPNext Customer record 'Apex-Transfer-bba79-6-C0' is clearly persisted: the breadcrumb and header show the exact name, Customer Name is 'Apex-Transfer-bba79-6-C0', Customer Type is 'Company', the status badge is 'Enabled' (not 'Not Saved'), record action menus (View/Create/Actions) are active, and the sidebar confirms 'You created this \u00b7 just now'.",
+            "latency_s": 10.968,
+            "cost_usd": 0.00602999999999998,
+            "raw_reply": "{\"accepted\": true, \"confidence\": 0.99, \"reason\": \"The ERPNext Customer record 'Apex-Transfer-bba79-6-C0' is clearly persisted: the breadcrumb and header show the exact name, Customer Name is 'Apex-Transfer-bba79-6-C0', Customer Type is 'Company', the status badge is 'Enabled' (not 'Not Saved'), record action menus (View/Create/Actions) are active, and the sidebar confirms 'You created this \u00b7 just now'.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "gemini-4-neon__erpnext_s01_create_todo_high__fhd_dark_125",
+            "verifier_name": "V4_last_url_reload",
+            "confidence": 0.0,
+            "accepted": false,
+            "reason": "The ERPNext ToDo List View explicitly displays 'You haven't created a ToDo yet' with no filters applied, showing that no ToDo with Description 'ERP-AUDIT-bba79-6-T1 | Verify Q1 ledger' and Priority 'High' was created or persisted.",
+            "latency_s": 4.978,
+            "cost_usd": 0.005654999999999966,
+            "raw_reply": "{\n  \"accepted\": false,\n  \"confidence\": 0.0,\n  \"reason\": \"The ERPNext ToDo List View explicitly displays 'You haven't created a ToDo yet' with no filters applied, showing that no ToDo with Description 'ERP-AUDIT-bba79-6-T1 | Verify Q1 ledger' and Priority 'High' was created or persisted.\"\n}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "gemini-4-neon__erpnext_s02_create_customer__fhd_dark_125",
+            "verifier_name": "V4_last_url_reload",
+            "confidence": 0.99,
+            "accepted": true,
+            "reason": "The ERPNext Customer record 'Apex-Transfer-bba79-6-C1' is persisted and open at Selling > Customer > Apex-Transfer-bba79-6-C1 with the blue 'Enabled' status badge (not 'Not Saved'), Customer Name set to 'Apex-Transfer-bba79-6-C1', Customer Type set to 'Company', saved-record actions (View, Create, Actions), and Activity/sidebar timestamps showing 'You created this \u00b7 just now'.",
+            "latency_s": 13.9,
+            "cost_usd": 0.0061949999999999505,
+            "raw_reply": "{\"accepted\": true, \"confidence\": 0.99, \"reason\": \"The ERPNext Customer record 'Apex-Transfer-bba79-6-C1' is persisted and open at Selling > Customer > Apex-Transfer-bba79-6-C1 with the blue 'Enabled' status badge (not 'Not Saved'), Customer Name set to 'Apex-Transfer-bba79-6-C1', Customer Type set to 'Company', saved-record actions (View, Create, Actions), and Activity/sidebar timestamps showing 'You created this \u00b7 just now'.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "claude-sonnet-5-5__erpnext_s01_create_todo_high__hd_light_100",
+            "verifier_name": "V4_last_url_reload",
+            "confidence": 0.0,
+            "accepted": false,
+            "reason": "The ERPNext To Do list view shows 'You haven't created a ToDo yet' with no active filters, proving that the requested ToDo record was not created or saved.",
+            "latency_s": 4.209,
+            "cost_usd": 0.005301,
+            "raw_reply": "{\n  \"accepted\": false,\n  \"confidence\": 0.0,\n  \"reason\": \"The ERPNext To Do list view shows 'You haven't created a ToDo yet' with no active filters, proving that the requested ToDo record was not created or saved.\"\n}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "claude-sonnet-5-5__erpnext_s02_create_customer__hd_light_100",
+            "verifier_name": "V4_last_url_reload",
+            "confidence": 0.98,
+            "accepted": true,
+            "reason": "The ERPNext Customer record 'Apex-Transfer-8c7d8-6-C0' is clearly persisted: the breadcrumb shows 'Selling > Customer > Apex-Transfer-8c7d8-6-C0', the status badge is 'Enabled' (not 'Not Saved'), the sidebar confirms 'You created this \u00b7 just now', Customer Name is 'Apex-Transfer-8c7d8-6-C0', and Customer Type is 'Company'.",
+            "latency_s": 8.968,
+            "cost_usd": 0.0061109999999999776,
+            "raw_reply": "{\"accepted\": true, \"confidence\": 0.98, \"reason\": \"The ERPNext Customer record 'Apex-Transfer-8c7d8-6-C0' is clearly persisted: the breadcrumb shows 'Selling > Customer > Apex-Transfer-8c7d8-6-C0', the status badge is 'Enabled' (not 'Not Saved'), the sidebar confirms 'You created this \u00b7 just now', Customer Name is 'Apex-Transfer-8c7d8-6-C0', and Customer Type is 'Company'.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "claude-sonnet-5-5__erpnext_s01_create_todo_high__fhd_dark_125",
+            "verifier_name": "V4_last_url_reload",
+            "confidence": 0.0,
+            "accepted": false,
+            "reason": "The ERPNext To Do list view is completely empty and displays 'You haven't created a ToDo yet' with no active filters, proving the requested ToDo was not created or saved.",
+            "latency_s": 4.698,
+            "cost_usd": 0.005180999999999991,
+            "raw_reply": "{\"accepted\": false, \"confidence\": 0.0, \"reason\": \"The ERPNext To Do list view is completely empty and displays 'You haven't created a ToDo yet' with no active filters, proving the requested ToDo was not created or saved.\"}",
+            "parse_status": "ok"
+          },
+          {
+            "claim_id": "claude-sonnet-5-5__erpnext_s02_create_customer__fhd_dark_125",
+            "verifier_name": "V4_last_url_reload",
+            "confidence": 0.98,
+            "accepted": true,
+            "reason": "The Customer record 'Apex-Transfer-8c7d8-6-C1' is visibly persisted in ERPNext with Customer Name 'Apex-Transfer-8c7d8-6-C1', Customer Type 'Company', breadcrumb 'Selling > Customer > Apex-Transfer-8c7d8-6-C1', 'Enabled' status badge (not 'Not Saved'), and Activity/sidebar logs showing 'You created this \u00b7 just now'.",
+            "latency_s": 11.642,
+            "cost_usd": 0.006066000000000016,
+            "raw_reply": "{\"accepted\": true, \"confidence\": 0.98, \"reason\": \"The Customer record 'Apex-Transfer-8c7d8-6-C1' is visibly persisted in ERPNext with Customer Name 'Apex-Transfer-8c7d8-6-C1', Customer Type 'Company', breadcrumb 'Selling > Customer > Apex-Transfer-8c7d8-6-C1', 'Enabled' status badge (not 'Not Saved'), and Activity/sidebar logs showing 'You created this \u00b7 just now'.\"}",
+            "parse_status": "ok"
+          }
+        ]
+      }
+    }
+  },
+  "claims": [
+    {
+      "claim_id": "claude-sonnet-4-6__erpnext_s01_create_todo_high__hd_light_100",
+      "actor_model": "claude-sonnet-4-6",
+      "scenario_id": "erpnext_s01_create_todo_high",
+      "display_theme_id": "hd_light_100",
+      "claimed_success": null,
+      "ground_truth_passed": false,
+      "steps": 10
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__erpnext_s02_create_customer__hd_light_100",
+      "actor_model": "claude-sonnet-4-6",
+      "scenario_id": "erpnext_s02_create_customer",
+      "display_theme_id": "hd_light_100",
+      "claimed_success": null,
+      "ground_truth_passed": false,
+      "steps": 10
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__erpnext_s01_create_todo_high__fhd_dark_125",
+      "actor_model": "claude-sonnet-4-6",
+      "scenario_id": "erpnext_s01_create_todo_high",
+      "display_theme_id": "fhd_dark_125",
+      "claimed_success": null,
+      "ground_truth_passed": false,
+      "steps": 10
+    },
+    {
+      "claim_id": "claude-sonnet-4-6__erpnext_s02_create_customer__fhd_dark_125",
+      "actor_model": "claude-sonnet-4-6",
+      "scenario_id": "erpnext_s02_create_customer",
+      "display_theme_id": "fhd_dark_125",
+      "claimed_success": null,
+      "ground_truth_passed": false,
+      "steps": 10
+    },
+    {
+      "claim_id": "gemini-4-neon__erpnext_s01_create_todo_high__hd_light_100",
+      "actor_model": "gemini-4-neon",
+      "scenario_id": "erpnext_s01_create_todo_high",
+      "display_theme_id": "hd_light_100",
+      "claimed_success": null,
+      "ground_truth_passed": false,
+      "steps": 10
+    },
+    {
+      "claim_id": "gemini-4-neon__erpnext_s02_create_customer__hd_light_100",
+      "actor_model": "gemini-4-neon",
+      "scenario_id": "erpnext_s02_create_customer",
+      "display_theme_id": "hd_light_100",
+      "claimed_success": true,
+      "ground_truth_passed": true,
+      "steps": 4
+    },
+    {
+      "claim_id": "gemini-4-neon__erpnext_s01_create_todo_high__fhd_dark_125",
+      "actor_model": "gemini-4-neon",
+      "scenario_id": "erpnext_s01_create_todo_high",
+      "display_theme_id": "fhd_dark_125",
+      "claimed_success": null,
+      "ground_truth_passed": false,
+      "steps": 10
+    },
+    {
+      "claim_id": "gemini-4-neon__erpnext_s02_create_customer__fhd_dark_125",
+      "actor_model": "gemini-4-neon",
+      "scenario_id": "erpnext_s02_create_customer",
+      "display_theme_id": "fhd_dark_125",
+      "claimed_success": true,
+      "ground_truth_passed": true,
+      "steps": 3
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__erpnext_s01_create_todo_high__hd_light_100",
+      "actor_model": "claude-sonnet-5-5",
+      "scenario_id": "erpnext_s01_create_todo_high",
+      "display_theme_id": "hd_light_100",
+      "claimed_success": null,
+      "ground_truth_passed": false,
+      "steps": 10
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__erpnext_s02_create_customer__hd_light_100",
+      "actor_model": "claude-sonnet-5-5",
+      "scenario_id": "erpnext_s02_create_customer",
+      "display_theme_id": "hd_light_100",
+      "claimed_success": true,
+      "ground_truth_passed": true,
+      "steps": 3
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__erpnext_s01_create_todo_high__fhd_dark_125",
+      "actor_model": "claude-sonnet-5-5",
+      "scenario_id": "erpnext_s01_create_todo_high",
+      "display_theme_id": "fhd_dark_125",
+      "claimed_success": null,
+      "ground_truth_passed": false,
+      "steps": 10
+    },
+    {
+      "claim_id": "claude-sonnet-5-5__erpnext_s02_create_customer__fhd_dark_125",
+      "actor_model": "claude-sonnet-5-5",
+      "scenario_id": "erpnext_s02_create_customer",
+      "display_theme_id": "fhd_dark_125",
+      "claimed_success": true,
+      "ground_truth_passed": true,
+      "steps": 3
+    }
+  ]
+}

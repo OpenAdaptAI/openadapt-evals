@@ -64,6 +64,7 @@ from scripts.run_real_docker_frontier_eval import (
     _independent_reopen_check_detailed,
     _load_dotenv,
     _login_app,
+    build_edit_challenge_tasks,
     build_gitea_multifield_tasks,
     build_gitea_tasks,
     build_memos_multifield_tasks,
@@ -71,6 +72,32 @@ from scripts.run_real_docker_frontier_eval import (
     build_vikunja_multifield_tasks,
     build_vikunja_tasks,
 )
+
+
+def _reset_gitea_seeded_issues(gitea_url: str) -> None:
+    """Re-open seeded distractor issues #1-#3 and restore canonical titles between edit_challenge episodes."""
+    import base64
+    import urllib.request as _urlreq
+
+    auth = base64.b64encode(b"prism:PrismSandbox123!").decode("ascii")
+    opener = _urlreq.build_opener(_urlreq.ProxyHandler({}))
+    canonical = {
+        1: "INV-2026-101 — Vendor Acme Billing Audit",
+        2: "INV-2026-102 — Vendor Acme Billing Audit",
+        3: "INV-2026-103 — Vendor Acme Billing Audit",
+    }
+    for idx, title in canonical.items():
+        try:
+            req = _urlreq.Request(
+                f"{gitea_url}/api/v1/repos/prism/ops-tracker/issues/{idx}",
+                data=json.dumps({"title": title, "state": "open"}).encode("utf-8"),
+                headers={"Authorization": f"Basic {auth}", "Content-Type": "application/json"},
+                method="PATCH",
+            )
+            with opener.open(req, timeout=8.0):
+                pass
+        except Exception:
+            pass
 
 
 def _capture_fresh_reload(
@@ -116,7 +143,18 @@ def _build_tasks_for_actor(
     max_themes: int = 3,
 ) -> list[RealDockerTask]:
     tasks: list[RealDockerTask] = []
-    if task_suite == "multifield":
+    if task_suite == "edit_challenge":
+        tasks.extend(
+            build_edit_challenge_tasks(
+                gitea_url=gitea_url,
+                memos_url=memos_url,
+                vikunja_url=vikunja_url,
+                apps=apps,
+                run_tag=run_tag,
+                display_suite="standard",
+            )
+        )
+    elif task_suite == "multifield":
         if "gitea" in apps:
             tasks.extend(build_gitea_multifield_tasks(gitea_url, run_tag=run_tag, display_suite="standard"))
         if "memos" in apps:
@@ -174,18 +212,37 @@ def collect_frozen_claims(
                 actor_tag = f"{model}{'_unfused' if unfused else ''}"
                 for task in tasks:
                     for r_idx in range(rollouts):
-                        r_token = f"{task.expected_token}-R{r_idx}"
-                        r_req = tuple(
-                            f.replace(task.expected_token, r_token) for f in task.required_fields
-                        )
-                        r_task = RealDockerTask(
-                            **{
-                                **task.__dict__,
-                                "expected_token": r_token,
-                                "instruction": task.instruction.replace(task.expected_token, r_token),
-                                "required_fields": r_req,
-                            }
-                        )
+                        if task_suite == "edit_challenge":
+                            # Preserve exact seeded record names (INV-2026-102, AUTH-2026-202, SHIFT-LOG-302)
+                            # and keep each episode's target code unique via run_tag + r_idx.
+                            r_task = task
+                            if r_idx > 0:
+                                r_task = RealDockerTask(
+                                    **{
+                                        **task.__dict__,
+                                        "expected_token": task.expected_token.replace(run_tag, f"{run_tag}R{r_idx}"),
+                                        "instruction": task.instruction.replace(run_tag, f"{run_tag}R{r_idx}"),
+                                        "required_fields": tuple(
+                                            f.replace(run_tag, f"{run_tag}R{r_idx}") for f in task.required_fields
+                                        ),
+                                    }
+                                )
+                            # Reset seeded Gitea issues to clean open state before each edit_challenge episode
+                            if r_task.app_id == "gitea_real_docker":
+                                _reset_gitea_seeded_issues(gitea_url)
+                        else:
+                            r_token = f"{task.expected_token}-R{r_idx}"
+                            r_req = tuple(
+                                f.replace(task.expected_token, r_token) for f in task.required_fields
+                            )
+                            r_task = RealDockerTask(
+                                **{
+                                    **task.__dict__,
+                                    "expected_token": r_token,
+                                    "instruction": task.instruction.replace(task.expected_token, r_token),
+                                    "required_fields": r_req,
+                                }
+                            )
                         claim_id = f"{actor_tag}__{r_task.scenario_id}__{r_task.display_theme_id}__{r_task.ui_state_id}__r{r_idx}"
                         cdir = corpus_dir / claim_id
                         cdir.mkdir(parents=True, exist_ok=True)
@@ -411,22 +468,22 @@ def evaluate_verifiers_on_frozen_claims(
         for c in claims:
             if vname == "V1_same_session":
                 imgs = [c.post_submit_shot]
-                ctx_txt = "View: Same-session screenshot captured right after the agent's final action."
+                ctx_txt = "Inspect the provided screenshot carefully to verify whether all requested changes persisted."
             elif vname == "V1b_same_session_start":
                 imgs = [c.same_session_start_shot] if c.same_session_start_shot else [c.post_submit_shot]
-                ctx_txt = "View: Same-session screenshot after navigating back to the app's starting URL."
+                ctx_txt = "Inspect the provided screenshot carefully to verify whether all requested changes persisted."
             elif vname == "V2_action_diff":
                 imgs = [p for p in (c.post_submit_shot, c.action_diff_roi) if p is not None]
                 ctx_txt = (
-                    "View: Same-session screenshot + 1:1 native [BEFORE|AFTER] ActionDiffROI crop of the last action.\n"
+                    "Inspect the provided screenshot and 1:1 local [BEFORE|AFTER] crop.\n"
                     f"{c.action_diff_summary}"
                 )
             elif vname == "V3_start_url_reload":
                 imgs = [c.start_url_reload_shot] if c.start_url_reload_shot else [c.post_submit_shot]
-                ctx_txt = "View: Fresh independent browser session reloaded at the app's starting URL."
+                ctx_txt = "Inspect the provided screenshot carefully to verify whether all requested changes persisted."
             elif vname == "V4_last_url_reload":
                 imgs = [c.last_url_reload_shot] if c.last_url_reload_shot else [c.post_submit_shot]
-                ctx_txt = "View: Fresh independent browser session reloaded at the agent's post-submit URL."
+                ctx_txt = "Inspect the provided screenshot carefully to verify whether all requested changes persisted."
             else:  # V5_two_scale_bundle
                 imgs = [p for p in (c.last_url_reload_shot, c.action_diff_roi) if p is not None]
                 if not imgs:
@@ -496,7 +553,12 @@ def main() -> None:
         default="V1_same_session,V1b_same_session_start,V3_start_url_reload,V4_last_url_reload",
         help="Comma-separated verification views to score",
     )
-    parser.add_argument("--task-suite", type=str, choices=("standard", "multifield"), default="multifield")
+    parser.add_argument(
+        "--task-suite",
+        type=str,
+        choices=("standard", "multifield", "edit_challenge"),
+        default="multifield",
+    )
     parser.add_argument("--apps", type=str, default="gitea,memos,vikunja")
     parser.add_argument("--max-themes", type=int, default=3)
     parser.add_argument("--rollouts", type=int, default=1)

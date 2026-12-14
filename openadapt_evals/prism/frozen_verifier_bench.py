@@ -56,6 +56,7 @@ class FrozenClaim:
     terminal_reason: str = "unknown"  # claimed_success | claimed_failure | max_steps | infra_error
     judge_status: str = "ok"  # ok | error | uncertain
     roi_changed_px: int | None = None
+    evidence_sufficient: bool | None = None  # Option 1: does frozen evidence actually establish all fields?
 
 
 @dataclass(frozen=True)
@@ -506,7 +507,7 @@ def query_calibrated_verifier_detailed(
             "system_instruction": {"parts": [{"text": sys_msg}]},
             "generationConfig": {
                 "temperature": 0.0,
-                "maxOutputTokens": 2048,
+                "maxOutputTokens": 4096,
                 "responseMimeType": "application/json",
             },
             "contents": [{"role": "user", "parts": parts}],
@@ -527,6 +528,10 @@ def query_calibrated_verifier_detailed(
         )
         rparts = body.get("candidates", [{}])[0].get("content", {}).get("parts", [])
         reply = "".join(p.get("text", "") for p in rparts if not p.get("thought"))
+        finish_reason = str(body.get("candidates", [{}])[0].get("finishReason", ""))
+        thought_toks = int(usage.get("thoughtsTokenCount", 0))
+        if not reply.strip() and finish_reason:
+            reply = f"__empty_reply__ finishReason={finish_reason} thoughtsTokenCount={thought_toks}"
     elif prov == "local_openai":
         content: list[dict[str, Any]] = [{"type": "text", "text": user_txt}]
         for b64 in encoded:
@@ -595,8 +600,8 @@ def query_calibrated_verifier(
 
 
 def _extract_quoted_literals(instruction: str) -> list[str]:
-    """Extract single-quoted task strings (titles, bodies, tags) from an instruction."""
-    return [m for m in re.findall(r"'([^']{3,})'", instruction) if m.strip()]
+    """Extract single-quoted task strings without tripping on English apostrophes (e.g., task's)."""
+    return [m for m in re.findall(r"(?<!\w)'([^']{3,})'(?!\w)", instruction) if m.strip()]
 
 
 def score_step_count_baseline(claims: Sequence[FrozenClaim], *, max_steps: int = 10) -> list[VerifierScore]:

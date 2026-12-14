@@ -134,11 +134,13 @@ def parse_vlm_action(
                 delta_val = int(raw_delta)
 
             status_ok = str(obj.get("status", "")).lower() in ("success", "completed", "done")
-            claimed = bool(
-                obj.get("claimed_success")
-                if "claimed_success" in obj
-                else (status_ok or kind == "done")
-            )
+            raw_claimed = obj.get("claimed_success")
+            if isinstance(raw_claimed, bool):
+                claimed = raw_claimed
+            elif isinstance(raw_claimed, str):
+                claimed = raw_claimed.strip().lower() == "true"
+            else:
+                claimed = status_ok
 
             return GUIAction(
                 kind=kind,
