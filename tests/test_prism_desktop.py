@@ -645,12 +645,20 @@ class TestColabRuntimeAndDualVerifier:
             color_scheme="dark",
             channel=ObservationChannelConfig(strip_a11y_tree=True, jpeg_quality=40),
         )
-        wrapped = PRISMWrapper(_DummyEnv(), config=cfg, snapshot_guard=guard)
+        wrapped = PRISMWrapper(
+            _DummyEnv(),
+            config=cfg,
+            snapshot_guard=guard,
+            reopen_evidence_fn=lambda _e: [before_p],
+            verifier_fn=lambda instr, imgs: (len(imgs) == 1 and "save" in instr, 0.91, "reopened_ok"),
+        )
         obs = wrapped.reset()
         assert state["dirty"] is False
         assert "accessibility_tree" not in obs
         assert obs["a11y_stripped"] is True
         assert obs["screenshot_bytes"].startswith(b"\xff\xd8")  # JPEG magic bytes
+        vc = wrapped.verify_completion("save record")
+        assert vc["accepted"] is True and vc["confidence"] == pytest.approx(0.91) and vc["evidence_count"] == 1
 
         bad_guard = SnapshotGuard(
             expected_hash="clean", hash_fn=lambda: "always_dirty", restore_fn=lambda: None
@@ -706,3 +714,84 @@ class TestColabRuntimeAndDualVerifier:
         assert summary.escalation_rate == pytest.approx(0.4)
         assert summary.false_escalation_rate == 0.0
         assert len(summary.risk_coverage_curve) >= 3
+
+    def test_frozen_verifier_audit_regressions(self, tmp_path: Path) -> None:
+        from openadapt_evals.prism.frozen_verifier_bench import (
+            FrozenClaim,
+            VerifierScore,
+            _parse_verifier_json,
+            compute_auprc,
+            compute_brier_score,
+            compute_ece,
+            compute_failure_ap,
+            paired_block_bootstrap_auroc_diff,
+            summarize_verifier_scores,
+        )
+
+        # 1. Constant-score AP must be order-invariant and equal positive base rate (115/144)
+        labels_144 = [True] * 115 + [False] * 29
+        const_scores = [0.5] * 144
+        assert compute_auprc(labels_144, const_scores) == pytest.approx(115 / 144, abs=1e-6)
+        assert compute_auprc(list(reversed(labels_144)), const_scores) == pytest.approx(
+            115 / 144, abs=1e-6
+        )
+        assert compute_failure_ap(labels_144, const_scores) == pytest.approx(29 / 144, abs=1e-6)
+
+        # 2. Strict typed boolean parser must reject string "false" (never bool("false") == True)
+        acc, conf, _reason, status = _parse_verifier_json('{"accepted": "false", "confidence": 0.1}')
+        assert acc is False and status == "unparseable"
+        acc2, conf2, _r2, status2 = _parse_verifier_json('{"accepted": true, "confidence": 0.92, "reason": "ok"}')
+        assert acc2 is True and conf2 == pytest.approx(0.92) and status2 == "ok"
+
+        # 3. Brier & ECE + duplicate claim_id guard + FP/accepted denominator
+        assert compute_brier_score([True, False], [1.0, 0.0]) == pytest.approx(0.0)
+        assert compute_ece([True, False], [1.0, 0.0]) == pytest.approx(0.0)
+        shot = tmp_path / "x.png"
+        shot.write_bytes(b"png")
+        claims = [
+            FrozenClaim(
+                claim_id=f"c{i}",
+                app_id="a",
+                scenario_id="s1",
+                actor_model="m",
+                display_theme_id="t",
+                ui_state_id="u",
+                instruction="do 'X'",
+                action_history=("s0:done",),
+                ground_truth_passed=(i < 2),
+                post_submit_shot=shot,
+                claimed_success=(i < 3),
+            )
+            for i in range(4)
+        ]
+        scores = [
+            VerifierScore(
+                claim_id=f"c{i}",
+                verifier_name="V4",
+                confidence=0.9 if i < 3 else 0.1,
+                accepted=(i < 3),
+                reason="ok",
+                latency_s=0.1,
+                cost_usd=0.0,
+            )
+            for i in range(4)
+        ]
+        s = summarize_verifier_scores("V4", claims, scores)
+        assert s.n_accepted == 3
+        assert s.n_false_accepts == 1
+        assert s.accepted_ser == pytest.approx(1 / 4)
+        assert s.accepted_error_rate == pytest.approx(1 / 3, abs=1e-4)
+
+        with pytest.raises(ValueError, match="Duplicate claim_id"):
+            summarize_verifier_scores("V4", claims + [claims[0]], scores)
+
+        # 4. Paired block bootstrap returns finite CI when both classes are present
+        ci = paired_block_bootstrap_auroc_diff(
+            [True, True, True, False, False, False],
+            [0.9, 0.85, 0.8, 0.2, 0.15, 0.1],
+            [0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+            ["b1", "b2", "b3", "b1", "b2", "b3"],
+            n_resamples=200,
+        )
+        assert ci["delta"] == pytest.approx(0.5)
+        assert ci["ci_low"] is not None and ci["ci_low"] > 0.0

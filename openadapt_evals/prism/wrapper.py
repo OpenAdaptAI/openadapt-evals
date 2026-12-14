@@ -110,7 +110,7 @@ def apply_observation_channel(
 
 
 class PRISMWrapper:
-    """Universal Environment -> Environment middleware for PRISM stress testing."""
+    """Universal Environment -> Environment middleware for PRISM stress testing & completion verification."""
 
     def __init__(
         self,
@@ -119,11 +119,15 @@ class PRISMWrapper:
         config: PRISMPerturbationConfig,
         snapshot_guard: SnapshotGuard | None = None,
         perturb_hook: Callable[[Any, PRISMPerturbationConfig], None] | None = None,
+        reopen_evidence_fn: Callable[[Any], list[Path]] | None = None,
+        verifier_fn: Callable[[str, list[Path]], tuple[bool, float, str]] | None = None,
     ) -> None:
         self._env = env
         self.config = config
         self._snapshot_guard = snapshot_guard
         self._perturb_hook = perturb_hook
+        self._reopen_evidence_fn = reopen_evidence_fn
+        self._verifier_fn = verifier_fn
 
     def reset(self, *args: Any, **kwargs: Any) -> dict[str, Any]:
         if self._snapshot_guard is not None:
@@ -140,6 +144,26 @@ class PRISMWrapper:
         if isinstance(res, tuple) and res and isinstance(res[0], dict):
             return (apply_observation_channel(res[0], self.config.channel),) + res[1:]
         return res
+
+    def verify_completion(
+        self,
+        instruction: str,
+        *,
+        fallback_images: list[Path] | None = None,
+    ) -> dict[str, Any]:
+        """Run oracle-free independent-session completion verification when configured."""
+        if self._verifier_fn is None:
+            return {"accepted": False, "confidence": 0.0, "reason": "no_verifier_configured", "evidence_count": 0}
+        images = self._reopen_evidence_fn(self._env) if self._reopen_evidence_fn is not None else []
+        if not images and fallback_images:
+            images = list(fallback_images)
+        accepted, confidence, reason = self._verifier_fn(instruction, images)
+        return {
+            "accepted": bool(accepted),
+            "confidence": max(0.0, min(1.0, float(confidence))),
+            "reason": str(reason),
+            "evidence_count": len(images),
+        }
 
     def verify(self, *args: Any, **kwargs: Any) -> Any:
         return self._env.verify(*args, **kwargs)
