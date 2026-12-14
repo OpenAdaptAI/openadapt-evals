@@ -838,7 +838,13 @@ class TestColabRuntimeAndDualVerifier:
             ep15_ext,
             ["VTASK-66bc91-196-M1-fhd_-ove-R0", "Approver: Elena | Code: AUTH-66bc91-196-M1-10"],
         )
-        assert dec_rej.action == "reject" and dec_rej.identity_mismatch is True
+        assert dec_rej.action == "escalate" and dec_rej.identity_mismatch is True
+        dec_rej_strict = deterministic_field_match(
+            ep15_ext,
+            ["VTASK-66bc91-196-M1-fhd_-ove-R0", "Approver: Elena | Code: AUTH-66bc91-196-M1-10"],
+            allow_local_reject=True,
+        )
+        assert dec_rej_strict.action == "reject" and dec_rej_strict.identity_mismatch is True
 
         # Exact match auto-accepts at $0
         dec_acc = deterministic_field_match(

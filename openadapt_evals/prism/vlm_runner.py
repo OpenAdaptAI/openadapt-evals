@@ -172,7 +172,8 @@ def parse_vlm_action(
     if m_hk:
         return GUIAction(kind="hotkey", keys=m_hk.group(1))
     if _DONE_RE.search(stripped) or "task complete" in stripped.lower():
-        return GUIAction(kind="done", claimed_success=True)
+        explicit_false = bool(re.search(r"done\s*\(\s*false\s*\)", stripped, flags=re.IGNORECASE))
+        return GUIAction(kind="done", claimed_success=not explicit_false)
 
     return GUIAction(kind="wait", ms=250)
 

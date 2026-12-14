@@ -115,7 +115,7 @@ def extract_visible_record_blind(
         fields = tuple(str(x).strip() for x in raw_fields if str(x).strip()) if isinstance(raw_fields, list) else ()
         status = str(obj.get("status", "") or "").strip()
         ev_ok = obj.get("evidence_sufficient")
-        ev_bool = ev_ok if isinstance(ev_ok, bool) else bool(title)
+        ev_bool = ev_ok if isinstance(ev_ok, bool) else False
         return BlindExtraction(title, fields, status, ev_bool, reply, "ok", dt)
     except Exception:
         return BlindExtraction("", (), "", False, reply, "unparseable", dt)
@@ -205,8 +205,17 @@ def deterministic_field_match(
     expected_literals: Sequence[str],
     *,
     required_status: str | None = None,
+    allow_local_reject: bool = False,
+    require_evidence_sufficient: bool = True,
 ) -> CascadeDecision:
-    """Compare a BlindExtraction deterministically against expected literals and optional status."""
+    """Compare a BlindExtraction deterministically against expected literals and optional status.
+
+    Default policy (``allow_local_reject=False``): zero terminal local rejections by
+    construction — auto-accept ONLY when evidence_sufficient is True, active record
+    identity is verified (canon_dist == 0), all requested literals match with token
+    boundaries, and any required status is explicitly observed. Everything else
+    escalates cleanly to the frontier or active verifier.
+    """
     if extraction.parse_status != "ok":
         return CascadeDecision(
             action="escalate",
@@ -218,13 +227,11 @@ def deterministic_field_match(
         )
 
     # 1. Check active record identity strictly against record_title (NOT sidebar visible_fields!)
-    #    When record_title is present, canonical distance == 0 confirms identity;
-    #    distance >= 2 rejects wrong record; distance == 1 or empty title escalates.
     title_dist = _title_identity_distance(expected_literals[0], extraction.record_title) if expected_literals else None
     if expected_literals and title_dist is not None and title_dist >= 2:
         return CascadeDecision(
-            action="reject",
-            confidence=0.02,
+            action="reject" if allow_local_reject else "escalate",
+            confidence=0.02 if allow_local_reject else 0.25,
             reason=(
                 f"wrong_record_identity_mismatch: observed_title='{extraction.record_title}' "
                 f"(canon_dist={title_dist}) != expected='{expected_literals[0]}'"
@@ -234,13 +241,22 @@ def deterministic_field_match(
             identity_mismatch=True,
         )
 
+    if require_evidence_sufficient and not extraction.evidence_sufficient:
+        return CascadeDecision(
+            action="escalate",
+            confidence=0.5,
+            reason="extractor_reported_insufficient_evidence",
+            matched_fields=(),
+            missing_fields=tuple(expected_literals),
+            identity_mismatch=False,
+        )
+
     all_text = "\n".join([extraction.record_title, *extraction.visible_fields, extraction.status])
     matched: list[str] = []
     missing: list[str] = []
 
     for idx, lit in enumerate(expected_literals):
         if idx == 0 and extraction.record_title.strip():
-            # Primary ID must match the active record title (never a sidebar item!)
             if title_dist == 0:
                 matched.append(lit)
             else:
@@ -250,13 +266,14 @@ def deterministic_field_match(
         else:
             missing.append(lit)
 
-    # 2. Optional status check (e.g. 'Closed' vs 'Open')
+    # 2. Optional status check: require explicit observation (never accept on empty status!)
     if required_status:
         req_s = required_status.strip().lower()
         obs_s = extraction.status.strip().lower()
-        if obs_s and req_s not in obs_s:
-            # Explicit opposite status visible (e.g., Open when Closed requested)
-            if (req_s == "closed" and "open" in obs_s) or (req_s == "open" and "closed" in obs_s):
+        if not obs_s or req_s not in obs_s:
+            if allow_local_reject and (
+                (req_s == "closed" and "open" in obs_s) or (req_s == "open" and "closed" in obs_s)
+            ):
                 return CascadeDecision(
                     action="reject",
                     confidence=0.05,
@@ -267,7 +284,7 @@ def deterministic_field_match(
                 )
             missing.append(required_status)
 
-    # 3. Auto-accept ONLY when every requested literal is verbatim present in the blind transcription
+    # 3. Auto-accept ONLY when every requested literal & status is confirmed
     if not missing and expected_literals:
         return CascadeDecision(
             action="accept",
@@ -278,7 +295,6 @@ def deterministic_field_match(
             identity_mismatch=False,
         )
 
-    # 4. Otherwise evidence is incomplete/ambiguous -> escalate to frontier or active verifier
     return CascadeDecision(
         action="escalate",
         confidence=0.5,
