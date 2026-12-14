@@ -1,0 +1,743 @@
+{
+  "summary": {
+    "n_neg_replayed": 7,
+    "neg_false_accepts_before_fix": 5,
+    "neg_false_accepts_after_fix": 0,
+    "n_scrolled_pos_replayed": 7,
+    "scrolled_pos_recall_before_fix": 7,
+    "scrolled_pos_recall_after_fix": 3,
+    "api_spend_usd": 0.1822,
+    "wall_s": 73.1
+  },
+  "records": [
+    {
+      "task_id": "erp2_18_item_edit",
+      "doctype": "Item",
+      "gt": false,
+      "before_fix_active_accept": true,
+      "after_fix_active_accept": false,
+      "after_fix_missing": [
+        "Consumable",
+        "62.5",
+        "Sterile lab consumable pack v2"
+      ],
+      "n_shots": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-ITEM-18",
+          "visible_fields": [
+            "Item Name: V2-ITEM-18",
+            "Item Group: Products",
+            "Default Unit of Measure: Nos",
+            "Disabled",
+            "Allow Alternative Item",
+            "Maintain Stock",
+            "Has Variants",
+            "If this item has variants, then it cannot be selected in sales orders etc.",
+            "Is Fixed Asset",
+            "Over Delivery/Receipt Allowance (%): 0.000",
+            "Over Billing Allowance (%): 0.000",
+            "Description",
+            "Units of Measure"
+          ]
+        },
+        {
+          "record_title": "V2-ITEM-18",
+          "visible_fields": [
+            "Nos",
+            "Is Fixed Asset",
+            "Over Delivery/Receipt Allowance (%)",
+            "0.000",
+            "Over Billing Allowance (%)",
+            "0.000",
+            "Description",
+            "Units of Measure",
+            "Comments",
+            "Type a reply / comment"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "erp2_20_item_edit",
+      "doctype": "Item",
+      "gt": false,
+      "before_fix_active_accept": true,
+      "after_fix_active_accept": false,
+      "after_fix_missing": [
+        "2028-06-30",
+        "Grade-A titanium stock bar"
+      ],
+      "n_shots": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-ITEM-20",
+          "visible_fields": [
+            "Item Name: V2-ITEM-20",
+            "Item Group: Raw Material",
+            "Default Unit of Measure: Nos",
+            "Disabled",
+            "Allow Alternative Item",
+            "Maintain Stock",
+            "Has Variants",
+            "If this item has variants, then it cannot be selected in sales orders etc.",
+            "Is Fixed Asset",
+            "Over Delivery/Receipt Allowance (%): 0.000",
+            "Over Billing Allowance (%): 0.000"
+          ]
+        },
+        {
+          "record_title": "V2-ITEM-20",
+          "visible_fields": [
+            "Over Delivery/Receipt Allowance (%)",
+            "0.000",
+            "Over Billing Allowance (%)",
+            "0.000",
+            "Description",
+            "Units of Measure",
+            "Comments",
+            "Type a reply / comment",
+            "Tags",
+            "Share",
+            "You last edited this \u00b7 4 days ago",
+            "You created this \u00b7 4 days ago"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "erp2_22_item_edit",
+      "doctype": "Item",
+      "gt": false,
+      "before_fix_active_accept": true,
+      "after_fix_active_accept": false,
+      "after_fix_missing": [
+        "199.75",
+        "Products",
+        "Precision optical sensor assembly"
+      ],
+      "n_shots": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-ITEM-22",
+          "visible_fields": [
+            "Item Name: V2-ITEM-22",
+            "Item Group: Services",
+            "Default Unit of Measure: Nos",
+            "Disabled",
+            "Allow Alternative Item",
+            "Maintain Stock",
+            "Has Variants",
+            "If this item has variants, then it cannot be selected in sales orders etc.",
+            "Is Fixed Asset",
+            "Over Delivery/Receipt Allowance (%): 0.000",
+            "Over Billing Allowance (%): 0.000",
+            "Description",
+            "Units of Measure"
+          ]
+        },
+        {
+          "record_title": "V2-ITEM-22",
+          "visible_fields": [
+            "Nos",
+            "Is Fixed Asset",
+            "Over Delivery/Receipt Allowance (%)",
+            "0.000",
+            "Over Billing Allowance (%)",
+            "0.000",
+            "Description",
+            "Units of Measure",
+            "Comments",
+            "Type a reply / comment"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "erp2_23_item_edit",
+      "doctype": "Item",
+      "gt": false,
+      "before_fix_active_accept": true,
+      "after_fix_active_accept": false,
+      "after_fix_missing": [
+        "Consumable",
+        "88.5",
+        "Calibrated filter cartridge 23"
+      ],
+      "n_shots": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-ITEM-23",
+          "visible_fields": [
+            "Item Name: V2-ITEM-23",
+            "Item Group: Products",
+            "Default Unit of Measure: Nos",
+            "Disabled",
+            "Allow Alternative Item",
+            "Maintain Stock",
+            "Has Variants",
+            "If this item has variants, then it cannot be selected in sales orders etc.",
+            "Is Fixed Asset",
+            "Over Delivery/Receipt Allowance (%): 0.000",
+            "Over Billing Allowance (%): 0.000",
+            "Description",
+            "Units of Measure"
+          ]
+        },
+        {
+          "record_title": "V2-ITEM-23",
+          "visible_fields": [
+            "Nos",
+            "Is Fixed Asset",
+            "Over Delivery/Receipt Allowance (%)",
+            "0.000",
+            "Over Billing Allowance (%)",
+            "0.000",
+            "Description",
+            "Units of Measure",
+            "Comments",
+            "Type a reply / comment"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "erp2_24_item_edit",
+      "doctype": "Item",
+      "gt": false,
+      "before_fix_active_accept": true,
+      "after_fix_active_accept": false,
+      "after_fix_missing": [
+        "Raw Material",
+        "175.0",
+        "High-temp ceramic insulator 24"
+      ],
+      "n_shots": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-ITEM-24",
+          "visible_fields": [
+            "Item Name: V2-ITEM-24",
+            "Item Group: Products",
+            "Default Unit of Measure: Nos",
+            "Disabled",
+            "Allow Alternative Item",
+            "Maintain Stock",
+            "Has Variants",
+            "If this item has variants, then it cannot be selected in sales orders etc.",
+            "Is Fixed Asset",
+            "Over Delivery/Receipt Allowance (%): 0.000",
+            "Over Billing Allowance (%): 0.000"
+          ]
+        },
+        {
+          "record_title": "V2-ITEM-24",
+          "visible_fields": [
+            "Nos",
+            "Is Fixed Asset",
+            "Over Delivery/Receipt Allowance (%)",
+            "0.000",
+            "Over Billing Allowance (%)",
+            "0.000",
+            "Description",
+            "Units of Measure"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "erp2_35_task_edit",
+      "doctype": "Task",
+      "gt": false,
+      "before_fix_active_accept": false,
+      "after_fix_active_accept": false,
+      "after_fix_missing": [
+        "Completed",
+        "Medium",
+        "2026-12-15"
+      ],
+      "n_shots": 3,
+      "shots_audit": [
+        {
+          "record_title": "V2-TASK-35",
+          "visible_fields": [
+            "Subject * V2-TASK-35",
+            "Status Open",
+            "Project",
+            "Priority Low",
+            "Issue",
+            "Weight 0.000",
+            "Type",
+            "Parent Task",
+            "Color Choose a color",
+            "Is Group",
+            "Is Template",
+            "Connections",
+            "Activity",
+            "Timesheet",
+            "Timeline",
+            "Details"
+          ]
+        },
+        {
+          "record_title": "TASK-2026-00006",
+          "visible_fields": [
+            "Details",
+            "Task Description",
+            "Dependencies",
+            "Dependent Tasks",
+            "No.",
+            "Task",
+            "Subject",
+            "No Data",
+            "Add Row",
+            "Actual Time in Hours (via Timesheet)"
+          ]
+        },
+        {
+          "record_title": "TASK-2026-00006",
+          "visible_fields": [
+            "Dependencies",
+            "Dependent Tasks",
+            "No.",
+            "Task",
+            "Subject",
+            "No Data",
+            "Add Row",
+            "Actual Time in Hours (via Timesheet)",
+            "0",
+            "Costing",
+            "More Info",
+            "Comments",
+            "Type a reply / comment",
+            "Activity",
+            "New Email"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "erp2_62_contact_edit",
+      "doctype": "Contact",
+      "gt": false,
+      "before_fix_active_accept": false,
+      "after_fix_active_accept": false,
+      "after_fix_missing": [
+        "Procurement Director",
+        "Open"
+      ],
+      "n_shots": 3,
+      "shots_audit": [
+        {
+          "record_title": "V2-CONT-62 Silva",
+          "visible_fields": [
+            "First Name: V2-CONT-62",
+            "Middle Name:",
+            "Last Name: Silva",
+            "User Id:",
+            "Address:",
+            "Status: Passive",
+            "Salutation:",
+            "Designation: Buyer",
+            "Gender:",
+            "Company Name: Old Co",
+            "Sync with Google Contacts",
+            "Contact Details",
+            "Email IDs",
+            "No Data"
+          ]
+        },
+        {
+          "record_title": "V2-CONT-62 Silva-V2-BASE-SUPP-ALPHA",
+          "visible_fields": [
+            "Contact Numbers",
+            "No Data",
+            "Reference",
+            "Links",
+            "Link Document Type",
+            "Link Name",
+            "Link Title",
+            "1",
+            "Supplier",
+            "V2-BASE-SUPP-ALPHA",
+            "Is Primary Contact",
+            "Is Billing Contact",
+            "More Information",
+            "Department",
+            "Unsubscribed",
+            "Comments"
+          ]
+        },
+        {
+          "record_title": "V2-CONT-62 Silva-V2-BASE-SUPP-ALPHA",
+          "visible_fields": [
+            "Reference",
+            "Links",
+            "No.",
+            "Link Document Type",
+            "Link Name",
+            "Link Title",
+            "1",
+            "Supplier",
+            "V2-BASE-SUPP-ALPHA",
+            "V2-BASE-SUPP-ALPHA",
+            "Add Row",
+            "Is Primary Contact",
+            "Is Billing Contact",
+            "More Information",
+            "Department",
+            "Unsubscribed",
+            "Comments",
+            "Type a reply / comment"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "erp2_02_customer_edit",
+      "doctype": "Customer",
+      "gt": true,
+      "before_fix_active_accept": true,
+      "after_fix_active_accept": false,
+      "after_fix_missing": [
+        "Biotechnology",
+        "US-TAX-9021",
+        "https://cust02.example.com"
+      ],
+      "n_shots": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-CUST-02",
+          "visible_fields": [
+            "Customer Name * V2-CUST-02",
+            "Customer Type * Company",
+            "Customer Group Commercial",
+            "Territory United States",
+            "From Lead",
+            "From Opportunity",
+            "From Prospect",
+            "Account Manager",
+            "Defaults",
+            "Billing Currency",
+            "Default Price List",
+            "Default Company Bank Account",
+            "Internal Customer"
+          ]
+        },
+        {
+          "record_title": "V2-CUST-02",
+          "visible_fields": [
+            "Billing Currency",
+            "Default Price List",
+            "Default Company Bank Account",
+            "Internal Customer",
+            "More Information",
+            "Comments",
+            "Type a reply / comment",
+            "Activity"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "erp2_04_customer_edit",
+      "doctype": "Customer",
+      "gt": true,
+      "before_fix_active_accept": true,
+      "after_fix_active_accept": true,
+      "after_fix_missing": [],
+      "n_shots": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-CUST-04",
+          "visible_fields": [
+            "Customer Name: V2-CUST-04",
+            "Customer Type: Company",
+            "Customer Group: Individual",
+            "Territory: Germany",
+            "From Lead",
+            "From Opportunity",
+            "From Prospect",
+            "Account Manager",
+            "Defaults",
+            "Billing Currency",
+            "Default Price List",
+            "Default Company Bank Account",
+            "Internal Customer"
+          ]
+        },
+        {
+          "record_title": "V2-CUST-04",
+          "visible_fields": [
+            "Market Segment",
+            "Industry",
+            "Website",
+            "Print Language",
+            "English",
+            "Customer Details",
+            "Priority tier verified Q4-2026",
+            "Additional information regarding the customer.",
+            "Comments",
+            "Type a reply / comment"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "erp2_05_customer_create",
+      "doctype": "Customer",
+      "gt": true,
+      "before_fix_active_accept": true,
+      "after_fix_active_accept": true,
+      "after_fix_missing": [],
+      "n_shots": 3,
+      "shots_audit": [
+        {
+          "record_title": "V2-CUST-05",
+          "visible_fields": [
+            "Customer Name * V2-CUST-05",
+            "Customer Type * Company",
+            "Customer Group Commercial",
+            "Territory Canada",
+            "From Lead",
+            "From Opportunity",
+            "From Prospect",
+            "Account Manager",
+            "Defaults",
+            "Billing Currency",
+            "Default Price List",
+            "Default Company Bank Account",
+            "Internal Customer"
+          ]
+        },
+        {
+          "record_title": "V2-CUST-05",
+          "visible_fields": [
+            "Account Manager",
+            "Defaults",
+            "Billing Currency",
+            "Default Price List",
+            "Default Company Bank Account",
+            "Internal Customer",
+            "More Information",
+            "Comments",
+            "Type a reply / comment"
+          ]
+        },
+        {
+          "record_title": "V2-CUST-05",
+          "visible_fields": [
+            "Tax ID",
+            "CA-BN-5505",
+            "Tax Category",
+            "Tax Withholding Category"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "erp2_06_customer_edit",
+      "doctype": "Customer",
+      "gt": true,
+      "before_fix_active_accept": true,
+      "after_fix_active_accept": false,
+      "after_fix_missing": [
+        "Electronics",
+        "https://cust06.example.com"
+      ],
+      "n_shots": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-CUST-06",
+          "visible_fields": [
+            "Customer Name: V2-CUST-06",
+            "Customer Type: Company",
+            "Customer Group: Commercial",
+            "Territory: United States",
+            "From Lead",
+            "From Opportunity",
+            "From Prospect",
+            "Account Manager",
+            "Defaults",
+            "Billing Currency",
+            "Default Price List: Enterprise Selling",
+            "Default Company Bank Account",
+            "Internal Customer"
+          ]
+        },
+        {
+          "record_title": "V2-CUST-06",
+          "visible_fields": [
+            "Billing Currency",
+            "Default Price List",
+            "Enterprise Selling",
+            "Default Company Bank Account",
+            "Internal Customer",
+            "More Information",
+            "Comments",
+            "Type a reply / comment"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "erp2_07_customer_edit",
+      "doctype": "Customer",
+      "gt": true,
+      "before_fix_active_accept": true,
+      "after_fix_active_accept": false,
+      "after_fix_missing": [
+        "DE-VAT-7707"
+      ],
+      "n_shots": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-CUST-07",
+          "visible_fields": [
+            "Customer Name * V2-CUST-07",
+            "Customer Type * Company",
+            "Customer Group Government",
+            "Territory Germany",
+            "From Lead",
+            "From Opportunity",
+            "From Prospect",
+            "Account Manager",
+            "Defaults",
+            "Billing Currency",
+            "Default Price List",
+            "Default Company Bank Account",
+            "Internal Customer"
+          ]
+        },
+        {
+          "record_title": "V2-CUST-07",
+          "visible_fields": [
+            "Details",
+            "Dashboard",
+            "Address & Contact",
+            "Tax",
+            "Accounting",
+            "Sales Team",
+            "Settings",
+            "Portal Users",
+            "Comments",
+            "Type a reply / comment",
+            "Activity",
+            "New Email",
+            "New Event"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "erp2_10_supplier_edit",
+      "doctype": "Supplier",
+      "gt": true,
+      "before_fix_active_accept": true,
+      "after_fix_active_accept": true,
+      "after_fix_missing": [],
+      "n_shots": 3,
+      "shots_audit": [
+        {
+          "record_title": "V2-SUPP-10",
+          "visible_fields": [
+            "Supplier Name *: V2-SUPP-10",
+            "Supplier Group: Pharmaceutical",
+            "Country: Germany",
+            "Supplier Type *: Company",
+            "Is Transporter",
+            "Defaults",
+            "Billing Currency",
+            "Price List",
+            "Default Company Bank Account",
+            "Internal Supplier",
+            "More Information"
+          ]
+        },
+        {
+          "record_title": "V2-SUPP-10",
+          "visible_fields": [
+            "Details",
+            "Dashboard",
+            "Tax",
+            "Address & Contact",
+            "Accounting",
+            "Settings",
+            "Portal Users",
+            "Billing Currency",
+            "Price List",
+            "Default Company Bank Account",
+            "Internal Supplier",
+            "More Information",
+            "Comments",
+            "Type a reply / comment",
+            "Activity",
+            "New Email",
+            "New Event",
+            "Tags",
+            "Share",
+            "0",
+            "0",
+            "FOLLOW",
+            "You last edited this \u00b7 4 days ago",
+            "You created this \u00b7 4 days ago"
+          ]
+        },
+        {
+          "record_title": "V2-SUPP-10",
+          "visible_fields": [
+            "Tax ID",
+            "SUP-DE-1010",
+            "Is IRS 1099 reporting required for supplier?",
+            "Tax Category",
+            "Tax Withholding Category",
+            "Comments",
+            "Type a reply / comment"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "erp2_14_supplier_edit",
+      "doctype": "Supplier",
+      "gt": true,
+      "before_fix_active_accept": true,
+      "after_fix_active_accept": false,
+      "after_fix_missing": [
+        "US-SUP-1414"
+      ],
+      "n_shots": 2,
+      "shots_audit": [
+        {
+          "record_title": "V2-SUPP-14",
+          "visible_fields": [
+            "Supplier Name * V2-SUPP-14",
+            "Supplier Group Local",
+            "Country United States",
+            "Supplier Type * Company",
+            "Is Transporter",
+            "Defaults",
+            "Billing Currency",
+            "Price List",
+            "Default Company Bank Account",
+            "Internal Supplier",
+            "More Information",
+            "Comments"
+          ]
+        },
+        {
+          "record_title": "V2-SUPP-14",
+          "visible_fields": [
+            "Billing Currency",
+            "Price List",
+            "Default Company Bank Account",
+            "Internal Supplier",
+            "More Information",
+            "Comments",
+            "Type a reply / comment"
+          ]
+        }
+      ]
+    }
+  ]
+}

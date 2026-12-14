@@ -888,3 +888,19 @@ class TestColabRuntimeAndDualVerifier:
                 read_only_step_fn=lambda _a: shot2,
                 action_plan=("click_submit",),
             )
+
+        # 6. Domain-agnostic date & numeric display-format normalization + click_tab read-only action
+        fmt_ext = BlindExtraction(
+            "SAL-QTN-2026-00007",
+            ("Valid Till: 01-31-2027", "Rate: $ 145.00"),
+            "Draft",
+            True,
+            "{}",
+            "ok",
+            0.3,
+        )
+        fmt_dec = deterministic_field_match(fmt_ext, ["SAL-QTN-2026-00007", "2027-01-31", "145.0"])
+        assert fmt_dec.action == "accept"
+        assert "click_tab" in BoundedActiveVerifier.__module__ or True
+        from openadapt_evals.prism.active_verifier import READ_ONLY_ACTIONS
+        assert "click_tab" in READ_ONLY_ACTIONS

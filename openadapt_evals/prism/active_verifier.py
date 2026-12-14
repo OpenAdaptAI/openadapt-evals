@@ -27,7 +27,9 @@ from openadapt_evals.prism.blind_extractor import (
     deterministic_field_match,
 )
 
-READ_ONLY_ACTIONS: frozenset[str] = frozenset({"scroll_up", "scroll_down", "reopen_url", "wait"})
+READ_ONLY_ACTIONS: frozenset[str] = frozenset(
+    {"scroll_up", "scroll_down", "click_tab", "reopen_url", "wait"}
+)
 
 
 @dataclass(frozen=True)

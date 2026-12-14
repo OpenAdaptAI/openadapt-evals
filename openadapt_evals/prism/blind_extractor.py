@@ -84,7 +84,7 @@ def extract_visible_record_blind(
             "(preserve exact characters, dashes, underscores, and codes). "
             "Respond ONLY with JSON: "
             '{"record_title": "exact title/heading of the active or most prominent record (empty string if none/scrolled off)", '
-            '"visible_fields": ["verbatim text snippets of descriptions, comments, tags, or key values visible"], '
+            '"visible_fields": ["verbatim text snippets of CURRENT active form fields, descriptions, tags, or key values visible; NEVER include historical Activity, Change Log, Audit Trail, or Version History entries (e.g. \'changed the value from X to Y\')"], '
             '"status": "visible status badge such as Open, Closed, Saved, Draft, or empty string", '
             '"evidence_sufficient": true|false}. '
             "Set evidence_sufficient=false if the record title or main body is cut off, scrolled out of view, "
@@ -99,7 +99,7 @@ def extract_visible_record_blind(
             "(preserve exact characters, dashes, underscores, and codes). "
             "Respond ONLY with JSON: "
             '{"record_title": "exact title/heading of the active or most prominent record (empty string if none/scrolled off)", '
-            '"visible_fields": ["verbatim text snippets of descriptions, comments, tags, or key values visible"], '
+            '"visible_fields": ["verbatim text snippets of CURRENT active form fields, descriptions, tags, or key values visible; NEVER include historical Activity, Change Log, Audit Trail, or Version History entries (e.g. \'changed the value from X to Y\')"], '
             '"status": "visible status badge such as Open, Closed, Saved, Draft, or empty string", '
             '"evidence_sufficient": true|false}. '
             "Set evidence_sufficient=false if the record title or main body is cut off, scrolled out of view, "
@@ -283,15 +283,56 @@ def _levenshtein(a: str, b: str) -> int:
     return prev[-1]
 
 
-def _token_boundary_match(expected: str, observed_text: str) -> bool:
+_MONTH_ABBR = ("", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+
+
+def _display_format_variants(exp_s: str) -> list[str]:
+    """Domain-agnostic calendar date and numeric display-format equivalents."""
+    variants = [exp_s]
+    # ISO date YYYY-MM-DD -> standard UI date formats (MM-DD-YYYY, DD-MM-YYYY, slashes, Month D, YYYY)
+    m_date = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", exp_s)
+    if m_date:
+        y, mo, d = m_date.group(1), m_date.group(2), m_date.group(3)
+        mo_i, d_i = int(mo), int(d)
+        if 1 <= mo_i <= 12 and 1 <= d_i <= 31:
+            mon = _MONTH_ABBR[mo_i]
+            variants.extend([
+                f"{mo}-{d}-{y}",
+                f"{d}-{mo}-{y}",
+                f"{mo}/{d}/{y}",
+                f"{d}/{mo}/{y}",
+                f"{mon} {d_i}, {y}",
+                f"{d_i} {mon} {y}",
+            ])
+        return variants
+    # Pure decimal/float literal -> standard numeric formats (e.g. 145.0 -> 145, 145.00, 1,245.00)
+    if re.fullmatch(r"-?\d+(?:\.\d+)?", exp_s):
+        try:
+            fv = float(exp_s)
+            variants.append(f"{fv:g}")
+            variants.append(f"{fv:.2f}")
+            variants.append(f"{fv:,.2f}")
+            if fv.is_integer():
+                variants.append(str(int(fv)))
+                variants.append(f"{int(fv):,}")
+        except ValueError:
+            pass
+    return list(dict.fromkeys(variants))
+
+
+def _token_boundary_match(
+    expected: str, observed_text: str, *, normalize_display_formats: bool = True
+) -> bool:
     """Token-boundary canonical match so '-R1' never matches '-R10' and '#ops' never matches '#opsec'."""
     exp_s = _norm_ws(expected)
     obs_s = _norm_ws(observed_text)
     if not exp_s or not obs_s:
         return False
-    # Exact boundary-aware regex match first (case-insensitive)
-    if re.search(rf"(?<![A-Za-z0-9]){re.escape(exp_s)}(?![A-Za-z0-9])", obs_s, flags=re.IGNORECASE):
-        return True
+    candidates = _display_format_variants(exp_s) if normalize_display_formats else [exp_s]
+    for cand in candidates:
+        # Exact boundary-aware regex match first (case-insensitive)
+        if re.search(rf"(?<![A-Za-z0-9]){re.escape(cand)}(?![A-Za-z0-9])", obs_s, flags=re.IGNORECASE):
+            return True
     # Canonical alphanumeric token match for single-token IDs (handles '_-' vs '__' punctuation noise)
     if " " not in exp_s and not exp_s.startswith("#"):
         exp_c = _canonical_alnum(exp_s)
