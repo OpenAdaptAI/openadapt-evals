@@ -507,6 +507,7 @@ def main() -> None:
     parser.add_argument("--vikunja-url", type=str, default="http://127.0.0.1:8311")
     parser.add_argument("--local-api-url", type=str, default="http://127.0.0.1:8089/v1/chat/completions")
     parser.add_argument("--corpus-dir", type=Path, default=Path("/tmp/prism_frozen_claims_multifield"))
+    parser.add_argument("--from-jsonl", type=Path, default=None, help="Skip Stage 1 and load frozen claims from JSONL")
     parser.add_argument("--env-file", type=Path, default=Path("/Users/abrichr/oa/src/openadapt-evals/.env"))
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
@@ -524,21 +525,52 @@ def main() -> None:
         actors.append((p, m, u == "1"))
 
     jsonl_log = args.out.with_suffix(".episodes.jsonl")
-    claims = collect_frozen_claims(
-        actors=actors,
-        apps=apps,
-        task_suite=args.task_suite,
-        rollouts=args.rollouts,
-        max_steps=args.max_steps,
-        max_themes=args.max_themes,
-        gitea_url=args.base_url,
-        memos_url=args.memos_url,
-        vikunja_url=args.vikunja_url,
-        corpus_dir=args.corpus_dir,
-        ledger=ledger,
-        local_api_url=args.local_api_url,
-        jsonl_log=jsonl_log,
-    )
+    if args.from_jsonl is not None and args.from_jsonl.is_file():
+        claims = []
+        for line in args.from_jsonl.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            claims.append(
+                FrozenClaim(
+                    claim_id=r["claim_id"],
+                    app_id=r["app_id"],
+                    scenario_id=r["scenario_id"],
+                    actor_model=r["actor_model"],
+                    display_theme_id=r["display_theme_id"],
+                    ui_state_id=r["ui_state_id"],
+                    instruction=r["instruction"],
+                    action_history=tuple(r.get("action_history", ())),
+                    ground_truth_passed=bool(r["ground_truth_passed"]),
+                    post_submit_shot=Path(r["post_submit_shot"]),
+                    action_diff_roi=Path(r["action_diff_roi"]) if r.get("action_diff_roi") else None,
+                    action_diff_summary=r.get("action_diff_summary", ""),
+                    start_url_reload_shot=Path(r["start_url_reload_shot"]) if r.get("start_url_reload_shot") else None,
+                    last_url_reload_shot=Path(r["last_url_reload_shot"]) if r.get("last_url_reload_shot") else None,
+                    same_session_start_shot=Path(r["same_session_start_shot"]) if r.get("same_session_start_shot") else None,
+                    claimed_success=r.get("claimed_success"),
+                    terminal_reason=r.get("terminal_reason", "unknown"),
+                    judge_status=r.get("judge_status", "ok"),
+                    roi_changed_px=r.get("roi_changed_px"),
+                )
+            )
+        print(f"Loaded {len(claims)} frozen claims from {args.from_jsonl}", flush=True)
+    else:
+        claims = collect_frozen_claims(
+            actors=actors,
+            apps=apps,
+            task_suite=args.task_suite,
+            rollouts=args.rollouts,
+            max_steps=args.max_steps,
+            max_themes=args.max_themes,
+            gitea_url=args.base_url,
+            memos_url=args.memos_url,
+            vikunja_url=args.vikunja_url,
+            corpus_dir=args.corpus_dir,
+            ledger=ledger,
+            local_api_url=args.local_api_url,
+            jsonl_log=jsonl_log,
+        )
 
     claimed_only = [c for c in claims if c.claimed_success is True]
     unclaimed = [c for c in claims if c.claimed_success is not True]

@@ -391,6 +391,10 @@ def _parse_verifier_json(reply: str) -> tuple[bool, float, str, str]:
         if isinstance(raw_conf, bool) or not isinstance(raw_conf, (int, float)):
             return False, 0.0, f"non_numeric_confidence: {raw_conf!r}", "unparseable"
         conf = max(0.0, min(1.0, float(raw_conf)))
+        # Guard against models reporting certainty-in-rejection (e.g., accepted=False, confidence=0.96)
+        # instead of P(persisted): when accepted is False and conf > 0.5, map to P(persisted)=1-conf.
+        if not raw_acc and conf > 0.5:
+            conf = round(1.0 - conf, 4)
         return raw_acc, conf, str(obj.get("reason", "")), "ok"
     except Exception:
         return False, 0.0, f"unparseable: {reply[:120]}", "unparseable"
@@ -449,8 +453,28 @@ def query_calibrated_verifier_detailed(
         blocks.append({"type": "text", "text": user_txt})
         payload = {
             "model": model,
-            "max_tokens": 256,
-            "system": sys_msg,
+            "max_tokens": 1024,
+            "system": sys_msg + " You MUST call the submit_verdict tool with your structured verdict.",
+            "tools": [
+                {
+                    "name": "submit_verdict",
+                    "description": "Submit the structured verification verdict.",
+                    "input_schema": {
+                        "type": "object",
+                        "properties": {
+                            "accepted": {"type": "boolean"},
+                            "confidence": {
+                                "type": "number",
+                                "minimum": 0.0,
+                                "maximum": 1.0,
+                                "description": "P(persisted) in [0.0, 1.0]: near 1.0 ONLY when accepted=true, near 0.0 when accepted=false.",
+                            },
+                            "reason": {"type": "string"},
+                        },
+                        "required": ["accepted", "confidence", "reason"],
+                    },
+                }
+            ],
             "messages": [{"role": "user", "content": blocks}],
         }
         if not any(tag in model for tag in ("-5", "fable")):
@@ -464,7 +488,14 @@ def query_calibrated_verifier_detailed(
         body = _urlopen_with_retry(req, timeout_s=timeout_s)
         usage = body.get("usage", {})
         ledger.record(model, int(usage.get("input_tokens", 0)), int(usage.get("output_tokens", 0)))
-        reply = "".join(b.get("text", "") for b in body.get("content", []) if b.get("type") == "text")
+        tool_block = next(
+            (b for b in body.get("content", []) if b.get("type") == "tool_use" and b.get("name") == "submit_verdict"),
+            None,
+        )
+        if tool_block is not None and isinstance(tool_block.get("input"), dict):
+            reply = json.dumps(tool_block["input"])
+        else:
+            reply = "".join(b.get("text", "") for b in body.get("content", []) if b.get("type") == "text")
     elif prov == "gemini":
         api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY", "")
         parts: list[dict[str, Any]] = [
@@ -475,7 +506,7 @@ def query_calibrated_verifier_detailed(
             "system_instruction": {"parts": [{"text": sys_msg}]},
             "generationConfig": {
                 "temperature": 0.0,
-                "maxOutputTokens": 512,
+                "maxOutputTokens": 2048,
                 "responseMimeType": "application/json",
             },
             "contents": [{"role": "user", "parts": parts}],
@@ -495,15 +526,16 @@ def query_calibrated_verifier_detailed(
             int(usage.get("candidatesTokenCount", 0)),
         )
         rparts = body.get("candidates", [{}])[0].get("content", {}).get("parts", [])
-        reply = "".join(p.get("text", "") for p in rparts)
+        reply = "".join(p.get("text", "") for p in rparts if not p.get("thought"))
     elif prov == "local_openai":
         content: list[dict[str, Any]] = [{"type": "text", "text": user_txt}]
         for b64 in encoded:
             content.append({"type": "image_url", "image_url": {"url": f"data:image/png;base64,{b64}"}})
         payload = {
             "model": model,
-            "max_tokens": 256,
+            "max_tokens": 1024,
             "temperature": 0.0,
+            "chat_template_kwargs": {"enable_thinking": False},
             "messages": [
                 {"role": "system", "content": sys_msg},
                 {"role": "user", "content": content},

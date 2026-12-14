@@ -104,7 +104,7 @@ def _urlopen_with_retry(
                 return json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as exc:
             last_exc = exc
-            if exc.code in (429, 500, 502, 503, 504) and attempt < max_retries:
+            if exc.code in (429, 500, 502, 503, 504, 520, 522, 524, 529) and attempt < max_retries:
                 backoff = min(20.0, (2.0**attempt) * 1.5 + random.uniform(0.0, 0.8))
                 time.sleep(backoff)
                 continue
