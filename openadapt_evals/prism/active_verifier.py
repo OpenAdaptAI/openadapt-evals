@@ -131,12 +131,16 @@ class BoundedActiveVerifier:
         extractor_fn: Callable[[Path], BlindExtraction],
         frontier_verifier_fn: Callable[[str, Sequence[Path]], tuple[bool, float, str, float]] | None = None,
         max_actions: int = 2,
+        require_primary_id_in_title: bool = True,
+        require_evidence_sufficient: bool = True,
     ) -> None:
         if max_actions < 0 or max_actions > 5:
             raise ValueError("max_actions must be in [0, 5]")
         self._extractor_fn = extractor_fn
         self._frontier_verifier_fn = frontier_verifier_fn
         self._max_actions = max_actions
+        self._require_primary_id_in_title = require_primary_id_in_title
+        self._require_evidence_sufficient = require_evidence_sufficient
 
     def verify_with_budget(
         self,
@@ -178,7 +182,11 @@ class BoundedActiveVerifier:
                 latency_s=ext.latency_s,
             )
             return deterministic_field_match(
-                combined, expected_literals, required_status=required_status
+                combined,
+                expected_literals,
+                required_status=required_status,
+                require_primary_id_in_title=self._require_primary_id_in_title,
+                require_evidence_sufficient=self._require_evidence_sufficient,
             )
 
         dec = _absorb(initial_shot)

@@ -35,6 +35,7 @@ class BlindExtraction:
     raw_reply: str
     parse_status: str  # ok | unparseable | missing_image
     latency_s: float
+    history_entries: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -59,6 +60,8 @@ def extract_visible_record_blind(
     timeout_s: float = 90.0,
     ledger: Any = None,
     told_expected_values: Sequence[str] | None = None,
+    provenance_typed: bool = False,
+    exclude_history_prompt: bool = True,
 ) -> BlindExtraction:
     """Extract visible record identity, field values, and status as strict JSON.
 
@@ -78,19 +81,50 @@ def extract_visible_record_blind(
 
     b64, _w, _h = encode_screenshot_b64(image_path, max_width=max_width)
     if told_expected_values is None:
-        sys_msg = (
-            "You are a literal visual transcriber. You are NOT given any task instructions. "
-            "Read ONLY what is actually visible on the screen right now and transcribe it verbatim "
-            "(preserve exact characters, dashes, underscores, and codes). "
-            "Respond ONLY with JSON: "
-            '{"record_title": "exact title/heading of the active or most prominent record (empty string if none/scrolled off)", '
-            '"visible_fields": ["verbatim text snippets of CURRENT active form fields, descriptions, tags, or key values visible; NEVER include historical Activity, Change Log, Audit Trail, or Version History entries (e.g. \'changed the value from X to Y\')"], '
-            '"status": "visible status badge such as Open, Closed, Saved, Draft, or empty string", '
-            '"evidence_sufficient": true|false}. '
-            "Set evidence_sufficient=false if the record title or main body is cut off, scrolled out of view, "
-            "or if the screen shows a blank form, dashboard, or login page."
-        )
-        user_txt = "Transcribe the active record title, visible fields, and status verbatim as JSON."
+        if provenance_typed:
+            sys_msg = (
+                "You are a literal provenance-typed visual transcriber. You are NOT given any task instructions. "
+                "Read ONLY what is actually visible on the screen right now and classify each visible item strictly by temporal provenance "
+                "(preserve exact characters, dashes, underscores, and codes). "
+                "Respond ONLY with JSON: "
+                '{"record_title": "exact title/heading of the active record (empty string if none/scrolled off)", '
+                '"current_fields": ["verbatim text snippets of CURRENT active form fields, current labels/milestones, current descriptions, or current values only"], '
+                '"history_entries": ["verbatim text snippets of historical Activity, Timeline, Audit Trail, Change Log, or Version History events (e.g. \'changed X from A to B\', \'removed label\', \'reopened\')"], '
+                '"status": "current visible status badge such as Open, Closed, Saved, Draft, Enabled, Disabled, or empty string", '
+                '"evidence_sufficient": true|false}. '
+                "NEVER place historical Activity/Timeline/Audit entries inside current_fields. "
+                "Set evidence_sufficient=false if the record title or main body is cut off, scrolled out of view, "
+                "or if the screen shows a blank form, dashboard, or login page."
+            )
+            user_txt = "Transcribe the active record into record_title, current_fields, history_entries, and status verbatim as JSON."
+        elif exclude_history_prompt:
+            sys_msg = (
+                "You are a literal visual transcriber. You are NOT given any task instructions. "
+                "Read ONLY what is actually visible on the screen right now and transcribe it verbatim "
+                "(preserve exact characters, dashes, underscores, and codes). "
+                "Respond ONLY with JSON: "
+                '{"record_title": "exact title/heading of the active or most prominent record (empty string if none/scrolled off)", '
+                '"visible_fields": ["verbatim text snippets of CURRENT active form fields, descriptions, tags, or key values visible; NEVER include historical Activity, Change Log, Audit Trail, or Version History entries (e.g. \'changed the value from X to Y\')"], '
+                '"status": "visible status badge such as Open, Closed, Saved, Draft, or empty string", '
+                '"evidence_sufficient": true|false}. '
+                "Set evidence_sufficient=false if the record title or main body is cut off, scrolled out of view, "
+                "or if the screen shows a blank form, dashboard, or login page."
+            )
+            user_txt = "Transcribe the active record title, visible fields, and status verbatim as JSON."
+        else:
+            sys_msg = (
+                "You are a literal visual transcriber. You are NOT given any task instructions. "
+                "Read ONLY what is actually visible on the screen right now and transcribe it verbatim "
+                "(preserve exact characters, dashes, underscores, and codes). "
+                "Respond ONLY with JSON: "
+                '{"record_title": "exact title/heading of the active or most prominent record (empty string if none/scrolled off)", '
+                '"visible_fields": ["verbatim text snippets of descriptions, comments, tags, or key values visible"], '
+                '"status": "visible status badge such as Open, Closed, Saved, Draft, or empty string", '
+                '"evidence_sufficient": true|false}. '
+                "Set evidence_sufficient=false if the record title or main body is cut off, scrolled out of view, "
+                "or if the screen shows a blank form, dashboard, or login page."
+            )
+            user_txt = "Transcribe the active record title, visible fields, and status verbatim as JSON."
     else:
         exp_str = ", ".join(repr(v) for v in told_expected_values)
         sys_msg = (
@@ -146,6 +180,18 @@ def extract_visible_record_blind(
         api_key = os.environ.get("ANTHROPIC_API_KEY", "")
         if ledger is not None:
             ledger.check_budget()
+        tool_props: dict[str, Any] = {
+            "record_title": {"type": "string"},
+            "status": {"type": "string"},
+            "evidence_sufficient": {"type": "boolean"},
+        }
+        if provenance_typed:
+            tool_props["current_fields"] = {"type": "array", "items": {"type": "string"}}
+            tool_props["history_entries"] = {"type": "array", "items": {"type": "string"}}
+            tool_req = ["record_title", "current_fields", "history_entries", "status", "evidence_sufficient"]
+        else:
+            tool_props["visible_fields"] = {"type": "array", "items": {"type": "string"}}
+            tool_req = ["record_title", "visible_fields", "status", "evidence_sufficient"]
         payload = {
             "model": model,
             "max_tokens": 1024,
@@ -156,13 +202,8 @@ def extract_visible_record_blind(
                     "description": "Submit verbatim visual transcription.",
                     "input_schema": {
                         "type": "object",
-                        "properties": {
-                            "record_title": {"type": "string"},
-                            "visible_fields": {"type": "array", "items": {"type": "string"}},
-                            "status": {"type": "string"},
-                            "evidence_sufficient": {"type": "boolean"},
-                        },
-                        "required": ["record_title", "visible_fields", "status", "evidence_sufficient"],
+                        "properties": tool_props,
+                        "required": tool_req,
                     },
                 }
             ],
@@ -242,12 +283,14 @@ def extract_visible_record_blind(
         if not isinstance(obj, dict):
             return BlindExtraction("", (), "", False, reply, "unparseable", dt)
         title = str(obj.get("record_title", "") or "").strip()
-        raw_fields = obj.get("visible_fields", [])
+        raw_fields = obj.get("current_fields", obj.get("visible_fields", []))
         fields = tuple(str(x).strip() for x in raw_fields if str(x).strip()) if isinstance(raw_fields, list) else ()
+        raw_hist = obj.get("history_entries", [])
+        hist = tuple(str(x).strip() for x in raw_hist if str(x).strip()) if isinstance(raw_hist, list) else ()
         status = str(obj.get("status", "") or "").strip()
         ev_ok = obj.get("evidence_sufficient")
         ev_bool = ev_ok if isinstance(ev_ok, bool) else False
-        return BlindExtraction(title, fields, status, ev_bool, reply, "ok", dt)
+        return BlindExtraction(title, fields, status, ev_bool, reply, "ok", dt, history_entries=hist)
     except Exception:
         return BlindExtraction("", (), "", False, reply, "unparseable", dt)
 
@@ -379,14 +422,15 @@ def deterministic_field_match(
     required_status: str | None = None,
     allow_local_reject: bool = False,
     require_evidence_sufficient: bool = True,
+    require_primary_id_in_title: bool = True,
 ) -> CascadeDecision:
     """Compare a BlindExtraction deterministically against expected literals and optional status.
 
     Default policy (``allow_local_reject=False``): zero terminal local rejections by
     construction — auto-accept ONLY when evidence_sufficient is True, active record
-    identity is verified (canon_dist == 0), all requested literals match with token
-    boundaries, and any required status is explicitly observed. Everything else
-    escalates cleanly to the frontier or active verifier.
+    identity is verified (canon_dist == 0 when ``require_primary_id_in_title=True``),
+    all requested literals match with token boundaries, and any required status is
+    explicitly observed. Everything else escalates cleanly to the frontier or active verifier.
     """
     if extraction.parse_status != "ok":
         return CascadeDecision(
@@ -398,9 +442,13 @@ def deterministic_field_match(
             identity_mismatch=False,
         )
 
-    # 1. Check active record identity strictly against record_title (NOT sidebar visible_fields!)
-    title_dist = _title_identity_distance(expected_literals[0], extraction.record_title) if expected_literals else None
-    if expected_literals and title_dist is not None and title_dist >= 2:
+    # 1. Check active record identity strictly against record_title when required
+    title_dist = (
+        _title_identity_distance(expected_literals[0], extraction.record_title)
+        if (expected_literals and require_primary_id_in_title)
+        else None
+    )
+    if expected_literals and require_primary_id_in_title and title_dist is not None and title_dist >= 2:
         return CascadeDecision(
             action="reject" if allow_local_reject else "escalate",
             confidence=0.02 if allow_local_reject else 0.25,
@@ -428,7 +476,7 @@ def deterministic_field_match(
     missing: list[str] = []
 
     for idx, lit in enumerate(expected_literals):
-        if idx == 0:
+        if idx == 0 and require_primary_id_in_title:
             # Primary ID MUST be verified strictly in non-empty active record_title (never sidebar/list!)
             if title_dist == 0:
                 matched.append(lit)
