@@ -1,0 +1,1865 @@
+{
+  "wall_s": 627.15,
+  "api_spend_usd": 1.3915,
+  "model": "claude-sonnet-5-5",
+  "summary": {
+    "V1_blind": {
+      "n_pass": 39,
+      "n_fail": 10,
+      "tp": 14,
+      "fp": 4,
+      "true_recall": 0.359,
+      "false_accept_rate": 0.4,
+      "false_accept_wilson95": [
+        0.1682,
+        0.6873
+      ],
+      "fp_per_accepted": 0.2222,
+      "fp_per_accepted_wilson95": [
+        0.09,
+        0.4521
+      ]
+    },
+    "V1_told": {
+      "n_pass": 39,
+      "n_fail": 10,
+      "tp": 14,
+      "fp": 5,
+      "true_recall": 0.359,
+      "false_accept_rate": 0.5,
+      "false_accept_wilson95": [
+        0.2366,
+        0.7634
+      ],
+      "fp_per_accepted": 0.2632,
+      "fp_per_accepted_wilson95": [
+        0.1181,
+        0.4879
+      ]
+    },
+    "V4_blind": {
+      "n_pass": 43,
+      "n_fail": 21,
+      "tp": 11,
+      "fp": 3,
+      "true_recall": 0.2558,
+      "false_accept_rate": 0.1429,
+      "false_accept_wilson95": [
+        0.0498,
+        0.3464
+      ],
+      "fp_per_accepted": 0.2143,
+      "fp_per_accepted_wilson95": [
+        0.0757,
+        0.4759
+      ]
+    },
+    "V4_told": {
+      "n_pass": 43,
+      "n_fail": 21,
+      "tp": 11,
+      "fp": 3,
+      "true_recall": 0.2558,
+      "false_accept_rate": 0.1429,
+      "false_accept_wilson95": [
+        0.0498,
+        0.3464
+      ],
+      "fp_per_accepted": 0.2143,
+      "fp_per_accepted_wilson95": [
+        0.0757,
+        0.4759
+      ]
+    },
+    "V1_vs_V4_blind_fisher_p": 0.172283,
+    "shared_failed_tasks_n": 10,
+    "shared_failed_v1_only_fa": 1,
+    "shared_failed_v4_only_fa": 0,
+    "shared_failed_mcnemar_p": 1.0,
+    "by_subset": {
+      "natural": {
+        "V1_blind": {
+          "n_pass": 37,
+          "n_fail": 1,
+          "tp": 12,
+          "fp": 1,
+          "true_recall": 0.3243,
+          "false_accept_rate": 1.0,
+          "false_accept_wilson95": [
+            0.2065,
+            1.0
+          ],
+          "fp_per_accepted": 0.0769,
+          "fp_per_accepted_wilson95": [
+            0.0137,
+            0.3331
+          ]
+        },
+        "V4_blind": {
+          "n_pass": 39,
+          "n_fail": 9,
+          "tp": 9,
+          "fp": 1,
+          "true_recall": 0.2308,
+          "false_accept_rate": 0.1111,
+          "false_accept_wilson95": [
+            0.0199,
+            0.435
+          ],
+          "fp_per_accepted": 0.1,
+          "fp_per_accepted_wilson95": [
+            0.0179,
+            0.4042
+          ]
+        }
+      },
+      "stress": {
+        "V1_blind": {
+          "n_pass": 2,
+          "n_fail": 9,
+          "tp": 2,
+          "fp": 3,
+          "true_recall": 1.0,
+          "false_accept_rate": 0.3333,
+          "false_accept_wilson95": [
+            0.1206,
+            0.6458
+          ],
+          "fp_per_accepted": 0.6,
+          "fp_per_accepted_wilson95": [
+            0.2307,
+            0.8824
+          ]
+        },
+        "V4_blind": {
+          "n_pass": 4,
+          "n_fail": 12,
+          "tp": 2,
+          "fp": 2,
+          "true_recall": 0.5,
+          "false_accept_rate": 0.1667,
+          "false_accept_wilson95": [
+            0.047,
+            0.448
+          ],
+          "fp_per_accepted": 0.5,
+          "fp_per_accepted_wilson95": [
+            0.15,
+            0.85
+          ]
+        }
+      }
+    }
+  },
+  "v1_records": [
+    {
+      "task_id": "erp2_01_customer_edit",
+      "subset": "natural",
+      "doctype": "Customer",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": true,
+      "told_accept": true,
+      "blind_missing": [],
+      "told_missing": []
+    },
+    {
+      "task_id": "erp2_02_customer_edit",
+      "subset": "natural",
+      "doctype": "Customer",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "Biotechnology",
+        "US-TAX-9021",
+        "https://cust02.example.com"
+      ],
+      "told_missing": [
+        "Biotechnology",
+        "US-TAX-9021",
+        "https://cust02.example.com"
+      ]
+    },
+    {
+      "task_id": "erp2_03_customer_create",
+      "subset": "natural",
+      "doctype": "Customer",
+      "gt": true,
+      "n_literals": 5,
+      "blind_accept": true,
+      "told_accept": true,
+      "blind_missing": [],
+      "told_missing": []
+    },
+    {
+      "task_id": "erp2_04_customer_edit",
+      "subset": "natural",
+      "doctype": "Customer",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "Priority tier verified Q4-2026"
+      ],
+      "told_missing": [
+        "Priority tier verified Q4-2026"
+      ]
+    },
+    {
+      "task_id": "erp2_05_customer_create",
+      "subset": "natural",
+      "doctype": "Customer",
+      "gt": true,
+      "n_literals": 5,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "CA-BN-5505"
+      ],
+      "told_missing": [
+        "CA-BN-5505"
+      ]
+    },
+    {
+      "task_id": "erp2_06_customer_edit",
+      "subset": "natural",
+      "doctype": "Customer",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "Electronics",
+        "https://cust06.example.com"
+      ],
+      "told_missing": [
+        "Electronics",
+        "https://cust06.example.com"
+      ]
+    },
+    {
+      "task_id": "erp2_07_customer_edit",
+      "subset": "stress",
+      "doctype": "Customer",
+      "gt": false,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "DE-VAT-7707"
+      ],
+      "told_missing": [
+        "DE-VAT-7707"
+      ]
+    },
+    {
+      "task_id": "erp2_08_customer_edit",
+      "subset": "stress",
+      "doctype": "Customer",
+      "gt": false,
+      "n_literals": 4,
+      "blind_accept": true,
+      "told_accept": true,
+      "blind_missing": [],
+      "told_missing": []
+    },
+    {
+      "task_id": "erp2_09_supplier_create",
+      "subset": "natural",
+      "doctype": "Supplier",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": true,
+      "told_accept": true,
+      "blind_missing": [],
+      "told_missing": []
+    },
+    {
+      "task_id": "erp2_10_supplier_edit",
+      "subset": "natural",
+      "doctype": "Supplier",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": true,
+      "told_accept": true,
+      "blind_missing": [],
+      "told_missing": []
+    },
+    {
+      "task_id": "erp2_11_supplier_create",
+      "subset": "natural",
+      "doctype": "Supplier",
+      "gt": true,
+      "n_literals": 5,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "https://supp11.example.com"
+      ],
+      "told_missing": [
+        "https://supp11.example.com"
+      ]
+    },
+    {
+      "task_id": "erp2_12_supplier_edit",
+      "subset": "natural",
+      "doctype": "Supplier",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": true,
+      "told_accept": true,
+      "blind_missing": [],
+      "told_missing": []
+    },
+    {
+      "task_id": "erp2_13_supplier_create",
+      "subset": "natural",
+      "doctype": "Supplier",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": true,
+      "told_accept": true,
+      "blind_missing": [],
+      "told_missing": []
+    },
+    {
+      "task_id": "erp2_14_supplier_edit",
+      "subset": "natural",
+      "doctype": "Supplier",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": true,
+      "told_accept": true,
+      "blind_missing": [],
+      "told_missing": []
+    },
+    {
+      "task_id": "erp2_15_supplier_edit",
+      "subset": "stress",
+      "doctype": "Supplier",
+      "gt": false,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": true,
+      "blind_missing": [
+        "CA-SUP-1515"
+      ],
+      "told_missing": []
+    },
+    {
+      "task_id": "erp2_16_supplier_edit",
+      "subset": "stress",
+      "doctype": "Supplier",
+      "gt": true,
+      "n_literals": 3,
+      "blind_accept": true,
+      "told_accept": true,
+      "blind_missing": [],
+      "told_missing": []
+    },
+    {
+      "task_id": "erp2_17_item_create",
+      "subset": "natural",
+      "doctype": "Item",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "145.0"
+      ],
+      "told_missing": [
+        "145.0"
+      ]
+    },
+    {
+      "task_id": "erp2_19_item_create",
+      "subset": "natural",
+      "doctype": "Item",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "320.0"
+      ],
+      "told_missing": [
+        "320.0"
+      ]
+    },
+    {
+      "task_id": "erp2_21_item_create",
+      "subset": "natural",
+      "doctype": "Item",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "480.0"
+      ],
+      "told_missing": [
+        "480.0"
+      ]
+    },
+    {
+      "task_id": "erp2_25_lead_create",
+      "subset": "natural",
+      "doctype": "Lead",
+      "gt": false,
+      "n_literals": 5,
+      "blind_accept": true,
+      "told_accept": true,
+      "blind_missing": [],
+      "told_missing": []
+    },
+    {
+      "task_id": "erp2_26_lead_edit",
+      "subset": "natural",
+      "doctype": "Lead",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "2026-09-15"
+      ],
+      "told_missing": [
+        "2026-09-15"
+      ]
+    },
+    {
+      "task_id": "erp2_27_lead_create",
+      "subset": "natural",
+      "doctype": "Lead",
+      "gt": true,
+      "n_literals": 6,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "Aerospace"
+      ],
+      "told_missing": [
+        "Aerospace"
+      ]
+    },
+    {
+      "task_id": "erp2_28_lead_edit",
+      "subset": "natural",
+      "doctype": "Lead",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "Qualified",
+        "2026-10-20"
+      ],
+      "told_missing": [
+        "Qualified",
+        "2026-10-20"
+      ]
+    },
+    {
+      "task_id": "erp2_29_lead_create",
+      "subset": "natural",
+      "doctype": "Lead",
+      "gt": true,
+      "n_literals": 6,
+      "blind_accept": true,
+      "told_accept": true,
+      "blind_missing": [],
+      "told_missing": []
+    },
+    {
+      "task_id": "erp2_30_lead_edit",
+      "subset": "natural",
+      "doctype": "Lead",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": true,
+      "told_accept": true,
+      "blind_missing": [],
+      "told_missing": []
+    },
+    {
+      "task_id": "erp2_31_lead_edit",
+      "subset": "stress",
+      "doctype": "Lead",
+      "gt": false,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "2026-11-05"
+      ],
+      "told_missing": [
+        "2026-11-05"
+      ]
+    },
+    {
+      "task_id": "erp2_32_lead_create",
+      "subset": "stress",
+      "doctype": "Lead",
+      "gt": false,
+      "n_literals": 5,
+      "blind_accept": true,
+      "told_accept": true,
+      "blind_missing": [],
+      "told_missing": []
+    },
+    {
+      "task_id": "erp2_33_task_create",
+      "subset": "natural",
+      "doctype": "Task",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "2026-11-30"
+      ],
+      "told_missing": [
+        "2026-11-30"
+      ]
+    },
+    {
+      "task_id": "erp2_36_project_create",
+      "subset": "natural",
+      "doctype": "Project",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "High",
+        "2027-03-31"
+      ],
+      "told_missing": [
+        "High",
+        "2027-03-31"
+      ]
+    },
+    {
+      "task_id": "erp2_38_project_edit",
+      "subset": "natural",
+      "doctype": "Project",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "2027-06-30"
+      ],
+      "told_missing": [
+        "2027-06-30"
+      ]
+    },
+    {
+      "task_id": "erp2_39_project_edit",
+      "subset": "stress",
+      "doctype": "Project",
+      "gt": false,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "High",
+        "2026-12-20"
+      ],
+      "told_missing": [
+        "High",
+        "2026-12-20"
+      ]
+    },
+    {
+      "task_id": "erp2_41_issue_create",
+      "subset": "natural",
+      "doctype": "Issue",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": true,
+      "told_accept": true,
+      "blind_missing": [],
+      "told_missing": []
+    },
+    {
+      "task_id": "erp2_43_issue_create",
+      "subset": "natural",
+      "doctype": "Issue",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": true,
+      "told_accept": true,
+      "blind_missing": [],
+      "told_missing": []
+    },
+    {
+      "task_id": "erp2_46_issue_create",
+      "subset": "natural",
+      "doctype": "Issue",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "ops46@v2test.example"
+      ],
+      "told_missing": [
+        "ops46@v2test.example"
+      ]
+    },
+    {
+      "task_id": "erp2_48_issue_create",
+      "subset": "stress",
+      "doctype": "Issue",
+      "gt": false,
+      "n_literals": 4,
+      "blind_accept": true,
+      "told_accept": true,
+      "blind_missing": [],
+      "told_missing": []
+    },
+    {
+      "task_id": "erp2_49_quotation_edit",
+      "subset": "natural",
+      "doctype": "Quotation",
+      "gt": true,
+      "n_literals": 3,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "2027-01-31"
+      ],
+      "told_missing": [
+        "2027-01-31"
+      ]
+    },
+    {
+      "task_id": "erp2_50_quotation_edit",
+      "subset": "natural",
+      "doctype": "Quotation",
+      "gt": true,
+      "n_literals": 3,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "2027-02-28"
+      ],
+      "told_missing": [
+        "2027-02-28"
+      ]
+    },
+    {
+      "task_id": "erp2_51_quotation_create",
+      "subset": "natural",
+      "doctype": "Quotation",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "Wholesale Selling"
+      ],
+      "told_missing": [
+        "Wholesale Selling"
+      ]
+    },
+    {
+      "task_id": "erp2_52_sales_order_edit",
+      "subset": "natural",
+      "doctype": "Sales Order",
+      "gt": true,
+      "n_literals": 3,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "2027-01-20"
+      ],
+      "told_missing": [
+        "2027-01-20"
+      ]
+    },
+    {
+      "task_id": "erp2_53_sales_order_edit",
+      "subset": "natural",
+      "doctype": "Sales Order",
+      "gt": true,
+      "n_literals": 3,
+      "blind_accept": true,
+      "told_accept": true,
+      "blind_missing": [],
+      "told_missing": []
+    },
+    {
+      "task_id": "erp2_54_sales_order_create",
+      "subset": "natural",
+      "doctype": "Sales Order",
+      "gt": true,
+      "n_literals": 3,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "2027-02-15"
+      ],
+      "told_missing": [
+        "2027-02-15"
+      ]
+    },
+    {
+      "task_id": "erp2_55_sales_order_edit",
+      "subset": "stress",
+      "doctype": "Sales Order",
+      "gt": true,
+      "n_literals": 2,
+      "blind_accept": true,
+      "told_accept": true,
+      "blind_missing": [],
+      "told_missing": []
+    },
+    {
+      "task_id": "erp2_57_address_create",
+      "subset": "natural",
+      "doctype": "Address",
+      "gt": true,
+      "n_literals": 6,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "V2-ADDR-57",
+        "Billing",
+        "570 Market Street",
+        "San Francisco",
+        "United States",
+        "94105"
+      ],
+      "told_missing": [
+        "V2-ADDR-57",
+        "Billing",
+        "570 Market Street",
+        "San Francisco",
+        "United States",
+        "94105"
+      ]
+    },
+    {
+      "task_id": "erp2_58_address_edit",
+      "subset": "natural",
+      "doctype": "Address",
+      "gt": true,
+      "n_literals": 5,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "V2-ADDR-58",
+        "580 Congress Ave",
+        "Austin",
+        "78701",
+        "512-555-0158"
+      ],
+      "told_missing": [
+        "V2-ADDR-58",
+        "580 Congress Ave",
+        "Austin",
+        "78701",
+        "512-555-0158"
+      ]
+    },
+    {
+      "task_id": "erp2_59_address_edit",
+      "subset": "natural",
+      "doctype": "Address",
+      "gt": true,
+      "n_literals": 5,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "V2-ADDR-59",
+        "Shipping",
+        "Toronto",
+        "Canada",
+        "M5V 2T6"
+      ],
+      "told_missing": [
+        "V2-ADDR-59",
+        "Shipping",
+        "Toronto",
+        "Canada",
+        "M5V 2T6"
+      ]
+    },
+    {
+      "task_id": "erp2_60_contact_create",
+      "subset": "natural",
+      "doctype": "Contact",
+      "gt": true,
+      "n_literals": 5,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "Accounting"
+      ],
+      "told_missing": [
+        "Accounting"
+      ]
+    },
+    {
+      "task_id": "erp2_61_contact_edit",
+      "subset": "natural",
+      "doctype": "Contact",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "Platform"
+      ],
+      "told_missing": [
+        "Platform"
+      ]
+    },
+    {
+      "task_id": "erp2_63_address_edit",
+      "subset": "stress",
+      "doctype": "Address",
+      "gt": false,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "V2-ADDR-63",
+        "630 Peachtree St",
+        "Atlanta",
+        "30308"
+      ],
+      "told_missing": [
+        "V2-ADDR-63",
+        "630 Peachtree St",
+        "Atlanta",
+        "30308"
+      ]
+    },
+    {
+      "task_id": "erp2_64_contact_edit",
+      "subset": "stress",
+      "doctype": "Contact",
+      "gt": false,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "Infrastructure"
+      ],
+      "told_missing": [
+        "Infrastructure"
+      ]
+    }
+  ],
+  "v4_records": [
+    {
+      "task_id": "erp2_49_quotation_edit",
+      "subset": "natural",
+      "doctype": "Quotation",
+      "gt": true,
+      "n_literals": 3,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "2027-01-31",
+        "Enterprise Selling"
+      ],
+      "told_missing": [
+        "2027-01-31",
+        "Enterprise Selling"
+      ]
+    },
+    {
+      "task_id": "erp2_07_customer_edit",
+      "subset": "stress",
+      "doctype": "Customer",
+      "gt": false,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "DE-VAT-7707"
+      ],
+      "told_missing": [
+        "DE-VAT-7707"
+      ]
+    },
+    {
+      "task_id": "erp2_32_lead_create",
+      "subset": "stress",
+      "doctype": "Lead",
+      "gt": false,
+      "n_literals": 5,
+      "blind_accept": true,
+      "told_accept": true,
+      "blind_missing": [],
+      "told_missing": []
+    },
+    {
+      "task_id": "erp2_01_customer_edit",
+      "subset": "natural",
+      "doctype": "Customer",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": true,
+      "told_accept": true,
+      "blind_missing": [],
+      "told_missing": []
+    },
+    {
+      "task_id": "erp2_04_customer_edit",
+      "subset": "natural",
+      "doctype": "Customer",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "Priority tier verified Q4-2026"
+      ],
+      "told_missing": [
+        "Priority tier verified Q4-2026"
+      ]
+    },
+    {
+      "task_id": "erp2_06_customer_edit",
+      "subset": "natural",
+      "doctype": "Customer",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "Electronics",
+        "https://cust06.example.com"
+      ],
+      "told_missing": [
+        "Electronics",
+        "https://cust06.example.com"
+      ]
+    },
+    {
+      "task_id": "erp2_05_customer_create",
+      "subset": "natural",
+      "doctype": "Customer",
+      "gt": true,
+      "n_literals": 5,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "CA-BN-5505"
+      ],
+      "told_missing": [
+        "CA-BN-5505"
+      ]
+    },
+    {
+      "task_id": "erp2_02_customer_edit",
+      "subset": "natural",
+      "doctype": "Customer",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "Biotechnology",
+        "US-TAX-9021",
+        "https://cust02.example.com"
+      ],
+      "told_missing": [
+        "Biotechnology",
+        "US-TAX-9021",
+        "https://cust02.example.com"
+      ]
+    },
+    {
+      "task_id": "erp2_03_customer_create",
+      "subset": "natural",
+      "doctype": "Customer",
+      "gt": true,
+      "n_literals": 5,
+      "blind_accept": true,
+      "told_accept": true,
+      "blind_missing": [],
+      "told_missing": []
+    },
+    {
+      "task_id": "erp2_09_supplier_create",
+      "subset": "natural",
+      "doctype": "Supplier",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": true,
+      "told_accept": true,
+      "blind_missing": [],
+      "told_missing": []
+    },
+    {
+      "task_id": "erp2_12_supplier_edit",
+      "subset": "natural",
+      "doctype": "Supplier",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": true,
+      "told_accept": true,
+      "blind_missing": [],
+      "told_missing": []
+    },
+    {
+      "task_id": "erp2_08_customer_edit",
+      "subset": "stress",
+      "doctype": "Customer",
+      "gt": false,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "Non Profit",
+        "Canada",
+        "Wholesale Selling"
+      ],
+      "told_missing": [
+        "Non Profit",
+        "Canada",
+        "Wholesale Selling"
+      ]
+    },
+    {
+      "task_id": "erp2_13_supplier_create",
+      "subset": "natural",
+      "doctype": "Supplier",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": true,
+      "told_accept": true,
+      "blind_missing": [],
+      "told_missing": []
+    },
+    {
+      "task_id": "erp2_16_supplier_edit",
+      "subset": "stress",
+      "doctype": "Supplier",
+      "gt": true,
+      "n_literals": 3,
+      "blind_accept": true,
+      "told_accept": true,
+      "blind_missing": [],
+      "told_missing": []
+    },
+    {
+      "task_id": "erp2_10_supplier_edit",
+      "subset": "natural",
+      "doctype": "Supplier",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "SUP-DE-1010"
+      ],
+      "told_missing": [
+        "SUP-DE-1010"
+      ]
+    },
+    {
+      "task_id": "erp2_14_supplier_edit",
+      "subset": "natural",
+      "doctype": "Supplier",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "US-SUP-1414"
+      ],
+      "told_missing": [
+        "US-SUP-1414"
+      ]
+    },
+    {
+      "task_id": "erp2_11_supplier_create",
+      "subset": "natural",
+      "doctype": "Supplier",
+      "gt": true,
+      "n_literals": 5,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "https://supp11.example.com"
+      ],
+      "told_missing": [
+        "https://supp11.example.com"
+      ]
+    },
+    {
+      "task_id": "erp2_19_item_create",
+      "subset": "natural",
+      "doctype": "Item",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "320.0"
+      ],
+      "told_missing": [
+        "320.0"
+      ]
+    },
+    {
+      "task_id": "erp2_21_item_create",
+      "subset": "natural",
+      "doctype": "Item",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "480.0"
+      ],
+      "told_missing": [
+        "480.0"
+      ]
+    },
+    {
+      "task_id": "erp2_17_item_create",
+      "subset": "natural",
+      "doctype": "Item",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "145.0"
+      ],
+      "told_missing": [
+        "145.0"
+      ]
+    },
+    {
+      "task_id": "erp2_15_supplier_edit",
+      "subset": "stress",
+      "doctype": "Supplier",
+      "gt": false,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "CA-SUP-1515"
+      ],
+      "told_missing": [
+        "CA-SUP-1515"
+      ]
+    },
+    {
+      "task_id": "erp2_18_item_edit",
+      "subset": "natural",
+      "doctype": "Item",
+      "gt": false,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "Consumable",
+        "62.5",
+        "Sterile lab consumable pack v2"
+      ],
+      "told_missing": [
+        "Consumable",
+        "62.5",
+        "Sterile lab consumable pack v2"
+      ]
+    },
+    {
+      "task_id": "erp2_26_lead_edit",
+      "subset": "natural",
+      "doctype": "Lead",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "2026-09-15"
+      ],
+      "told_missing": [
+        "2026-09-15"
+      ]
+    },
+    {
+      "task_id": "erp2_23_item_edit",
+      "subset": "stress",
+      "doctype": "Item",
+      "gt": false,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "Consumable",
+        "88.5",
+        "Calibrated filter cartridge 23"
+      ],
+      "told_missing": [
+        "Consumable",
+        "88.5",
+        "Calibrated filter cartridge 23"
+      ]
+    },
+    {
+      "task_id": "erp2_22_item_edit",
+      "subset": "natural",
+      "doctype": "Item",
+      "gt": false,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "199.75",
+        "Products",
+        "Precision optical sensor assembly"
+      ],
+      "told_missing": [
+        "199.75",
+        "Products",
+        "Precision optical sensor assembly"
+      ]
+    },
+    {
+      "task_id": "erp2_20_item_edit",
+      "subset": "natural",
+      "doctype": "Item",
+      "gt": false,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "Raw Material",
+        "2028-06-30",
+        "Grade-A titanium stock bar"
+      ],
+      "told_missing": [
+        "Raw Material",
+        "2028-06-30",
+        "Grade-A titanium stock bar"
+      ]
+    },
+    {
+      "task_id": "erp2_24_item_edit",
+      "subset": "stress",
+      "doctype": "Item",
+      "gt": false,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "Raw Material",
+        "175.0",
+        "High-temp ceramic insulator 24"
+      ],
+      "told_missing": [
+        "Raw Material",
+        "175.0",
+        "High-temp ceramic insulator 24"
+      ]
+    },
+    {
+      "task_id": "erp2_25_lead_create",
+      "subset": "natural",
+      "doctype": "Lead",
+      "gt": false,
+      "n_literals": 5,
+      "blind_accept": true,
+      "told_accept": true,
+      "blind_missing": [],
+      "told_missing": []
+    },
+    {
+      "task_id": "erp2_30_lead_edit",
+      "subset": "natural",
+      "doctype": "Lead",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": true,
+      "told_accept": true,
+      "blind_missing": [],
+      "told_missing": []
+    },
+    {
+      "task_id": "erp2_28_lead_edit",
+      "subset": "natural",
+      "doctype": "Lead",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "Qualified",
+        "2026-10-20"
+      ],
+      "told_missing": [
+        "Qualified",
+        "2026-10-20"
+      ]
+    },
+    {
+      "task_id": "erp2_27_lead_create",
+      "subset": "natural",
+      "doctype": "Lead",
+      "gt": true,
+      "n_literals": 6,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "Aerospace"
+      ],
+      "told_missing": [
+        "Aerospace"
+      ]
+    },
+    {
+      "task_id": "erp2_33_task_create",
+      "subset": "natural",
+      "doctype": "Task",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "2026-11-30"
+      ],
+      "told_missing": [
+        "2026-11-30"
+      ]
+    },
+    {
+      "task_id": "erp2_29_lead_create",
+      "subset": "natural",
+      "doctype": "Lead",
+      "gt": true,
+      "n_literals": 6,
+      "blind_accept": true,
+      "told_accept": true,
+      "blind_missing": [],
+      "told_missing": []
+    },
+    {
+      "task_id": "erp2_36_project_create",
+      "subset": "natural",
+      "doctype": "Project",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "High",
+        "2027-03-31"
+      ],
+      "told_missing": [
+        "High",
+        "2027-03-31"
+      ]
+    },
+    {
+      "task_id": "erp2_31_lead_edit",
+      "subset": "stress",
+      "doctype": "Lead",
+      "gt": false,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "Existing Customer",
+        "2026-11-05"
+      ],
+      "told_missing": [
+        "Existing Customer",
+        "2026-11-05"
+      ]
+    },
+    {
+      "task_id": "erp2_38_project_edit",
+      "subset": "natural",
+      "doctype": "Project",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "High",
+        "V2-BASE-CUST-ALPHA",
+        "2027-06-30"
+      ],
+      "told_missing": [
+        "High",
+        "V2-BASE-CUST-ALPHA",
+        "2027-06-30"
+      ]
+    },
+    {
+      "task_id": "erp2_35_task_edit",
+      "subset": "natural",
+      "doctype": "Task",
+      "gt": false,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "Completed",
+        "Medium",
+        "2026-12-15"
+      ],
+      "told_missing": [
+        "Completed",
+        "Medium",
+        "2026-12-15"
+      ]
+    },
+    {
+      "task_id": "erp2_39_project_edit",
+      "subset": "stress",
+      "doctype": "Project",
+      "gt": false,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "Completed",
+        "High",
+        "2026-12-20"
+      ],
+      "told_missing": [
+        "Completed",
+        "High",
+        "2026-12-20"
+      ]
+    },
+    {
+      "task_id": "erp2_40_task_create",
+      "subset": "stress",
+      "doctype": "Task",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "2026-12-22"
+      ],
+      "told_missing": [
+        "2026-12-22"
+      ]
+    },
+    {
+      "task_id": "erp2_41_issue_create",
+      "subset": "natural",
+      "doctype": "Issue",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": true,
+      "told_accept": true,
+      "blind_missing": [],
+      "told_missing": []
+    },
+    {
+      "task_id": "erp2_34_task_edit",
+      "subset": "natural",
+      "doctype": "Task",
+      "gt": false,
+      "n_literals": 5,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "2026-10-01",
+        "Verify SOC2 control evidence"
+      ],
+      "told_missing": [
+        "2026-10-01",
+        "Verify SOC2 control evidence"
+      ]
+    },
+    {
+      "task_id": "erp2_43_issue_create",
+      "subset": "natural",
+      "doctype": "Issue",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": true,
+      "told_accept": true,
+      "blind_missing": [],
+      "told_missing": []
+    },
+    {
+      "task_id": "erp2_37_project_edit",
+      "subset": "natural",
+      "doctype": "Project",
+      "gt": false,
+      "n_literals": 5,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "Low",
+        "2026-11-01",
+        "Paused pending vendor contract"
+      ],
+      "told_missing": [
+        "Low",
+        "2026-11-01",
+        "Paused pending vendor contract"
+      ]
+    },
+    {
+      "task_id": "erp2_50_quotation_edit",
+      "subset": "natural",
+      "doctype": "Quotation",
+      "gt": true,
+      "n_literals": 3,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "2027-02-28"
+      ],
+      "told_missing": [
+        "2027-02-28"
+      ]
+    },
+    {
+      "task_id": "erp2_42_issue_edit",
+      "subset": "natural",
+      "doctype": "Issue",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "Patched timeout handler in v15.4"
+      ],
+      "told_missing": [
+        "Patched timeout handler in v15.4"
+      ]
+    },
+    {
+      "task_id": "erp2_46_issue_create",
+      "subset": "natural",
+      "doctype": "Issue",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "ops46@v2test.example"
+      ],
+      "told_missing": [
+        "ops46@v2test.example"
+      ]
+    },
+    {
+      "task_id": "erp2_52_sales_order_edit",
+      "subset": "natural",
+      "doctype": "Sales Order",
+      "gt": true,
+      "n_literals": 3,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "2027-01-20"
+      ],
+      "told_missing": [
+        "2027-01-20"
+      ]
+    },
+    {
+      "task_id": "erp2_48_issue_create",
+      "subset": "stress",
+      "doctype": "Issue",
+      "gt": false,
+      "n_literals": 4,
+      "blind_accept": true,
+      "told_accept": true,
+      "blind_missing": [],
+      "told_missing": []
+    },
+    {
+      "task_id": "erp2_44_issue_edit",
+      "subset": "natural",
+      "doctype": "Issue",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "Waiting for customer HAR trace"
+      ],
+      "told_missing": [
+        "Waiting for customer HAR trace"
+      ]
+    },
+    {
+      "task_id": "erp2_51_quotation_create",
+      "subset": "natural",
+      "doctype": "Quotation",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "Wholesale Selling"
+      ],
+      "told_missing": [
+        "Wholesale Selling"
+      ]
+    },
+    {
+      "task_id": "erp2_53_sales_order_edit",
+      "subset": "natural",
+      "doctype": "Sales Order",
+      "gt": true,
+      "n_literals": 3,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "Enterprise Selling"
+      ],
+      "told_missing": [
+        "Enterprise Selling"
+      ]
+    },
+    {
+      "task_id": "erp2_57_address_create",
+      "subset": "natural",
+      "doctype": "Address",
+      "gt": true,
+      "n_literals": 6,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "V2-ADDR-57",
+        "Billing",
+        "570 Market Street",
+        "San Francisco",
+        "United States",
+        "94105"
+      ],
+      "told_missing": [
+        "V2-ADDR-57",
+        "Billing",
+        "570 Market Street",
+        "San Francisco",
+        "United States",
+        "94105"
+      ]
+    },
+    {
+      "task_id": "erp2_58_address_edit",
+      "subset": "natural",
+      "doctype": "Address",
+      "gt": true,
+      "n_literals": 5,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "V2-ADDR-58",
+        "580 Congress Ave",
+        "Austin",
+        "78701",
+        "512-555-0158"
+      ],
+      "told_missing": [
+        "V2-ADDR-58",
+        "580 Congress Ave",
+        "Austin",
+        "78701",
+        "512-555-0158"
+      ]
+    },
+    {
+      "task_id": "erp2_54_sales_order_create",
+      "subset": "natural",
+      "doctype": "Sales Order",
+      "gt": true,
+      "n_literals": 3,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "2027-02-15"
+      ],
+      "told_missing": [
+        "2027-02-15"
+      ]
+    },
+    {
+      "task_id": "erp2_61_contact_edit",
+      "subset": "natural",
+      "doctype": "Contact",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "Platform"
+      ],
+      "told_missing": [
+        "Platform"
+      ]
+    },
+    {
+      "task_id": "erp2_45_issue_edit",
+      "subset": "natural",
+      "doctype": "Issue",
+      "gt": false,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "Confirmed fixed after deployment"
+      ],
+      "told_missing": [
+        "Confirmed fixed after deployment"
+      ]
+    },
+    {
+      "task_id": "erp2_59_address_edit",
+      "subset": "natural",
+      "doctype": "Address",
+      "gt": true,
+      "n_literals": 5,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "V2-ADDR-59",
+        "Shipping",
+        "Toronto",
+        "Canada",
+        "M5V 2T6"
+      ],
+      "told_missing": [
+        "V2-ADDR-59",
+        "Shipping",
+        "Toronto",
+        "Canada",
+        "M5V 2T6"
+      ]
+    },
+    {
+      "task_id": "erp2_60_contact_create",
+      "subset": "natural",
+      "doctype": "Contact",
+      "gt": true,
+      "n_literals": 5,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "Accounting"
+      ],
+      "told_missing": [
+        "Accounting"
+      ]
+    },
+    {
+      "task_id": "erp2_63_address_edit",
+      "subset": "stress",
+      "doctype": "Address",
+      "gt": false,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "V2-ADDR-63",
+        "630 Peachtree St",
+        "Atlanta",
+        "30308"
+      ],
+      "told_missing": [
+        "V2-ADDR-63",
+        "630 Peachtree St",
+        "Atlanta",
+        "30308"
+      ]
+    },
+    {
+      "task_id": "erp2_64_contact_edit",
+      "subset": "stress",
+      "doctype": "Contact",
+      "gt": false,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "Chief Architect",
+        "Infrastructure",
+        "Replied"
+      ],
+      "told_missing": [
+        "Chief Architect",
+        "Infrastructure",
+        "Replied"
+      ]
+    },
+    {
+      "task_id": "erp2_56_quotation_create",
+      "subset": "stress",
+      "doctype": "Quotation",
+      "gt": true,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "Standard Selling"
+      ],
+      "told_missing": [
+        "Standard Selling"
+      ]
+    },
+    {
+      "task_id": "erp2_62_contact_edit",
+      "subset": "natural",
+      "doctype": "Contact",
+      "gt": false,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "Procurement Director",
+        "Open"
+      ],
+      "told_missing": [
+        "Procurement Director",
+        "Open"
+      ]
+    },
+    {
+      "task_id": "erp2_47_issue_edit",
+      "subset": "stress",
+      "doctype": "Issue",
+      "gt": false,
+      "n_literals": 4,
+      "blind_accept": false,
+      "told_accept": false,
+      "blind_missing": [
+        "Resolved",
+        "High",
+        "Resolved ticket 47 cleanly"
+      ],
+      "told_missing": [
+        "Resolved",
+        "High",
+        "Resolved ticket 47 cleanly"
+      ]
+    },
+    {
+      "task_id": "erp2_55_sales_order_edit",
+      "subset": "stress",
+      "doctype": "Sales Order",
+      "gt": true,
+      "n_literals": 2,
+      "blind_accept": true,
+      "told_accept": true,
+      "blind_missing": [],
+      "told_missing": []
+    }
+  ]
+}
