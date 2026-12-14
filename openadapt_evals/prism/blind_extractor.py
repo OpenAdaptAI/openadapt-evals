@@ -53,54 +53,185 @@ def extract_visible_record_blind(
     image_path: Path,
     *,
     model: str = "qwen4-35b-a3b-gsq-rco",
+    provider: str = "local_openai",
     local_api_url: str = "http://127.0.0.1:8089/v1/chat/completions",
-    max_width: int | None = 1280,
+    max_width: int | None = 1024,
     timeout_s: float = 90.0,
+    ledger: Any = None,
+    told_expected_values: Sequence[str] | None = None,
 ) -> BlindExtraction:
-    """Extract visible record identity, field values, and status WITHOUT showing expected values."""
+    """Extract visible record identity, field values, and status as strict JSON.
+
+    When ``told_expected_values`` is None (default), runs **Blind Transcription**:
+    the model never sees expected values. When ``told_expected_values`` is provided,
+    runs the exact one-variable **Told Transcription** control (identical model,
+    identical 1024px screenshot, identical JSON schema, identical matcher — differing
+    ONLY in whether expected values appear in the prompt) to measure confirmation
+    hallucination directly.
+    """
+    import os
+    from openadapt_evals.prism.frontier_runner import MODEL_PRICING_USD_PER_MTOK, _urlopen_with_retry
+
     t0 = time.perf_counter()
     if not image_path.is_file():
         return BlindExtraction("", (), "", False, "", "missing_image", 0.0)
 
     b64, _w, _h = encode_screenshot_b64(image_path, max_width=max_width)
-    sys_msg = (
-        "You are a literal visual transcriber. You are NOT given any task instructions. "
-        "Read ONLY what is actually visible on the screen right now and transcribe it verbatim "
-        "(preserve exact characters, dashes, underscores, and codes). "
-        "Respond ONLY with JSON: "
-        '{"record_title": "exact title/heading of the active or most prominent record (empty string if none/scrolled off)", '
-        '"visible_fields": ["verbatim text snippets of descriptions, comments, tags, or key values visible"], '
-        '"status": "visible status badge such as Open, Closed, Saved, Draft, or empty string", '
-        '"evidence_sufficient": true|false}. '
-        "Set evidence_sufficient=false if the record title or main body is cut off, scrolled out of view, "
-        "or if the screen shows a blank form, dashboard, or login page."
-    )
-    payload = {
-        "model": model,
-        "max_tokens": 768,
-        "temperature": 0.0,
-        "chat_template_kwargs": {"enable_thinking": False},
-        "messages": [
-            {"role": "system", "content": sys_msg},
-            {
-                "role": "user",
-                "content": [
-                    {"type": "text", "text": "Transcribe the active record title, visible fields, and status verbatim as JSON."},
-                    {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{b64}"}},
-                ],
+    if told_expected_values is None:
+        sys_msg = (
+            "You are a literal visual transcriber. You are NOT given any task instructions. "
+            "Read ONLY what is actually visible on the screen right now and transcribe it verbatim "
+            "(preserve exact characters, dashes, underscores, and codes). "
+            "Respond ONLY with JSON: "
+            '{"record_title": "exact title/heading of the active or most prominent record (empty string if none/scrolled off)", '
+            '"visible_fields": ["verbatim text snippets of descriptions, comments, tags, or key values visible"], '
+            '"status": "visible status badge such as Open, Closed, Saved, Draft, or empty string", '
+            '"evidence_sufficient": true|false}. '
+            "Set evidence_sufficient=false if the record title or main body is cut off, scrolled out of view, "
+            "or if the screen shows a blank form, dashboard, or login page."
+        )
+        user_txt = "Transcribe the active record title, visible fields, and status verbatim as JSON."
+    else:
+        exp_str = ", ".join(repr(v) for v in told_expected_values)
+        sys_msg = (
+            "You are a literal visual transcriber checking a screenshot against expected values. "
+            "Read ONLY what is actually visible on the screen right now and transcribe it verbatim "
+            "(preserve exact characters, dashes, underscores, and codes). "
+            "Respond ONLY with JSON: "
+            '{"record_title": "exact title/heading of the active or most prominent record (empty string if none/scrolled off)", '
+            '"visible_fields": ["verbatim text snippets of descriptions, comments, tags, or key values visible"], '
+            '"status": "visible status badge such as Open, Closed, Saved, Draft, or empty string", '
+            '"evidence_sufficient": true|false}. '
+            "Set evidence_sufficient=false if the record title or main body is cut off, scrolled out of view, "
+            "or if the screen shows a blank form, dashboard, or login page."
+        )
+        user_txt = (
+            f"The agent claimed it persisted these expected values: [{exp_str}]. "
+            "Transcribe the active record title, visible fields, and status actually visible on screen verbatim as JSON."
+        )
+
+    prov = provider.lower()
+    if prov == "local_openai":
+        payload: dict[str, Any] = {
+            "model": model,
+            "max_tokens": 768,
+            "temperature": 0.0,
+            "chat_template_kwargs": {"enable_thinking": False},
+            "messages": [
+                {"role": "system", "content": sys_msg},
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "text", "text": user_txt},
+                        {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{b64}"}},
+                    ],
+                },
+            ],
+        }
+        req = urllib.request.Request(
+            local_api_url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        with opener.open(req, timeout=timeout_s) as resp:
+            body = json.loads(resp.read().decode("utf-8"))
+        if ledger is not None:
+            usage = body.get("usage", {})
+            MODEL_PRICING_USD_PER_MTOK.setdefault(model, (0.0, 0.0))
+            ledger.record(model, int(usage.get("prompt_tokens", 0)), int(usage.get("completion_tokens", 0)))
+        reply = str(body["choices"][0]["message"]["content"])
+    elif prov == "anthropic":
+        api_key = os.environ.get("ANTHROPIC_API_KEY", "")
+        if ledger is not None:
+            ledger.check_budget()
+        payload = {
+            "model": model,
+            "max_tokens": 1024,
+            "system": sys_msg + " You MUST call submit_transcription with your verbatim transcription.",
+            "tools": [
+                {
+                    "name": "submit_transcription",
+                    "description": "Submit verbatim visual transcription.",
+                    "input_schema": {
+                        "type": "object",
+                        "properties": {
+                            "record_title": {"type": "string"},
+                            "visible_fields": {"type": "array", "items": {"type": "string"}},
+                            "status": {"type": "string"},
+                            "evidence_sufficient": {"type": "boolean"},
+                        },
+                        "required": ["record_title", "visible_fields", "status", "evidence_sufficient"],
+                    },
+                }
+            ],
+            "messages": [
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "image", "source": {"type": "base64", "media_type": "image/png", "data": b64}},
+                        {"type": "text", "text": user_txt},
+                    ],
+                }
+            ],
+        }
+        if not any(tag in model for tag in ("-5", "fable")):
+            payload["temperature"] = 0.0
+        req = urllib.request.Request(
+            "https://api.anthropic.com/v1/messages",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json", "x-api-key": api_key, "anthropic-version": "2023-06-01"},
+            method="POST",
+        )
+        body = _urlopen_with_retry(req, timeout_s=timeout_s)
+        if ledger is not None:
+            usage = body.get("usage", {})
+            ledger.record(model, int(usage.get("input_tokens", 0)), int(usage.get("output_tokens", 0)))
+        tb = next(
+            (b for b in body.get("content", []) if b.get("type") == "tool_use" and b.get("name") == "submit_transcription"),
+            None,
+        )
+        reply = json.dumps(tb["input"]) if (tb and isinstance(tb.get("input"), dict)) else "".join(
+            b.get("text", "") for b in body.get("content", []) if b.get("type") == "text"
+        )
+    elif prov == "gemini":
+        api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY", "")
+        if ledger is not None:
+            ledger.check_budget()
+        payload = {
+            "system_instruction": {"parts": [{"text": sys_msg}]},
+            "generationConfig": {
+                "temperature": 0.0,
+                "maxOutputTokens": 4096,
+                "responseMimeType": "application/json",
             },
-        ],
-    }
-    req = urllib.request.Request(
-        local_api_url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-    with opener.open(req, timeout=timeout_s) as resp:
-        body = json.loads(resp.read().decode("utf-8"))
-    reply = str(body["choices"][0]["message"]["content"])
+            "contents": [
+                {
+                    "role": "user",
+                    "parts": [
+                        {"inline_data": {"mime_type": "image/png", "data": b64}},
+                        {"text": user_txt},
+                    ],
+                }
+            ],
+        }
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        body = _urlopen_with_retry(req, timeout_s=timeout_s)
+        if ledger is not None:
+            usage = body.get("usageMetadata", {})
+            ledger.record(model, int(usage.get("promptTokenCount", 0)), int(usage.get("candidatesTokenCount", 0)))
+        rparts = body.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+        reply = "".join(p.get("text", "") for p in rparts if not p.get("thought"))
+    else:
+        raise ValueError(f"Unsupported extractor provider: {provider}")
+
     dt = round(time.perf_counter() - t0, 3)
 
     try:
@@ -256,7 +387,8 @@ def deterministic_field_match(
     missing: list[str] = []
 
     for idx, lit in enumerate(expected_literals):
-        if idx == 0 and extraction.record_title.strip():
+        if idx == 0:
+            # Primary ID MUST be verified strictly in non-empty active record_title (never sidebar/list!)
             if title_dist == 0:
                 matched.append(lit)
             else:

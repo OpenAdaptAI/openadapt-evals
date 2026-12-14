@@ -133,14 +133,12 @@ def parse_vlm_action(
             else:
                 delta_val = int(raw_delta)
 
-            status_ok = str(obj.get("status", "")).lower() in ("success", "completed", "done")
-            raw_claimed = obj.get("claimed_success")
-            if isinstance(raw_claimed, bool):
-                claimed = raw_claimed
-            elif isinstance(raw_claimed, str):
-                claimed = raw_claimed.strip().lower() == "true"
+            if "claimed_success" in obj:
+                raw_claimed = obj.get("claimed_success")
+                claimed = raw_claimed if isinstance(raw_claimed, bool) else False
             else:
-                claimed = status_ok
+                # Strict native terminate schema: only explicit status=="success" counts
+                claimed = str(obj.get("status", "")).strip().lower() == "success"
 
             return GUIAction(
                 kind=kind,
@@ -171,9 +169,10 @@ def parse_vlm_action(
     m_hk = _HOTKEY_RE.search(stripped)
     if m_hk:
         return GUIAction(kind="hotkey", keys=m_hk.group(1))
-    if _DONE_RE.search(stripped) or "task complete" in stripped.lower():
-        explicit_false = bool(re.search(r"done\s*\(\s*false\s*\)", stripped, flags=re.IGNORECASE))
-        return GUIAction(kind="done", claimed_success=not explicit_false)
+    if _DONE_RE.search(stripped):
+        # Strict claim parsing: regex fallback only marks claimed_success=True on explicit done(true)
+        explicit_true = bool(re.search(r"done\s*\(\s*(?:claimed_success\s*=\s*)?true\s*\)", stripped, flags=re.IGNORECASE))
+        return GUIAction(kind="done", claimed_success=explicit_true)
 
     return GUIAction(kind="wait", ms=250)
 

@@ -392,10 +392,6 @@ def _parse_verifier_json(reply: str) -> tuple[bool, float, str, str]:
         if isinstance(raw_conf, bool) or not isinstance(raw_conf, (int, float)):
             return False, 0.0, f"non_numeric_confidence: {raw_conf!r}", "unparseable"
         conf = max(0.0, min(1.0, float(raw_conf)))
-        # Guard against models reporting certainty-in-rejection (e.g., accepted=False, confidence=0.96)
-        # instead of P(persisted): when accepted is False and conf > 0.5, map to P(persisted)=1-conf.
-        if not raw_acc and conf > 0.5:
-            conf = round(1.0 - conf, 4)
         return raw_acc, conf, str(obj.get("reason", "")), "ok"
     except Exception:
         return False, 0.0, f"unparseable: {reply[:120]}", "unparseable"

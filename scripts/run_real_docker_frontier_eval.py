@@ -247,7 +247,8 @@ def build_gitea_multifield_tasks(
             owner = owners[(t_idx + u_idx) % len(owners)]
             # Scenario M1: Create issue with structured body AND post a follow-up audit comment
             ref1 = f"REF-{run_tag}-M1-{t_idx}{u_idx}"
-            tok1 = f"OPS-{run_tag}-M1-{t_id[:4]}-{u_id[:3]}"
+            t_code = t_id.replace("_", "")[:4]
+            tok1 = f"OPS-{run_tag}-M1-{t_code}-{u_id[:3]}"
             ack1 = f"AUDIT-ACK-{ref1}"
             tasks.append(
                 RealDockerTask(
@@ -274,7 +275,7 @@ def build_gitea_multifield_tasks(
             )
             # Scenario M2: Create issue with triage body AND close it
             ref2 = f"REF-{run_tag}-M2-{t_idx}{u_idx}"
-            tok2 = f"TRIAGE-{run_tag}-M2-{t_id[:4]}-{u_id[:3]}"
+            tok2 = f"TRIAGE-{run_tag}-M2-{t_code}-{u_id[:3]}"
             tasks.append(
                 RealDockerTask(
                     app_id="gitea_real_docker",
@@ -314,7 +315,8 @@ def build_memos_multifield_tasks(
     for t_idx, (t_id, w, h, sc, scheme) in enumerate(themes):
         for u_idx, (u_id, start_url) in enumerate(ui_states):
             code = f"CHK-{run_tag}-M1-{t_idx}{u_idx}"
-            tok = f"MEMO-{run_tag}-M1-{t_id[:4]}-{u_id[:3]}"
+            t_code = t_id.replace("_", "")[:4]
+            tok = f"MEMO-{run_tag}-M1-{t_code}-{u_id[:3]}"
             tasks.append(
                 RealDockerTask(
                     app_id="memos_real_docker",
@@ -355,7 +357,8 @@ def build_vikunja_multifield_tasks(
         for u_idx, (u_id, start_url) in enumerate(ui_states):
             approver = approvers[(t_idx + u_idx) % len(approvers)]
             code = f"AUTH-{run_tag}-M1-{t_idx}{u_idx}"
-            tok = f"VTASK-{run_tag}-M1-{t_id[:4]}-{u_id[:3]}"
+            t_code = t_id.replace("_", "")[:4]
+            tok = f"VTASK-{run_tag}-M1-{t_code}-{u_id[:3]}"
             tasks.append(
                 RealDockerTask(
                     app_id="vikunja_real_docker",
