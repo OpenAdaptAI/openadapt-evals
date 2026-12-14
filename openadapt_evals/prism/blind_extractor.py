@@ -125,32 +125,79 @@ def _norm_ws(text: str) -> str:
     return re.sub(r"\s+", " ", text.strip())
 
 
+def _canonical_alnum(text: str) -> str:
+    """Canonical alphanumeric form: lowercase, map '|' -> 'l', strip non-[a-z0-9]."""
+    return re.sub(r"[^a-z0-9]+", "", text.lower().replace("|", "l"))
+
+
+def _extract_id_tokens(text: str) -> list[str]:
+    """Extract ID-like tokens (with boundaries) so '-R1' never matches inside '-R10'."""
+    return re.findall(r"(?<![A-Za-z0-9_-])[A-Za-z0-9][A-Za-z0-9_|-]{3,}(?![A-Za-z0-9_-])", text)
+
+
+def _levenshtein(a: str, b: str) -> int:
+    if a == b:
+        return 0
+    if not a:
+        return len(b)
+    if not b:
+        return len(a)
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, start=1):
+        curr = [i] + [0] * len(b)
+        for j, cb in enumerate(b, start=1):
+            cost = 0 if ca == cb else 1
+            curr[j] = min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost)
+        prev = curr
+    return prev[-1]
+
+
+def _token_boundary_match(expected: str, observed_text: str) -> bool:
+    """Token-boundary canonical match so '-R1' never matches '-R10' and '#ops' never matches '#opsec'."""
+    exp_s = _norm_ws(expected)
+    obs_s = _norm_ws(observed_text)
+    if not exp_s or not obs_s:
+        return False
+    # Exact boundary-aware regex match first (case-insensitive)
+    if re.search(rf"(?<![A-Za-z0-9]){re.escape(exp_s)}(?![A-Za-z0-9])", obs_s, flags=re.IGNORECASE):
+        return True
+    # Canonical alphanumeric token match for single-token IDs (handles '_-' vs '__' punctuation noise)
+    if " " not in exp_s and not exp_s.startswith("#"):
+        exp_c = _canonical_alnum(exp_s)
+        if exp_c:
+            for tok in _extract_id_tokens(obs_s):
+                if _canonical_alnum(tok) == exp_c:
+                    return True
+    return False
+
+
 def _canonical_id_match(expected_id: str, observed_text: str) -> bool:
-    """Strict identifier check: exact case-insensitive substring match (no fuzzy slop on IDs)."""
-    return _norm_ws(expected_id).lower() in _norm_ws(observed_text).lower()
+    """Strict token-boundary identifier check (canonicalizes punctuation noise like '_-' vs '__')."""
+    return _token_boundary_match(expected_id, observed_text)
+
+
+def _title_identity_distance(expected_id: str, observed_title: str) -> int | None:
+    """Canonical edit distance between expected_id and observed_title's best ID token (None if no title)."""
+    exp_c = _canonical_alnum(expected_id)
+    if not exp_c or not observed_title.strip():
+        return None
+    tokens = _extract_id_tokens(observed_title)
+    if not tokens:
+        obs_c = _canonical_alnum(observed_title)
+        return _levenshtein(exp_c, obs_c) if obs_c else None
+    return min(_levenshtein(exp_c, _canonical_alnum(tok)) for tok in tokens)
 
 
 def _detect_wrong_record_mismatch(expected_id: str, observed_title: str) -> bool:
-    """Return True when a visible record title looks like a sibling/wrong ID rather than the requested ID.
+    """Return True ONLY when observed_title is non-empty and canonical edit distance >= 2.
 
-    Catches classic wrong-record edits (e.g. observed 'VTASK-66bc91-196-M1-hd_l-ove-R0'
-    when requested 'VTASK-66bc91-196-M1-fhd_-ove-R0'): high structural similarity (>=0.55)
-    or a distinct non-empty title present while exact requested ID is absent.
+    Three-tier policy:
+      - distance == 0: identity confirmed
+      - distance == 1 or empty title: ambiguous -> escalate (never false-reject 1-char OCR noise)
+      - distance >= 2 on a visible title: explicit wrong-record mismatch -> reject
     """
-    exp = _norm_ws(expected_id).lower()
-    obs = _norm_ws(observed_title).lower()
-    if not exp or not obs:
-        return False
-    if exp in obs:
-        return False
-    # Normalize minor OCR underscore/hyphen swap ONLY for similarity detection, NOT for acceptance
-    sim = difflib.SequenceMatcher(None, exp.replace("_", "-"), obs.replace("_", "-")).ratio()
-    if sim >= 0.55:
-        return True
-    # Also flag if observed title contains a structured ID token (e.g. ABC-123-...) different from expected
-    if re.search(r"[a-z]{2,}-\d{2,}|[a-z]+-[0-9a-f]{4,}", obs):
-        return True
-    return False
+    dist = _title_identity_distance(expected_id, observed_title)
+    return dist is not None and dist >= 2
 
 
 def deterministic_field_match(
@@ -170,30 +217,38 @@ def deterministic_field_match(
             identity_mismatch=False,
         )
 
+    # 1. Check active record identity strictly against record_title (NOT sidebar visible_fields!)
+    #    When record_title is present, canonical distance == 0 confirms identity;
+    #    distance >= 2 rejects wrong record; distance == 1 or empty title escalates.
+    title_dist = _title_identity_distance(expected_literals[0], extraction.record_title) if expected_literals else None
+    if expected_literals and title_dist is not None and title_dist >= 2:
+        return CascadeDecision(
+            action="reject",
+            confidence=0.02,
+            reason=(
+                f"wrong_record_identity_mismatch: observed_title='{extraction.record_title}' "
+                f"(canon_dist={title_dist}) != expected='{expected_literals[0]}'"
+            ),
+            matched_fields=(),
+            missing_fields=tuple(expected_literals),
+            identity_mismatch=True,
+        )
+
     all_text = "\n".join([extraction.record_title, *extraction.visible_fields, extraction.status])
     matched: list[str] = []
     missing: list[str] = []
 
-    for lit in expected_literals:
-        if _canonical_id_match(lit, all_text):
+    for idx, lit in enumerate(expected_literals):
+        if idx == 0 and extraction.record_title.strip():
+            # Primary ID must match the active record title (never a sidebar item!)
+            if title_dist == 0:
+                matched.append(lit)
+            else:
+                missing.append(lit)
+        elif _token_boundary_match(lit, all_text):
             matched.append(lit)
         else:
             missing.append(lit)
-
-    # 1. Explicit wrong-record identity check on primary identifier (first expected literal)
-    if expected_literals and expected_literals[0] in missing:
-        if _detect_wrong_record_mismatch(expected_literals[0], extraction.record_title):
-            return CascadeDecision(
-                action="reject",
-                confidence=0.02,
-                reason=(
-                    f"wrong_record_identity_mismatch: observed_title='{extraction.record_title}' "
-                    f"!= expected='{expected_literals[0]}'"
-                ),
-                matched_fields=tuple(matched),
-                missing_fields=tuple(missing),
-                identity_mismatch=True,
-            )
 
     # 2. Optional status check (e.g. 'Closed' vs 'Open')
     if required_status:

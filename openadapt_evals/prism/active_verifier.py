@@ -71,10 +71,8 @@ class BeforeSaveIdentityGate:
                 latency_s=dt,
             )
 
-        all_text = "\n".join([ext.record_title, *ext.visible_fields])
-        if _canonical_id_match(expected_record_id, ext.record_title) or _canonical_id_match(
-            expected_record_id, all_text
-        ):
+        # Check identity STRICTLY against active record_title (never sidebar/list visible_fields!)
+        if _canonical_id_match(expected_record_id, ext.record_title):
             return BeforeSaveDecision(
                 allow_save=True,
                 observed_record_id=ext.record_title,
@@ -155,8 +153,12 @@ class BoundedActiveVerifier:
         merged_fields: list[str] = []
         merged_status = ""
 
-        def _absorb(shot: Path) -> Any:
+        def _absorb(shot: Path, *, reset_context: bool = False) -> Any:
             nonlocal merged_title, merged_status
+            if reset_context:
+                merged_title = ""
+                merged_fields.clear()
+                merged_status = ""
             ext = self._extractor_fn(shot)
             if ext.parse_status == "ok":
                 if ext.record_title and not merged_title:
@@ -198,7 +200,8 @@ class BoundedActiveVerifier:
             if next_shot is None or not next_shot.is_file():
                 continue
             evidence.append(next_shot)
-            dec = _absorb(next_shot)
+            # Reset merged context on reopen_url so two different records are never unioned
+            dec = _absorb(next_shot, reset_context=(act == "reopen_url"))
             if dec.action in ("accept", "reject"):
                 return ActiveVerificationResult(
                     accepted=(dec.action == "accept"),
