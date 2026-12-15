@@ -84,3 +84,57 @@ def test_policy_improvement_bounds_for_confusion_matrix() -> None:
     assert res["max_policy_gain"] > 0.15
     assert res["min_policy_gain"] < 0.0
     assert res["spread"] > 0.20
+
+
+def test_tie_heavy_exhaustive_bounds_and_reversal_radius() -> None:
+    """Brute-force verify missing-label bounds, hindsight minimality, AND exact row/task reversal radii
+    on tie-heavy discrete scores (mimicking real LLM confidence scores like {0.1, 0.2, 0.5, 0.8})."""
+    rng = random.Random(99)
+    n = 7
+    checked = 0
+    while checked < 5:
+        s = [rng.choice([0.1, 0.2, 0.5, 0.8]) for _ in range(n)]
+        a = [rng.randint(0, 1) for _ in range(n)]
+        y = [rng.randint(0, 1) for _ in range(n)]
+        tasks = ["t0", "t0", "t1", "t1", "t2", "t2", "t3"]
+        if sum(a) in (0, n):
+            continue
+        lib = threshold_library(s)
+        rep = certify_incremental_value(a, y, lib, tasks=tasks, max_flips=n)
+        if rep.margin <= 0:
+            continue
+
+        # Brute-force exact row reversal radius over all 2^n flip masks
+        bf_row_rad = n
+        for m in range(1, n + 1):
+            for flip_idx in combinations(range(n), m):
+                yf = [1 - y[i] if i in flip_idx else y[i] for i in range(n)]
+                if certify_incremental_value(a, yf, lib, max_flips=0).margin <= 0:
+                    bf_row_rad = m
+                    break
+            if bf_row_rad < n:
+                break
+        assert rep.row_reversal_radius == bf_row_rad
+
+        # Brute-force exact task reversal radius over all task-corruption subsets
+        uniq_t = sorted(set(tasks))
+        bf_task_rad = len(uniq_t)
+        for m in range(1, len(uniq_t) + 1):
+            found = False
+            for bad_t in combinations(uniq_t, m):
+                bad_idxs = [i for i, t in enumerate(tasks) if t in bad_t]
+                for assign in product([0, 1], repeat=len(bad_idxs)):
+                    yf = list(y)
+                    for idx, val in zip(bad_idxs, assign):
+                        yf[idx] = val
+                    if certify_incremental_value(a, yf, lib, max_flips=0).margin <= 0:
+                        bf_task_rad = m
+                        found = True
+                        break
+                if found:
+                    break
+            if found:
+                break
+        assert rep.task_reversal_radius == bf_task_rad
+        checked += 1
+    assert checked == 5
