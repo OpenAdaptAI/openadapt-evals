@@ -527,11 +527,17 @@ def eval_phase(limit: int = 0, providers: str = "both") -> None:
         else:
             dom_accept = all(_token_boundary_match(l, dom_text, normalize_display_formats=True) for l in rec["expected_literals"])
 
-        exp_desc = (
-            f"status is '{rec['required_status']}'"
-            if rec["required_status"]
-            else f"{rec['field_name']} = '{rec['expected_value']}'"
-        )
+        _FIELD_PHRASE = {
+            "title_reverted": "Issue title is",
+            "label_removed": "Issue currently has label",
+            "milestone_changed": "Issue milestone is",
+        }
+        if rec["required_status"]:
+            exp_desc = f"status is '{rec['required_status']}'"
+        elif rec["field_name"] in _FIELD_PHRASE:
+            exp_desc = f"{_FIELD_PHRASE[rec['field_name']]} '{rec['expected_value']}'"
+        else:
+            exp_desc = f"{rec['field_name']} = '{rec['expected_value']}'"
 
         per_model: dict[str, Any] = {}
         for prov, mod in models:

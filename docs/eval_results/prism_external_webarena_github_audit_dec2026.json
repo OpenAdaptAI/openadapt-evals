@@ -1,0 +1,24 @@
+{
+  "webarena_total_tasks": 812,
+  "webarena_gitlab_tasks": 204,
+  "webarena_gitlab_empty_locator_tasks": 69,
+  "webarena_gitlab_empty_locator_pct": 33.8,
+  "webarena_gitlab_issue_mr_empty_locator_tasks": 6,
+  "github_public_issues_checked": 23,
+  "github_public_issues_with_stale_timeline": 3,
+  "github_stale_rate": 0.1304,
+  "github_by_repo": {
+    "facebook/react": {
+      "checked": 11,
+      "stale_timeline": 1
+    },
+    "pytorch/pytorch": {
+      "checked": 3,
+      "stale_timeline": 0
+    },
+    "microsoft/vscode": {
+      "checked": 9,
+      "stale_timeline": 2
+    }
+  }
+}
