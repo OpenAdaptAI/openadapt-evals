@@ -75,3 +75,24 @@ def test_current_field_overrides_silent_write_stale_log() -> None:
     )
     assert v_cur.verdict == "rejected"
     assert v_cur.evidence_source == "current_field"
+
+
+def test_field_filtering_and_disconnected_cycles() -> None:
+    """Unrelated fields do not mix, and disconnected cycles are classified incomplete_log."""
+    mixed = [
+        StateTransition("item_group", "Products", "Consumable"),
+        StateTransition("standard_rate", "10.0", "62.5"),
+    ]
+    res = reconstruct_current_from_transitions(mixed, target_field="item_group")
+    assert res.status == "identified"
+    assert res.inferred_current == "Consumable"
+
+    disc_cycles = [
+        StateTransition("status", "A", "B"),
+        StateTransition("status", "B", "A"),
+        StateTransition("status", "C", "D"),
+        StateTransition("status", "D", "C"),
+    ]
+    res_dc = reconstruct_current_from_transitions(disc_cycles, target_field="status")
+    assert res_dc.status == "incomplete_log"
+    assert res_dc.n_components == 2

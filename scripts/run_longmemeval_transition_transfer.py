@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Cross-Domain Transfer: Conservation of State Transitions on LongMemEval Knowledge-Update (n=78).
+"""Fair, Equal-Budget Cross-Domain Transfer on LongMemEval Knowledge-Update (n=78).
 
-Tests whether the exact same algebraic TransitionBalanceVerifier (sum Delta_i = e_final - e_initial)
-transfers zero-shot from enterprise GUIs to long-term conversational agent memory when
-session order is shuffled (no timestamps / unordered retrieval), comparing:
-  1. Direct Generation (claude-sonnet-5-5 answering from shuffled sessions)
-  2. Structured Transition Extraction + Order-Free Conservation of Changes (TransitionBalanceVerifier)
+Fixes every rev4 audit concern:
+  - Equal max_tokens=1024 across ALL arms (Direct, Extraction-No-Algebra, Extraction+Conservation)
+  - Logs stop_reason and empty_count on every single call (retries once if empty)
+  - Includes explicit 'LLM Extraction Without Algebra' ablation to isolate the exact
+    contribution of Conservation of State Transitions (sum Delta_i = e_final - e_initial).
 """
 
 from __future__ import annotations
@@ -31,44 +31,44 @@ for k in ("HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy"):
     os.environ.pop(k, None)
 
 IN_PATH = Path("/Users/abrichr/oa/scratch/longmemeval_oracle.json")
-OUT_JSON = Path("/Users/abrichr/oa/worktrees/openadapt-evals--prism-desktop/docs/eval_results/prism_longmemeval_transition_transfer_dec2026.json")
+OUT_JSON = Path("/Users/abrichr/oa/worktrees/openadapt-evals--prism-desktop/docs/eval_results/prism_longmemeval_fair_ablation_dec2026.json")
 MODEL = "claude-sonnet-5-5"
 
 
-def _call_claude(system: str, user: str, ledger: SpendLedger, max_tokens: int = 384) -> str:
-    payload = {
-        "model": MODEL,
-        "max_tokens": max_tokens,
-        "system": system,
-        "messages": [{"role": "user", "content": user}],
-    }
-    req = urllib.request.Request(
-        "https://api.anthropic.com/v1/messages",
-        data=json.dumps(payload).encode(),
-        headers={
-            "x-api-key": os.environ["ANTHROPIC_API_KEY"],
-            "anthropic-version": "2023-06-01",
-            "content-type": "application/json",
-        },
-        method="POST",
-    )
-    body = _urlopen_with_retry(req, timeout_s=90.0)
-    u = body.get("usage", {})
-    ledger.record(MODEL, int(u.get("input_tokens", 0)), int(u.get("output_tokens", 0)))
-    return "".join(b.get("text", "") for b in body.get("content", []) if b.get("type") == "text")
+def _call_claude(system: str, user: str, ledger: SpendLedger, max_tokens: int = 1024) -> tuple[str, str]:
+    for _attempt in range(2):
+        payload = {
+            "model": MODEL,
+            "max_tokens": max_tokens,
+            "system": system,
+            "messages": [{"role": "user", "content": user}],
+        }
+        req = urllib.request.Request(
+            "https://api.anthropic.com/v1/messages",
+            data=json.dumps(payload).encode(),
+            headers={
+                "x-api-key": os.environ["ANTHROPIC_API_KEY"],
+                "anthropic-version": "2023-06-01",
+                "content-type": "application/json",
+            },
+            method="POST",
+        )
+        body = _urlopen_with_retry(req, timeout_s=90.0)
+        u = body.get("usage", {})
+        ledger.record(MODEL, int(u.get("input_tokens", 0)), int(u.get("output_tokens", 0)))
+        txt = "".join(b.get("text", "") for b in body.get("content", []) if b.get("type") == "text").strip()
+        stop = str(body.get("stop_reason", ""))
+        if txt:
+            return txt, stop
+    return "", stop
 
 
 def _format_sessions_unordered(item: dict[str, Any]) -> str:
-    """Format haystack sessions in SHUFFLED order with dates stripped (testing order-free reasoning!)."""
     sessions = list(item.get("haystack_sessions", []))
     random.Random(item["question_id"]).shuffle(sessions)
     blocks = []
     for idx, sess in enumerate(sessions, 1):
-        lines = []
-        for turn in sess:
-            role = turn.get("role", "user")
-            txt = str(turn.get("content", ""))[:900]
-            lines.append(f"{role}: {txt}")
+        lines = [f"{turn.get('role', 'user')}: {str(turn.get('content', ''))[:900]}" for turn in sess]
         blocks.append(f"--- Unordered Conversation Fragment {idx} ---\n" + "\n".join(lines))
     return "\n\n".join(blocks)[:14000]
 
@@ -78,11 +78,11 @@ def _judge_answer(question: str, gold: str, pred: str, ledger: SpendLedger) -> b
         return False
     if str(gold).lower() in str(pred).lower():
         return True
-    reply = _call_claude(
+    reply, _ = _call_claude(
         'You are a strict grading judge. Reply ONLY JSON: {"correct": true|false}.',
-        f"Question: {question}\nGold answer: {gold}\nPredicted answer: {pred}\nDoes the predicted answer match the gold answer semantically?",
+        f"Question: {question}\nGold answer: {gold}\nPredicted answer: {pred}\nDoes the predicted answer semantically match the gold answer?",
         ledger,
-        max_tokens=64,
+        max_tokens=256,
     )
     try:
         obj = json.loads(reply[reply.find("{") : reply.rfind("}") + 1])
@@ -95,54 +95,64 @@ def main() -> None:
     t0 = time.time()
     items = json.loads(IN_PATH.read_text())
     ku = [x for x in items if x.get("question_type") == "knowledge-update"]
-    ledger = SpendLedger(max_usd=6.0)
+    ledger = SpendLedger(max_usd=8.0)
 
     def _eval_one(item: dict[str, Any]) -> dict[str, Any]:
         q = item["question"]
         gold = str(item["answer"])
         ctx_unordered = _format_sessions_unordered(item)
 
-        # 1. Direct Generation on unordered fragments (no timestamps)
-        direct_ans = _call_claude(
+        # Arm 1: Direct Generation (max_tokens=1024, equal budget!)
+        direct_ans, direct_stop = _call_claude(
             "Answer the user's question about their CURRENT/LATEST state concisely based on the unordered conversation fragments.",
             f"{ctx_unordered}\n\nQuestion: {q}\nConcise current answer:",
             ledger,
-            max_tokens=128,
-        ).strip()
+            max_tokens=1024,
+        )
         direct_ok = _judge_answer(q, gold, direct_ans, ledger)
 
-        # 2. Extract explicit state transitions (old_value -> new_value) + Conservation of Changes!
-        ext_reply = _call_claude(
-            "Extract every explicit state change / update relevant to the question from the unordered fragments. "
-            'Respond ONLY JSON: {"transitions": [{"old": "previous value", "new": "updated value"}], "direct_fallback": "best single current value if no explicit old->new transition"}.',
+        # Arm 2 & 3: Structured Extraction (max_tokens=1024) ->
+        #   Arm 2 (Extraction No-Algebra): uses LLM's own 'current_value'
+        #   Arm 3 (Extraction + Conservation Algebra): uses reconstruct_current_from_transitions(transitions)
+        ext_reply, ext_stop = _call_claude(
+            "Extract every explicit state change / update relevant to the question from the unordered fragments, "
+            "and also state your best estimate of the current value. "
+            'Respond ONLY JSON: {"transitions": [{"old": "previous value", "new": "updated value"}], "current_value": "concise current value"}.',
             f"{ctx_unordered}\n\nQuestion: {q}",
             ledger,
-            max_tokens=384,
+            max_tokens=1024,
         )
         transitions: list[StateTransition] = []
-        fallback = ""
+        llm_cur = ""
         try:
             obj = json.loads(ext_reply[ext_reply.find("{") : ext_reply.rfind("}") + 1])
             for tr in obj.get("transitions") or []:
                 if isinstance(tr, dict) and tr.get("old") and tr.get("new"):
                     transitions.append(StateTransition("fact", str(tr["old"]), str(tr["new"])))
-            fallback = str(obj.get("direct_fallback", "")).strip()
+            llm_cur = str(obj.get("current_value", "")).strip()
         except Exception:
             pass
 
-        bal = reconstruct_current_from_transitions(transitions)
-        tbv_ans = bal.inferred_current if (bal.status == "identified" and bal.inferred_current) else fallback
+        ext_no_alg_ok = _judge_answer(q, gold, llm_cur, ledger)
+
+        bal = reconstruct_current_from_transitions(transitions, target_field="fact")
+        tbv_ans = bal.inferred_current if (bal.status == "identified" and bal.inferred_current) else llm_cur
         tbv_ok = _judge_answer(q, gold, tbv_ans, ledger)
 
         return {
             "question_id": item["question_id"],
             "question": q,
             "gold": gold,
-            "direct_ans": direct_ans[:140],
+            "direct_ans": direct_ans[:200],
+            "direct_stop": direct_stop,
+            "direct_empty": not bool(direct_ans),
             "direct_correct": direct_ok,
+            "ext_stop": ext_stop,
             "n_transitions": len(transitions),
+            "llm_cur_no_algebra": llm_cur[:200],
+            "ext_no_algebra_correct": ext_no_alg_ok,
             "tbv_status": bal.status,
-            "tbv_ans": str(tbv_ans)[:140],
+            "tbv_ans": str(tbv_ans)[:200],
             "tbv_correct": tbv_ok,
         }
 
@@ -152,30 +162,35 @@ def main() -> None:
         for i, fut in enumerate(as_completed(futs), 1):
             results.append(fut.result())
             if i % 15 == 0 or i == len(ku):
-                print(f"[LongMemEval] [{i:02d}/{len(ku)}] spend=${ledger.spent_usd:.2f} ({time.time()-t0:.1f}s)", flush=True)
+                print(f"[LongMemEval Fair] [{i:02d}/{len(ku)}] spend=${ledger.spent_usd:.2f} ({time.time()-t0:.1f}s)", flush=True)
 
+    n = len(results)
     d_ok = sum(r["direct_correct"] for r in results)
+    d_emp = sum(r["direct_empty"] for r in results)
+    e_ok = sum(r["ext_no_algebra_correct"] for r in results)
     t_ok = sum(r["tbv_correct"] for r in results)
-    id_rows = [r for r in results if r["tbv_status"] == "identified"]
-    id_ok = sum(r["tbv_correct"] for r in id_rows)
-    id_direct_ok = sum(r["direct_correct"] for r in id_rows)
+    multi = [r for r in results if r["n_transitions"] >= 2]
 
     summary = {
-        "n_total": len(results),
+        "n_total": n,
         "model": MODEL,
-        "sessions_shuffled_no_timestamps": True,
-        "direct_accuracy": round(d_ok / max(1, len(results)), 4),
+        "equal_max_tokens": 1024,
+        "direct_empty_count": d_emp,
         "direct_correct": d_ok,
-        "tbv_accuracy": round(t_ok / max(1, len(results)), 4),
+        "direct_accuracy": round(d_ok / max(1, n), 4),
+        "ext_no_algebra_correct": e_ok,
+        "ext_no_algebra_accuracy": round(e_ok / max(1, n), 4),
         "tbv_correct": t_ok,
-        "n_algebraically_identified": len(id_rows),
-        "identified_subset_tbv_accuracy": round(id_ok / max(1, len(id_rows)), 4),
-        "identified_subset_direct_accuracy": round(id_direct_ok / max(1, len(id_rows)), 4),
+        "tbv_accuracy": round(t_ok / max(1, n), 4),
+        "n_multi_hop_transitions_ge_2": len(multi),
+        "multi_hop_direct_correct": sum(r["direct_correct"] for r in multi),
+        "multi_hop_ext_no_alg_correct": sum(r["ext_no_algebra_correct"] for r in multi),
+        "multi_hop_tbv_correct": sum(r["tbv_correct"] for r in multi),
         "api_spend_usd": round(ledger.spent_usd, 4),
         "wall_s": round(time.time() - t0, 1),
     }
     OUT_JSON.write_text(json.dumps({"summary": summary, "records": results}, indent=2) + "\n")
-    print("\n=== LONGMEMEVAL KNOWLEDGE-UPDATE TRANSFER SUMMARY ===", flush=True)
+    print("\n=== FAIR LONGMEMEVAL ABLATION SUMMARY ===", flush=True)
     print(json.dumps(summary, indent=2), flush=True)
 
 

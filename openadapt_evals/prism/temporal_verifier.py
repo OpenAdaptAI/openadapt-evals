@@ -71,17 +71,22 @@ def _norm_val(v: str) -> str:
 
 def reconstruct_current_from_transitions(
     transitions: Sequence[StateTransition],
+    *,
+    target_field: str | None = None,
 ) -> TransitionBalanceResult:
     """Reconstruct current state via telescoping net-degree balance (sum Delta_i = e_final - e_initial).
 
+    Filters to ``target_field`` when provided so unrelated fields never mix.
     Completely invariant to event display order (newest-first, oldest-first, or shuffled)
-    and requires no timestamps. Provably certifies symmetric cycles (sum == 0) and
-    truncated/incomplete logs (multiple sinks or disconnected components) as ambiguous.
+    and requires no timestamps. Certifies symmetric cycles (single component, sum == 0)
+    and disconnected/multi-sink logs as ambiguous.
     """
+    tf_norm = _norm_val(target_field).lower() if target_field else None
     clean = [
         (_norm_val(t.old_value), _norm_val(t.new_value))
         for t in transitions
         if _norm_val(t.old_value) != _norm_val(t.new_value)
+        and (tf_norm is None or _norm_val(t.field).lower() == tf_norm)
     ]
     if not clean:
         return TransitionBalanceResult(
@@ -126,8 +131,8 @@ def reconstruct_current_from_transitions(
     neg_nodes = {k: d for k, d in net_deg.items() if d < 0}
     pretty_deg = {canon_to_rep[k]: d for k, d in net_deg.items()}
 
-    # Case 1: Symmetric cycle (sum Delta_i == 0, e.g., B -> T -> B or T -> B -> T)
-    if not pos_nodes and not neg_nodes:
+    # Case 1: Connected symmetric cycle (single component, sum Delta_i == 0, e.g. B->T->B)
+    if not pos_nodes and not neg_nodes and n_comp == 1:
         return TransitionBalanceResult(
             status="symmetric_cycle",
             inferred_current=None,
@@ -180,6 +185,7 @@ class TransitionBalanceVerifier:
         self,
         *,
         expected_value: str,
+        target_field: str | None = None,
         current_field_values: Sequence[str] = (),
         transitions: Sequence[StateTransition] = (),
         normalize_display_formats: bool = True,
@@ -207,7 +213,7 @@ class TransitionBalanceVerifier:
             )
 
         # 2. Current field hidden/off-screen -> apply order-free Conservation of Changes
-        bal = reconstruct_current_from_transitions(transitions)
+        bal = reconstruct_current_from_transitions(transitions, target_field=target_field)
         if bal.status == "identified" and bal.inferred_current is not None:
             if _token_boundary_match(
                 expected_value,
