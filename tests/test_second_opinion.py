@@ -46,17 +46,19 @@ def test_theorem1_constant_price_matches_reduced_and_full_coupling_lp() -> None:
         assert abs(g_closed - g_lp) < 1e-8, f"Mismatch: closed={g_closed} vs lp={g_lp}"
 
     # Independent full-coupling oracle verification over explicit joint marginals P(Y, X) and P(Y, Z_j)
+    # Include deliberately informative positive-gain cases (asymmetric losses, sharp/deterministic Z)
     np_rng = np.random.default_rng(202706)
-    for _ in range(20):
+    pos_gain_cases = 0
+    for idx in range(25):
         M = int(np_rng.integers(3, 6))
         J = int(np_rng.integers(1, 4))
-        a = float(np_rng.uniform(0.6, 2.0))
-        b = float(np_rng.uniform(0.6, 2.0))
+        a = float(np_rng.uniform(0.5, 2.5))
+        b = float(np_rng.uniform(0.5, 2.5))
         p_y1 = float(np_rng.uniform(0.25, 0.75))
         p_y0 = 1.0 - p_y1
 
-        p_x_given_y0 = np_rng.dirichlet(np.ones(M))
-        p_x_given_y1 = np_rng.dirichlet(np.ones(M))
+        p_x_given_y0 = np_rng.dirichlet(np.ones(M) * 2.0)
+        p_x_given_y1 = np_rng.dirichlet(np.ones(M) * 2.0)
         p_yx = np.vstack([p_y0 * p_x_given_y0, p_y1 * p_x_given_y1])
         p_x = p_yx[0] + p_yx[1]
         r_x = np.minimum(a * p_yx[0], b * p_yx[1]) / p_x
@@ -64,16 +66,26 @@ def test_theorem1_constant_price_matches_reduced_and_full_coupling_lp() -> None:
         p_yz_list = []
         R_list = []
         c_list = []
-        for _ in range(J):
-            K = int(np_rng.integers(2, 5))
-            p_yz = np.vstack([p_y0 * np_rng.dirichlet(np.ones(K)), p_y1 * np_rng.dirichlet(np.ones(K))])
+        for j in range(J):
+            if idx < 15 and j == 0:
+                # Highly informative / near-deterministic specialist -> guarantees positive gain!
+                eps = 0.0 if idx < 5 else float(np_rng.uniform(0.01, 0.08))
+                p_yz = np.array([[p_y0 * (1.0 - eps), p_y0 * eps], [p_y1 * eps, p_y1 * (1.0 - eps)]])
+                c_val = float(np_rng.uniform(0.0, 0.05))
+            else:
+                K = int(np_rng.integers(2, 5))
+                p_yz = np.vstack([p_y0 * np_rng.dirichlet(np.ones(K)), p_y1 * np_rng.dirichlet(np.ones(K))])
+                c_val = float(np_rng.uniform(0.0, 0.25))
             p_yz_list.append(p_yz)
             R_list.append(float(np.sum(np.minimum(a * p_yz[0], b * p_yz[1]))))
-            c_list.append(float(np_rng.uniform(0.0, 0.25)))
+            c_list.append(c_val)
 
         g_closed, _ = minimax_leaderboard_guarantee_constant_price(r_x, p_x, R_list, c_list)
         g_full = full_coupling_minimax_oracle_lp(p_yx, p_yz_list, c_list, a=a, b=b)
+        if g_closed > 1e-4:
+            pos_gain_cases += 1
         assert abs(g_closed - g_full) < 1e-10, f"Full-coupling mismatch: closed={g_closed} vs full={g_full}"
+    assert pos_gain_cases >= 15, f"Expected >=15 informative positive-gain full-coupling cases, got {pos_gain_cases}"
 
 
 def test_theorem2_budgeted_frontier_exact_dual_and_active_contact_edge_cases() -> None:
@@ -107,9 +119,21 @@ def test_theorem2_budgeted_frontier_exact_dual_and_active_contact_edge_cases() -
             j1, j2 = pair
             assert (d_list[j1] - d_list[j2]) * (R_list[j1] - R_list[j2]) < 0.0
 
-    # Referee's tiny-d edge case: exact 0.15 (previously failed under 1e-12 denominator floor)
+    # Referee's tiny-d edge case AND rescaled active-contact scale-invariance check!
     g_tiny = minimax_budgeted_frontier_dual([0.5], [1.0], [0.2], [1e-14], 5e-15)
     assert abs(g_tiny - 0.15) < 1e-12, f"Expected 0.15, got {g_tiny}"
+    breaks_tiny, lam_tiny, pair_tiny = active_contact_breaks_menu_collapse(
+        [0.5], [1.0], [0.20, 0.05], [1e-14, 3e-14], 2e-14
+    )
+    assert breaks_tiny is True and pair_tiny == (0, 1) and lam_tiny is not None and abs(lam_tiny - 7.5e12) < 1e6
+
+    # Referee's nondegenerate atom test: r=(0.05, 0.5), p=(0.5, 0.5), d=(1, 3), R=(0.1, 0.05)
+    # At lam=0.05: I_1=[0.5, 1.0], I_2={1.5}, so strict-breaking gap is precisely (1.0, 1.5)!
+    r_at, p_at, R_at, d_at = [0.05, 0.5], [0.5, 0.5], [0.1, 0.05], [1.0, 3.0]
+    assert active_contact_breaks_menu_collapse(r_at, p_at, R_at, d_at, 0.75)[0] is False
+    assert active_contact_breaks_menu_collapse(r_at, p_at, R_at, d_at, 1.0)[0] is False
+    assert active_contact_breaks_menu_collapse(r_at, p_at, R_at, d_at, 1.25)[0] is True
+    assert active_contact_breaks_menu_collapse(r_at, p_at, R_at, d_at, 1.5)[0] is False
 
     # Referee's 3-specialist counterexample: d=[1,2,3], R=[0.20, 0.125, 0.05], r=0.5
     r3, p3, R3, d3 = [0.5], [1.0], [0.20, 0.125, 0.05], [1.0, 2.0, 3.0]

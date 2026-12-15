@@ -21,6 +21,7 @@ Implements:
 from __future__ import annotations
 
 from dataclasses import dataclass
+from decimal import Decimal, ROUND_FLOOR
 import math
 from typing import Any, Sequence
 
@@ -353,56 +354,71 @@ def active_contact_breaks_menu_collapse(
     budget: float,
     tol: float = 1e-10,
 ) -> tuple[bool, float | None, tuple[int, int] | None]:
-    """Check Theorem 2 Part 3's exact active-contact characterization:
+    """Check Theorem 2 Part 3's exact active-contact characterization (scale-invariant):
     Menu Collapse strictly breaks at B iff there exists lam > 0 with g(lam) > 0 such that
       B in conv(U_{j in A_lam} I_j(lam)) \\ U_{j in A_lam} I_j(lam),
     where A_lam = {j : g_j(lam) = g(lam)} and I_j(lam) = [d_j P(r > lam d_j), d_j P(r >= lam d_j)].
-    Returns (breaks, witnessing_lam, (j1, j2) bracketing specialists or None).
+    Normalizes price/budget scale before comparing contacts so arbitrary positive units are exact.
+    Returns (breaks, witnessing_lam_in_original_units, (j1, j2) bracketing specialists or None).
     """
-    B = float(budget)
+    B_raw = float(budget)
     r = np.asarray(r_x, dtype=float)
     p = np.asarray(p_x, dtype=float)
     p = p / p.sum()
     R = np.asarray(R_list, dtype=float)
-    d = np.asarray(d_list, dtype=float)
+    d_raw = np.asarray(d_list, dtype=float)
+    if len(R) < 2 or B_raw <= 0.0:
+        return False, None, None
+    scale = float(max(np.max(d_raw), B_raw))
+    if scale <= 0.0:
+        return False, None, None
+
+    # Normalize prices and budget by scale (g(lam_raw) = g_norm(lam_raw * scale) identically!)
+    d = d_raw / scale
+    B = B_raw / scale
+    r_scale = float(max(np.max(np.abs(r)), 1.0))
+    g_tol = tol * r_scale
+    b_tol = tol
+
     order = np.argsort(r)
     cands = _dual_candidate_breakpoints(r[order], p[order], R, d)
 
     for lam in cands:
-        if lam <= tol:
+        if lam <= tol * r_scale:
             continue
         g_vals = np.array([max(0.0, float(np.sum(p * np.maximum(r - lam * dj, 0.0)) - Rj)) for Rj, dj in zip(R, d)])
         g_max = float(np.max(g_vals))
-        if g_max <= tol:
+        if g_max <= g_tol:
             continue
-        active = [j for j in range(len(R)) if g_max - g_vals[j] <= tol]
+        active = [j for j in range(len(R)) if g_max - g_vals[j] <= g_tol]
         if len(active) < 2:
             continue
         intervals: list[tuple[float, float, int]] = []
         for j in active:
-            lo_j = float(d[j] * np.sum(p[r > lam * d[j] + tol]))
-            hi_j = float(d[j] * np.sum(p[r >= lam * d[j] - tol]))
+            thresh = lam * d[j]
+            lo_j = float(d[j] * np.sum(p[r > thresh + g_tol]))
+            hi_j = float(d[j] * np.sum(p[r >= thresh - g_tol]))
             intervals.append((lo_j, hi_j, j))
         conv_lo = min(iv[0] for iv in intervals)
         conv_hi = max(iv[1] for iv in intervals)
-        if not (conv_lo + tol < B < conv_hi - tol):
+        if not (conv_lo + b_tol < B < conv_hi - b_tol):
             continue
-        if any(lo_j - tol <= B <= hi_j + tol for lo_j, hi_j, _ in intervals):
+        if any(lo_j - b_tol <= B <= hi_j + b_tol for lo_j, hi_j, _ in intervals):
             continue
-        below = [iv for iv in intervals if iv[1] < B - tol]
-        above = [iv for iv in intervals if iv[0] > B + tol]
+        below = [iv for iv in intervals if iv[1] < B - b_tol]
+        above = [iv for iv in intervals if iv[0] > B + b_tol]
         if below and above:
             j1 = max(below, key=lambda iv: iv[1])[2]
             j2 = min(above, key=lambda iv: iv[0])[2]
-            return True, float(lam), (j1, j2)
+            return True, float(lam / scale), (j1, j2)
     return False, None, None
 
 
 def floor_budget_mask(scores: Sequence[float], budget: float, seed: int = 2027) -> np.ndarray:
-    """Select STRICTLY math.floor(budget * n) lowest-score items with deterministic tie-breaking."""
+    """Select EXACT rational floor(budget * n) lowest-score items with deterministic tie-breaking."""
     sc = np.asarray(scores, dtype=float)
     n = len(sc)
-    k = int(math.floor(budget * n + 1e-12))
+    k = int((Decimal(str(budget)) * Decimal(n)).to_integral_value(rounding=ROUND_FLOOR))
     if k <= 0:
         return np.zeros(n, dtype=bool)
     if k >= n:
