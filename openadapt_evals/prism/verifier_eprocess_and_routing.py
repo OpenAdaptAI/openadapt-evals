@@ -1,16 +1,16 @@
-"""Exact O(L) Upper-Hull Certification, Composite-Hull Betting E-Processes,
-and Cost-Sensitive Interval Routing DP for AI Verifiers & Reward Models.
+"""Exact O(L) Upper-Hull Certification, Split-Sample Anytime-Valid Composite-Hull
+Betting E-Processes, and Cost-Sensitive Interval Routing DP for AI Verifiers & Reward Models.
 
 Implements:
 1. exact_upper_hull_margin: O(L) exact rational matched-volume margin D(y) via
-   integer Andrew's monotone chain (no O(L^2) contrast enumeration).
-2. composite_hull_eprocess: Anytime-valid game-theoretic betting e-process for the
-   composite hull null H0: exists b in P_K with E[(a - b)^T Y] <= 0. By concavity
-   of log E_t(b) in b over P_K, the infimum over the uncountable hull P_K is
-   attained exactly at the finite two-policy vertices.
+   integer Pool-Adjacent-Violators (no O(L^2) contrast enumeration).
+2. split_sample_composite_hull_eprocess: Mathematically airtight split-sample
+   anytime-valid betting e-process. Locks the comparator threshold grid, candidate
+   cut, and target approval rate strictly on a disjoint calibration split, then runs
+   the composite-hull betting e-process on untouched i.i.d. test clusters under the
+   conditional-mean null E[Z_t(b) | F_{t-1}] <= 0.
 3. fit_interval_router / evaluate_interval_router: Exact O(n^2 + L^2) dynamic
-   program for learning cost-sensitive score intervals where a second judge is
-   invoked only when the approval boundary falls inside a reranked interval.
+   program with O(L) backpointers and exact half-open [lo, hi) bin matching.
 """
 
 from __future__ import annotations
@@ -32,23 +32,17 @@ def exact_upper_hull_margin(
     y: Sequence[int],
     scores: Sequence[float],
 ) -> Fraction:
-    """Compute exact rational D(y) = min_{b in P_K} (a - b)^T y in O(n log n + L) time.
-
-    Uses exact integer Pool-Adjacent-Violators (Andrew's upper concave hull) over
-    score-sorted blocks rather than O(L^2) contrast enumeration.
-    """
+    """Compute exact rational D(y) = min_{b in P_K} (a - b)^T y in O(n log n + L) time."""
     n = len(a)
     if not (len(y) == n and len(scores) == n):
         raise ValueError("a, y, scores must have identical length")
     K = sum(int(v) for v in a)
     tp_a = sum(int(ai) * int(yi) for ai, yi in zip(a, y))
 
-    # Group by score descending
     by_s: dict[float, list[int]] = defaultdict(list)
     for s, yi in zip(scores, y):
         by_s[float(s)].append(int(yi))
 
-    # Upper concave hull via Pool-Adjacent-Violators on (block_size, block_tp)
     hull_blocks: list[tuple[int, int]] = []
     for s in sorted(by_s.keys(), reverse=True):
         bn = len(by_s[s])
@@ -59,7 +53,6 @@ def exact_upper_hull_margin(
             btp += ptp
         hull_blocks.append((bn, btp))
 
-    # Evaluate exact upper hull at volume K
     cum_n = 0
     cum_tp = 0
     for bn, btp in hull_blocks:
@@ -82,71 +75,86 @@ class EProcessResult:
     stopping_step: int | None
     n_steps: int
     n_vertices: int
+    n_thresholds: int
     wealth_trajectory: list[float]
 
 
-def composite_hull_eprocess(
-    a: Sequence[int],
-    y: Sequence[int],
-    scores: Sequence[float],
-    order: Sequence[int] | None = None,
-    tasks: Sequence[str] | None = None,
+def split_sample_composite_hull_eprocess(
+    a_cal: Sequence[int],
+    s_cal: Sequence[float],
+    a_test: Sequence[int],
+    y_test: Sequence[int],
+    s_test: Sequence[float],
+    tasks_test: Sequence[str] | None = None,
+    order_test: Sequence[int] | None = None,
     alpha: float = 0.05,
-    max_bet: float = 0.5,
-    n_score_bins: int | None = None,
+    max_bet: float = 0.4,
+    n_thresholds: int = 20,
 ) -> EProcessResult:
-    """Anytime-valid composite-hull betting e-process with exact two-policy vertex reduction.
+    """Mathematically airtight split-sample anytime-valid composite-hull betting e-process.
 
-    Tests H0: exists b in P_K such that E[(a - b) * Y] <= 0.
-    For each step t = 1..T (either single trajectories or task clusters), each extreme
-    vertex (d, q) defines a bounded zero-or-negative-mean payoff Z_t(d, q) in [-1, 1]
-    under H0. With an F_{t-1}-predictable bet lambda_t in [0, max_bet],
-      E_t = min_{(d,q) in C} prod_{s=1}^t (1 + lambda_s * Z_s(d, q))
-    is a valid e-process (by concavity of log E_t(b) in b over P_K, the infimum over
-    the entire convex hull P_K is attained exactly at the finite vertex set C).
+    Step 1 (Calibration split, NO test labels or test scores touched):
+      - Compute target approval rate p_cal = mean(a_cal).
+      - Lock a fixed finite threshold library T_cal = [+inf, t_1, ..., t_m, -inf] of
+        size <= n_thresholds + 2 from s_cal quantiles, and compute each threshold's
+        fixed calibration approval rate v_j = mean(1[s_cal >= t_j]).
+      - Construct the fixed two-policy vertex mixtures (j, r, lam_j, lam_r) satisfying
+        lam_j * v_j + lam_r * v_r = p_cal. These mixture weights depend ONLY on the
+        calibration split, so every vertex comparator b_v(x) = lam_j 1[s(x)>=t_j] + lam_r 1[s(x)>=t_r]
+        is a FIXED deterministic function of x prior to observing any test cluster!
+
+    Step 2 (Untouched i.i.d. test cluster stream):
+      - Under H0: exists b in P_{p_cal}^{cal} with E[Z_t(b) | F_{t-1}] <= 0,
+        where Z_t(b) = mean_{i in G_t} (a_i - b(s_i)) * y_i in [-1, 1].
+      - For any F_{t-1}-predictable bet lambda_t in [0, max_bet],
+        E_t = min_{v in V_cal} prod_{u=1}^t (1 + lambda_u * Z_u(b_v))
+        is an exact valid e-process (by concavity of log E_t(b) over P_{p_cal}^{cal},
+        attaining its infimum at the fixed finite vertex set V_cal).
     """
-    n = len(a)
-    if n_score_bins is not None and len(set(scores)) > n_score_bins:
-        # Quantile-bin continuous scores so comparator library size L <= n_score_bins
-        sorted_s = sorted(scores)
-        edges = [sorted_s[int(i * (n - 1) / n_score_bins)] for i in range(n_score_bins + 1)]
-        binned = []
-        for sv in scores:
-            # Find highest bin index
-            lo, hi = 0, n_score_bins
-            while lo < hi:
-                mid = (lo + hi + 1) // 2
-                if edges[mid] <= sv:
-                    lo = mid
-                else:
-                    hi = mid - 1
-            binned.append(float(lo))
-        lib_scores = binned
+    n_cal = len(a_cal)
+    p_cal = sum(int(v) for v in a_cal) / max(n_cal, 1)
+    sorted_cal = sorted(float(v) for v in s_cal)
+    if len(set(sorted_cal)) <= n_thresholds:
+        t_grid = sorted(set(sorted_cal), reverse=True)
     else:
-        lib_scores = [float(s) for s in scores]
+        idxs = [int(i * (n_cal - 1) / n_thresholds) for i in range(n_thresholds + 1)]
+        t_grid = sorted(set(sorted_cal[i] for i in idxs), reverse=True)
 
-    lib = threshold_library(lib_scores)
-    cons = extreme_contrasts(a, lib)
-    # Build step groups (individual rows or task clusters)
-    if tasks is None:
-        seq = list(order) if order is not None else list(range(n))
+    # Include +inf (always 0, rate 0.0) and -inf (always 1, rate 1.0) so hull is always nonempty
+    thresholds = [float("inf")] + t_grid + [float("-inf")]
+    rates = [sum(1 for sv in s_cal if sv >= t) / n_cal for t in thresholds]
+
+    # Build fixed vertex mixtures: (t_lo, t_hi, lam_lo, lam_hi)
+    vertices: list[tuple[float, float, float, float]] = []
+    for j, rj in enumerate(rates):
+        if abs(rj - p_cal) <= 1e-12:
+            vertices.append((thresholds[j], thresholds[j], 1.0, 0.0))
+    for j, rj in enumerate(rates):
+        if rj < p_cal - 1e-12:
+            for r, rr in enumerate(rates):
+                if rr > p_cal + 1e-12:
+                    lam_j = (rr - p_cal) / (rr - rj)
+                    lam_r = (p_cal - rj) / (rr - rj)
+                    vertices.append((thresholds[j], thresholds[r], lam_j, lam_r))
+
+    # Build test cluster stream
+    n_te = len(y_test)
+    seq = list(order_test) if order_test is not None else list(range(n_te))
+    if tasks_test is None:
         groups = [[i] for i in seq]
     else:
         by_t: dict[str, list[int]] = defaultdict(list)
-        seq = list(order) if order is not None else list(range(n))
         t_order: list[str] = []
         seen_t: set[str] = set()
         for i in seq:
-            t = str(tasks[i])
-            by_t[t].append(i)
-            if t not in seen_t:
-                seen_t.add(t)
-                t_order.append(t)
-        groups = [by_t[t] for t in t_order]
+            tk = str(tasks_test[i])
+            by_t[tk].append(i)
+            if tk not in seen_t:
+                seen_t.add(tk)
+                t_order.append(tk)
+        groups = [by_t[tk] for tk in t_order]
 
-    m_verts = len(cons)
-    # Precompute vertex payoffs per step: Z_t(v) = mean_{i in group_t} (d_i / q) * y_i in [-1, 1]
-    # Note |d_i / q| = |a_i - b_i| <= 1 and y_i in {0, 1}, so Z_t(v) in [-1, 1] strictly!
+    m_verts = len(vertices)
     log_wealth = [0.0] * m_verts
     sum_z = [0.0] * m_verts
     sum_z2 = [0.0] * m_verts
@@ -159,26 +167,26 @@ def composite_hull_eprocess(
 
     for step_idx, grp in enumerate(groups, 1):
         g_len = float(len(grp))
-        # Predictable bet lambda_t in [0, max_bet] chosen ONLY from steps 1..t-1:
-        # Use conservative ONS/Kelly bet targeting the currently worst (binding) vertex!
         if step_idx == 1:
             lam = 0.0
         else:
             worst_v = min(range(m_verts), key=log_wealth.__getitem__)
             mean_est = sum_z[worst_v] / (step_idx - 1)
             var_est = max(sum_z2[worst_v] / (step_idx - 1), 1e-3)
-            # Shrinkage factor for early steps to avoid over-betting
             shrink = (step_idx - 1) / (step_idx + 15.0)
             lam = max(0.0, min(max_bet, shrink * mean_est / var_est))
 
         min_lw = float("inf")
-        for v_idx, (_, q, dv) in enumerate(cons):
-            z_val = sum(dv[i] * int(y[i]) for i in grp) / (q * g_len)
-            # Clamp numerically to [-1, 1] (mathematically guaranteed)
-            if z_val < -1.0:
-                z_val = -1.0
-            elif z_val > 1.0:
-                z_val = 1.0
+        for v_idx, (t1, t2, w1, w2) in enumerate(vertices):
+            z_sum = 0.0
+            for i in grp:
+                yi = int(y_test[i])
+                if yi == 0:
+                    continue
+                si = float(s_test[i])
+                bi = w1 * (1.0 if si >= t1 else 0.0) + w2 * (1.0 if si >= t2 else 0.0)
+                z_sum += float(a_test[i]) - bi
+            z_val = max(-1.0, min(1.0, z_sum / g_len))
             factor = 1.0 + lam * z_val
             if factor <= 1e-12:
                 log_wealth[v_idx] = -1e9
@@ -205,6 +213,7 @@ def composite_hull_eprocess(
         stopping_step=stopping_step,
         n_steps=len(groups),
         n_vertices=m_verts,
+        n_thresholds=len(t_grid),
         wealth_trajectory=wealth_traj,
     )
 
@@ -218,34 +227,54 @@ def _midranks(vals: Sequence[Any]) -> list[float]:
     return [m[x] for x in vals]
 
 
-def _quantize_scores(scores: Sequence[float], max_levels: int) -> tuple[list[int], list[float]]:
-    """Map continuous or discrete scores into <= max_levels ordered bins."""
+def _build_half_open_bins(scores: Sequence[float], max_levels: int) -> tuple[list[int], list[float], bool]:
+    """Map scores into <= max_levels ordered bins.
+    Returns (bin_ids, edges, is_discrete).
+    If is_discrete: bin i is exact value edges[i].
+    If not is_discrete: bin i is half-open [edges[i], edges[i+1]) for i < L-1, and [edges[L-1], +inf) for i == L-1
+    (with bin 0 capturing (-inf, edges[1]) so every test score maps unambiguously to exactly one bin!).
+    """
     uniq = sorted(set(float(s) for s in scores))
     if len(uniq) <= max_levels:
         mp = {v: i for i, v in enumerate(uniq)}
-        return [mp[float(s)] for s in scores], uniq
+        return [mp[float(s)] for s in scores], uniq, True
+
     sorted_s = sorted(float(s) for s in scores)
     n = len(sorted_s)
-    edges = sorted(set(sorted_s[int(i * (n - 1) / max_levels)] for i in range(max_levels + 1)))
-    # Bin i covers [edges[i], edges[i+1]) with last bin closed
-    bins = []
-    for s in scores:
-        fv = float(s)
+    # Interior split points (strictly increasing)
+    splits = sorted(set(sorted_s[int(i * (n - 1) / max_levels)] for i in range(1, max_levels)))
+    edges = [float("-inf")] + splits + [float("inf")]  # L = len(edges) - 1 bins: [edges[b], edges[b+1])
+    bins = [_assign_bin(float(s), edges, False) for s in scores]
+    return bins, edges, False
+
+
+def _assign_bin(sv: float, edges: list[float], is_discrete: bool) -> int:
+    if is_discrete:
+        # Map to nearest exact level (or exact match)
         lo, hi = 0, len(edges) - 1
         while lo < hi:
             mid = (lo + hi + 1) // 2
-            if edges[mid] <= fv:
+            if edges[mid] <= sv:
                 lo = mid
             else:
                 hi = mid - 1
-        bins.append(lo)
-    return bins, edges
+        return lo
+    # Half-open bins [edges[b], edges[b+1]) for b in 0..len(edges)-2
+    lo, hi = 0, len(edges) - 2
+    while lo < hi:
+        mid = (lo + hi + 1) // 2
+        if edges[mid] <= sv:
+            lo = mid
+        else:
+            hi = mid - 1
+    return lo
 
 
 @dataclass(frozen=True)
 class IntervalRouter:
     edges: list[float]
-    rerank_intervals: list[tuple[float, float]]  # closed intervals [lo, hi] in cheap-score space
+    is_discrete: bool
+    rerank_bin_ranges: list[tuple[int, int]]  # inclusive bin index ranges [l, r]
     price: float
 
 
@@ -256,51 +285,53 @@ def fit_interval_router(
     price: float,
     max_levels: int = 25,
 ) -> IntervalRouter:
-    """Exact O(n^2 + L^2) DP learning cost-sensitive intervals to rerank with second judge z.
-
-    Maximizes sum_{K=1}^{n-1} Delta TP_K - price * (total second-judge calls across K).
-    """
+    """Exact O(n^2 + L^2) DP with O(L) backpointers and consistent half-open [lo, hi) bins."""
     n = len(y_train)
-    bins, edges = _quantize_scores(s_train, max_levels=max_levels)
-    L = len(edges)
+    bins, edges, is_discrete = _build_half_open_bins(s_train, max_levels=max_levels)
+    L = len(edges) if is_discrete else (len(edges) - 1)
 
-    # Precompute pairwise weights W[a][b] for ordered bin pairs a <= b
     w = [[0.0] * L for _ in range(L)]
-    # Sort indices by bin to keep it clean and fast
     for i in range(n):
         bi, yi, si, zi = bins[i], int(y_train[i]), float(s_train[i]), float(z_train[i])
         for j in range(i + 1, n):
             bj, yj, sj, zj = bins[j], int(y_train[j]), float(s_train[j]), float(z_train[j])
             a_b, b_b = (bi, bj) if bi <= bj else (bj, bi)
-            sgn_z = (1 if zi > zj else (-1 if zi < zj else 0))
-            sgn_s = (1 if si > sj else (-1 if si < sj else 0))
-            gain_ij = 0.5 * (yi - yj) * (sgn_z - sgn_s)
-            w[a_b][b_b] += gain_ij - 2.0 * price
+            sgn_z = 1 if zi > zj else (-1 if zi < zj else 0)
+            sgn_s = 1 if si > sj else (-1 if si < sj else 0)
+            w[a_b][b_b] += 0.5 * (yi - yj) * (sgn_z - sgn_s) - 2.0 * price
 
-    # Prefix sums so w[l][r] = total net value for all pairs with both ends in [l, r]
     for r in range(L):
         t = 0.0
         for l in range(r, -1, -1):
             t += w[l][r]
             w[l][r] = t + (w[l][r - 1] if l < r else 0.0)
 
-    dp: list[tuple[float, list[tuple[int, int]]]] = [(0.0, [])]
+    # O(L^2) DP with O(L) backpointers (no list copying inside recurrence!)
+    dp = [0.0] * (L + 1)
+    prev_l = [-1] * (L + 1)  # -1 means skip r; >=0 means rerank [l, r]
     for r in range(L):
-        best_val, best_route = dp[-1]
+        best_val = dp[r]
+        best_l = -1
         for l in range(r + 1):
-            cand = dp[l][0] + w[l][r]
+            cand = dp[l] + w[l][r]
             if cand > best_val + 1e-12:
                 best_val = cand
-                best_route = dp[l][1] + [(l, r)]
-        dp.append((best_val, best_route))
+                best_l = l
+        dp[r + 1] = best_val
+        prev_l[r + 1] = best_l
 
-    _, idx_intervals = dp[-1]
-    score_intervals: list[tuple[float, float]] = []
-    for l, r in idx_intervals:
-        lo_val = edges[l]
-        hi_val = edges[r + 1] if (r + 1 < len(edges) and len(edges) < len(set(s_train))) else edges[r]
-        score_intervals.append((lo_val, hi_val))
-    return IntervalRouter(edges=edges, rerank_intervals=score_intervals, price=price)
+    # Reconstruct intervals via backpointers in O(L)
+    ranges: list[tuple[int, int]] = []
+    cur = L
+    while cur > 0:
+        pl = prev_l[cur]
+        if pl == -1:
+            cur -= 1
+        else:
+            ranges.append((pl, cur - 1))
+            cur = pl
+    ranges.reverse()
+    return IntervalRouter(edges=edges, is_discrete=is_discrete, rerank_bin_ranges=ranges, price=price)
 
 
 def evaluate_interval_router(
@@ -309,21 +340,22 @@ def evaluate_interval_router(
     z_test: Sequence[float],
     y_test: Sequence[int],
 ) -> dict[str, float]:
-    """Evaluate a learned IntervalRouter out-of-sample across all approval volumes K=1..n-1."""
+    """Evaluate a learned IntervalRouter out-of-sample using exact matching bin boundaries."""
     n = len(y_test)
-    # Assign each test point to either its reranked interval (lo, z_i) or kept cheap score (s_i, 0)
     routed_key: list[tuple[float, float]] = []
     interval_counts: Counter[int] = Counter()
     for si, zi in zip(s_test, z_test):
-        matched_idx = -1
-        for idx, (lo, hi) in enumerate(router.rerank_intervals):
-            if lo - 1e-12 <= si <= hi + 1e-12:
-                matched_idx = idx
+        b_idx = _assign_bin(float(si), router.edges, router.is_discrete)
+        matched = -1
+        for idx, (l, r) in enumerate(router.rerank_bin_ranges):
+            if l <= b_idx <= r:
+                matched = idx
                 break
-        if matched_idx >= 0:
-            lo = router.rerank_intervals[matched_idx][0]
-            routed_key.append((lo, float(zi)))
-            interval_counts[matched_idx] += 1
+        if matched >= 0:
+            # All points in reranked range [l, r] share lower-bin anchor l, sorted internally by z_i
+            anchor = router.edges[router.rerank_bin_ranges[matched][0]]
+            routed_key.append((anchor, float(zi)))
+            interval_counts[matched] += 1
         else:
             routed_key.append((float(si), 0.0))
 
@@ -342,5 +374,5 @@ def evaluate_interval_router(
         "avg_call_rate_pct": round(100.0 * calls_routed / max(total_possible_calls, 1), 3),
         "net_obj_per_1000_routed": round((gain_routed - router.price * calls_routed) * scale, 4),
         "net_obj_per_1000_full": round((gain_full - router.price * total_possible_calls) * scale, 4),
-        "n_reranked_intervals": len(router.rerank_intervals),
+        "n_reranked_intervals": len(router.rerank_bin_ranges),
     }

@@ -24,9 +24,9 @@ from openadapt_evals.prism.verifier_certifier import (
     threshold_library,
 )
 from openadapt_evals.prism.verifier_eprocess_and_routing import (
-    composite_hull_eprocess,
     evaluate_interval_router,
     fit_interval_router,
+    split_sample_composite_hull_eprocess,
 )
 from scripts.analyze_icml2027_full_972 import (
     _audit_curves_5policies,
@@ -101,11 +101,13 @@ def main() -> None:
     }
 
     out: dict[str, Any] = {}
-    for bench in ("workarena", "visualwebarena", "webarena"):
-        g_rows = {r["key"]: r for r in gem_data["benchmarks"][bench]["records"]}
+    for bench in ("workarena", "visualwebarena"):
+        g_rows = {r["key"]: r for r in gem_data["benchmarks"][bench]["records"] if all(r["models"][m].get("parse_ok") for m in GEM_MODELS)}
         c_rows = json.loads((RES_DIR / claude_files[bench]).read_text())["records"]
         merged = []
         for cr in c_rows:
+            if cr["key"] not in g_rows:
+                continue
             gr = g_rows[cr["key"]]
             mods = dict(cr["models"])
             mods.update(gr["models"])
@@ -152,7 +154,14 @@ def main() -> None:
             D = float(rep_f.margin)
             ci20k = _fast_20k_task_bootstrap(a_up, y, s, tasks, n_boot=20000)
             wh = _whole_hull_comparison(z, s, y)
-            ep = composite_hull_eprocess(a_up, y, s, order=ep_order, tasks=tasks, alpha=0.05, max_bet=0.4)
+            cal_t = set(uniq_t[: len(uniq_t) // 4])
+            c_idx = [i for i, t in enumerate(tasks) if t in cal_t]
+            t_idx = [i for i in ep_order if tasks[i] not in cal_t]
+            ep = split_sample_composite_hull_eprocess(
+                [a_up[i] for i in c_idx], [s[i] for i in c_idx],
+                [a_up[i] for i in t_idx], [y[i] for i in t_idx], [s[i] for i in t_idx],
+                tasks_test=[tasks[i] for i in t_idx], alpha=0.05, max_bet=0.4, n_thresholds=20,
+            )
             aud = _audit_curves_5policies(a_up, y, s, n_seeds=100) if rep_f.margin > 0 else {}
             proof = minimum_audit_proof(a_up, y, s, threshold_library(s)) if rep_f.margin > 0 else {}
 
