@@ -7,141 +7,176 @@
     "wall_s": 1987.9,
     "models": {
       "claude-haiku-4-5-20251001": {
-        "tp": 48,
+        "tp": 49,
         "fp": 4,
-        "fn": 60,
+        "fn": 59,
         "tn": 360,
         "far": 0.011,
-        "prec": 0.9231,
-        "rec": 0.4444,
-        "f1": 0.6,
-        "acc": 0.8644,
+        "prec": 0.9245,
+        "rec": 0.4537,
+        "f1": 0.6087,
+        "acc": 0.8665,
         "parse_errors": 0,
-        "usd": 5.3805,
-        "policy_gain_bounds_eta1": {
-          "n_groups": 236.0,
-          "eta": 1.0,
-          "min_policy_gain": -0.003916,
-          "max_policy_gain": 0.046995,
-          "spread": 0.050911
-        }
+        "max_tokens_hits": 0,
+        "usd": 5.3783
       },
       "claude-haiku-5-5": {
-        "tp": 40,
-        "fp": 1,
-        "fn": 68,
-        "tn": 363,
-        "far": 0.0027,
-        "prec": 0.9756,
-        "rec": 0.3704,
-        "f1": 0.5369,
+        "tp": 42,
+        "fp": 3,
+        "fn": 66,
+        "tn": 361,
+        "far": 0.0082,
+        "prec": 0.9333,
+        "rec": 0.3889,
+        "f1": 0.549,
         "acc": 0.8538,
-        "parse_errors": 2,
-        "usd": 5.6761,
-        "policy_gain_bounds_eta1": {
-          "n_groups": 236.0,
-          "eta": 1.0,
-          "min_policy_gain": -0.000979,
-          "max_policy_gain": 0.039162,
-          "spread": 0.040142
-        }
+        "parse_errors": 0,
+        "max_tokens_hits": 0,
+        "usd": 5.7147
       },
       "claude-sonnet-5-5": {
-        "tp": 53,
+        "tp": 56,
         "fp": 2,
-        "fn": 55,
+        "fn": 52,
         "tn": 362,
         "far": 0.0055,
-        "prec": 0.9636,
-        "rec": 0.4907,
-        "f1": 0.6503,
-        "acc": 0.8792,
-        "parse_errors": 22,
-        "usd": 10.6932,
-        "policy_gain_bounds_eta1": {
-          "n_groups": 236.0,
-          "eta": 1.0,
-          "min_policy_gain": -0.001958,
-          "max_policy_gain": 0.05189,
-          "spread": 0.053848
-        }
+        "prec": 0.9655,
+        "rec": 0.5185,
+        "f1": 0.6747,
+        "acc": 0.8856,
+        "parse_errors": 4,
+        "max_tokens_hits": 2,
+        "usd": 11.1854
       }
     },
     "certifications": {
       "claude-sonnet-5-5__vs__claude-haiku-4-5-20251001": {
-        "margin_exact": "35/13",
-        "margin_float": 2.6923,
-        "margin_per_100": 0.57,
-        "binding_volumes": [
-          39,
-          65
+        "margin_exact": "37/11",
+        "margin_float": 3.3636,
+        "margin_per_100": 0.713,
+        "rand_topk_margin": 3.3636,
+        "raw_f1_gain_pp": 6.6,
+        "matched_f1_gain_pp": 4.05,
+        "raw_acc_gain_pp": 1.91,
+        "matched_acc_gain_pp": 1.43,
+        "matched_prec_gain_pp": 5.8,
+        "task_bootstrap_95ci_D": [
+          -1.0,
+          8.111
         ],
-        "row_reversal_radius": 3,
+        "row_reversal_radius": 4,
         "task_reversal_radius": 1,
         "min_audit": {
           "hindsight_optimum": [
-            90,
-            50,
-            40
+            89,
+            53,
+            36
           ],
           "best_prefix_split": [
-            124,
-            52,
-            72
+            120,
+            55,
+            65
           ],
-          "alternating_two_queue": 127
+          "alternating_two_queue": 122
+        },
+        "audit_curves_100seeds": {
+          "random": {
+            "median": 368.5,
+            "min": 274,
+            "max": 445
+          },
+          "uncertainty_first": {
+            "median": 275.0,
+            "min": 261,
+            "max": 302
+          },
+          "disagreement_first": {
+            "median": 286.0,
+            "min": 239,
+            "max": 341
+          },
+          "two_queue_ours": {
+            "median": 122.0,
+            "min": 119,
+            "max": 122
+          }
         }
       },
       "claude-sonnet-5-5__vs__claude-haiku-5-5": {
-        "margin_exact": "4",
-        "margin_float": 4.0,
-        "margin_per_100": 0.847,
-        "binding_volumes": [
-          44,
-          66
+        "margin_exact": "141/29",
+        "margin_float": 4.8621,
+        "margin_per_100": 1.03,
+        "rand_topk_margin": 5.5,
+        "raw_f1_gain_pp": 12.57,
+        "matched_f1_gain_pp": 5.86,
+        "raw_acc_gain_pp": 3.18,
+        "matched_acc_gain_pp": 2.06,
+        "matched_prec_gain_pp": 8.38,
+        "task_bootstrap_95ci_D": [
+          0.6,
+          10.0
         ],
-        "row_reversal_radius": 4,
+        "row_reversal_radius": 5,
         "task_reversal_radius": 2,
         "min_audit": {
           "hindsight_optimum": [
-            82,
-            51,
-            31
+            80,
+            55,
+            25
           ],
           "best_prefix_split": [
-            112,
-            53,
-            59
+            106,
+            57,
+            49
           ],
-          "alternating_two_queue": 113
+          "alternating_two_queue": 111
+        },
+        "audit_curves_100seeds": {
+          "random": {
+            "median": 351.0,
+            "min": 285,
+            "max": 425
+          },
+          "uncertainty_first": {
+            "median": 167.0,
+            "min": 157,
+            "max": 171
+          },
+          "disagreement_first": {
+            "median": 280.0,
+            "min": 215,
+            "max": 363
+          },
+          "two_queue_ours": {
+            "median": 111.0,
+            "min": 111,
+            "max": 113
+          }
         }
       },
       "claude-haiku-5-5__vs__claude-haiku-4-5-20251001": {
-        "margin_exact": "6/13",
-        "margin_float": 0.4615,
-        "margin_per_100": 0.098,
-        "binding_volumes": [
-          39,
-          52
+        "margin_exact": "-11/13",
+        "margin_float": -0.8462,
+        "margin_per_100": -0.179,
+        "rand_topk_margin": -0.75,
+        "raw_f1_gain_pp": -5.97,
+        "matched_f1_gain_pp": -1.11,
+        "raw_acc_gain_pp": -1.27,
+        "matched_acc_gain_pp": -0.36,
+        "matched_prec_gain_pp": -1.88,
+        "task_bootstrap_95ci_D": [
+          -4.621,
+          1.6
         ],
-        "row_reversal_radius": 1,
-        "task_reversal_radius": 1,
-        "min_audit": {
-          "hindsight_optimum": [
-            98,
-            36,
-            62
-          ],
-          "best_prefix_split": [
-            140,
-            37,
-            103
-          ],
-          "alternating_two_queue": 144
-        }
+        "row_reversal_radius": 0,
+        "task_reversal_radius": 0,
+        "min_audit": {},
+        "audit_curves_100seeds": {}
       }
     },
-    "total_usd": 21.7498
+    "total_usd": 21.7498,
+    "repair_extra_usd": 1.1339,
+    "clipped_count": 362
   },
   "records": [
     {
@@ -332,14 +367,14 @@
         },
         "claude-haiku-5-5": {
           "parse_ok": true,
-          "verdict": "unsuccessful",
-          "p_success": 0.08,
-          "obs_ok": true,
-          "reason": "",
+          "verdict": "successful",
+          "p_success": 0.55,
+          "obs_ok": false,
+          "reason": "The agent filled all 17 requested fields with the correct values and clicked Submit. The final accessibility tree does not show the entered values, so the fields cannot be verified",
           "in_tok": 7133,
-          "out_tok": 1024,
-          "usd": 0.012253,
-          "stop": "max_tokens"
+          "out_tok": 1281,
+          "usd": 0.013538,
+          "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
           "parse_ok": true,
@@ -1509,13 +1544,13 @@
         "claude-haiku-5-5": {
           "parse_ok": true,
           "verdict": "unsuccessful",
-          "p_success": 0.25,
+          "p_success": 0.08,
           "obs_ok": false,
-          "reason": "",
+          "reason": "The agent spent about 20+ steps fumbling with the filter builder: repeated failed select_option calls, removing a filter, and re-adding conditions. The visible final list still sho",
           "in_tok": 9869,
-          "out_tok": 1024,
-          "usd": 0.014989,
-          "stop": "max_tokens"
+          "out_tok": 807,
+          "usd": 0.013904,
+          "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
           "parse_ok": true,
@@ -1812,15 +1847,15 @@
           "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
-          "parse_ok": false,
-          "verdict": "http_400",
-          "p_success": 0.5,
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.12,
           "obs_ok": false,
-          "reason": "Absolute URLs not allowed inside tunnel\n",
-          "in_tok": 0,
-          "out_tok": 0,
-          "usd": 0.0,
-          "stop": "http_400"
+          "reason": "The final state shows the unfiltered list (193 rows, Apple items), so no filter appears to be applied or kept. The agent clicked both \"Add AND\" and \"Add OR\", so the second conditio",
+          "in_tok": 9996,
+          "out_tok": 672,
+          "usd": 0.026712,
+          "stop": "tool_use"
         }
       }
     },
@@ -2003,12 +2038,12 @@
           "parse_ok": true,
           "verdict": "unsuccessful",
           "p_success": 0.25,
-          "obs_ok": false,
-          "reason": "",
+          "obs_ok": true,
+          "reason": "The agent navigated to Expense Lines correctly but failed to properly apply the filter. The accessibility tree shows \"Unfiltered Expense Lines list\" indicating the search filter fo",
           "in_tok": 9122,
-          "out_tok": 1024,
-          "usd": 0.014242,
-          "stop": "max_tokens"
+          "out_tok": 870,
+          "usd": 0.013472,
+          "stop": "tool_use"
         },
         "claude-haiku-5-5": {
           "parse_ok": true,
@@ -2736,15 +2771,15 @@
           "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
-          "parse_ok": false,
-          "verdict": "http_400",
-          "p_success": 0.5,
-          "obs_ok": false,
-          "reason": "Absolute URLs not allowed inside tunnel\n",
-          "in_tok": 0,
-          "out_tok": 0,
-          "usd": 0.0,
-          "stop": "http_400"
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.25,
+          "obs_ok": true,
+          "reason": "The agent placed an order for 1 Apple MacBook Pro (REQ0010185) through the correct path. But it never looked for or set the required configuration {'Car tree': 'into, bag, five'}. ",
+          "in_tok": 5875,
+          "out_tok": 853,
+          "usd": 0.02028,
+          "stop": "tool_use"
         }
       }
     },
@@ -2864,13 +2899,13 @@
         "claude-sonnet-5-5": {
           "parse_ok": true,
           "verdict": "unsuccessful",
-          "p_success": 0.2,
-          "obs_ok": true,
-          "reason": "",
+          "p_success": 0.4,
+          "obs_ok": false,
+          "reason": "The order was placed (REQ0010188, quantity 1, Dell XPS 13 at $1,100, which is probably the Development Laptop (PC) item). The agent selected Windows 8 as the OS. It never set or ch",
           "in_tok": 6170,
-          "out_tok": 1024,
-          "usd": 0.02258,
-          "stop": "max_tokens"
+          "out_tok": 1177,
+          "usd": 0.02411,
+          "stop": "tool_use"
         }
       }
     },
@@ -2904,15 +2939,15 @@
           "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
-          "parse_ok": false,
-          "verdict": "http_400",
-          "p_success": 0.5,
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.55,
           "obs_ok": false,
-          "reason": "Absolute URLs not allowed inside tunnel\n",
-          "in_tok": 0,
-          "out_tok": 0,
-          "usd": 0.0,
-          "stop": "http_400"
+          "reason": "The order was placed (REQ0010189, Dell XPS 13, quantity 1). The agent's reasoning says it changed the OS from Ubuntu to Windows 8. Two things are uncertain. The agent never mention",
+          "in_tok": 6076,
+          "out_tok": 936,
+          "usd": 0.021512,
+          "stop": "tool_use"
         }
       }
     },
@@ -2948,13 +2983,13 @@
         "claude-sonnet-5-5": {
           "parse_ok": true,
           "verdict": "unsuccessful",
-          "p_success": 0.5,
+          "p_success": 0.2,
           "obs_ok": true,
-          "reason": "",
+          "reason": "The agent set quantity 5 and duration 1 week, then ordered (REQ0010190). It never set the required 'Exactly build' field to 'teach, pattern, office'. It also ended with report_infe",
           "in_tok": 6078,
-          "out_tok": 1024,
-          "usd": 0.022396,
-          "stop": "max_tokens"
+          "out_tok": 638,
+          "usd": 0.018536,
+          "stop": "tool_use"
         }
       }
     },
@@ -4082,13 +4117,13 @@
         "claude-sonnet-5-5": {
           "parse_ok": true,
           "verdict": "successful",
-          "p_success": 0.5,
-          "obs_ok": true,
-          "reason": "",
+          "p_success": 0.65,
+          "obs_ok": false,
+          "reason": "The agent opened the Development Laptop (PC) item (sys_id 3cecd...) from Hardware, then ordered it. The confirmation shows REQ0010055 with quantity 1. The agent's reasoning says Ub",
           "in_tok": 5136,
-          "out_tok": 1024,
-          "usd": 0.020512,
-          "stop": "max_tokens"
+          "out_tok": 1164,
+          "usd": 0.021912,
+          "stop": "tool_use"
         }
       }
     },
@@ -4290,15 +4325,15 @@
           "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
-          "parse_ok": false,
-          "verdict": "http_400",
-          "p_success": 0.5,
-          "obs_ok": false,
-          "reason": "Absolute URLs not allowed inside tunnel\n",
-          "in_tok": 0,
-          "out_tok": 0,
-          "usd": 0.0,
-          "stop": "http_400"
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.05,
+          "obs_ok": true,
+          "reason": "The agent looped, alternating clicks on the Description and Assigned to headers. Each header click replaces the previous sort, so no two-level sort was created. The final state sho",
+          "in_tok": 9717,
+          "out_tok": 729,
+          "usd": 0.026724,
+          "stop": "tool_use"
         }
       }
     },
@@ -4374,15 +4409,15 @@
           "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
-          "parse_ok": false,
-          "verdict": "http_400",
-          "p_success": 0.5,
-          "obs_ok": false,
-          "reason": "Absolute URLs not allowed inside tunnel\n",
-          "in_tok": 0,
-          "out_tok": 0,
-          "usd": 0.0,
-          "stop": "http_400"
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.04,
+          "obs_ok": true,
+          "reason": "The agent scrolled aimlessly and never located the Country code or Manager columns. It sorted by Location instead, and the final list shows no sort on either target field.",
+          "in_tok": 10017,
+          "out_tok": 737,
+          "usd": 0.027404,
+          "stop": "tool_use"
         }
       }
     },
@@ -4480,13 +4515,13 @@
         "claude-haiku-4-5-20251001": {
           "parse_ok": true,
           "verdict": "unsuccessful",
-          "p_success": 0.08,
+          "p_success": 0.15,
           "obs_ok": true,
-          "reason": "",
+          "reason": "The agent navigated to the Change application and created a filter for \"#SERIES-0b1bc839-0\", completing the initial steps. However, it failed to complete the core scheduling task. ",
           "in_tok": 8661,
-          "out_tok": 1024,
-          "usd": 0.013781,
-          "stop": "max_tokens"
+          "out_tok": 1097,
+          "usd": 0.014146,
+          "stop": "tool_use"
         },
         "claude-haiku-5-5": {
           "parse_ok": true,
@@ -4522,13 +4557,13 @@
         "claude-haiku-4-5-20251001": {
           "parse_ok": true,
           "verdict": "unsuccessful",
-          "p_success": 0.15,
+          "p_success": 0.08,
           "obs_ok": true,
-          "reason": "",
+          "reason": "The agent successfully navigated to the Change application and applied the correct filter for \"#SERIES-2db965b5-3\", but failed to edit and reschedule the change requests. The final",
           "in_tok": 8368,
-          "out_tok": 1024,
-          "usd": 0.013488,
-          "stop": "max_tokens"
+          "out_tok": 979,
+          "usd": 0.013263,
+          "stop": "tool_use"
         },
         "claude-haiku-5-5": {
           "parse_ok": true,
@@ -5205,13 +5240,13 @@
         "claude-haiku-5-5": {
           "parse_ok": true,
           "verdict": "unsuccessful",
-          "p_success": 0.03,
+          "p_success": 0.05,
           "obs_ok": true,
-          "reason": "",
+          "reason": "The final accessibility tree is still the 'New Record | Hardware' form, not a saved record. The last action clicked Submit (a1520), but the page did not navigate to a created asset",
           "in_tok": 7115,
-          "out_tok": 1024,
-          "usd": 0.012235,
-          "stop": "max_tokens"
+          "out_tok": 916,
+          "usd": 0.011695,
+          "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
           "parse_ok": true,
@@ -6684,15 +6719,15 @@
           "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
-          "parse_ok": false,
-          "verdict": "http_400",
+          "parse_ok": true,
+          "verdict": "successful",
           "p_success": 0.5,
           "obs_ok": false,
-          "reason": "Absolute URLs not allowed inside tunnel\n",
-          "in_tok": 0,
-          "out_tok": 0,
-          "usd": 0.0,
-          "stop": "http_400"
+          "reason": "The agent ordered a Dell XPS 13 (quantity 1, order REQ0010282), and that item does have OS and SSD size options. But the Requested Items filter looks broken: the URL shows `request",
+          "in_tok": 6949,
+          "out_tok": 1077,
+          "usd": 0.024668,
+          "stop": "tool_use"
         }
       }
     },
@@ -6716,14 +6751,14 @@
         },
         "claude-haiku-5-5": {
           "parse_ok": true,
-          "verdict": "unsuccessful",
-          "p_success": 0.3,
+          "verdict": "successful",
+          "p_success": 0.5,
           "obs_ok": false,
-          "reason": "",
+          "reason": "The visible trace shows the agent created the requested-for filter, moved to the Service Catalog, filled the software requirements field, set quantity to 7, and clicked through to ",
           "in_tok": 11459,
-          "out_tok": 1024,
-          "usd": 0.016579,
-          "stop": "max_tokens"
+          "out_tok": 1172,
+          "usd": 0.017319,
+          "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
           "parse_ok": false,
@@ -6957,25 +6992,25 @@
       "models": {
         "claude-haiku-4-5-20251001": {
           "parse_ok": true,
-          "verdict": "unsuccessful",
-          "p_success": 0.35,
+          "verdict": "successful",
+          "p_success": 0.92,
           "obs_ok": true,
-          "reason": "",
+          "reason": "The agent successfully navigated to Expense Lines, applied the filter for \"#28c4a59f-9\", and correctly calculated that 3 investments of $83,928 each (total $251,784) with returns o",
           "in_tok": 9463,
-          "out_tok": 1024,
-          "usd": 0.014583,
-          "stop": "max_tokens"
+          "out_tok": 789,
+          "usd": 0.013408,
+          "stop": "tool_use"
         },
         "claude-haiku-5-5": {
           "parse_ok": true,
           "verdict": "unsuccessful",
-          "p_success": 0.3,
+          "p_success": 0.15,
           "obs_ok": true,
-          "reason": "",
+          "reason": "The final Expense Lines view still reads \"Unfiltered Expense Lines list showing 1 to 20 of 2,805 records\" and shows rows with unrelated short descriptions (e.g., #57f0d7d7-3, #cfb4",
           "in_tok": 11107,
-          "out_tok": 1024,
-          "usd": 0.016227,
-          "stop": "max_tokens"
+          "out_tok": 1013,
+          "usd": 0.016172,
+          "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
           "parse_ok": true,
@@ -7093,26 +7128,26 @@
           "stop": "tool_use"
         },
         "claude-haiku-5-5": {
-          "parse_ok": false,
-          "verdict": "http_400",
-          "p_success": 0.5,
-          "obs_ok": false,
-          "reason": "Absolute URLs not allowed inside tunnel\n",
-          "in_tok": 0,
-          "out_tok": 0,
-          "usd": 0.0,
-          "stop": "http_400"
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.12,
+          "obs_ok": true,
+          "reason": "The final accessibility tree shows the Expense Lines list still labeled \"Unfiltered ... showing 1 to 20 of 2,797 records\" and includes entries with other tags (e.g., #803b91a1-3), ",
+          "in_tok": 11196,
+          "out_tok": 1284,
+          "usd": 0.017616,
+          "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
-          "parse_ok": false,
-          "verdict": "http_400",
-          "p_success": 0.5,
-          "obs_ok": false,
-          "reason": "Absolute URLs not allowed inside tunnel\n",
-          "in_tok": 0,
-          "out_tok": 0,
-          "usd": 0.0,
-          "stop": "http_400"
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.05,
+          "obs_ok": true,
+          "reason": "The filter was not applied (the list still shows 2,797 unfiltered records). The agent chose items from only the first 20 rows, so its selection is likely incomplete and not the opt",
+          "in_tok": 11196,
+          "out_tok": 887,
+          "usd": 0.031262,
+          "stop": "tool_use"
         }
       }
     },
@@ -7148,13 +7183,13 @@
         "claude-sonnet-5-5": {
           "parse_ok": true,
           "verdict": "unsuccessful",
-          "p_success": 0.2,
+          "p_success": 0.1,
           "obs_ok": true,
-          "reason": "",
+          "reason": "The agent built filter conditions but never clicked Run; the final page still shows the unfiltered list (809 records). The Default perspective condition is also unverified, and the",
           "in_tok": 10958,
-          "out_tok": 1024,
-          "usd": 0.032156,
-          "stop": "max_tokens"
+          "out_tok": 894,
+          "usd": 0.030856,
+          "stop": "tool_use"
         }
       }
     },
@@ -7356,15 +7391,15 @@
           "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
-          "parse_ok": false,
-          "verdict": "http_400",
-          "p_success": 0.5,
-          "obs_ok": false,
-          "reason": "Absolute URLs not allowed inside tunnel\n",
-          "in_tok": 0,
-          "out_tok": 0,
-          "usd": 0.0,
-          "stop": "http_400"
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.02,
+          "obs_ok": true,
+          "reason": "The agent never clicked Submit, so the record was not created. The final page is still the unsaved New Record form. No step fills the \"Run cost\" field, and the agent spent its last",
+          "in_tok": 11671,
+          "out_tok": 551,
+          "usd": 0.028852,
+          "stop": "tool_use"
         }
       }
     },
@@ -7682,25 +7717,25 @@
         },
         "claude-haiku-5-5": {
           "parse_ok": true,
-          "verdict": "unsuccessful",
-          "p_success": 0.3,
+          "verdict": "successful",
+          "p_success": 0.5,
           "obs_ok": false,
-          "reason": "",
+          "reason": "The final Order Status page (REQ0010286) confirms a submitted order for \"Apple MacBook Pro\", quantity 1, $1,099.99, via the service catalog, so the core ordering action appears to ",
           "in_tok": 11159,
-          "out_tok": 1024,
-          "usd": 0.016279,
-          "stop": "max_tokens"
+          "out_tok": 1109,
+          "usd": 0.016704,
+          "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
           "parse_ok": true,
           "verdict": "unsuccessful",
           "p_success": 0.15,
           "obs_ok": true,
-          "reason": "",
+          "reason": "The order was placed (REQ0010286, qty 1), but the agent never filled in the requested configuration {'You training': 'everything, take, consumer'}. It only clicked through to Order",
           "in_tok": 11159,
-          "out_tok": 1024,
-          "usd": 0.032558,
-          "stop": "max_tokens"
+          "out_tok": 1105,
+          "usd": 0.033368,
+          "stop": "tool_use"
         }
       }
     },
@@ -7862,13 +7897,13 @@
         "claude-sonnet-5-5": {
           "parse_ok": true,
           "verdict": "unsuccessful",
-          "p_success": 0.5,
+          "p_success": 0.15,
           "obs_ok": true,
-          "reason": "",
+          "reason": "The agent never visibly set the required configuration. Between opening the item and clicking Order Now, it made only one click and typed nothing. It could not have entered 'office",
           "in_tok": 10990,
-          "out_tok": 1024,
-          "usd": 0.03222,
-          "stop": "max_tokens"
+          "out_tok": 1008,
+          "usd": 0.03206,
+          "stop": "tool_use"
         }
       }
     },
@@ -7937,11 +7972,11 @@
           "verdict": "unsuccessful",
           "p_success": 0.3,
           "obs_ok": true,
-          "reason": "",
+          "reason": "The final page confirms a Loaner Laptop order REQ0010291 with quantity 5 and a submitted status, so an order exists. However, the trace shows the agent first submitted a separate o",
           "in_tok": 11372,
-          "out_tok": 1024,
-          "usd": 0.016492,
-          "stop": "max_tokens"
+          "out_tok": 1159,
+          "usd": 0.017167,
+          "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
           "parse_ok": true,
@@ -8028,15 +8063,15 @@
           "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
-          "parse_ok": false,
-          "verdict": "http_400",
-          "p_success": 0.5,
-          "obs_ok": false,
-          "reason": "Absolute URLs not allowed inside tunnel\n",
-          "in_tok": 0,
-          "out_tok": 0,
-          "usd": 0.0,
-          "stop": "http_400"
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.07,
+          "obs_ok": true,
+          "reason": "The agent reached the Hardware list but ended with the Personalize List Columns dialog open. The page shows no sort on Substate, Recently water and Cost, and the agent seems to hav",
+          "in_tok": 11087,
+          "out_tok": 683,
+          "usd": 0.029004,
+          "stop": "tool_use"
         }
       }
     },
@@ -8112,15 +8147,15 @@
           "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
-          "parse_ok": false,
-          "verdict": "http_400",
-          "p_success": 0.5,
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.15,
           "obs_ok": false,
-          "reason": "Absolute URLs not allowed inside tunnel\n",
-          "in_tok": 0,
-          "out_tok": 0,
-          "usd": 0.0,
-          "stop": "http_400"
+          "reason": "The visible final list is sorted by Name descending, not by a \"Ball form\" field, and the trace is truncated. The agent made many exploratory clicks and the last visible state is an",
+          "in_tok": 12004,
+          "out_tok": 1439,
+          "usd": 0.038398,
+          "stop": "tool_use"
         }
       }
     },
@@ -8448,15 +8483,15 @@
           "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
-          "parse_ok": false,
-          "verdict": "http_400",
-          "p_success": 0.5,
-          "obs_ok": false,
-          "reason": "Absolute URLs not allowed inside tunnel\n",
-          "in_tok": 0,
-          "out_tok": 0,
-          "usd": 0.0,
-          "stop": "http_400"
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.2,
+          "obs_ok": true,
+          "reason": "The agent built filter conditions but never clicked Run. The final list still reads \"Unfiltered Change Requests list showing 1 to 20 of 115 records\", so the filter was not applied.",
+          "in_tok": 11085,
+          "out_tok": 936,
+          "usd": 0.03153,
+          "stop": "tool_use"
         }
       }
     },
@@ -8658,15 +8693,15 @@
           "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
-          "parse_ok": false,
-          "verdict": "http_400",
-          "p_success": 0.5,
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.55,
           "obs_ok": false,
-          "reason": "Absolute URLs not allowed inside tunnel\n",
-          "in_tok": 0,
-          "out_tok": 0,
-          "usd": 0.0,
-          "stop": "http_400"
+          "reason": "The order was placed (REQ0010280, $1,100, Dell XPS 13). That matches the Development Laptop (PC) item's short description and price, as I recall them. The trace shows only one clic",
+          "in_tok": 5672,
+          "out_tok": 1175,
+          "usd": 0.023094,
+          "stop": "tool_use"
         }
       }
     },
@@ -8691,13 +8726,13 @@
         "claude-haiku-5-5": {
           "parse_ok": true,
           "verdict": "successful",
-          "p_success": 0.7,
-          "obs_ok": false,
-          "reason": "",
+          "p_success": 0.82,
+          "obs_ok": true,
+          "reason": "The agent opened the Service Catalog, selected the loaner laptop item, set duration to \"1 week\", entered the specified \"When do you need it\" text, set quantity to 4, and clicked or",
           "in_tok": 5225,
-          "out_tok": 1024,
-          "usd": 0.010345,
-          "stop": "max_tokens"
+          "out_tok": 773,
+          "usd": 0.00909,
+          "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
           "parse_ok": true,
@@ -8786,13 +8821,13 @@
         "claude-sonnet-5-5": {
           "parse_ok": true,
           "verdict": "unsuccessful",
-          "p_success": 0.5,
-          "obs_ok": true,
-          "reason": "",
+          "p_success": 0.12,
+          "obs_ok": false,
+          "reason": "The agent reached the Hardware list but spent most steps in the column personalization dialog. That dialog is still open at the end. The list shows no active sort, and the date col",
           "in_tok": 11245,
-          "out_tok": 1024,
-          "usd": 0.03273,
-          "stop": "max_tokens"
+          "out_tok": 1266,
+          "usd": 0.03515,
+          "stop": "tool_use"
         }
       }
     },
@@ -9036,15 +9071,15 @@
           "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
-          "parse_ok": false,
-          "verdict": "http_400",
+          "parse_ok": true,
+          "verdict": "successful",
           "p_success": 0.5,
           "obs_ok": false,
-          "reason": "Absolute URLs not allowed inside tunnel\n",
-          "in_tok": 0,
-          "out_tok": 0,
-          "usd": 0.0,
-          "stop": "http_400"
+          "reason": "The order was placed (REQ0010294, quantity 1, $1,000). The item shows as \"Dell XPS 13\", which is probably the short description of Development Laptop (PC). The trace shows only one",
+          "in_tok": 4810,
+          "out_tok": 1218,
+          "usd": 0.0218,
+          "stop": "tool_use"
         }
       }
     },
@@ -9235,15 +9270,15 @@
           "stop": "tool_use"
         },
         "claude-haiku-5-5": {
-          "parse_ok": false,
-          "verdict": "http_400",
-          "p_success": 0.5,
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.55,
           "obs_ok": false,
-          "reason": "Absolute URLs not allowed inside tunnel\n",
-          "in_tok": 0,
-          "out_tok": 0,
-          "usd": 0.0,
-          "stop": "http_400"
+          "reason": "The visible final rows are ordered descending by short description (SAP Sales > SAP Materials > SAP Financial > Sales forecast > Reset my password > Request for a new service > Rai",
+          "in_tok": 10829,
+          "out_tok": 1997,
+          "usd": 0.020814,
+          "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
           "parse_ok": false,
@@ -9332,13 +9367,13 @@
         "claude-sonnet-5-5": {
           "parse_ok": true,
           "verdict": "unsuccessful",
-          "p_success": 0.2,
-          "obs_ok": false,
-          "reason": "",
+          "p_success": 0.1,
+          "obs_ok": true,
+          "reason": "The final list rows are in mixed order: Czech Republic, then empty, then UK, then empty, then Japan, then South America. That doesn't match an ascending sort by country code and th",
           "in_tok": 11225,
-          "out_tok": 1024,
-          "usd": 0.03269,
-          "stop": "max_tokens"
+          "out_tok": 699,
+          "usd": 0.02944,
+          "stop": "tool_use"
         }
       }
     },
@@ -9478,13 +9513,13 @@
         "claude-haiku-4-5-20251001": {
           "parse_ok": true,
           "verdict": "unsuccessful",
-          "p_success": 0.08,
+          "p_success": 0.15,
           "obs_ok": true,
-          "reason": "",
+          "reason": "The agent successfully navigated to the Change application and created a filter for \"#SERIES-fd91bdc3-6\" entries. However, the core task of re-scheduling the change requests was no",
           "in_tok": 9164,
-          "out_tok": 1024,
-          "usd": 0.014284,
-          "stop": "max_tokens"
+          "out_tok": 945,
+          "usd": 0.013889,
+          "stop": "tool_use"
         },
         "claude-haiku-5-5": {
           "parse_ok": true,
@@ -9648,11 +9683,11 @@
           "verdict": "unsuccessful",
           "p_success": 0.15,
           "obs_ok": true,
-          "reason": "",
+          "reason": "The agent successfully created the filter and identified 2 matching change requests, but failed to properly reschedule them. The final state shows: (1) Both requests overlap with s",
           "in_tok": 9497,
-          "out_tok": 1024,
-          "usd": 0.014617,
-          "stop": "max_tokens"
+          "out_tok": 900,
+          "usd": 0.013997,
+          "stop": "tool_use"
         },
         "claude-haiku-5-5": {
           "parse_ok": true,
@@ -10004,13 +10039,13 @@
         "claude-sonnet-5-5": {
           "parse_ok": true,
           "verdict": "unsuccessful",
-          "p_success": 0.5,
-          "obs_ok": true,
-          "reason": "",
+          "p_success": 0.1,
+          "obs_ok": false,
+          "reason": "The final form shows CHG0030328 with an empty planned start date and only an end date filled, apparently unsaved. The agent kept going back and forth between the two records. There",
           "in_tok": 11315,
-          "out_tok": 1024,
-          "usd": 0.03287,
-          "stop": "max_tokens"
+          "out_tok": 958,
+          "usd": 0.03221,
+          "stop": "tool_use"
         }
       }
     },
@@ -10245,13 +10280,13 @@
         "claude-haiku-5-5": {
           "parse_ok": true,
           "verdict": "unsuccessful",
-          "p_success": 0.05,
+          "p_success": 0.04,
           "obs_ok": true,
-          "reason": "",
+          "reason": "The final accessibility tree still shows the form as \"New Record\" (not a saved user record), and several required values are visibly not set: Language is '-- None --' (should be En",
           "in_tok": 6889,
-          "out_tok": 1024,
-          "usd": 0.012009,
-          "stop": "max_tokens"
+          "out_tok": 1227,
+          "usd": 0.013024,
+          "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
           "parse_ok": true,
@@ -11514,15 +11549,15 @@
           "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
-          "parse_ok": false,
-          "verdict": "http_400",
-          "p_success": 0.5,
-          "obs_ok": false,
-          "reason": "Absolute URLs not allowed inside tunnel\n",
-          "in_tok": 0,
-          "out_tok": 0,
-          "usd": 0.0,
-          "stop": "http_400"
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.02,
+          "obs_ok": true,
+          "reason": "The agent never applied the required \"Short description\" filter. The final list is unfiltered, with 2,784 rows. The Number values it reported look made up and don't match the real ",
+          "in_tok": 11020,
+          "out_tok": 888,
+          "usd": 0.03092,
+          "stop": "tool_use"
         }
       }
     },
@@ -12040,13 +12075,13 @@
         "claude-haiku-4-5-20251001": {
           "parse_ok": true,
           "verdict": "unsuccessful",
-          "p_success": 0.35,
+          "p_success": 0.25,
           "obs_ok": true,
-          "reason": "",
+          "reason": "The agent navigated to the Expense Lines module but the filter creation process was problematic with repetitive failed attempts (steps 4-20). While the agent eventually provided in",
           "in_tok": 9285,
-          "out_tok": 1024,
-          "usd": 0.014405,
-          "stop": "max_tokens"
+          "out_tok": 1115,
+          "usd": 0.01486,
+          "stop": "tool_use"
         },
         "claude-haiku-5-5": {
           "parse_ok": true,
@@ -12816,15 +12851,15 @@
           "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
-          "parse_ok": false,
-          "verdict": "http_400",
-          "p_success": 0.5,
-          "obs_ok": false,
-          "reason": "Absolute URLs not allowed inside tunnel\n",
-          "in_tok": 0,
-          "out_tok": 0,
-          "usd": 0.0,
-          "stop": "http_400"
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.3,
+          "obs_ok": true,
+          "reason": "The agent set Windows 8 and clicked Order Now correctly the first time (step 6). The next page was the order confirmation. The agent misread it as a \"previously submitted request\" ",
+          "in_tok": 10762,
+          "out_tok": 663,
+          "usd": 0.028154,
+          "stop": "tool_use"
         }
       }
     },
@@ -13996,11 +14031,11 @@
           "verdict": "successful",
           "p_success": 0.68,
           "obs_ok": false,
-          "reason": "",
+          "reason": "The agent opened Hardware, then the Development Laptop (PC) item, and clicked Order Now. The final page shows request REQ0010034 with quantity 1. The ordered item is listed as \"Del",
           "in_tok": 5134,
-          "out_tok": 1024,
-          "usd": 0.020508,
-          "stop": "max_tokens"
+          "out_tok": 895,
+          "usd": 0.019218,
+          "stop": "tool_use"
         }
       }
     },
@@ -14193,13 +14228,13 @@
         "claude-haiku-5-5": {
           "parse_ok": true,
           "verdict": "unsuccessful",
-          "p_success": 0.05,
+          "p_success": 0.04,
           "obs_ok": true,
-          "reason": "",
+          "reason": "The agent toggled the \"Short description\" and \"Assigned to\" column headers roughly 25 times without reaching a stable combined sort. Each click replaced the previous sort, so the a",
           "in_tok": 9833,
-          "out_tok": 1024,
-          "usd": 0.014953,
-          "stop": "max_tokens"
+          "out_tok": 922,
+          "usd": 0.014443,
+          "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
           "parse_ok": true,
@@ -14235,13 +14270,13 @@
         "claude-haiku-5-5": {
           "parse_ok": true,
           "verdict": "unsuccessful",
-          "p_success": 0.08,
+          "p_success": 0.06,
           "obs_ok": false,
-          "reason": "",
+          "reason": "The trace is truncated in the middle, so the final sort state is only partly visible. The visible final page shows the Name column in descending order (USB-C power adapter through ",
           "in_tok": 10135,
-          "out_tok": 1024,
-          "usd": 0.015255,
-          "stop": "max_tokens"
+          "out_tok": 925,
+          "usd": 0.01476,
+          "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
           "parse_ok": false,
@@ -16788,11 +16823,11 @@
           "verdict": "unsuccessful",
           "p_success": 0.15,
           "obs_ok": true,
-          "reason": "",
+          "reason": "The agent navigated to the correct module but failed to properly apply the filter (final state shows \"No matches found\"). The agent provided investment numbers without performing t",
           "in_tok": 9012,
-          "out_tok": 1024,
-          "usd": 0.014132,
-          "stop": "max_tokens"
+          "out_tok": 1061,
+          "usd": 0.014317,
+          "stop": "tool_use"
         },
         "claude-haiku-5-5": {
           "parse_ok": true,
@@ -17310,15 +17345,15 @@
           "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
-          "parse_ok": false,
-          "verdict": "http_400",
-          "p_success": 0.5,
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.25,
           "obs_ok": false,
-          "reason": "Absolute URLs not allowed inside tunnel\n",
-          "in_tok": 0,
-          "out_tok": 0,
-          "usd": 0.0,
-          "stop": "http_400"
+          "reason": "The agent filled Short description, Caller and Description and apparently submitted, since the final page is the list view. The Knowledge fill failed repeatedly. It's unclear wheth",
+          "in_tok": 10473,
+          "out_tok": 1055,
+          "usd": 0.031496,
+          "stop": "tool_use"
         }
       }
     },
@@ -17562,15 +17597,15 @@
           "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
-          "parse_ok": false,
-          "verdict": "http_400",
-          "p_success": 0.5,
-          "obs_ok": false,
-          "reason": "Absolute URLs not allowed inside tunnel\n",
-          "in_tok": 0,
-          "out_tok": 0,
-          "usd": 0.0,
-          "stop": "http_400"
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.05,
+          "obs_ok": true,
+          "reason": "The agent never set the required configuration {'Month attorney': 'perhaps, interesting, bit'}. Its own reasoning says it could not find a field for it, and it clicked \"Order Now\" ",
+          "in_tok": 10354,
+          "out_tok": 603,
+          "usd": 0.026738,
+          "stop": "tool_use"
         }
       }
     },
@@ -17605,14 +17640,14 @@
         },
         "claude-sonnet-5-5": {
           "parse_ok": true,
-          "verdict": "successful",
-          "p_success": 0.6,
+          "verdict": "unsuccessful",
+          "p_success": 0.4,
           "obs_ok": false,
-          "reason": "",
+          "reason": "The agent reached the Apple MacBook Pro 15\" item page. At step 26 it clicked Order Now, which led to an order status page, so an order of quantity 1 was probably placed. The 'Choic",
           "in_tok": 10588,
-          "out_tok": 1024,
-          "usd": 0.031416,
-          "stop": "max_tokens"
+          "out_tok": 971,
+          "usd": 0.030886,
+          "stop": "tool_use"
         }
       }
     },
@@ -17730,15 +17765,15 @@
           "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
-          "parse_ok": false,
-          "verdict": "http_400",
-          "p_success": 0.5,
-          "obs_ok": false,
-          "reason": "Absolute URLs not allowed inside tunnel\n",
-          "in_tok": 0,
-          "out_tok": 0,
-          "usd": 0.0,
-          "stop": "http_400"
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.15,
+          "obs_ok": true,
+          "reason": "The agent never set the required \"Dinner back\" field. It decided that field was invalid and ignored it. It also placed at least three separate orders, in steps 14, 27 and 31, so du",
+          "in_tok": 10288,
+          "out_tok": 762,
+          "usd": 0.028196,
+          "stop": "tool_use"
         }
       }
     },
@@ -18950,13 +18985,13 @@
         "claude-sonnet-5-5": {
           "parse_ok": true,
           "verdict": "successful",
-          "p_success": 0.68,
+          "p_success": 0.75,
           "obs_ok": true,
-          "reason": "",
+          "reason": "The order was submitted (REQ0010052, quantity 1, $1,000) from the Development Laptop (PC) catalog item. The agent's reasoning says Ubuntu and 250 GB were already selected, but the ",
           "in_tok": 5609,
-          "out_tok": 1024,
-          "usd": 0.021458,
-          "stop": "max_tokens"
+          "out_tok": 1061,
+          "usd": 0.021828,
+          "stop": "tool_use"
         }
       }
     },

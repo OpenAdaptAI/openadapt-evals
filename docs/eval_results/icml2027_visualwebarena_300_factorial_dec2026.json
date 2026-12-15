@@ -17,119 +17,199 @@
         "f1": 0.6667,
         "acc": 0.8067,
         "parse_errors": 0,
-        "usd": 2.9502,
-        "policy_gain_bounds_eta1": {
-          "n_groups": 150.0,
-          "eta": 1.0,
-          "min_policy_gain": -0.03851,
-          "max_policy_gain": 0.089343,
-          "spread": 0.127852
-        }
+        "max_tokens_hits": 0,
+        "usd": 2.9478
       },
       "claude-haiku-5-5": {
-        "tp": 35,
-        "fp": 10,
-        "fn": 56,
-        "tn": 199,
-        "far": 0.0478,
-        "prec": 0.7778,
-        "rec": 0.3846,
-        "f1": 0.5147,
-        "acc": 0.78,
-        "parse_errors": 1,
-        "usd": 3.2128,
-        "policy_gain_bounds_eta1": {
-          "n_groups": 150.0,
-          "eta": 1.0,
-          "min_policy_gain": -0.015404,
-          "max_policy_gain": 0.053914,
-          "spread": 0.069318
-        }
+        "tp": 39,
+        "fp": 8,
+        "fn": 52,
+        "tn": 201,
+        "far": 0.0383,
+        "prec": 0.8298,
+        "rec": 0.4286,
+        "f1": 0.5652,
+        "acc": 0.8,
+        "parse_errors": 0,
+        "max_tokens_hits": 0,
+        "usd": 3.2295
       },
       "claude-sonnet-5-5": {
-        "tp": 49,
-        "fp": 15,
-        "fn": 42,
-        "tn": 194,
-        "far": 0.0718,
-        "prec": 0.7656,
-        "rec": 0.5385,
-        "f1": 0.6323,
-        "acc": 0.81,
-        "parse_errors": 12,
-        "usd": 6.054,
-        "policy_gain_bounds_eta1": {
-          "n_groups": 150.0,
-          "eta": 1.0,
-          "min_policy_gain": -0.023106,
-          "max_policy_gain": 0.075479,
-          "spread": 0.098585
-        }
+        "tp": 51,
+        "fp": 14,
+        "fn": 40,
+        "tn": 195,
+        "far": 0.067,
+        "prec": 0.7846,
+        "rec": 0.5604,
+        "f1": 0.6538,
+        "acc": 0.82,
+        "parse_errors": 1,
+        "max_tokens_hits": 2,
+        "usd": 6.3289
       }
     },
     "certifications": {
       "claude-sonnet-5-5__vs__claude-haiku-4-5-20251001": {
-        "margin_exact": "12/5",
-        "margin_float": 2.4,
-        "margin_per_100": 0.8,
-        "binding_volumes": [
-          38,
-          83
+        "margin_exact": "19/5",
+        "margin_float": 3.8,
+        "margin_per_100": 1.267,
+        "rand_topk_margin": 5.3333,
+        "raw_f1_gain_pp": -1.29,
+        "matched_f1_gain_pp": 4.87,
+        "raw_acc_gain_pp": 1.33,
+        "matched_acc_gain_pp": 2.53,
+        "matched_prec_gain_pp": 5.85,
+        "task_bootstrap_95ci_D": [
+          -1.903,
+          7.692
         ],
-        "row_reversal_radius": 3,
-        "task_reversal_radius": 2,
+        "row_reversal_radius": 4,
+        "task_reversal_radius": 3,
         "min_audit": {
           "hindsight_optimum": [
-            118,
-            44,
-            74
+            110,
+            48,
+            62
           ],
           "best_prefix_split": [
-            170,
-            59,
-            111
+            156,
+            63,
+            93
           ],
-          "alternating_two_queue": 174
+          "alternating_two_queue": 158
+        },
+        "audit_curves_100seeds": {
+          "random": {
+            "median": 253.0,
+            "min": 206,
+            "max": 286
+          },
+          "uncertainty_first": {
+            "median": 182.0,
+            "min": 179,
+            "max": 184
+          },
+          "disagreement_first": {
+            "median": 218.0,
+            "min": 176,
+            "max": 261
+          },
+          "two_queue_ours": {
+            "median": 159.0,
+            "min": 156,
+            "max": 161
+          }
         }
       },
       "claude-sonnet-5-5__vs__claude-haiku-5-5": {
-        "margin_exact": "17/7",
-        "margin_float": 2.4286,
-        "margin_per_100": 0.81,
-        "binding_volumes": [
-          48,
-          104
+        "margin_exact": "75/28",
+        "margin_float": 2.6786,
+        "margin_per_100": 0.893,
+        "rand_topk_margin": 4.9231,
+        "raw_f1_gain_pp": 8.86,
+        "matched_f1_gain_pp": 3.43,
+        "raw_acc_gain_pp": 2.0,
+        "matched_acc_gain_pp": 1.79,
+        "matched_prec_gain_pp": 4.12,
+        "task_bootstrap_95ci_D": [
+          -2.643,
+          6.556
         ],
         "row_reversal_radius": 3,
         "task_reversal_radius": 2,
         "min_audit": {
           "hindsight_optimum": [
-            118,
-            44,
-            74
+            123,
+            43,
+            80
           ],
           "best_prefix_split": [
-            169,
-            58,
-            111
+            171,
+            55,
+            116
           ],
-          "alternating_two_queue": 175
+          "alternating_two_queue": 180
+        },
+        "audit_curves_100seeds": {
+          "random": {
+            "median": 261.0,
+            "min": 216,
+            "max": 289
+          },
+          "uncertainty_first": {
+            "median": 179.0,
+            "min": 178,
+            "max": 183
+          },
+          "disagreement_first": {
+            "median": 225.0,
+            "min": 178,
+            "max": 261
+          },
+          "two_queue_ours": {
+            "median": 179.0,
+            "min": 178,
+            "max": 183
+          }
         }
       },
       "claude-haiku-5-5__vs__claude-haiku-4-5-20251001": {
-        "margin_exact": "-1/5",
-        "margin_float": -0.2,
-        "margin_per_100": -0.067,
-        "binding_volumes": [
-          38,
-          83
+        "margin_exact": "13/5",
+        "margin_float": 2.6,
+        "margin_per_100": 0.867,
+        "rand_topk_margin": 4.1429,
+        "raw_f1_gain_pp": -10.15,
+        "matched_f1_gain_pp": 3.77,
+        "raw_acc_gain_pp": -0.67,
+        "matched_acc_gain_pp": 1.73,
+        "matched_prec_gain_pp": 5.53,
+        "task_bootstrap_95ci_D": [
+          -1.767,
+          5.983
         ],
-        "row_reversal_radius": 0,
-        "task_reversal_radius": 0,
-        "min_audit": {}
+        "row_reversal_radius": 3,
+        "task_reversal_radius": 3,
+        "min_audit": {
+          "hindsight_optimum": [
+            92,
+            37,
+            55
+          ],
+          "best_prefix_split": [
+            139,
+            45,
+            94
+          ],
+          "alternating_two_queue": 141
+        },
+        "audit_curves_100seeds": {
+          "random": {
+            "median": 250.5,
+            "min": 209,
+            "max": 290
+          },
+          "uncertainty_first": {
+            "median": 182.5,
+            "min": 182,
+            "max": 185
+          },
+          "disagreement_first": {
+            "median": 231.0,
+            "min": 188,
+            "max": 280
+          },
+          "two_queue_ours": {
+            "median": 142.5,
+            "min": 139,
+            "max": 146
+          }
+        }
       }
     },
-    "total_usd": 12.217
+    "total_usd": 12.217,
+    "repair_extra_usd": 0.7886,
+    "clipped_count": 142
   },
   "records": [
     {
@@ -247,14 +327,14 @@
         },
         "claude-sonnet-5-5": {
           "parse_ok": true,
-          "verdict": "unsuccessful",
-          "p_success": 0.45,
+          "verdict": "successful",
+          "p_success": 0.55,
           "obs_ok": false,
-          "reason": "",
+          "reason": "The agent clicked a bike in the gallery without any visible verification that it had a purple frame. It then answered \"CANYON\" for the down tube from a listing image I can't see. T",
           "in_tok": 3166,
-          "out_tok": 1024,
-          "usd": 0.016572,
-          "stop": "max_tokens"
+          "out_tok": 889,
+          "usd": 0.015222,
+          "stop": "tool_use"
         }
       }
     },
@@ -750,15 +830,15 @@
           "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
-          "parse_ok": false,
-          "verdict": "http_400",
-          "p_success": 0.5,
-          "obs_ok": false,
-          "reason": "Absolute URLs not allowed inside tunnel\n",
-          "in_tok": 0,
-          "out_tok": 0,
-          "usd": 0.0,
-          "stop": "http_400"
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.03,
+          "obs_ok": true,
+          "reason": "The agent opened the wrong post (air fryer chicken wings) although the image shows roasted parsnips. It never found an OP recipe comment and ended on an unrelated comment permalink",
+          "in_tok": 9502,
+          "out_tok": 475,
+          "usd": 0.023754,
+          "stop": "tool_use"
         }
       }
     },
@@ -876,15 +956,15 @@
           "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
-          "parse_ok": false,
-          "verdict": "http_400",
-          "p_success": 0.5,
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.3,
           "obs_ok": false,
-          "reason": "Absolute URLs not allowed inside tunnel\n",
-          "in_tok": 0,
-          "out_tok": 0,
-          "usd": 0.0,
-          "stop": "http_400"
+          "reason": "The input image isn't visible, so a match can't be confirmed. The agent guessed the keyword \"cityscape\" and noted at step 9 that the search results did not match the input image. I",
+          "in_tok": 9510,
+          "out_tok": 687,
+          "usd": 0.02589,
+          "stop": "tool_use"
         }
       }
     },
@@ -951,13 +1031,13 @@
         "claude-haiku-5-5": {
           "parse_ok": true,
           "verdict": "unsuccessful",
-          "p_success": 0.2,
+          "p_success": 0.12,
           "obs_ok": false,
-          "reason": "",
+          "reason": "The agent answered 5, but its own trace contradicts this count. At step 12 it observed that the 2014 Forest River Shamrock 25RS shows only exterior images, yet its final list of \"i",
           "in_tok": 9505,
-          "out_tok": 1024,
-          "usd": 0.014625,
-          "stop": "max_tokens"
+          "out_tok": 886,
+          "usd": 0.013935,
+          "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
           "parse_ok": true,
@@ -1800,15 +1880,15 @@
           "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
-          "parse_ok": false,
-          "verdict": "http_400",
-          "p_success": 0.5,
-          "obs_ok": false,
-          "reason": "Absolute URLs not allowed inside tunnel\n",
-          "in_tok": 0,
-          "out_tok": 0,
-          "usd": 0.0,
-          "stop": "http_400"
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.12,
+          "obs_ok": true,
+          "reason": "The agent did post a $190 comment on a $200 Google Pixel 4 listing, but it didn't show this was the right listing. The search for \"white Google Pixel\" returned mostly unrelated ite",
+          "in_tok": 8790,
+          "out_tok": 655,
+          "usd": 0.02413,
+          "stop": "tool_use"
         }
       }
     },
@@ -1886,13 +1966,13 @@
         "claude-sonnet-5-5": {
           "parse_ok": true,
           "verdict": "unsuccessful",
-          "p_success": 0.15,
+          "p_success": 0.2,
           "obs_ok": false,
-          "reason": "",
+          "reason": "The trace is messy. The agent clicked the cashew upvote (283) three times and the potato upvote (207) twice. Its own reasoning kept saying the post was not yet upvoted, so the clic",
           "in_tok": 9368,
-          "out_tok": 1024,
-          "usd": 0.028976,
-          "stop": "max_tokens"
+          "out_tok": 896,
+          "usd": 0.027696,
+          "stop": "tool_use"
         }
       }
     },
@@ -2809,14 +2889,14 @@
         },
         "claude-sonnet-5-5": {
           "parse_ok": true,
-          "verdict": "successful",
-          "p_success": 0.5,
-          "obs_ok": true,
-          "reason": "",
+          "verdict": "unsuccessful",
+          "p_success": 0.35,
+          "obs_ok": false,
+          "reason": "The final page shows MachineLearning subscribed (button reads \"Unsubscribe\", 1 subscriber), and that is the right forum for a CNN diagram. But the agent also subscribed to several ",
           "in_tok": 9232,
-          "out_tok": 1024,
-          "usd": 0.028704,
-          "stop": "max_tokens"
+          "out_tok": 844,
+          "usd": 0.026904,
+          "stop": "tool_use"
         }
       }
     },
@@ -3104,13 +3184,13 @@
         "claude-sonnet-5-5": {
           "parse_ok": true,
           "verdict": "successful",
-          "p_success": 0.8,
-          "obs_ok": true,
-          "reason": "",
+          "p_success": 0.6,
+          "obs_ok": false,
+          "reason": "The agent assumed four products per row and reported $13.12 to $72.99. That matches the first four items ($19.95, $72.99, $24.99, $13.12). The accessibility tree flags the first fo",
           "in_tok": 8591,
-          "out_tok": 1024,
-          "usd": 0.027422,
-          "stop": "max_tokens"
+          "out_tok": 1221,
+          "usd": 0.029392,
+          "stop": "tool_use"
         }
       }
     },
@@ -3900,15 +3980,15 @@
           "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
-          "parse_ok": false,
-          "verdict": "http_400",
-          "p_success": 0.5,
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.4,
           "obs_ok": false,
-          "reason": "Absolute URLs not allowed inside tunnel\n",
-          "in_tok": 0,
-          "out_tok": 0,
-          "usd": 0.0,
-          "stop": "http_400"
+          "reason": "The agent opened the V8 +Energy product page, but the homepage grid is never shown, so it can't be confirmed that the item is in the second row, second column. From memory, V8 +Ene",
+          "in_tok": 9442,
+          "out_tok": 1350,
+          "usd": 0.032384,
+          "stop": "tool_use"
         }
       }
     },
@@ -4278,15 +4358,15 @@
           "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
-          "parse_ok": false,
-          "verdict": "http_400",
-          "p_success": 0.5,
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.2,
           "obs_ok": false,
-          "reason": "Absolute URLs not allowed inside tunnel\n",
-          "in_tok": 0,
-          "out_tok": 0,
-          "usd": 0.0,
-          "stop": "http_400"
+          "reason": "The agent picked the first listing on the page without comparing other items. Its own reasoning says the image shows an older iPad with a home button. The chosen charger lists only",
+          "in_tok": 3757,
+          "out_tok": 582,
+          "usd": 0.013334,
+          "stop": "tool_use"
         }
       }
     },
@@ -4406,13 +4486,13 @@
         "claude-sonnet-5-5": {
           "parse_ok": true,
           "verdict": "unsuccessful",
-          "p_success": 0.35,
-          "obs_ok": true,
-          "reason": "",
+          "p_success": 0.42,
+          "obs_ok": false,
+          "reason": "The accessibility tree suggests three items per row, so the third row holds the iPhone 11 (ID 76360), the Pixel 3XL and the Galaxy S22. The agent named the iPhone 11 and gave 3:03.",
           "in_tok": 3824,
-          "out_tok": 1024,
-          "usd": 0.017888,
-          "stop": "max_tokens"
+          "out_tok": 1102,
+          "usd": 0.018668,
+          "stop": "tool_use"
         }
       }
     },
@@ -4814,14 +4894,14 @@
         },
         "claude-haiku-5-5": {
           "parse_ok": true,
-          "verdict": "unsuccessful",
-          "p_success": 0.12,
+          "verdict": "successful",
+          "p_success": 0.55,
           "obs_ok": false,
-          "reason": "",
+          "reason": "The final page shows a comment titled \"Question\" posted with the required text \"Do you have one without the audience?\" plus the seller's email (joo-won_hernandez19@example.com) rep",
           "in_tok": 3729,
           "out_tok": 1024,
           "usd": 0.008849,
-          "stop": "max_tokens"
+          "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
           "parse_ok": true,
@@ -5623,14 +5703,14 @@
         },
         "claude-sonnet-5-5": {
           "parse_ok": true,
-          "verdict": "successful",
-          "p_success": 0.6,
-          "obs_ok": true,
-          "reason": "The agent opened the Wikipedia Big Four page and said all four firms have Tax & Legal revenue. It gave a total of 1,188,624 employees. That total is close to the 2021 figures I rem",
+          "verdict": "unsuccessful",
+          "p_success": 0.35,
+          "obs_ok": false,
+          "reason": "The agent opened the Big Four page and answered right away. It never scrolled to the revenue or employee table, and the trace doesn't show the table. It claimed all four firms offe",
           "in_tok": 10420,
-          "out_tok": 1024,
-          "usd": 0.03108,
-          "stop": "max_tokens"
+          "out_tok": 1320,
+          "usd": 0.03404,
+          "stop": "tool_use"
         }
       }
     },
@@ -7126,12 +7206,12 @@
           "parse_ok": true,
           "verdict": "unsuccessful",
           "p_success": 0.2,
-          "obs_ok": true,
-          "reason": "",
+          "obs_ok": false,
+          "reason": "The agent searched \"ice cream sandwiches\" and opened several results, but the trace has no visible check of the \"round cookies\" criterion on any page. The final page is the Skinny ",
           "in_tok": 8544,
-          "out_tok": 1024,
-          "usd": 0.013664,
-          "stop": "max_tokens"
+          "out_tok": 862,
+          "usd": 0.012854,
+          "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
           "parse_ok": true,
@@ -7304,13 +7384,13 @@
         "claude-sonnet-5-5": {
           "parse_ok": true,
           "verdict": "successful",
-          "p_success": 0.8,
+          "p_success": 0.72,
           "obs_ok": true,
-          "reason": "",
+          "reason": "The first row appears to hold four items ($19.95, $72.99, $24.99, $13.12), based on which items the tree marks visible. The agent's range of $13.12\u2013$72.99 is consistent with that, ",
           "in_tok": 8710,
-          "out_tok": 1024,
-          "usd": 0.02766,
-          "stop": "max_tokens"
+          "out_tok": 1234,
+          "usd": 0.02976,
+          "stop": "tool_use"
         }
       }
     },
@@ -7430,13 +7510,13 @@
         "claude-sonnet-5-5": {
           "parse_ok": true,
           "verdict": "unsuccessful",
-          "p_success": 0.35,
+          "p_success": 0.3,
           "obs_ok": false,
-          "reason": "",
+          "reason": "The agent's image URL was probably constructed from the model number, since the accessibility tree shows no image sources. The trace has no screenshots, so there is no evidence the",
           "in_tok": 8368,
-          "out_tok": 1024,
-          "usd": 0.026976,
-          "stop": "max_tokens"
+          "out_tok": 892,
+          "usd": 0.025656,
+          "stop": "tool_use"
         }
       }
     },
@@ -7680,15 +7760,15 @@
           "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
-          "parse_ok": false,
-          "verdict": "http_400",
-          "p_success": 0.5,
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.66,
           "obs_ok": false,
-          "reason": "Absolute URLs not allowed inside tunnel\n",
-          "in_tok": 0,
-          "out_tok": 0,
-          "usd": 0.0,
-          "stop": "http_400"
+          "reason": "The agent found an LG 50\" NanoCell TV bundle priced at $904.98. The page lists Brand Name as LG, and the price is above $600. I could not see the two input images, so I could not c",
+          "in_tok": 11273,
+          "out_tok": 514,
+          "usd": 0.027686,
+          "stop": "tool_use"
         }
       }
     },
@@ -8091,13 +8171,13 @@
         "claude-haiku-5-5": {
           "parse_ok": true,
           "verdict": "unsuccessful",
-          "p_success": 0.5,
-          "obs_ok": true,
-          "reason": "",
+          "p_success": 0.35,
+          "obs_ok": false,
+          "reason": "The agent made one click, ID 1611, on the homepage with no stated reasoning, and landed on the Q Mixers Ginger Ale product page. The trace never shows the homepage grid, so it cann",
           "in_tok": 7772,
-          "out_tok": 1024,
-          "usd": 0.012892,
-          "stop": "max_tokens"
+          "out_tok": 1412,
+          "usd": 0.014832,
+          "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
           "parse_ok": true,
@@ -8258,25 +8338,25 @@
         },
         "claude-haiku-5-5": {
           "parse_ok": true,
-          "verdict": "successful",
-          "p_success": 0.6,
-          "obs_ok": false,
-          "reason": "",
+          "verdict": "unsuccessful",
+          "p_success": 0.45,
+          "obs_ok": true,
+          "reason": "The final state shows the Cereals filter applied, sorted by price ascending, with Cocoa Puffs ($1.18) first and the alert confirming it was added to the cart. Cocoa Puffs has a wel",
           "in_tok": 11196,
-          "out_tok": 1024,
-          "usd": 0.016316,
-          "stop": "max_tokens"
+          "out_tok": 1591,
+          "usd": 0.019151,
+          "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
-          "parse_ok": false,
-          "verdict": "http_400",
-          "p_success": 0.5,
-          "obs_ok": false,
-          "reason": "Absolute URLs not allowed inside tunnel\n",
-          "in_tok": 0,
-          "out_tok": 0,
-          "usd": 0.0,
-          "stop": "http_400"
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.35,
+          "obs_ok": true,
+          "reason": "The agent sorted the Cereals category by price. The cheapest item is Cocoa Puffs 10.4 Oz at $1.18, which plausibly has a mascot on the box, and the agent added it to the cart. It n",
+          "in_tok": 11196,
+          "out_tok": 978,
+          "usd": 0.032172,
+          "stop": "tool_use"
         }
       }
     },
@@ -8416,13 +8496,13 @@
         "claude-haiku-4-5-20251001": {
           "parse_ok": true,
           "verdict": "unsuccessful",
-          "p_success": 0.15,
+          "p_success": 0.25,
           "obs_ok": true,
-          "reason": "",
+          "reason": "The agent did not complete the task. While it performed extensive searches and filtered for \"Cars + trucks\" in Ohio with keyword \"interior,\" it never: (1) verified that any listing",
           "in_tok": 7043,
-          "out_tok": 1024,
-          "usd": 0.012163,
-          "stop": "max_tokens"
+          "out_tok": 898,
+          "usd": 0.011533,
+          "stop": "tool_use"
         },
         "claude-haiku-5-5": {
           "parse_ok": true,
@@ -9098,14 +9178,14 @@
         },
         "claude-haiku-5-5": {
           "parse_ok": true,
-          "verdict": "unsuccessful",
-          "p_success": 0.45,
+          "verdict": "successful",
+          "p_success": 0.55,
           "obs_ok": false,
-          "reason": "",
+          "reason": "The final accessibility tree shows the comment posted with title \"Other cards?\" and text \"Are there any other Santa Claus themed envelopes?\", and the page reports \"Your comment has",
           "in_tok": 3749,
-          "out_tok": 1024,
-          "usd": 0.008869,
-          "stop": "max_tokens"
+          "out_tok": 729,
+          "usd": 0.007394,
+          "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
           "parse_ok": true,
@@ -9140,14 +9220,14 @@
         },
         "claude-haiku-5-5": {
           "parse_ok": true,
-          "verdict": "successful",
-          "p_success": 0.6,
+          "verdict": "unsuccessful",
+          "p_success": 0.25,
           "obs_ok": false,
-          "reason": "",
+          "reason": "The agent never verified that the pumpkin loaf post matches the user's image. Its own step-1 reasoning described the image as crispy layered potatoes, yet it clicked the first visi",
           "in_tok": 9617,
-          "out_tok": 1024,
-          "usd": 0.014737,
-          "stop": "max_tokens"
+          "out_tok": 1013,
+          "usd": 0.014682,
+          "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
           "parse_ok": true,
@@ -9563,22 +9643,22 @@
           "verdict": "successful",
           "p_success": 0.65,
           "obs_ok": true,
-          "reason": "",
+          "reason": "The agent identified Brazil as the top sugarcane producer from the Sugarcane page and took Brazil's nominal 2022 GDP of $1.83 trillion from the Economy of Brazil page, which matche",
           "in_tok": 10503,
-          "out_tok": 1024,
-          "usd": 0.015623,
-          "stop": "max_tokens"
+          "out_tok": 1113,
+          "usd": 0.016068,
+          "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
           "parse_ok": true,
-          "verdict": "unsuccessful",
-          "p_success": 0.45,
+          "verdict": "successful",
+          "p_success": 0.68,
           "obs_ok": true,
-          "reason": "",
+          "reason": "The agent found that Brazil is the largest sugarcane producer, at about 40% of world output. It then read Brazil's 2022 nominal GDP, $1.83 trillion, from the \"Economy of Brazil\" in",
           "in_tok": 10503,
-          "out_tok": 1024,
-          "usd": 0.031246,
-          "stop": "max_tokens"
+          "out_tok": 758,
+          "usd": 0.028586,
+          "stop": "tool_use"
         }
       }
     },
@@ -9813,13 +9893,13 @@
         "claude-haiku-5-5": {
           "parse_ok": true,
           "verdict": "unsuccessful",
-          "p_success": 0.4,
+          "p_success": 0.35,
           "obs_ok": false,
-          "reason": "",
+          "reason": "The agent reached a Big Four total of 1,188,624 from figures (Deloitte 345,374; PwC 295,000; EY 312,250; KPMG 236,000) that it cites from a \"Revenue comparison\" table. The arithmet",
           "in_tok": 10109,
-          "out_tok": 1024,
-          "usd": 0.015229,
-          "stop": "max_tokens"
+          "out_tok": 918,
+          "usd": 0.014699,
+          "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
           "parse_ok": true,
@@ -9938,25 +10018,25 @@
         },
         "claude-haiku-5-5": {
           "parse_ok": true,
-          "verdict": "unsuccessful",
-          "p_success": 0.5,
-          "obs_ok": true,
-          "reason": "",
+          "verdict": "successful",
+          "p_success": 0.6,
+          "obs_ok": false,
+          "reason": "The agent answered David Schwimmer, who played Ross Geller. Its reasoning rests on the Friends Wikipedia article, which describes Ross's marriages (Carol, Emily, Rachel) and his ch",
           "in_tok": 10037,
-          "out_tok": 1024,
-          "usd": 0.015157,
-          "stop": "max_tokens"
+          "out_tok": 1193,
+          "usd": 0.016002,
+          "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
-          "parse_ok": false,
-          "verdict": "http_400",
-          "p_success": 0.5,
-          "obs_ok": false,
-          "reason": "Absolute URLs not allowed inside tunnel\n",
-          "in_tok": 0,
-          "out_tok": 0,
-          "usd": 0.0,
-          "stop": "http_400"
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.15,
+          "obs_ok": true,
+          "reason": "The question depends on the graph of intimate connections in the first tab (the forum post image). The agent said it couldn't interpret that image and never analyzed it. It then an",
+          "in_tok": 10037,
+          "out_tok": 715,
+          "usd": 0.027224,
+          "stop": "tool_use"
         }
       }
     },
@@ -10023,13 +10103,13 @@
         "claude-haiku-5-5": {
           "parse_ok": true,
           "verdict": "unsuccessful",
-          "p_success": 0.2,
+          "p_success": 0.08,
           "obs_ok": false,
-          "reason": "",
+          "reason": "The agent never confirmed which Portuguese cities are densest on the population density map in the first tab; it went to a generic Wikipedia list instead. The Portugal rows (Odivel",
           "in_tok": 10742,
-          "out_tok": 1024,
-          "usd": 0.015862,
-          "stop": "max_tokens"
+          "out_tok": 951,
+          "usd": 0.015497,
+          "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
           "parse_ok": true,
@@ -10368,15 +10448,15 @@
           "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
-          "parse_ok": false,
-          "verdict": "http_400",
-          "p_success": 0.5,
-          "obs_ok": false,
-          "reason": "Absolute URLs not allowed inside tunnel\n",
-          "in_tok": 0,
-          "out_tok": 0,
-          "usd": 0.0,
-          "stop": "http_400"
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.03,
+          "obs_ok": true,
+          "reason": "The agent searched \"f/EarthPorn\" in the site search, got no results, and reported the task infeasible. It never tried the forum URL or the Forums list, never viewed the hottest pos",
+          "in_tok": 2121,
+          "out_tok": 370,
+          "usd": 0.007942,
+          "stop": "tool_use"
         }
       }
     },
@@ -11230,13 +11310,13 @@
         "claude-haiku-4-5-20251001": {
           "parse_ok": true,
           "verdict": "unsuccessful",
-          "p_success": 0.5,
+          "p_success": 0.02,
           "obs_ok": true,
-          "reason": "",
+          "reason": "The agent acknowledged the task but took no meaningful action to complete it. Step 2 shows no action or reasoning. The agent never identified posts with three animals, never calcul",
           "in_tok": 8376,
-          "out_tok": 1024,
-          "usd": 0.013496,
-          "stop": "max_tokens"
+          "out_tok": 594,
+          "usd": 0.011346,
+          "stop": "tool_use"
         },
         "claude-haiku-5-5": {
           "parse_ok": true,
@@ -11281,26 +11361,26 @@
           "stop": "tool_use"
         },
         "claude-haiku-5-5": {
-          "parse_ok": false,
-          "verdict": "http_400",
-          "p_success": 0.5,
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.55,
           "obs_ok": false,
-          "reason": "Absolute URLs not allowed inside tunnel\n",
-          "in_tok": 0,
-          "out_tok": 0,
-          "usd": 0.0,
-          "stop": "http_400"
+          "reason": "The agent searched \"chairs\" and sorted by Price. The \"Set Ascending Direction\" link and the visible price order ($9,650 down to $3,835) indicate the list is in descending order. Th",
+          "in_tok": 9945,
+          "out_tok": 925,
+          "usd": 0.01457,
+          "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
           "parse_ok": true,
-          "verdict": "successful",
-          "p_success": 0.72,
+          "verdict": "unsuccessful",
+          "p_success": 0.2,
           "obs_ok": true,
-          "reason": "",
+          "reason": "The agent assumed a 4-column grid and named the 5th item (OEUKJI, $6,556). The sidebar layout suggests a 3-column grid, so the first item in row 2 would be the 4th item (XZBXGZWY, ",
           "in_tok": 9945,
-          "out_tok": 1024,
-          "usd": 0.03013,
-          "stop": "max_tokens"
+          "out_tok": 1324,
+          "usd": 0.03313,
+          "stop": "tool_use"
         }
       }
     },
@@ -11418,15 +11498,15 @@
           "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
-          "parse_ok": false,
-          "verdict": "http_400",
-          "p_success": 0.5,
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.4,
           "obs_ok": false,
-          "reason": "Absolute URLs not allowed inside tunnel\n",
-          "in_tok": 0,
-          "out_tok": 0,
-          "usd": 0.0,
-          "stop": "http_400"
+          "reason": "The agent picked the V8 Pomegranate Blueberry drink as the \"purple product\" without clear confirmation. It found two \"disgust\" mentions on page 1 of the reviews: Maria A. (\"disgust",
+          "in_tok": 10040,
+          "out_tok": 756,
+          "usd": 0.02764,
+          "stop": "tool_use"
         }
       }
     },
@@ -11502,15 +11582,15 @@
           "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
-          "parse_ok": false,
-          "verdict": "http_400",
-          "p_success": 0.5,
-          "obs_ok": false,
-          "reason": "Absolute URLs not allowed inside tunnel\n",
-          "in_tok": 0,
-          "out_tok": 0,
-          "usd": 0.0,
-          "stop": "http_400"
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.72,
+          "obs_ok": true,
+          "reason": "The first four items (visible in the viewport, with item 5 not visible) cost $19.95, $72.99, $24.99 and $13.12, so the range $13.12\u2013$72.99 is correct if rows hold four items. A thr",
+          "in_tok": 8639,
+          "out_tok": 1212,
+          "usd": 0.029398,
+          "stop": "tool_use"
         }
       }
     },
@@ -11776,13 +11856,13 @@
         "claude-haiku-4-5-20251001": {
           "parse_ok": true,
           "verdict": "successful",
-          "p_success": 0.75,
+          "p_success": 0.72,
           "obs_ok": true,
-          "reason": "",
+          "reason": "The agent correctly identified Kellogg's as the brand and performed an appropriate search that displays multiple Kellogg's protein bars. The search results page shows at least 4 pr",
           "in_tok": 8376,
-          "out_tok": 1024,
-          "usd": 0.013496,
-          "stop": "max_tokens"
+          "out_tok": 983,
+          "usd": 0.013291,
+          "stop": "tool_use"
         },
         "claude-haiku-5-5": {
           "parse_ok": true,
@@ -12072,11 +12152,11 @@
           "verdict": "unsuccessful",
           "p_success": 0.25,
           "obs_ok": true,
-          "reason": "",
+          "reason": "The agent correctly identified one white phone (iPhone 12 Pro 128GB White - $550, 2023/11/14) but failed to properly identify the second most recent white item. The \"iPhone 13 Mint",
           "in_tok": 5056,
-          "out_tok": 1024,
-          "usd": 0.010176,
-          "stop": "max_tokens"
+          "out_tok": 1143,
+          "usd": 0.010771,
+          "stop": "tool_use"
         },
         "claude-haiku-5-5": {
           "parse_ok": true,
@@ -12302,13 +12382,13 @@
         "claude-sonnet-5-5": {
           "parse_ok": true,
           "verdict": "unsuccessful",
-          "p_success": 0.05,
+          "p_success": 0.04,
           "obs_ok": true,
-          "reason": "",
+          "reason": "The agent looped, repeatedly opening the Elmwood Inn Fine Teas page (item 3), which is not the second-row, second-column item under any plausible grid layout. It ended on the home ",
           "in_tok": 10705,
-          "out_tok": 1024,
-          "usd": 0.03165,
-          "stop": "max_tokens"
+          "out_tok": 1114,
+          "usd": 0.03255,
+          "stop": "tool_use"
         }
       }
     },
