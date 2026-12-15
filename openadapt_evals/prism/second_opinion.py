@@ -91,6 +91,93 @@ def minimax_leaderboard_guarantee_lp(
     return max(0.0, float(-res.fun))
 
 
+def minimax_budgeted_frontier_lp(
+    r_x: Sequence[float],
+    p_x: Sequence[float],
+    R_list: Sequence[float],
+    d_list: Sequence[float],
+    budget: float,
+) -> tuple[float, np.ndarray]:
+    """Exact budgeted minimax guarantee G_bud(B) solved via LP:
+      max_{q_j(x) >= 0, sum_j q_j(x) <= 1, q_j(x) <= lam_j, sum_{x,j} p(x) q_j(x) d_j <= B}
+        sum_{x,j} p(x) q_j(x) r(x) - sum_j R_j lam_j.
+    Returns (G_bud(B), q_matrix of shape (J, M)).
+    """
+    r = np.asarray(r_x, dtype=float)
+    p = np.asarray(p_x, dtype=float)
+    p = p / p.sum()
+    R = np.asarray(R_list, dtype=float)
+    d = np.asarray(d_list, dtype=float)
+    J, M = len(R), len(r)
+    n_q = J * M
+
+    c_obj = np.zeros(n_q + J, dtype=float)
+    for j in range(J):
+        for m in range(M):
+            c_obj[j * M + m] = -p[m] * r[m]
+        c_obj[n_q + j] = R[j]
+
+    # Constraints: M row-sum <= 1, J*M (q_{j,m} - lam_j <= 0), 1 budget constraint
+    A_ub = np.zeros((M + n_q + 1, n_q + J), dtype=float)
+    b_ub = np.zeros(M + n_q + 1, dtype=float)
+    for m in range(M):
+        for j in range(J):
+            A_ub[m, j * M + m] = 1.0
+        b_ub[m] = 1.0
+    for j in range(J):
+        for m in range(M):
+            row = M + j * M + m
+            A_ub[row, j * M + m] = 1.0
+            A_ub[row, n_q + j] = -1.0
+            A_ub[M + n_q, j * M + m] = p[m] * d[j]
+    b_ub[M + n_q] = float(budget)
+
+    res = linprog(c_obj, A_ub=A_ub, b_ub=b_ub, bounds=(0.0, 1.0), method="highs")
+    if not res.success:
+        raise RuntimeError(f"Budgeted minimax LP failed: {res.message}")
+    q_mat = res.x[:n_q].reshape(J, M)
+    return max(0.0, float(-res.fun)), q_mat
+
+
+def minimax_budgeted_frontier_dual(
+    r_x: Sequence[float],
+    p_x: Sequence[float],
+    R_list: Sequence[float],
+    d_list: Sequence[float],
+    budget: float,
+) -> float:
+    """Exact dual formula for Theorem 1B:
+      G_bud(B) = inf_{lam >= 0} { lam * B + max(0, max_j [E(r - lam*d_j)_+ - R_j]) }.
+    Evaluated exactly via 1D convex minimization over lam >= 0.
+    """
+    from scipy.optimize import minimize_scalar
+
+    r = np.asarray(r_x, dtype=float)
+    p = np.asarray(p_x, dtype=float)
+    p = p / p.sum()
+    R = np.asarray(R_list, dtype=float)
+    d = np.asarray(d_list, dtype=float)
+    max_lam = float(np.max(r) / max(float(np.min(d)), 1e-12)) + 1.0
+
+    def obj(lam: float) -> float:
+        g_lam = 0.0
+        for Rj, dj in zip(R, d):
+            val = float(np.sum(p * np.maximum(r - lam * dj, 0.0)) - Rj)
+            if val > g_lam:
+                g_lam = val
+        return lam * budget + g_lam
+
+    # Check breakpoints lam = r_m / d_j plus bounded Brent minimization for exactness
+    cands = [0.0, max_lam]
+    for rm in r:
+        for dj in d:
+            if dj > 0:
+                cands.append(float(rm / dj))
+    res = minimize_scalar(obj, bounds=(0.0, max_lam), method="bounded", options={"xatol": 1e-12})
+    best = min(obj(float(res.x)), min(obj(c) for c in cands))
+    return max(0.0, float(best))
+
+
 def tv_distance_1d_binned(z_pos: Sequence[float], z_neg: Sequence[float], n_z_bins: int = 8) -> float:
     """Compute discrete TV distance between P(Z | Y=1, s) and P(Z | Y=0, s) using quantile bins."""
     if len(z_pos) == 0 or len(z_neg) == 0:

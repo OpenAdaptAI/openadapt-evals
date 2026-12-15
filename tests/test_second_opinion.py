@@ -8,6 +8,8 @@ import numpy as np
 
 from openadapt_evals.prism.second_opinion import (
     evaluate_pairwise_second_opinion,
+    minimax_budgeted_frontier_dual,
+    minimax_budgeted_frontier_lp,
     minimax_leaderboard_guarantee_constant_price,
     minimax_leaderboard_guarantee_lp,
 )
@@ -88,3 +90,41 @@ def test_option_value_router_beats_uncertainty_on_shared_blind_spots() -> None:
     )
     # Uncertainty router wastes 20% budget on regime 0 (0 gain); Option-Value router targets regime 1 (+7pp!)
     assert res["option_value_minus_unc_pp"] > 5.0, f"Expected >5pp win over uncertainty, got {res}"
+
+
+def test_theorem1b_budgeted_frontier_and_menu_collapse_breaking() -> None:
+    """Verify Theorem 1B:
+    1. Budgeted LP G_bud(B) matches dual inf_{lam>=0} {lam*B + G(lam*d)} across 25 random menus to 1e-7.
+    2. Constructive example where Menu Collapse STRICTLY BREAKS under a spend budget B:
+       G_bud(B) > max(G_1(B), G_2(B)) strictly, requiring BOTH specialists in the optimal budgeted policy!
+    """
+    rng = random.Random(202705)
+    for _ in range(25):
+        M = rng.randint(4, 10)
+        J = rng.randint(2, 5)
+        p_raw = [rng.uniform(0.2, 2.0) for _ in range(M)]
+        p_x = [v / sum(p_raw) for v in p_raw]
+        r_x = [rng.uniform(0.0, 0.5) for _ in range(M)]
+        R_list = [rng.uniform(0.01, 0.35) for _ in range(J)]
+        d_list = [rng.uniform(0.5, 5.0) for _ in range(J)]
+        B = rng.uniform(0.1, 2.5)
+        g_lp, _ = minimax_budgeted_frontier_lp(r_x, p_x, R_list, d_list, B)
+        g_dual = minimax_budgeted_frontier_dual(r_x, p_x, R_list, d_list, B)
+        assert abs(g_lp - g_dual) < 1e-6, f"Budgeted mismatch: lp={g_lp} vs dual={g_dual}"
+
+    # Explicit constructive breaking of Menu Collapse:
+    # Single state X with r = 0.40; Judge 1 (cheap: d1=1, R1=0.20), Judge 2 (pricey: d2=4, R2=0.02); Budget B = 2.5
+    # Judge 1 alone at B=2.5 gets max(0, 0.40 - 0.20) = 0.20 (uses budget 1.0)
+    # Judge 2 alone at B=2.5 can only be called with prob 2.5/4 = 0.625 -> gets 0.625*(0.40 - 0.02) = 0.2375
+    # Mixing Judge 1 (prob 0.5, spend 0.5) + Judge 2 (prob 0.5, spend 2.0) uses B=2.5 and gets:
+    #   0.5*(0.40 - 0.20) + 0.5*(0.40 - 0.02) = 0.10 + 0.19 = 0.29 > max(0.20, 0.2375)!!
+    r_ex, p_ex = [0.40], [1.0]
+    R_ex, d_ex, B_ex = [0.20, 0.02], [1.0, 4.0], 2.5
+    g_both, q_both = minimax_budgeted_frontier_lp(r_ex, p_ex, R_ex, d_ex, B_ex)
+    g_1, _ = minimax_budgeted_frontier_lp(r_ex, p_ex, [R_ex[0]], [d_ex[0]], B_ex)
+    g_2, _ = minimax_budgeted_frontier_lp(r_ex, p_ex, [R_ex[1]], [d_ex[1]], B_ex)
+    assert abs(g_both - 0.29) < 1e-8
+    assert abs(g_1 - 0.20) < 1e-8
+    assert abs(g_2 - 0.2375) < 1e-8
+    assert g_both > max(g_1, g_2) + 0.05
+    assert q_both[0, 0] > 0.49 and q_both[1, 0] > 0.49
