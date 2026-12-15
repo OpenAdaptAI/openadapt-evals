@@ -1,4 +1,4 @@
-"""Unit tests for verifier_certifier.py with true exhaustive enumeration over distinct random instances."""
+"""Unit tests for verifier_certifier.py with independent LP oracle & exhaustive enumeration."""
 
 from __future__ import annotations
 
@@ -6,13 +6,55 @@ from fractions import Fraction
 from itertools import combinations, product
 import random
 
+import numpy as np
+from scipy.optimize import linprog
+
 from openadapt_evals.prism.verifier_certifier import (
     certify_incremental_value,
     minimum_audit_proof,
     missing_label_bounds,
-    policy_improvement_bounds_for_confusion_matrix,
     threshold_library,
 )
+
+
+def _lp_oracle_margin(a: list[int], y: list[int], lib: list[list[int]]) -> float:
+    """Completely independent LP solver for min_{b in P_K} (a - b)^T y over lambda in Delta_L."""
+    L = len(lib)
+    K = sum(a)
+    a_arr = np.asarray(a, dtype=float)
+    y_arr = np.asarray(y, dtype=float)
+    B = np.asarray(list(lib), dtype=float)  # shape (L, n)
+    # Objective: min_lambda sum_j lambda_j (a - b^(j))^T y = a^T y - (B @ y)^T lambda
+    c = -(B @ y_arr)
+    A_eq = np.vstack([np.ones(L), B.sum(axis=1)])
+    b_eq = np.array([1.0, float(K)])
+    res = linprog(c, A_eq=A_eq, b_eq=b_eq, bounds=(0.0, 1.0), method="highs")
+    assert res.success, f"LP failed: {res.message}"
+    return float(a_arr @ y_arr + res.fun)
+
+
+def test_part1_independent_lp_oracle() -> None:
+    """Verify Theorem 1.1 exact rational two-policy reduction against an independent HiGHS LP solver
+    across 25 random instances of varying sizes (n=7, 15, 30) and tie-heavy discrete scores."""
+    rng = random.Random(202701)
+    checked = 0
+    for n in (7, 15, 30):
+        for tie_heavy in (False, True):
+            for _ in range(5):
+                if tie_heavy:
+                    s = [rng.choice([0.0, 0.1, 0.25, 0.5, 0.8, 1.0]) for _ in range(n)]
+                else:
+                    s = [round(rng.uniform(0.0, 1.0), 3) for _ in range(n)]
+                a = [rng.randint(0, 1) for _ in range(n)]
+                y = [rng.randint(0, 1) for _ in range(n)]
+                if sum(a) in (0, n):
+                    continue
+                lib = threshold_library(s)
+                rep = certify_incremental_value(a, y, lib, max_flips=0)
+                lp_val = _lp_oracle_margin(a, y, lib)
+                assert abs(float(rep.margin) - lp_val) < 1e-9
+                checked += 1
+    assert checked >= 25
 
 
 def test_exhaustive_bounds_and_hindsight_minimality_distinct_instances() -> None:
@@ -38,11 +80,9 @@ def test_exhaustive_bounds_and_hindsight_minimality_distinct_instances() -> None
             continue
         seen_instances.add(key)
 
-        # Exhaustive enumeration over all 2^7 = 128 completions
         all_y = list(product([0, 1], repeat=n))
         vals = {z: certify_incremental_value(a, z, lib, max_flips=0).margin for z in all_y}
 
-        # Exhaustive enumeration over ALL 2^7 = 128 reveal subsets S
         min_cert_size = n
         for size in range(n + 1):
             for S in combinations(range(n), size):
@@ -54,7 +94,6 @@ def test_exhaustive_bounds_and_hindsight_minimality_distinct_instances() -> None
                 if lo > 0:
                     min_cert_size = min(min_cert_size, size)
 
-        # Verify Theorem 1.4: agreeing-row prefix solver matches true brute-force minimum cardinality!
         proof = minimum_audit_proof(a, y, s, lib)
         assert proof["hindsight_optimum"] is not None
         assert proof["hindsight_optimum"][0] == min_cert_size
@@ -78,15 +117,7 @@ def test_exact_reversal_radius_row_and_task() -> None:
     assert rep.task_reversal_radius == 1
 
 
-def test_policy_improvement_bounds_for_confusion_matrix() -> None:
-    """Fixed confusion matrix (80% accuracy) can yield negative or positive RL policy gain."""
-    res = policy_improvement_bounds_for_confusion_matrix(tp=40, fp=10, fn=10, tn=40, eta=1.0)
-    assert res["max_policy_gain"] > 0.15
-    assert res["min_policy_gain"] < 0.0
-    assert res["spread"] > 0.20
-
-
-def test_tie_heavy_exhaustive_bounds_and_reversal_radius() -> None:
+def test_tie_heavy_exhaustive_bounds_hindsight_and_reversal_radius() -> None:
     """Brute-force verify missing-label bounds, hindsight minimality, AND exact row/task reversal radii
     on tie-heavy discrete scores (mimicking real LLM confidence scores like {0.1, 0.2, 0.5, 0.8})."""
     rng = random.Random(99)
@@ -103,6 +134,19 @@ def test_tie_heavy_exhaustive_bounds_and_reversal_radius() -> None:
         rep = certify_incremental_value(a, y, lib, tasks=tasks, max_flips=n)
         if rep.margin <= 0:
             continue
+
+        # Exhaustive hindsight minimum cardinality over all 2^n reveal subsets
+        min_cert_size = n
+        for size in range(n + 1):
+            for S in combinations(range(n), size):
+                y_part = [y[i] if i in S else None for i in range(n)]
+                lo, _ = missing_label_bounds(a, y_part, lib)
+                if lo > 0:
+                    min_cert_size = min(min_cert_size, size)
+        proof = minimum_audit_proof(a, y, s, lib)
+        assert proof["hindsight_optimum"] is not None
+        assert proof["hindsight_optimum"][0] == min_cert_size
+        assert proof["alternating_two_queue"] <= 2 * proof["best_prefix_split"][0]
 
         # Brute-force exact row reversal radius over all 2^n flip masks
         bf_row_rad = n

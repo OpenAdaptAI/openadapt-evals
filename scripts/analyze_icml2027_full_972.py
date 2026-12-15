@@ -101,10 +101,15 @@ def _whole_hull_comparison(s_a: list[float], s_b: list[float], y: list[int]) -> 
     }
 
 
+def _canonical_task_id(task_id: str) -> str:
+    """Normalize AgentRewardBench task IDs (e.g. visualwebarena.resized.102 -> visualwebarena.102)."""
+    return task_id.replace(".resized.", ".")
+
+
 def _symmetric_tuned_cv(rows: list[dict[str, Any]], n_seeds: int = 50) -> dict[str, Any]:
     """Symmetric Tuned-vs-Tuned Pooled Out-of-Fold 5-Fold Task CV across 50 seeds for ALL 3 models."""
     y = [int(r["human_ok"]) for r in rows]
-    tasks = [r["task_id"] for r in rows]
+    tasks = [_canonical_task_id(r["task_id"]) for r in rows]
     by_task: dict[str, list[int]] = {}
     for i, t in enumerate(tasks):
         by_task.setdefault(t, []).append(i)
@@ -278,7 +283,7 @@ def analyze_one(name: str, path: Path) -> dict[str, Any]:
     d = json.loads(path.read_text())
     rows = d["records"]
     y = [int(r["human_ok"]) for r in rows]
-    tasks = [r["task_id"] for r in rows]
+    tasks = [_canonical_task_id(r["task_id"]) for r in rows]
     n = len(rows)
     sum_y = sum(y)
 
@@ -303,8 +308,8 @@ def analyze_one(name: str, path: Path) -> dict[str, Any]:
         ho = _heldout_learned_hull_eval(a_up, y, s_ch, tasks, n_splits=200)
         aud = _audit_curves_5policies(a_up, y, s_ch, n_seeds=100) if rep_f.margin > 0 else {}
         proof = minimum_audit_proof(a_up, y, s_ch, threshold_library(s_ch)) if rep_f.margin > 0 else {}
-        raw_up = tuned[up_m]["raw_f1_pct"]
-        raw_ch = tuned[ch_m]["raw_f1_pct"]
+        raw_up = 2.0 * sum(ai * yi for ai, yi in zip(a_up, y)) / max(sum(a_up) + sum_y, 1) * 100.0
+        raw_ch = 2.0 * sum(ai * yi for ai, yi in zip(a_ch, y)) / max(sum(a_ch) + sum_y, 1) * 100.0
         pairs[f"{up_m}__vs__{ch_m}"] = {
             "raw_f1_pp": round(raw_up - raw_ch, 2),
             "fwd_D": str(rep_f.margin),
