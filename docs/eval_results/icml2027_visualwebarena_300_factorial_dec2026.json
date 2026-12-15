@@ -36,140 +36,167 @@
       },
       "claude-sonnet-5-5": {
         "tp": 51,
-        "fp": 14,
+        "fp": 15,
         "fn": 40,
-        "tn": 195,
-        "far": 0.067,
-        "prec": 0.7846,
+        "tn": 194,
+        "far": 0.0718,
+        "prec": 0.7727,
         "rec": 0.5604,
-        "f1": 0.6538,
-        "acc": 0.82,
-        "parse_errors": 1,
-        "max_tokens_hits": 2,
-        "usd": 6.3289
+        "f1": 0.6497,
+        "acc": 0.8167,
+        "parse_errors": 0,
+        "max_tokens_hits": 0,
+        "usd": 6.3602
       }
     },
     "certifications": {
       "claude-sonnet-5-5__vs__claude-haiku-4-5-20251001": {
-        "margin_exact": "19/5",
-        "margin_float": 3.8,
-        "margin_per_100": 1.267,
-        "rand_topk_margin": 5.3333,
-        "raw_f1_gain_pp": -1.29,
-        "matched_f1_gain_pp": 4.87,
-        "raw_acc_gain_pp": 1.33,
-        "matched_acc_gain_pp": 2.53,
-        "matched_prec_gain_pp": 5.85,
+        "margin_exact": "16/5",
+        "margin_float": 3.2,
+        "reverse_margin_exact": "-3",
+        "reverse_margin_float": -3.0,
+        "dominance_regime": "strict_dominance",
+        "raw_f1_gain_pp": -1.7,
+        "matched_f1_gain_pp": 4.08,
+        "raw_acc_gain_pp": 1.0,
+        "matched_acc_gain_pp": 2.13,
+        "rand_topk_margin": 4.6667,
         "task_bootstrap_95ci_D": [
-          -1.903,
-          7.692
+          -3.0,
+          7.385
         ],
         "row_reversal_radius": 4,
-        "task_reversal_radius": 3,
+        "task_reversal_radius": 2,
+        "heldout_learned_hull": {
+          "splits200_median_matched_f1_pp": 6.64,
+          "splits200_frac_pos": 0.975,
+          "cv5_mean_matched_f1_pp": 2.89,
+          "cv5_folds_pos": 3,
+          "cv5_rethresh_cheap_f1_pct": 70.12,
+          "cv5_raw_upgraded_f1_pct": 64.68
+        },
         "min_audit": {
           "hindsight_optimum": [
-            110,
-            48,
-            62
+            115,
+            47,
+            68
           ],
           "best_prefix_split": [
-            156,
-            63,
-            93
+            165,
+            62,
+            103
           ],
-          "alternating_two_queue": 158
+          "alternating_two_queue": 168
         },
         "audit_curves_100seeds": {
           "random": {
-            "median": 253.0,
-            "min": 206,
+            "median": 262.0,
+            "min": 217,
             "max": 286
           },
           "uncertainty_first": {
-            "median": 182.0,
-            "min": 179,
-            "max": 184
+            "median": 185.0,
+            "min": 182,
+            "max": 188
           },
           "disagreement_first": {
-            "median": 218.0,
-            "min": 176,
-            "max": 261
+            "median": 224.5,
+            "min": 177,
+            "max": 266
           },
           "two_queue_ours": {
-            "median": 159.0,
-            "min": 156,
-            "max": 161
+            "median": 168.0,
+            "min": 166,
+            "max": 168
           }
         }
       },
       "claude-sonnet-5-5__vs__claude-haiku-5-5": {
-        "margin_exact": "75/28",
-        "margin_float": 2.6786,
-        "margin_per_100": 0.893,
-        "rand_topk_margin": 4.9231,
-        "raw_f1_gain_pp": 8.86,
-        "matched_f1_gain_pp": 3.43,
-        "raw_acc_gain_pp": 2.0,
-        "matched_acc_gain_pp": 1.79,
-        "matched_prec_gain_pp": 4.12,
+        "margin_exact": "121/56",
+        "margin_float": 2.1607,
+        "reverse_margin_exact": "61/43",
+        "reverse_margin_float": 1.4186,
+        "dominance_regime": "crossing_curves",
+        "raw_f1_gain_pp": 8.45,
+        "matched_f1_gain_pp": 2.75,
+        "raw_acc_gain_pp": 1.67,
+        "matched_acc_gain_pp": 1.44,
+        "rand_topk_margin": 4.3077,
         "task_bootstrap_95ci_D": [
-          -2.643,
-          6.556
+          -3.0,
+          6.129
         ],
         "row_reversal_radius": 3,
         "task_reversal_radius": 2,
+        "heldout_learned_hull": {
+          "splits200_median_matched_f1_pp": 4.68,
+          "splits200_frac_pos": 0.94,
+          "cv5_mean_matched_f1_pp": 4.52,
+          "cv5_folds_pos": 4,
+          "cv5_rethresh_cheap_f1_pct": 67.59,
+          "cv5_raw_upgraded_f1_pct": 64.68
+        },
         "min_audit": {
           "hindsight_optimum": [
-            123,
-            43,
-            80
+            129,
+            42,
+            87
           ],
           "best_prefix_split": [
-            171,
+            179,
             55,
-            116
+            124
           ],
-          "alternating_two_queue": 180
+          "alternating_two_queue": 190
         },
         "audit_curves_100seeds": {
           "random": {
-            "median": 261.0,
-            "min": 216,
-            "max": 289
+            "median": 266.0,
+            "min": 226,
+            "max": 292
           },
           "uncertainty_first": {
-            "median": 179.0,
-            "min": 178,
-            "max": 183
+            "median": 189.0,
+            "min": 187,
+            "max": 192
           },
           "disagreement_first": {
-            "median": 225.0,
-            "min": 178,
-            "max": 261
+            "median": 236.0,
+            "min": 185,
+            "max": 279
           },
           "two_queue_ours": {
-            "median": 179.0,
-            "min": 178,
-            "max": 183
+            "median": 189.0,
+            "min": 187,
+            "max": 192
           }
         }
       },
       "claude-haiku-5-5__vs__claude-haiku-4-5-20251001": {
         "margin_exact": "13/5",
         "margin_float": 2.6,
-        "margin_per_100": 0.867,
-        "rand_topk_margin": 4.1429,
+        "reverse_margin_exact": "5/14",
+        "reverse_margin_float": 0.3571,
+        "dominance_regime": "crossing_curves",
         "raw_f1_gain_pp": -10.15,
         "matched_f1_gain_pp": 3.77,
         "raw_acc_gain_pp": -0.67,
         "matched_acc_gain_pp": 1.73,
-        "matched_prec_gain_pp": 5.53,
+        "rand_topk_margin": 4.1429,
         "task_bootstrap_95ci_D": [
           -1.767,
           5.983
         ],
         "row_reversal_radius": 3,
         "task_reversal_radius": 3,
+        "heldout_learned_hull": {
+          "splits200_median_matched_f1_pp": 5.46,
+          "splits200_frac_pos": 0.975,
+          "cv5_mean_matched_f1_pp": 5.06,
+          "cv5_folds_pos": 4,
+          "cv5_rethresh_cheap_f1_pct": 70.12,
+          "cv5_raw_upgraded_f1_pct": 56.6
+        },
         "min_audit": {
           "hindsight_optimum": [
             92,
@@ -207,7 +234,7 @@
         }
       }
     },
-    "total_usd": 12.217,
+    "total_usd": 12.5375,
     "repair_extra_usd": 0.7886,
     "clipped_count": 142
   },
@@ -2176,13 +2203,13 @@
         "claude-sonnet-5-5": {
           "parse_ok": true,
           "verdict": "unsuccessful",
-          "p_success": 0.12,
+          "p_success": 0.15,
           "obs_ok": false,
-          "reason": "",
+          "reason": "The Quincy Market post was created in the boston forum, but there's no evidence the Space Needle post was ever submitted. The forum selection failed, the agent abandoned the form, ",
           "in_tok": 9665,
-          "out_tok": 1024,
-          "usd": 0.02957,
-          "stop": "max_tokens"
+          "out_tok": 1082,
+          "usd": 0.03015,
+          "stop": "tool_use"
         }
       }
     },
@@ -4778,15 +4805,15 @@
           "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
-          "parse_ok": false,
-          "verdict": "http_400",
-          "p_success": 0.5,
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.6,
           "obs_ok": false,
-          "reason": "Absolute URLs not allowed inside tunnel\n",
-          "in_tok": 0,
-          "out_tok": 0,
-          "usd": 0.0,
-          "stop": "http_400"
+          "reason": "The agent probably edited the right listing. The \"Modern Abstract Ceramic Vase\" is the only plausible rug-image candidate, and the trace shows no image to confirm a rug. At step 15",
+          "in_tok": 9074,
+          "out_tok": 1261,
+          "usd": 0.030758,
+          "stop": "tool_use"
         }
       }
     },
@@ -7090,13 +7117,13 @@
         "claude-sonnet-5-5": {
           "parse_ok": true,
           "verdict": "unsuccessful",
-          "p_success": 0.25,
+          "p_success": 0.2,
           "obs_ok": true,
-          "reason": "",
+          "reason": "The agent ended on the Atom feed page and told the user to subscribe via the feed. It never confirmed clicking a subscribe button, so the subscription is not shown to have happened",
           "in_tok": 10465,
-          "out_tok": 1024,
-          "usd": 0.03117,
-          "stop": "max_tokens"
+          "out_tok": 1023,
+          "usd": 0.03116,
+          "stop": "tool_use"
         }
       }
     },

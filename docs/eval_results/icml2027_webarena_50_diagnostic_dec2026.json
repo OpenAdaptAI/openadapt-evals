@@ -31,8 +31,8 @@
         "f1": 0.6341,
         "acc": 0.7,
         "parse_errors": 0,
-        "max_tokens_hits": 1,
-        "usd": 0.5392
+        "max_tokens_hits": 0,
+        "usd": 0.5391
       },
       "claude-sonnet-5-5": {
         "tp": 16,
@@ -45,70 +45,97 @@
         "f1": 0.7273,
         "acc": 0.76,
         "parse_errors": 0,
-        "max_tokens_hits": 1,
-        "usd": 1.0166
+        "max_tokens_hits": 0,
+        "usd": 1.0179
       }
     },
     "certifications": {
       "claude-sonnet-5-5__vs__claude-haiku-4-5-20251001": {
         "margin_exact": "-6/17",
         "margin_float": -0.3529,
-        "margin_per_100": -0.706,
-        "rand_topk_margin": 0.0,
+        "reverse_margin_exact": "-4/5",
+        "reverse_margin_float": -0.8,
+        "dominance_regime": "both_neg_or_tie",
         "raw_f1_gain_pp": -2.83,
         "matched_f1_gain_pp": -1.6,
         "raw_acc_gain_pp": -2.0,
         "matched_acc_gain_pp": -1.41,
-        "matched_prec_gain_pp": -1.86,
+        "rand_topk_margin": 0.0,
         "task_bootstrap_95ci_D": [
           -2.4,
           1.333
         ],
         "row_reversal_radius": 0,
         "task_reversal_radius": 0,
+        "heldout_learned_hull": {
+          "splits200_median_matched_f1_pp": 1.19,
+          "splits200_frac_pos": 0.54,
+          "cv5_mean_matched_f1_pp": 3.42,
+          "cv5_folds_pos": 2,
+          "cv5_rethresh_cheap_f1_pct": 75.56,
+          "cv5_raw_upgraded_f1_pct": 61.83
+        },
         "min_audit": {},
         "audit_curves_100seeds": {}
       },
       "claude-sonnet-5-5__vs__claude-haiku-5-5": {
         "margin_exact": "-6/17",
         "margin_float": -0.3529,
-        "margin_per_100": -0.706,
-        "rand_topk_margin": 0.0,
+        "reverse_margin_exact": "-15/7",
+        "reverse_margin_float": -2.1429,
+        "dominance_regime": "both_neg_or_tie",
         "raw_f1_gain_pp": 9.32,
         "matched_f1_gain_pp": -1.6,
         "raw_acc_gain_pp": 6.0,
         "matched_acc_gain_pp": -1.41,
-        "matched_prec_gain_pp": -1.86,
+        "rand_topk_margin": 0.0,
         "task_bootstrap_95ci_D": [
           -1.25,
           0.5
         ],
         "row_reversal_radius": 0,
         "task_reversal_radius": 0,
+        "heldout_learned_hull": {
+          "splits200_median_matched_f1_pp": 0.0,
+          "splits200_frac_pos": 0.375,
+          "cv5_mean_matched_f1_pp": 3.2,
+          "cv5_folds_pos": 1,
+          "cv5_rethresh_cheap_f1_pct": 72.08,
+          "cv5_raw_upgraded_f1_pct": 61.83
+        },
         "min_audit": {},
         "audit_curves_100seeds": {}
       },
       "claude-haiku-5-5__vs__claude-haiku-4-5-20251001": {
         "margin_exact": "-15/17",
         "margin_float": -0.8824,
-        "margin_per_100": -1.765,
-        "rand_topk_margin": -0.2,
+        "reverse_margin_exact": "-3/17",
+        "reverse_margin_float": -0.1765,
+        "dominance_regime": "both_neg_or_tie",
         "raw_f1_gain_pp": -12.15,
         "matched_f1_gain_pp": -4.3,
         "raw_acc_gain_pp": -8.0,
         "matched_acc_gain_pp": -3.53,
-        "matched_prec_gain_pp": -5.51,
+        "rand_topk_margin": -0.2,
         "task_bootstrap_95ci_D": [
           -3.15,
           0.737
         ],
         "row_reversal_radius": 0,
         "task_reversal_radius": 0,
+        "heldout_learned_hull": {
+          "splits200_median_matched_f1_pp": 0.0,
+          "splits200_frac_pos": 0.365,
+          "cv5_mean_matched_f1_pp": 0.16,
+          "cv5_folds_pos": 1,
+          "cv5_rethresh_cheap_f1_pct": 75.56,
+          "cv5_raw_upgraded_f1_pct": 54.33
+        },
         "min_audit": {},
         "audit_curves_100seeds": {}
       }
     },
-    "total_usd": 1.9307,
+    "total_usd": 2.0295,
     "repair_extra_usd": 0.1649,
     "clipped_count": 15
   },
@@ -271,13 +298,13 @@
         "claude-sonnet-5-5": {
           "parse_ok": true,
           "verdict": "successful",
-          "p_success": 0.5,
-          "obs_ok": true,
-          "reason": "",
+          "p_success": 0.62,
+          "obs_ok": false,
+          "reason": "The agent filtered the product grid to quantity 3 or more and sorted ascending. The first two rows show a quantity of 3: the Eos V-Neck Hoodie and the Minerva LumaTech V-Tee. It an",
           "in_tok": 11569,
-          "out_tok": 1024,
-          "usd": 0.033378,
-          "stop": "max_tokens"
+          "out_tok": 1158,
+          "usd": 0.034718,
+          "stop": "tool_use"
         }
       }
     },
@@ -1604,13 +1631,13 @@
         "claude-haiku-5-5": {
           "parse_ok": true,
           "verdict": "unsuccessful",
-          "p_success": 0.5,
+          "p_success": 0.4,
           "obs_ok": true,
-          "reason": "",
+          "reason": "The repo bafta_awards_nolan exists under byteblaze, and its main branch now contains a README.md listing Nolan films with BAFTA nominations (merged via MR !1, confirmed by the fina",
           "in_tok": 9609,
-          "out_tok": 2048,
-          "usd": 0.019849,
-          "stop": "max_tokens"
+          "out_tok": 2035,
+          "usd": 0.019784,
+          "stop": "tool_use"
         },
         "claude-sonnet-5-5": {
           "parse_ok": true,
