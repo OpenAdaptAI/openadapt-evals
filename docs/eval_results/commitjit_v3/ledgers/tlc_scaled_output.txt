@@ -1,0 +1,296 @@
+##### CommitJIT_Liveness live_4w_F4_c1_e1 (safety + liveness)
+SPECIFICATION Spec
+CONSTANTS
+    Workers = {"w1","w2","w3","w4"}
+    MaxFence = 4
+    MaxCrashes = 1
+    MaxExpiries = 1
+INVARIANT TypeOK
+INVARIANT Safety
+INVARIANT FenceInv
+PROPERTY MonotonicFence
+PROPERTY Liveness
+PROPERTY ClaimedLeadsToTerminal
+PROPERTY EventuallyClaimed
+
+TLC2 Version 2.16 of 31 December 2020 (rev: cdddf55)
+Running breadth-first search Model-Checking with fp 51 and seed 3062342236239287927 with 12 workers on 12 cores with 21845MB heap and 64MB offheap memory (Mac OS X 10.16 x86_64, Oracle Corporation 1.8.0_121 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file tla/CommitJIT_Liveness.tla
+Parsing file /private/var/folders/35/pqjnmmwx24d2mtf4frt5dhcc0000gn/T/Naturals.tla
+Parsing file /private/var/folders/35/pqjnmmwx24d2mtf4frt5dhcc0000gn/T/FiniteSets.tla
+Parsing file /private/var/folders/35/pqjnmmwx24d2mtf4frt5dhcc0000gn/T/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module CommitJIT_Liveness
+Starting... (2026-12-09 06:25:02)
+Implied-temporal checking--satisfiability problem has 3 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-09 06:25:03.
+Progress(13) at 2026-12-09 06:25:04: 6,313 states generated, 2,953 distinct states found, 0 states left on queue.
+Checking 3 branches of temporal properties for the complete state space with 8859 total distinct states at (2026-12-09 06:25:04)
+Finished checking temporal properties in 00s at 2026-12-09 06:25:04
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 5.4E-13
+6313 states generated, 2953 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 13.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 6 and the 95th percentile is 3).
+Finished in 02s at (2026-12-09 06:25:04)
+real 3.23
+user 5.70
+sys 1.08
+
+##### CommitJIT_Liveness live_4w_F5_c2_e1 (safety + liveness)
+SPECIFICATION Spec
+CONSTANTS
+    Workers = {"w1","w2","w3","w4"}
+    MaxFence = 5
+    MaxCrashes = 2
+    MaxExpiries = 1
+INVARIANT TypeOK
+INVARIANT Safety
+INVARIANT FenceInv
+PROPERTY MonotonicFence
+PROPERTY Liveness
+PROPERTY ClaimedLeadsToTerminal
+PROPERTY EventuallyClaimed
+
+TLC2 Version 2.16 of 31 December 2020 (rev: cdddf55)
+Running breadth-first search Model-Checking with fp 18 and seed -1761913745497218566 with 12 workers on 12 cores with 21845MB heap and 64MB offheap memory (Mac OS X 10.16 x86_64, Oracle Corporation 1.8.0_121 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file tla/CommitJIT_Liveness.tla
+Parsing file /private/var/folders/35/pqjnmmwx24d2mtf4frt5dhcc0000gn/T/Naturals.tla
+Parsing file /private/var/folders/35/pqjnmmwx24d2mtf4frt5dhcc0000gn/T/FiniteSets.tla
+Parsing file /private/var/folders/35/pqjnmmwx24d2mtf4frt5dhcc0000gn/T/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module CommitJIT_Liveness
+Starting... (2026-12-09 06:25:05)
+Implied-temporal checking--satisfiability problem has 3 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-09 06:25:06.
+Progress(16) at 2026-12-09 06:25:08: 16,369 states generated, 7,393 distinct states found, 0 states left on queue.
+Checking 3 branches of temporal properties for the complete state space with 22179 total distinct states at (2026-12-09 06:25:08)
+Finished checking temporal properties in 00s at 2026-12-09 06:25:08
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 3.6E-12
+16369 states generated, 7393 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 16.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 6 and the 95th percentile is 3).
+Finished in 03s at (2026-12-09 06:25:08)
+real 3.72
+user 7.86
+sys 1.28
+
+##### CommitJIT_Liveness live_4w_F6_c3_e1 (safety + liveness)
+SPECIFICATION Spec
+CONSTANTS
+    Workers = {"w1","w2","w3","w4"}
+    MaxFence = 6
+    MaxCrashes = 3
+    MaxExpiries = 1
+INVARIANT TypeOK
+INVARIANT Safety
+INVARIANT FenceInv
+PROPERTY MonotonicFence
+PROPERTY Liveness
+PROPERTY ClaimedLeadsToTerminal
+PROPERTY EventuallyClaimed
+
+TLC2 Version 2.16 of 31 December 2020 (rev: cdddf55)
+Running breadth-first search Model-Checking with fp 90 and seed 5541263478552101070 with 12 workers on 12 cores with 21845MB heap and 64MB offheap memory (Mac OS X 10.16 x86_64, Oracle Corporation 1.8.0_121 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file tla/CommitJIT_Liveness.tla
+Parsing file /private/var/folders/35/pqjnmmwx24d2mtf4frt5dhcc0000gn/T/Naturals.tla
+Parsing file /private/var/folders/35/pqjnmmwx24d2mtf4frt5dhcc0000gn/T/FiniteSets.tla
+Parsing file /private/var/folders/35/pqjnmmwx24d2mtf4frt5dhcc0000gn/T/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module CommitJIT_Liveness
+Starting... (2026-12-09 06:25:09)
+Implied-temporal checking--satisfiability problem has 3 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-09 06:25:09.
+Progress(18) at 2026-12-09 06:25:11: 25,321 states generated, 10,945 distinct states found, 0 states left on queue.
+Checking 3 branches of temporal properties for the complete state space with 32835 total distinct states at (2026-12-09 06:25:11)
+Finished checking temporal properties in 00s at 2026-12-09 06:25:11
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 8.5E-12
+25321 states generated, 10945 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 18.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 6 and the 95th percentile is 3).
+Finished in 02s at (2026-12-09 06:25:11)
+real 3.42
+user 8.26
+sys 1.21
+
+##### CommitJIT_Liveness live_5w_F8_c4_e2 (safety + liveness)
+SPECIFICATION Spec
+CONSTANTS
+    Workers = {"w1","w2","w3","w4","w5"}
+    MaxFence = 8
+    MaxCrashes = 4
+    MaxExpiries = 2
+INVARIANT TypeOK
+INVARIANT Safety
+INVARIANT FenceInv
+PROPERTY MonotonicFence
+PROPERTY Liveness
+PROPERTY ClaimedLeadsToTerminal
+PROPERTY EventuallyClaimed
+
+TLC2 Version 2.16 of 31 December 2020 (rev: cdddf55)
+Running breadth-first search Model-Checking with fp 72 and seed -2286048826137625578 with 12 workers on 12 cores with 21845MB heap and 64MB offheap memory (Mac OS X 10.16 x86_64, Oracle Corporation 1.8.0_121 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file tla/CommitJIT_Liveness.tla
+Parsing file /private/var/folders/35/pqjnmmwx24d2mtf4frt5dhcc0000gn/T/Naturals.tla
+Parsing file /private/var/folders/35/pqjnmmwx24d2mtf4frt5dhcc0000gn/T/FiniteSets.tla
+Parsing file /private/var/folders/35/pqjnmmwx24d2mtf4frt5dhcc0000gn/T/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module CommitJIT_Liveness
+Starting... (2026-12-09 06:26:01)
+Implied-temporal checking--satisfiability problem has 3 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-09 06:26:01.
+Checking 3 branches of temporal properties for the current state space with 20112 total distinct states at (2026-12-09 06:26:04)
+Finished checking temporal properties in 00s at 2026-12-09 06:26:05
+Progress(12) at 2026-12-09 06:26:05: 20,060 states generated (20,060 s/min), 10,031 distinct states found (10,031 ds/min), 4,973 states left on queue.
+Progress(24) at 2026-12-09 06:26:23: 1,314,376 states generated, 466,871 distinct states found, 0 states left on queue.
+Checking 3 branches of temporal properties for the complete state space with 1400613 total distinct states at (2026-12-09 06:26:23)
+Finished checking temporal properties in 09s at 2026-12-09 06:26:33
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 2.1E-8
+  based on the actual fingerprints:  val = 9.2E-9
+1314376 states generated, 466871 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 24.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile is 3).
+Finished in 32s at (2026-12-09 06:26:33)
+real 34.01
+user 119.55
+sys 18.19
+
+##### ORIGINAL CommitJIT.tla (unmodified, unbounded crashes/expiries), safety only, -deadlock: orig_safety_3w_F5
+SPECIFICATION Spec
+CONSTANTS
+    Workers = {"w1","w2","w3"}
+    MaxFence = 5
+INVARIANT Safety
+
+TLC2 Version 2.16 of 31 December 2020 (rev: cdddf55)
+Running breadth-first search Model-Checking with fp 124 and seed -6438514534925686465 with 12 workers on 12 cores with 21845MB heap and 64MB offheap memory (Mac OS X 10.16 x86_64, Oracle Corporation 1.8.0_121 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file tla/CommitJIT.tla
+Parsing file /private/var/folders/35/pqjnmmwx24d2mtf4frt5dhcc0000gn/T/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module CommitJIT
+Starting... (2026-12-09 06:26:49)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-09 06:26:49.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 1.4E-11
+33532 states generated, 12919 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 20.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile is 4).
+Finished in 01s at (2026-12-09 06:26:50)
+real 1.97
+user 4.05
+sys 0.54
+
+##### ORIGINAL CommitJIT.tla (unmodified, unbounded crashes/expiries), safety only, -deadlock: orig_safety_4w_F4
+SPECIFICATION Spec
+CONSTANTS
+    Workers = {"w1","w2","w3","w4"}
+    MaxFence = 4
+INVARIANT Safety
+
+TLC2 Version 2.16 of 31 December 2020 (rev: cdddf55)
+Running breadth-first search Model-Checking with fp 42 and seed 6050233693000155580 with 12 workers on 12 cores with 21845MB heap and 64MB offheap memory (Mac OS X 10.16 x86_64, Oracle Corporation 1.8.0_121 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file tla/CommitJIT.tla
+Parsing file /private/var/folders/35/pqjnmmwx24d2mtf4frt5dhcc0000gn/T/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module CommitJIT
+Starting... (2026-12-09 06:26:51)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-09 06:26:51.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 2.9E-10
+  based on the actual fingerprints:  val = 7.3E-11
+152637 states generated, 52545 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 17.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 9 and the 95th percentile is 4).
+Finished in 01s at (2026-12-09 06:26:52)
+real 2.51
+user 5.83
+sys 0.93
+
+##### ORIGINAL CommitJIT.tla (unmodified, unbounded crashes/expiries), safety only, -deadlock: orig_safety_4w_F6
+SPECIFICATION Spec
+CONSTANTS
+    Workers = {"w1","w2","w3","w4"}
+    MaxFence = 6
+INVARIANT Safety
+
+TLC2 Version 2.16 of 31 December 2020 (rev: cdddf55)
+Running breadth-first search Model-Checking with fp 40 and seed -279694744942171278 with 12 workers on 12 cores with 21845MB heap and 64MB offheap memory (Mac OS X 10.16 x86_64, Oracle Corporation 1.8.0_121 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file tla/CommitJIT.tla
+Parsing file /private/var/folders/35/pqjnmmwx24d2mtf4frt5dhcc0000gn/T/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module CommitJIT
+Starting... (2026-12-09 06:26:53)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-09 06:26:54.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 1.1E-8
+  based on the actual fingerprints:  val = 6.1E-9
+985005 states generated, 313521 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 23.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 10 and the 95th percentile is 4).
+Finished in 03s at (2026-12-09 06:26:56)
+real 3.94
+user 12.45
+sys 1.83
+
+##### ORIGINAL CommitJIT.tla (unmodified, unbounded crashes/expiries), safety only, -deadlock: orig_safety_5w_F6
+SPECIFICATION Spec
+CONSTANTS
+    Workers = {"w1","w2","w3","w4","w5"}
+    MaxFence = 6
+INVARIANT Safety
+
+TLC2 Version 2.16 of 31 December 2020 (rev: cdddf55)
+Running breadth-first search Model-Checking with fp 72 and seed -7915170643592165732 with 12 workers on 12 cores with 21845MB heap and 64MB offheap memory (Mac OS X 10.16 x86_64, Oracle Corporation 1.8.0_121 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file tla/CommitJIT.tla
+Parsing file /private/var/folders/35/pqjnmmwx24d2mtf4frt5dhcc0000gn/T/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module CommitJIT
+Starting... (2026-12-09 06:26:57)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-09 06:26:58.
+Progress(16) at 2026-12-09 06:27:01: 1,305,335 states generated (1,305,335 s/min), 439,324 distinct states found (439,324 ds/min), 185,065 states left on queue.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 1.6E-6
+  based on the actual fingerprints:  val = 1.1E-6
+12301886 states generated, 3414491 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 23.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 12 and the 95th percentile is 4).
+Finished in 13s at (2026-12-09 06:27:10)
+real 14.17
+user 79.70
+sys 11.02
+

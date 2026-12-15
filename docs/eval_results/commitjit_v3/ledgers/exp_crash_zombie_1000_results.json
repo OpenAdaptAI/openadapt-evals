@@ -1,0 +1,236 @@
+{
+  "n_per_fault": 167,
+  "total_per_arm": 1002,
+  "arms": {
+    "arm0_unwrapped": {
+      "total_n": 1002,
+      "exact_once": 501,
+      "duplicates": 501,
+      "missing": 0,
+      "escalated": 0,
+      "zombie_fenced": 0,
+      "dup_rate_pct": 50.0,
+      "dup_ci95_pct": [
+        46.91,
+        53.09
+      ],
+      "exact_ci95_pct": [
+        46.91,
+        53.09
+      ],
+      "by_fault": {
+        "pre_click_crash": {
+          "n": 167,
+          "exact_once": 167,
+          "duplicates": 0,
+          "missing": 0,
+          "escalated": 0,
+          "zombie_fenced": 0,
+          "dup_ci95_pct": [
+            0.0,
+            2.25
+          ],
+          "exact_ci95_pct": [
+            97.75,
+            100.0
+          ]
+        },
+        "inflight_crash": {
+          "n": 167,
+          "exact_once": 167,
+          "duplicates": 0,
+          "missing": 0,
+          "escalated": 0,
+          "zombie_fenced": 0,
+          "dup_ci95_pct": [
+            0.0,
+            2.25
+          ],
+          "exact_ci95_pct": [
+            97.75,
+            100.0
+          ]
+        },
+        "post_commit_pre_ack": {
+          "n": 167,
+          "exact_once": 0,
+          "duplicates": 167,
+          "missing": 0,
+          "escalated": 0,
+          "zombie_fenced": 0,
+          "dup_ci95_pct": [
+            97.75,
+            100.0
+          ],
+          "exact_ci95_pct": [
+            0.0,
+            2.25
+          ]
+        },
+        "during_verify_crash": {
+          "n": 167,
+          "exact_once": 0,
+          "duplicates": 167,
+          "missing": 0,
+          "escalated": 0,
+          "zombie_fenced": 0,
+          "dup_ci95_pct": [
+            97.75,
+            100.0
+          ],
+          "exact_ci95_pct": [
+            0.0,
+            2.25
+          ]
+        },
+        "double_fault_takeover": {
+          "n": 167,
+          "exact_once": 167,
+          "duplicates": 0,
+          "missing": 0,
+          "escalated": 0,
+          "zombie_fenced": 0,
+          "dup_ci95_pct": [
+            0.0,
+            2.25
+          ],
+          "exact_ci95_pct": [
+            97.75,
+            100.0
+          ]
+        },
+        "zombie_sigstop_wakeup": {
+          "n": 167,
+          "exact_once": 0,
+          "duplicates": 167,
+          "missing": 0,
+          "escalated": 0,
+          "zombie_fenced": 0,
+          "dup_ci95_pct": [
+            97.75,
+            100.0
+          ],
+          "exact_ci95_pct": [
+            0.0,
+            2.25
+          ]
+        }
+      }
+    },
+    "arm3_commitjit": {
+      "total_n": 1002,
+      "exact_once": 835,
+      "duplicates": 0,
+      "missing": 167,
+      "escalated": 167,
+      "zombie_fenced": 167,
+      "dup_rate_pct": 0.0,
+      "dup_ci95_pct": [
+        0.0,
+        0.38
+      ],
+      "exact_ci95_pct": [
+        80.9,
+        85.51
+      ],
+      "by_fault": {
+        "pre_click_crash": {
+          "n": 167,
+          "exact_once": 167,
+          "duplicates": 0,
+          "missing": 0,
+          "escalated": 0,
+          "zombie_fenced": 0,
+          "dup_ci95_pct": [
+            0.0,
+            2.25
+          ],
+          "exact_ci95_pct": [
+            97.75,
+            100.0
+          ]
+        },
+        "inflight_crash": {
+          "n": 167,
+          "exact_once": 0,
+          "duplicates": 0,
+          "missing": 167,
+          "escalated": 167,
+          "zombie_fenced": 0,
+          "dup_ci95_pct": [
+            0.0,
+            2.25
+          ],
+          "exact_ci95_pct": [
+            0.0,
+            2.25
+          ]
+        },
+        "post_commit_pre_ack": {
+          "n": 167,
+          "exact_once": 167,
+          "duplicates": 0,
+          "missing": 0,
+          "escalated": 0,
+          "zombie_fenced": 0,
+          "dup_ci95_pct": [
+            0.0,
+            2.25
+          ],
+          "exact_ci95_pct": [
+            97.75,
+            100.0
+          ]
+        },
+        "during_verify_crash": {
+          "n": 167,
+          "exact_once": 167,
+          "duplicates": 0,
+          "missing": 0,
+          "escalated": 0,
+          "zombie_fenced": 0,
+          "dup_ci95_pct": [
+            0.0,
+            2.25
+          ],
+          "exact_ci95_pct": [
+            97.75,
+            100.0
+          ]
+        },
+        "double_fault_takeover": {
+          "n": 167,
+          "exact_once": 167,
+          "duplicates": 0,
+          "missing": 0,
+          "escalated": 0,
+          "zombie_fenced": 0,
+          "dup_ci95_pct": [
+            0.0,
+            2.25
+          ],
+          "exact_ci95_pct": [
+            97.75,
+            100.0
+          ]
+        },
+        "zombie_sigstop_wakeup": {
+          "n": 167,
+          "exact_once": 167,
+          "duplicates": 0,
+          "missing": 0,
+          "escalated": 0,
+          "zombie_fenced": 167,
+          "dup_ci95_pct": [
+            0.0,
+            2.25
+          ],
+          "exact_ci95_pct": [
+            97.75,
+            100.0
+          ]
+        }
+      }
+    }
+  }
+}
