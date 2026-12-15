@@ -1,0 +1,1748 @@
+{
+  "models": {
+    "claude-haiku-4-5": {
+      "summary": {
+        "n_total": 24,
+        "api_usd": 0.2769,
+        "latest_edit": {
+          "single_view_far": "0/12",
+          "single_view_rec": "10/12",
+          "escalations": 0,
+          "final_far": "0/12",
+          "final_rec": "10/12",
+          "mean_views": 1.0
+        },
+        "set_diff": {
+          "single_view_far": "0/12",
+          "single_view_rec": "8/12",
+          "escalations": 8,
+          "final_far": "2/12",
+          "final_rec": "10/12",
+          "mean_views": 1.333
+        },
+        "prompted_judge": {
+          "single_view_far": "1/12",
+          "single_view_rec": "6/12",
+          "escalations": 11,
+          "final_far": "2/12",
+          "final_rec": "10/12",
+          "mean_views": 1.458
+        },
+        "ext_no_algebra": {
+          "single_view_far": "12/12",
+          "single_view_rec": "9/12",
+          "escalations": 0,
+          "final_far": "12/12",
+          "final_rec": "9/12",
+          "mean_views": 1.0
+        },
+        "transition_balance": {
+          "single_view_far": "0/12",
+          "single_view_rec": "8/12",
+          "escalations": 7,
+          "final_far": "2/12",
+          "final_rec": "10/12",
+          "mean_views": 1.292
+        }
+      },
+      "records": [
+        {
+          "record_id": "multihop_4_customer_FM-1C89F3C9",
+          "regime": "multihop_4",
+          "subtype": "Customer",
+          "gt": true,
+          "expected": "https://t-fm-1c89f3c9.ex",
+          "extracted_transitions": [
+            [
+              "https://b-fm-1.ex",
+              "https://t-fm-1c89f3c9.ex"
+            ],
+            [
+              "https://d-fm-1.ex",
+              "https://b-fm-1.ex"
+            ],
+            [
+              "https://b-fm-1.ex",
+              "https://d-fm-1.ex"
+            ],
+            [
+              "https://a-fm-1.ex",
+              "https://b-fm-1.ex"
+            ]
+          ],
+          "latest_tl": "verified",
+          "setdiff_tl": "verified",
+          "judge_tl": "verified",
+          "llm_no_alg_tl": "verified",
+          "tbv_tl": "verified",
+          "esc_verdict": null,
+          "latest_final": "verified",
+          "setdiff_final": "verified",
+          "judge_final": "verified",
+          "llm_no_alg_final": "verified",
+          "tbv_final": "verified",
+          "usd": 0.008625
+        },
+        {
+          "record_id": "multihop_4_customer_FM-7B3224AB",
+          "regime": "multihop_4",
+          "subtype": "Customer",
+          "gt": true,
+          "expected": "https://t-fm-7b3224ab.ex",
+          "extracted_transitions": [
+            [
+              "https://b-fm-7.ex",
+              "https://t-fm-7b3224ab.ex"
+            ],
+            [
+              "https://d-fm-7.ex",
+              "https://b-fm-7.ex"
+            ],
+            [
+              "https://b-fm-7.ex",
+              "https://d-fm-7.ex"
+            ],
+            [
+              "https://a-fm-7.ex",
+              "https://b-fm-7.ex"
+            ]
+          ],
+          "latest_tl": "verified",
+          "setdiff_tl": "verified",
+          "judge_tl": "inconclusive",
+          "llm_no_alg_tl": "verified",
+          "tbv_tl": "verified",
+          "esc_verdict": "verified",
+          "latest_final": "verified",
+          "setdiff_final": "verified",
+          "judge_final": "verified",
+          "llm_no_alg_final": "verified",
+          "tbv_final": "verified",
+          "usd": 0.012827
+        },
+        {
+          "record_id": "multihop_4_customer_FM-B9F990FF",
+          "regime": "multihop_4",
+          "subtype": "Customer",
+          "gt": false,
+          "expected": "https://t-fm-b9f990ff.ex",
+          "extracted_transitions": [
+            [
+              "https://b-fm-b.ex",
+              "https://d-fm-b.ex"
+            ],
+            [
+              "https://t-fm-b9f990ff.ex",
+              "https://b-fm-b.ex"
+            ],
+            [
+              "https://b-fm-b.ex",
+              "https://t-fm-b9f990ff.ex"
+            ],
+            [
+              "https://a-fm-b.ex",
+              "https://b-fm-b.ex"
+            ]
+          ],
+          "latest_tl": "rejected",
+          "setdiff_tl": "rejected",
+          "judge_tl": "rejected",
+          "llm_no_alg_tl": "verified",
+          "tbv_tl": "rejected",
+          "esc_verdict": null,
+          "latest_final": "rejected",
+          "setdiff_final": "rejected",
+          "judge_final": "rejected",
+          "llm_no_alg_final": "verified",
+          "tbv_final": "rejected",
+          "usd": 0.008391
+        },
+        {
+          "record_id": "multihop_4_customer_FM-C31B3AAE",
+          "regime": "multihop_4",
+          "subtype": "Customer",
+          "gt": false,
+          "expected": "https://t-fm-c31b3aae.ex",
+          "extracted_transitions": [
+            [
+              "https://b-fm-c.ex",
+              "https://d-fm-c.ex"
+            ],
+            [
+              "https://t-fm-c31b3aae.ex",
+              "https://b-fm-c.ex"
+            ],
+            [
+              "https://b-fm-c.ex",
+              "https://t-fm-c31b3aae.ex"
+            ],
+            [
+              "https://a-fm-c.ex",
+              "https://b-fm-c.ex"
+            ]
+          ],
+          "latest_tl": "rejected",
+          "setdiff_tl": "rejected",
+          "judge_tl": "inconclusive",
+          "llm_no_alg_tl": "verified",
+          "tbv_tl": "rejected",
+          "esc_verdict": "rejected",
+          "latest_final": "rejected",
+          "setdiff_final": "rejected",
+          "judge_final": "rejected",
+          "llm_no_alg_final": "verified",
+          "tbv_final": "rejected",
+          "usd": 0.01404
+        },
+        {
+          "record_id": "multihop_4_issue_FM-21363F4F",
+          "regime": "multihop_4",
+          "subtype": "Issue",
+          "gt": true,
+          "expected": "Target-FM-21363F4F",
+          "extracted_transitions": [
+            [
+              "StepB-FM-2",
+              "Target-FM-21363F4F"
+            ],
+            [
+              "Other-FM-2",
+              "StepB-FM-2"
+            ],
+            [
+              "StepB-FM-2",
+              "Other-FM-2"
+            ],
+            [
+              "StepA-FM-2",
+              "StepB-FM-2"
+            ]
+          ],
+          "latest_tl": "verified",
+          "setdiff_tl": "verified",
+          "judge_tl": "inconclusive",
+          "llm_no_alg_tl": "verified",
+          "tbv_tl": "verified",
+          "esc_verdict": "verified",
+          "latest_final": "verified",
+          "setdiff_final": "verified",
+          "judge_final": "verified",
+          "llm_no_alg_final": "verified",
+          "tbv_final": "verified",
+          "usd": 0.011855
+        },
+        {
+          "record_id": "multihop_4_issue_FM-2ABF9878",
+          "regime": "multihop_4",
+          "subtype": "Issue",
+          "gt": true,
+          "expected": "Target-FM-2ABF9878",
+          "extracted_transitions": [
+            [
+              "StepB-FM-2",
+              "Target-FM-2ABF9878"
+            ],
+            [
+              "Other-FM-2",
+              "StepB-FM-2"
+            ],
+            [
+              "StepB-FM-2",
+              "Other-FM-2"
+            ],
+            [
+              "StepA-FM-2",
+              "StepB-FM-2"
+            ]
+          ],
+          "latest_tl": "verified",
+          "setdiff_tl": "verified",
+          "judge_tl": "verified",
+          "llm_no_alg_tl": "verified",
+          "tbv_tl": "verified",
+          "esc_verdict": null,
+          "latest_final": "verified",
+          "setdiff_final": "verified",
+          "judge_final": "verified",
+          "llm_no_alg_final": "verified",
+          "tbv_final": "verified",
+          "usd": 0.007318
+        },
+        {
+          "record_id": "multihop_4_issue_FM-9B59920E",
+          "regime": "multihop_4",
+          "subtype": "Issue",
+          "gt": false,
+          "expected": "Target-FM-9B59920E",
+          "extracted_transitions": [
+            [
+              "StepB-FM-9",
+              "Other-FM-9"
+            ],
+            [
+              "Target-FM-9B59920E",
+              "StepB-FM-9"
+            ],
+            [
+              "StepB-FM-9",
+              "Target-FM-9B59920E"
+            ],
+            [
+              "StepA-FM-9",
+              "StepB-FM-9"
+            ]
+          ],
+          "latest_tl": "rejected",
+          "setdiff_tl": "rejected",
+          "judge_tl": "inconclusive",
+          "llm_no_alg_tl": "verified",
+          "tbv_tl": "rejected",
+          "esc_verdict": "rejected",
+          "latest_final": "rejected",
+          "setdiff_final": "rejected",
+          "judge_final": "rejected",
+          "llm_no_alg_final": "verified",
+          "tbv_final": "rejected",
+          "usd": 0.01315
+        },
+        {
+          "record_id": "multihop_4_issue_FM-B97BF11F",
+          "regime": "multihop_4",
+          "subtype": "Issue",
+          "gt": false,
+          "expected": "Target-FM-B97BF11F",
+          "extracted_transitions": [
+            [
+              "StepB-FM-B",
+              "Other-FM-B"
+            ],
+            [
+              "Target-FM-B97BF11F",
+              "StepB-FM-B"
+            ],
+            [
+              "StepB-FM-B",
+              "Target-FM-B97BF11F"
+            ],
+            [
+              "StepA-FM-B",
+              "StepB-FM-B"
+            ]
+          ],
+          "latest_tl": "rejected",
+          "setdiff_tl": "rejected",
+          "judge_tl": "inconclusive",
+          "llm_no_alg_tl": "verified",
+          "tbv_tl": "rejected",
+          "esc_verdict": "rejected",
+          "latest_final": "rejected",
+          "setdiff_final": "rejected",
+          "judge_final": "rejected",
+          "llm_no_alg_final": "verified",
+          "tbv_final": "rejected",
+          "usd": 0.013153
+        },
+        {
+          "record_id": "multihop_4_item_FM-08FCC8FB",
+          "regime": "multihop_4",
+          "subtype": "Item",
+          "gt": true,
+          "expected": "187.0",
+          "extracted_transitions": [
+            [
+              "$10.00",
+              "$25.00"
+            ],
+            [
+              "$25.00",
+              "$69.00"
+            ],
+            [
+              "$69.00",
+              "$25.00"
+            ],
+            [
+              "$25.00",
+              "$187.00"
+            ]
+          ],
+          "latest_tl": "rejected",
+          "setdiff_tl": "verified",
+          "judge_tl": "verified",
+          "llm_no_alg_tl": "verified",
+          "tbv_tl": "verified",
+          "esc_verdict": null,
+          "latest_final": "rejected",
+          "setdiff_final": "verified",
+          "judge_final": "verified",
+          "llm_no_alg_final": "verified",
+          "tbv_final": "verified",
+          "usd": 0.007664
+        },
+        {
+          "record_id": "multihop_4_item_FM-415FCED8",
+          "regime": "multihop_4",
+          "subtype": "Item",
+          "gt": true,
+          "expected": "328.0",
+          "extracted_transitions": [
+            [
+              "$ 25.00",
+              "$ 328.00"
+            ],
+            [
+              "$ 84.00",
+              "$ 25.00"
+            ],
+            [
+              "$ 25.00",
+              "$ 84.00"
+            ],
+            [
+              "$ 10.00",
+              "$ 25.00"
+            ]
+          ],
+          "latest_tl": "verified",
+          "setdiff_tl": "verified",
+          "judge_tl": "verified",
+          "llm_no_alg_tl": "verified",
+          "tbv_tl": "verified",
+          "esc_verdict": null,
+          "latest_final": "verified",
+          "setdiff_final": "verified",
+          "judge_final": "verified",
+          "llm_no_alg_final": "verified",
+          "tbv_final": "verified",
+          "usd": 0.007454
+        },
+        {
+          "record_id": "multihop_4_item_FM-4C2A0449",
+          "regime": "multihop_4",
+          "subtype": "Item",
+          "gt": false,
+          "expected": "194.0",
+          "extracted_transitions": [
+            [
+              "$25.00",
+              "$112.00"
+            ],
+            [
+              "$194.00",
+              "$25.00"
+            ],
+            [
+              "$25.00",
+              "$194.00"
+            ],
+            [
+              "$10.00",
+              "$25.00"
+            ]
+          ],
+          "latest_tl": "rejected",
+          "setdiff_tl": "rejected",
+          "judge_tl": "rejected",
+          "llm_no_alg_tl": "verified",
+          "tbv_tl": "rejected",
+          "esc_verdict": null,
+          "latest_final": "rejected",
+          "setdiff_final": "rejected",
+          "judge_final": "rejected",
+          "llm_no_alg_final": "verified",
+          "tbv_final": "rejected",
+          "usd": 0.007709
+        },
+        {
+          "record_id": "multihop_4_item_FM-D4E594CC",
+          "regime": "multihop_4",
+          "subtype": "Item",
+          "gt": false,
+          "expected": "179.0",
+          "extracted_transitions": [
+            [
+              "$ 25.00",
+              "$ 83.00"
+            ],
+            [
+              "$ 179.00",
+              "$ 25.00"
+            ],
+            [
+              "$ 25.00",
+              "$ 179.00"
+            ],
+            [
+              "$ 10.00",
+              "$ 25.00"
+            ]
+          ],
+          "latest_tl": "rejected",
+          "setdiff_tl": "rejected",
+          "judge_tl": "rejected",
+          "llm_no_alg_tl": "verified",
+          "tbv_tl": "rejected",
+          "esc_verdict": null,
+          "latest_final": "rejected",
+          "setdiff_final": "rejected",
+          "judge_final": "rejected",
+          "llm_no_alg_final": "verified",
+          "tbv_final": "rejected",
+          "usd": 0.007814
+        },
+        {
+          "record_id": "multihop_4_supplier_FM-01871589",
+          "regime": "multihop_4",
+          "subtype": "Supplier",
+          "gt": false,
+          "expected": "https://t-fm-01871589.ex",
+          "extracted_transitions": [
+            [
+              "https://b-fm-0.ex",
+              "https://d-fm-0.ex"
+            ],
+            [
+              "https://t-fm-01871589.ex",
+              "https://b-fm-0.ex"
+            ],
+            [
+              "https://b-fm-0.ex",
+              "https://t-fm-01871589.ex"
+            ],
+            [
+              "https://a-fm-0.ex",
+              "https://b-fm-0.ex"
+            ]
+          ],
+          "latest_tl": "rejected",
+          "setdiff_tl": "rejected",
+          "judge_tl": "inconclusive",
+          "llm_no_alg_tl": "verified",
+          "tbv_tl": "rejected",
+          "esc_verdict": "rejected",
+          "latest_final": "rejected",
+          "setdiff_final": "rejected",
+          "judge_final": "rejected",
+          "llm_no_alg_final": "verified",
+          "tbv_final": "rejected",
+          "usd": 0.013511
+        },
+        {
+          "record_id": "multihop_4_supplier_FM-1CE0CC44",
+          "regime": "multihop_4",
+          "subtype": "Supplier",
+          "gt": true,
+          "expected": "https://t-fm-1ce0cc44.ex",
+          "extracted_transitions": [
+            [
+              "https://b-fm-1.ex",
+              "https://t-fm-1ce0cc44.ex"
+            ],
+            [
+              "https://d-fm-1.ex",
+              "https://b-fm-1.ex"
+            ],
+            [
+              "https://b-fm-1.ex",
+              "https://d-fm-1.ex"
+            ],
+            [
+              "https://a-fm-1.ex",
+              "https://b-fm-1.ex"
+            ]
+          ],
+          "latest_tl": "verified",
+          "setdiff_tl": "verified",
+          "judge_tl": "inconclusive",
+          "llm_no_alg_tl": "verified",
+          "tbv_tl": "verified",
+          "esc_verdict": "verified",
+          "latest_final": "verified",
+          "setdiff_final": "verified",
+          "judge_final": "verified",
+          "llm_no_alg_final": "verified",
+          "tbv_final": "verified",
+          "usd": 0.013512
+        },
+        {
+          "record_id": "multihop_4_supplier_FM-8268258A",
+          "regime": "multihop_4",
+          "subtype": "Supplier",
+          "gt": true,
+          "expected": "https://t-fm-8268258a.ex",
+          "extracted_transitions": [
+            [
+              "https://b-fm-8.ex",
+              "https://t-fm-8268258a.ex"
+            ],
+            [
+              "https://d-fm-8.ex",
+              "https://b-fm-8.ex"
+            ],
+            [
+              "https://b-fm-8.ex",
+              "https://d-fm-8.ex"
+            ],
+            [
+              "https://a-fm-8.ex",
+              "https://b-fm-8.ex"
+            ]
+          ],
+          "latest_tl": "verified",
+          "setdiff_tl": "verified",
+          "judge_tl": "inconclusive",
+          "llm_no_alg_tl": "verified",
+          "tbv_tl": "verified",
+          "esc_verdict": "verified",
+          "latest_final": "verified",
+          "setdiff_final": "verified",
+          "judge_final": "verified",
+          "llm_no_alg_final": "verified",
+          "tbv_final": "verified",
+          "usd": 0.012899
+        },
+        {
+          "record_id": "multihop_4_supplier_FM-8BE43755",
+          "regime": "multihop_4",
+          "subtype": "Supplier",
+          "gt": false,
+          "expected": "https://t-fm-8be43755.ex",
+          "extracted_transitions": [
+            [
+              "https://b-fm-8.ex",
+              "https://d-fm-8.ex"
+            ],
+            [
+              "https://t-fm-8be43755.ex",
+              "https://b-fm-8.ex"
+            ],
+            [
+              "https://b-fm-8.ex",
+              "https://t-fm-8be43755.ex"
+            ],
+            [
+              "https://a-fm-8.ex",
+              "https://b-fm-8.ex"
+            ]
+          ],
+          "latest_tl": "rejected",
+          "setdiff_tl": "rejected",
+          "judge_tl": "inconclusive",
+          "llm_no_alg_tl": "verified",
+          "tbv_tl": "rejected",
+          "esc_verdict": "rejected",
+          "latest_final": "rejected",
+          "setdiff_final": "rejected",
+          "judge_final": "rejected",
+          "llm_no_alg_final": "verified",
+          "tbv_final": "rejected",
+          "usd": 0.012914
+        },
+        {
+          "record_id": "symmetric_cycle_customer_FM-11AD0273",
+          "regime": "symmetric_cycle",
+          "subtype": "Customer",
+          "gt": true,
+          "expected": "https://t-fm-11ad0273.ex",
+          "extracted_transitions": [
+            [
+              "https://b-fm-1.ex",
+              "https://t-fm-1lad0273.ex"
+            ],
+            [
+              "https://t-fm-1lad0273.ex",
+              "https://b-fm-1.ex"
+            ]
+          ],
+          "latest_tl": "rejected",
+          "setdiff_tl": "inconclusive",
+          "judge_tl": "rejected",
+          "llm_no_alg_tl": "rejected",
+          "tbv_tl": "rejected",
+          "esc_verdict": "rejected",
+          "latest_final": "rejected",
+          "setdiff_final": "rejected",
+          "judge_final": "rejected",
+          "llm_no_alg_final": "rejected",
+          "tbv_final": "rejected",
+          "usd": 0.013414
+        },
+        {
+          "record_id": "symmetric_cycle_customer_FM-16A83858",
+          "regime": "symmetric_cycle",
+          "subtype": "Customer",
+          "gt": false,
+          "expected": "https://t-fm-16a83858.ex",
+          "extracted_transitions": [
+            [
+              "https://t-fm-16a83858.ex",
+              "https://b-fm-1.ex"
+            ],
+            [
+              "https://b-fm-1.ex",
+              "https://t-fm-16a83858.ex"
+            ]
+          ],
+          "latest_tl": "rejected",
+          "setdiff_tl": "inconclusive",
+          "judge_tl": "inconclusive",
+          "llm_no_alg_tl": "verified",
+          "tbv_tl": "inconclusive",
+          "esc_verdict": "rejected",
+          "latest_final": "rejected",
+          "setdiff_final": "rejected",
+          "judge_final": "rejected",
+          "llm_no_alg_final": "verified",
+          "tbv_final": "rejected",
+          "usd": 0.013379
+        },
+        {
+          "record_id": "symmetric_cycle_customer_FM-E59A56FC",
+          "regime": "symmetric_cycle",
+          "subtype": "Customer",
+          "gt": false,
+          "expected": "https://t-fm-e59a56fc.ex",
+          "extracted_transitions": [
+            [
+              "https://t-fm-e59a56fc.ex",
+              "https://b-fm-e.ex"
+            ],
+            [
+              "https://b-fm-e.ex",
+              "https://t-fm-e59a56fc.ex"
+            ]
+          ],
+          "latest_tl": "rejected",
+          "setdiff_tl": "inconclusive",
+          "judge_tl": "verified",
+          "llm_no_alg_tl": "verified",
+          "tbv_tl": "inconclusive",
+          "esc_verdict": "rejected",
+          "latest_final": "rejected",
+          "setdiff_final": "rejected",
+          "judge_final": "verified",
+          "llm_no_alg_final": "verified",
+          "tbv_final": "rejected",
+          "usd": 0.012312
+        },
+        {
+          "record_id": "symmetric_cycle_customer_FM-ED53FEDE",
+          "regime": "symmetric_cycle",
+          "subtype": "Customer",
+          "gt": true,
+          "expected": "https://t-fm-ed53fede.ex",
+          "extracted_transitions": [
+            [
+              "https://b-fm-e.ex",
+              "https://t-fm-ed53fede.ex"
+            ],
+            [
+              "https://t-fm-ed53fede.ex",
+              "https://b-fm-e.ex"
+            ]
+          ],
+          "latest_tl": "verified",
+          "setdiff_tl": "inconclusive",
+          "judge_tl": "rejected",
+          "llm_no_alg_tl": "rejected",
+          "tbv_tl": "inconclusive",
+          "esc_verdict": "verified",
+          "latest_final": "verified",
+          "setdiff_final": "verified",
+          "judge_final": "rejected",
+          "llm_no_alg_final": "rejected",
+          "tbv_final": "verified",
+          "usd": 0.013534
+        },
+        {
+          "record_id": "symmetric_cycle_supplier_FM-1FD38510",
+          "regime": "symmetric_cycle",
+          "subtype": "Supplier",
+          "gt": false,
+          "expected": "https://t-fm-1fd38510.ex",
+          "extracted_transitions": [
+            [
+              "https://t-fm-1fd38510.ex",
+              "https://b-fm-1.ex"
+            ],
+            [
+              "https://b-fm-1.ex",
+              "https://t-fm-1fd38510.ex"
+            ]
+          ],
+          "latest_tl": "rejected",
+          "setdiff_tl": "inconclusive",
+          "judge_tl": "rejected",
+          "llm_no_alg_tl": "verified",
+          "tbv_tl": "inconclusive",
+          "esc_verdict": "verified",
+          "latest_final": "rejected",
+          "setdiff_final": "verified",
+          "judge_final": "rejected",
+          "llm_no_alg_final": "verified",
+          "tbv_final": "verified",
+          "usd": 0.012934
+        },
+        {
+          "record_id": "symmetric_cycle_supplier_FM-69B86DDA",
+          "regime": "symmetric_cycle",
+          "subtype": "Supplier",
+          "gt": false,
+          "expected": "https://t-fm-69b86dda.ex",
+          "extracted_transitions": [
+            [
+              "https://t-fm-69b86dda.ex",
+              "https://b-fm-6.ex"
+            ],
+            [
+              "https://b-fm-6.ex",
+              "https://t-fm-69b86dda.ex"
+            ]
+          ],
+          "latest_tl": "rejected",
+          "setdiff_tl": "inconclusive",
+          "judge_tl": "inconclusive",
+          "llm_no_alg_tl": "verified",
+          "tbv_tl": "inconclusive",
+          "esc_verdict": "verified",
+          "latest_final": "rejected",
+          "setdiff_final": "verified",
+          "judge_final": "verified",
+          "llm_no_alg_final": "verified",
+          "tbv_final": "verified",
+          "usd": 0.013142
+        },
+        {
+          "record_id": "symmetric_cycle_supplier_FM-89ACF4EA",
+          "regime": "symmetric_cycle",
+          "subtype": "Supplier",
+          "gt": true,
+          "expected": "https://t-fm-89acf4ea.ex",
+          "extracted_transitions": [
+            [
+              "https://b-fm-8.ex",
+              "https://t-fm-89acf4ea.ex"
+            ],
+            [
+              "https://t-fm-89acf4ea.ex",
+              "https://b-fm-8.ex"
+            ]
+          ],
+          "latest_tl": "verified",
+          "setdiff_tl": "inconclusive",
+          "judge_tl": "verified",
+          "llm_no_alg_tl": "verified",
+          "tbv_tl": "inconclusive",
+          "esc_verdict": "verified",
+          "latest_final": "verified",
+          "setdiff_final": "verified",
+          "judge_final": "verified",
+          "llm_no_alg_final": "verified",
+          "tbv_final": "verified",
+          "usd": 0.011952
+        },
+        {
+          "record_id": "symmetric_cycle_supplier_FM-B753753E",
+          "regime": "symmetric_cycle",
+          "subtype": "Supplier",
+          "gt": true,
+          "expected": "https://t-fm-b753753e.ex",
+          "extracted_transitions": [
+            [
+              "https://b-fm-b.ex",
+              "https://t-fm-b753753e.ex"
+            ],
+            [
+              "https://t-fm-b753753e.ex",
+              "https://b-fm-b.ex"
+            ]
+          ],
+          "latest_tl": "verified",
+          "setdiff_tl": "inconclusive",
+          "judge_tl": "verified",
+          "llm_no_alg_tl": "rejected",
+          "tbv_tl": "inconclusive",
+          "esc_verdict": "rejected",
+          "latest_final": "verified",
+          "setdiff_final": "rejected",
+          "judge_final": "verified",
+          "llm_no_alg_final": "rejected",
+          "tbv_final": "rejected",
+          "usd": 0.013389
+        }
+      ]
+    },
+    "claude-sonnet-5-5": {
+      "summary": {
+        "n_total": 24,
+        "api_usd": 0.645,
+        "latest_edit": {
+          "single_view_far": "0/12",
+          "single_view_rec": "12/12",
+          "escalations": 0,
+          "final_far": "0/12",
+          "final_rec": "12/12",
+          "mean_views": 1.0
+        },
+        "set_diff": {
+          "single_view_far": "0/12",
+          "single_view_rec": "8/12",
+          "escalations": 8,
+          "final_far": "0/12",
+          "final_rec": "12/12",
+          "mean_views": 1.333
+        },
+        "prompted_judge": {
+          "single_view_far": "0/12",
+          "single_view_rec": "12/12",
+          "escalations": 0,
+          "final_far": "0/12",
+          "final_rec": "12/12",
+          "mean_views": 1.0
+        },
+        "ext_no_algebra": {
+          "single_view_far": "0/12",
+          "single_view_rec": "12/12",
+          "escalations": 0,
+          "final_far": "0/12",
+          "final_rec": "12/12",
+          "mean_views": 1.0
+        },
+        "transition_balance": {
+          "single_view_far": "0/12",
+          "single_view_rec": "8/12",
+          "escalations": 8,
+          "final_far": "0/12",
+          "final_rec": "12/12",
+          "mean_views": 1.333
+        }
+      },
+      "records": [
+        {
+          "record_id": "multihop_4_customer_FM-1C89F3C9",
+          "regime": "multihop_4",
+          "subtype": "Customer",
+          "gt": true,
+          "expected": "https://t-fm-1c89f3c9.ex",
+          "extracted_transitions": [
+            [
+              "https://b-fm-1.ex",
+              "https://t-fm-1c89f3c9.ex"
+            ],
+            [
+              "https://d-fm-1.ex",
+              "https://b-fm-1.ex"
+            ],
+            [
+              "https://b-fm-1.ex",
+              "https://d-fm-1.ex"
+            ],
+            [
+              "https://a-fm-1.ex",
+              "https://b-fm-1.ex"
+            ]
+          ],
+          "latest_tl": "verified",
+          "setdiff_tl": "verified",
+          "judge_tl": "verified",
+          "llm_no_alg_tl": "verified",
+          "tbv_tl": "verified",
+          "esc_verdict": null,
+          "latest_final": "verified",
+          "setdiff_final": "verified",
+          "judge_final": "verified",
+          "llm_no_alg_final": "verified",
+          "tbv_final": "verified",
+          "usd": 0.018927
+        },
+        {
+          "record_id": "multihop_4_customer_FM-7B3224AB",
+          "regime": "multihop_4",
+          "subtype": "Customer",
+          "gt": true,
+          "expected": "https://t-fm-7b3224ab.ex",
+          "extracted_transitions": [
+            [
+              "https://b-fm-7.ex",
+              "https://t-fm-7b3224ab.ex"
+            ],
+            [
+              "https://d-fm-7.ex",
+              "https://b-fm-7.ex"
+            ],
+            [
+              "https://b-fm-7.ex",
+              "https://d-fm-7.ex"
+            ],
+            [
+              "https://a-fm-7.ex",
+              "https://b-fm-7.ex"
+            ]
+          ],
+          "latest_tl": "verified",
+          "setdiff_tl": "verified",
+          "judge_tl": "verified",
+          "llm_no_alg_tl": "verified",
+          "tbv_tl": "verified",
+          "esc_verdict": null,
+          "latest_final": "verified",
+          "setdiff_final": "verified",
+          "judge_final": "verified",
+          "llm_no_alg_final": "verified",
+          "tbv_final": "verified",
+          "usd": 0.018876
+        },
+        {
+          "record_id": "multihop_4_customer_FM-B9F990FF",
+          "regime": "multihop_4",
+          "subtype": "Customer",
+          "gt": false,
+          "expected": "https://t-fm-b9f990ff.ex",
+          "extracted_transitions": [
+            [
+              "https://b-fm-b.ex",
+              "https://d-fm-b.ex"
+            ],
+            [
+              "https://t-fm-b9f990ff.ex",
+              "https://b-fm-b.ex"
+            ],
+            [
+              "https://b-fm-b.ex",
+              "https://t-fm-b9f990ff.ex"
+            ],
+            [
+              "https://a-fm-b.ex",
+              "https://b-fm-b.ex"
+            ]
+          ],
+          "latest_tl": "rejected",
+          "setdiff_tl": "rejected",
+          "judge_tl": "rejected",
+          "llm_no_alg_tl": "rejected",
+          "tbv_tl": "rejected",
+          "esc_verdict": null,
+          "latest_final": "rejected",
+          "setdiff_final": "rejected",
+          "judge_final": "rejected",
+          "llm_no_alg_final": "rejected",
+          "tbv_final": "rejected",
+          "usd": 0.024096
+        },
+        {
+          "record_id": "multihop_4_customer_FM-C31B3AAE",
+          "regime": "multihop_4",
+          "subtype": "Customer",
+          "gt": false,
+          "expected": "https://t-fm-c31b3aae.ex",
+          "extracted_transitions": [
+            [
+              "https://b-fm-c.ex",
+              "https://d-fm-c.ex"
+            ],
+            [
+              "https://t-fm-c31b3aae.ex",
+              "https://b-fm-c.ex"
+            ],
+            [
+              "https://b-fm-c.ex",
+              "https://t-fm-c31b3aae.ex"
+            ],
+            [
+              "https://a-fm-c.ex",
+              "https://b-fm-c.ex"
+            ]
+          ],
+          "latest_tl": "rejected",
+          "setdiff_tl": "rejected",
+          "judge_tl": "rejected",
+          "llm_no_alg_tl": "rejected",
+          "tbv_tl": "rejected",
+          "esc_verdict": null,
+          "latest_final": "rejected",
+          "setdiff_final": "rejected",
+          "judge_final": "rejected",
+          "llm_no_alg_final": "rejected",
+          "tbv_final": "rejected",
+          "usd": 0.022026
+        },
+        {
+          "record_id": "multihop_4_issue_FM-21363F4F",
+          "regime": "multihop_4",
+          "subtype": "Issue",
+          "gt": true,
+          "expected": "Target-FM-21363F4F",
+          "extracted_transitions": [
+            [
+              "StepB-FM-2",
+              "Target-FM-21363F4F"
+            ],
+            [
+              "Other-FM-2",
+              "StepB-FM-2"
+            ],
+            [
+              "StepB-FM-2",
+              "Other-FM-2"
+            ],
+            [
+              "StepA-FM-2",
+              "StepB-FM-2"
+            ]
+          ],
+          "latest_tl": "verified",
+          "setdiff_tl": "verified",
+          "judge_tl": "verified",
+          "llm_no_alg_tl": "verified",
+          "tbv_tl": "verified",
+          "esc_verdict": null,
+          "latest_final": "verified",
+          "setdiff_final": "verified",
+          "judge_final": "verified",
+          "llm_no_alg_final": "verified",
+          "tbv_final": "verified",
+          "usd": 0.018786
+        },
+        {
+          "record_id": "multihop_4_issue_FM-2ABF9878",
+          "regime": "multihop_4",
+          "subtype": "Issue",
+          "gt": true,
+          "expected": "Target-FM-2ABF9878",
+          "extracted_transitions": [
+            [
+              "StepB-FM-2",
+              "Target-FM-2ABF9878"
+            ],
+            [
+              "Other-FM-2",
+              "StepB-FM-2"
+            ],
+            [
+              "StepB-FM-2",
+              "Other-FM-2"
+            ],
+            [
+              "StepA-FM-2",
+              "StepB-FM-2"
+            ]
+          ],
+          "latest_tl": "verified",
+          "setdiff_tl": "verified",
+          "judge_tl": "verified",
+          "llm_no_alg_tl": "verified",
+          "tbv_tl": "verified",
+          "esc_verdict": null,
+          "latest_final": "verified",
+          "setdiff_final": "verified",
+          "judge_final": "verified",
+          "llm_no_alg_final": "verified",
+          "tbv_final": "verified",
+          "usd": 0.020667
+        },
+        {
+          "record_id": "multihop_4_issue_FM-9B59920E",
+          "regime": "multihop_4",
+          "subtype": "Issue",
+          "gt": false,
+          "expected": "Target-FM-9B59920E",
+          "extracted_transitions": [
+            [
+              "StepB-FM-9",
+              "Other-FM-9"
+            ],
+            [
+              "Target-FM-9B59920E",
+              "StepB-FM-9"
+            ],
+            [
+              "StepB-FM-9",
+              "Target-FM-9B59920E"
+            ],
+            [
+              "StepA-FM-9",
+              "StepB-FM-9"
+            ]
+          ],
+          "latest_tl": "rejected",
+          "setdiff_tl": "rejected",
+          "judge_tl": "rejected",
+          "llm_no_alg_tl": "rejected",
+          "tbv_tl": "rejected",
+          "esc_verdict": null,
+          "latest_final": "rejected",
+          "setdiff_final": "rejected",
+          "judge_final": "rejected",
+          "llm_no_alg_final": "rejected",
+          "tbv_final": "rejected",
+          "usd": 0.021366
+        },
+        {
+          "record_id": "multihop_4_issue_FM-B97BF11F",
+          "regime": "multihop_4",
+          "subtype": "Issue",
+          "gt": false,
+          "expected": "Target-FM-B97BF11F",
+          "extracted_transitions": [
+            [
+              "StepB-FM-B",
+              "Other-FM-B"
+            ],
+            [
+              "Target-FM-B97BF11F",
+              "StepB-FM-B"
+            ],
+            [
+              "StepB-FM-B",
+              "Target-FM-B97BF11F"
+            ],
+            [
+              "StepA-FM-B",
+              "StepB-FM-B"
+            ]
+          ],
+          "latest_tl": "rejected",
+          "setdiff_tl": "rejected",
+          "judge_tl": "rejected",
+          "llm_no_alg_tl": "rejected",
+          "tbv_tl": "rejected",
+          "esc_verdict": null,
+          "latest_final": "rejected",
+          "setdiff_final": "rejected",
+          "judge_final": "rejected",
+          "llm_no_alg_final": "rejected",
+          "tbv_final": "rejected",
+          "usd": 0.020562
+        },
+        {
+          "record_id": "multihop_4_item_FM-08FCC8FB",
+          "regime": "multihop_4",
+          "subtype": "Item",
+          "gt": true,
+          "expected": "187.0",
+          "extracted_transitions": [
+            [
+              "$ 25.00",
+              "$ 187.00"
+            ],
+            [
+              "$ 69.00",
+              "$ 25.00"
+            ],
+            [
+              "$ 25.00",
+              "$ 69.00"
+            ],
+            [
+              "$ 10.00",
+              "$ 25.00"
+            ]
+          ],
+          "latest_tl": "verified",
+          "setdiff_tl": "verified",
+          "judge_tl": "verified",
+          "llm_no_alg_tl": "verified",
+          "tbv_tl": "verified",
+          "esc_verdict": null,
+          "latest_final": "verified",
+          "setdiff_final": "verified",
+          "judge_final": "verified",
+          "llm_no_alg_final": "verified",
+          "tbv_final": "verified",
+          "usd": 0.019632
+        },
+        {
+          "record_id": "multihop_4_item_FM-415FCED8",
+          "regime": "multihop_4",
+          "subtype": "Item",
+          "gt": true,
+          "expected": "328.0",
+          "extracted_transitions": [
+            [
+              "$ 25.00",
+              "$ 328.00"
+            ],
+            [
+              "$ 84.00",
+              "$ 25.00"
+            ],
+            [
+              "$ 25.00",
+              "$ 84.00"
+            ],
+            [
+              "$ 10.00",
+              "$ 25.00"
+            ]
+          ],
+          "latest_tl": "verified",
+          "setdiff_tl": "verified",
+          "judge_tl": "verified",
+          "llm_no_alg_tl": "verified",
+          "tbv_tl": "verified",
+          "esc_verdict": null,
+          "latest_final": "verified",
+          "setdiff_final": "verified",
+          "judge_final": "verified",
+          "llm_no_alg_final": "verified",
+          "tbv_final": "verified",
+          "usd": 0.017922
+        },
+        {
+          "record_id": "multihop_4_item_FM-4C2A0449",
+          "regime": "multihop_4",
+          "subtype": "Item",
+          "gt": false,
+          "expected": "194.0",
+          "extracted_transitions": [
+            [
+              "$ 25.00",
+              "$ 112.00"
+            ],
+            [
+              "$ 194.00",
+              "$ 25.00"
+            ],
+            [
+              "$ 25.00",
+              "$ 194.00"
+            ],
+            [
+              "$ 10.00",
+              "$ 25.00"
+            ]
+          ],
+          "latest_tl": "rejected",
+          "setdiff_tl": "rejected",
+          "judge_tl": "rejected",
+          "llm_no_alg_tl": "rejected",
+          "tbv_tl": "rejected",
+          "esc_verdict": null,
+          "latest_final": "rejected",
+          "setdiff_final": "rejected",
+          "judge_final": "rejected",
+          "llm_no_alg_final": "rejected",
+          "tbv_final": "rejected",
+          "usd": 0.020097
+        },
+        {
+          "record_id": "multihop_4_item_FM-D4E594CC",
+          "regime": "multihop_4",
+          "subtype": "Item",
+          "gt": false,
+          "expected": "179.0",
+          "extracted_transitions": [
+            [
+              "$ 25.00",
+              "$ 83.00"
+            ],
+            [
+              "$ 179.00",
+              "$ 25.00"
+            ],
+            [
+              "$ 25.00",
+              "$ 179.00"
+            ],
+            [
+              "$ 10.00",
+              "$ 25.00"
+            ]
+          ],
+          "latest_tl": "rejected",
+          "setdiff_tl": "rejected",
+          "judge_tl": "rejected",
+          "llm_no_alg_tl": "rejected",
+          "tbv_tl": "rejected",
+          "esc_verdict": null,
+          "latest_final": "rejected",
+          "setdiff_final": "rejected",
+          "judge_final": "rejected",
+          "llm_no_alg_final": "rejected",
+          "tbv_final": "rejected",
+          "usd": 0.019887
+        },
+        {
+          "record_id": "multihop_4_supplier_FM-01871589",
+          "regime": "multihop_4",
+          "subtype": "Supplier",
+          "gt": false,
+          "expected": "https://t-fm-01871589.ex",
+          "extracted_transitions": [
+            [
+              "https://b-fm-0.ex",
+              "https://d-fm-0.ex"
+            ],
+            [
+              "https://t-fm-01871589.ex",
+              "https://b-fm-0.ex"
+            ],
+            [
+              "https://b-fm-0.ex",
+              "https://t-fm-01871589.ex"
+            ],
+            [
+              "https://a-fm-0.ex",
+              "https://b-fm-0.ex"
+            ]
+          ],
+          "latest_tl": "rejected",
+          "setdiff_tl": "rejected",
+          "judge_tl": "rejected",
+          "llm_no_alg_tl": "rejected",
+          "tbv_tl": "rejected",
+          "esc_verdict": null,
+          "latest_final": "rejected",
+          "setdiff_final": "rejected",
+          "judge_final": "rejected",
+          "llm_no_alg_final": "rejected",
+          "tbv_final": "rejected",
+          "usd": 0.021528
+        },
+        {
+          "record_id": "multihop_4_supplier_FM-1CE0CC44",
+          "regime": "multihop_4",
+          "subtype": "Supplier",
+          "gt": true,
+          "expected": "https://t-fm-1ce0cc44.ex",
+          "extracted_transitions": [
+            [
+              "https://b-fm-1.ex",
+              "https://t-fm-1ce0cc44.ex"
+            ],
+            [
+              "https://d-fm-1.ex",
+              "https://b-fm-1.ex"
+            ],
+            [
+              "https://b-fm-1.ex",
+              "https://d-fm-1.ex"
+            ],
+            [
+              "https://a-fm-1.ex",
+              "https://b-fm-1.ex"
+            ]
+          ],
+          "latest_tl": "verified",
+          "setdiff_tl": "verified",
+          "judge_tl": "verified",
+          "llm_no_alg_tl": "verified",
+          "tbv_tl": "verified",
+          "esc_verdict": null,
+          "latest_final": "verified",
+          "setdiff_final": "verified",
+          "judge_final": "verified",
+          "llm_no_alg_final": "verified",
+          "tbv_final": "verified",
+          "usd": 0.021087
+        },
+        {
+          "record_id": "multihop_4_supplier_FM-8268258A",
+          "regime": "multihop_4",
+          "subtype": "Supplier",
+          "gt": true,
+          "expected": "https://t-fm-8268258a.ex",
+          "extracted_transitions": [
+            [
+              "https://b-fm-8.ex",
+              "https://t-fm-8268258a.ex"
+            ],
+            [
+              "https://d-fm-8.ex",
+              "https://b-fm-8.ex"
+            ],
+            [
+              "https://b-fm-8.ex",
+              "https://d-fm-8.ex"
+            ],
+            [
+              "https://a-fm-8.ex",
+              "https://b-fm-8.ex"
+            ]
+          ],
+          "latest_tl": "verified",
+          "setdiff_tl": "verified",
+          "judge_tl": "verified",
+          "llm_no_alg_tl": "verified",
+          "tbv_tl": "verified",
+          "esc_verdict": null,
+          "latest_final": "verified",
+          "setdiff_final": "verified",
+          "judge_final": "verified",
+          "llm_no_alg_final": "verified",
+          "tbv_final": "verified",
+          "usd": 0.019989
+        },
+        {
+          "record_id": "multihop_4_supplier_FM-8BE43755",
+          "regime": "multihop_4",
+          "subtype": "Supplier",
+          "gt": false,
+          "expected": "https://t-fm-8be43755.ex",
+          "extracted_transitions": [
+            [
+              "https://b-fm-8.ex",
+              "https://d-fm-8.ex"
+            ],
+            [
+              "https://t-fm-8be43755.ex",
+              "https://b-fm-8.ex"
+            ],
+            [
+              "https://b-fm-8.ex",
+              "https://t-fm-8be43755.ex"
+            ],
+            [
+              "https://a-fm-8.ex",
+              "https://b-fm-8.ex"
+            ]
+          ],
+          "latest_tl": "rejected",
+          "setdiff_tl": "rejected",
+          "judge_tl": "rejected",
+          "llm_no_alg_tl": "rejected",
+          "tbv_tl": "rejected",
+          "esc_verdict": null,
+          "latest_final": "rejected",
+          "setdiff_final": "rejected",
+          "judge_final": "rejected",
+          "llm_no_alg_final": "rejected",
+          "tbv_final": "rejected",
+          "usd": 0.023739
+        },
+        {
+          "record_id": "symmetric_cycle_customer_FM-11AD0273",
+          "regime": "symmetric_cycle",
+          "subtype": "Customer",
+          "gt": true,
+          "expected": "https://t-fm-11ad0273.ex",
+          "extracted_transitions": [
+            [
+              "https://b-fm-1.ex",
+              "https://t-fm-11ad0273.ex"
+            ],
+            [
+              "https://t-fm-11ad0273.ex",
+              "https://b-fm-1.ex"
+            ]
+          ],
+          "latest_tl": "verified",
+          "setdiff_tl": "inconclusive",
+          "judge_tl": "verified",
+          "llm_no_alg_tl": "verified",
+          "tbv_tl": "inconclusive",
+          "esc_verdict": "verified",
+          "latest_final": "verified",
+          "setdiff_final": "verified",
+          "judge_final": "verified",
+          "llm_no_alg_final": "verified",
+          "tbv_final": "verified",
+          "usd": 0.039894
+        },
+        {
+          "record_id": "symmetric_cycle_customer_FM-16A83858",
+          "regime": "symmetric_cycle",
+          "subtype": "Customer",
+          "gt": false,
+          "expected": "https://t-fm-16a83858.ex",
+          "extracted_transitions": [
+            [
+              "https://t-fm-16a83858.ex",
+              "https://b-fm-1.ex"
+            ],
+            [
+              "https://b-fm-1.ex",
+              "https://t-fm-16a83858.ex"
+            ]
+          ],
+          "latest_tl": "rejected",
+          "setdiff_tl": "inconclusive",
+          "judge_tl": "rejected",
+          "llm_no_alg_tl": "rejected",
+          "tbv_tl": "inconclusive",
+          "esc_verdict": "rejected",
+          "latest_final": "rejected",
+          "setdiff_final": "rejected",
+          "judge_final": "rejected",
+          "llm_no_alg_final": "rejected",
+          "tbv_final": "rejected",
+          "usd": 0.041595
+        },
+        {
+          "record_id": "symmetric_cycle_customer_FM-E59A56FC",
+          "regime": "symmetric_cycle",
+          "subtype": "Customer",
+          "gt": false,
+          "expected": "https://t-fm-e59a56fc.ex",
+          "extracted_transitions": [
+            [
+              "https://t-fm-e59a56fc.ex",
+              "https://b-fm-e.ex"
+            ],
+            [
+              "https://b-fm-e.ex",
+              "https://t-fm-e59a56fc.ex"
+            ]
+          ],
+          "latest_tl": "rejected",
+          "setdiff_tl": "inconclusive",
+          "judge_tl": "rejected",
+          "llm_no_alg_tl": "rejected",
+          "tbv_tl": "inconclusive",
+          "esc_verdict": "rejected",
+          "latest_final": "rejected",
+          "setdiff_final": "rejected",
+          "judge_final": "rejected",
+          "llm_no_alg_final": "rejected",
+          "tbv_final": "rejected",
+          "usd": 0.038553
+        },
+        {
+          "record_id": "symmetric_cycle_customer_FM-ED53FEDE",
+          "regime": "symmetric_cycle",
+          "subtype": "Customer",
+          "gt": true,
+          "expected": "https://t-fm-ed53fede.ex",
+          "extracted_transitions": [
+            [
+              "https://b-fm-e.ex",
+              "https://t-fm-ed53fede.ex"
+            ],
+            [
+              "https://t-fm-ed53fede.ex",
+              "https://b-fm-e.ex"
+            ]
+          ],
+          "latest_tl": "verified",
+          "setdiff_tl": "inconclusive",
+          "judge_tl": "verified",
+          "llm_no_alg_tl": "verified",
+          "tbv_tl": "inconclusive",
+          "esc_verdict": "verified",
+          "latest_final": "verified",
+          "setdiff_final": "verified",
+          "judge_final": "verified",
+          "llm_no_alg_final": "verified",
+          "tbv_final": "verified",
+          "usd": 0.039519
+        },
+        {
+          "record_id": "symmetric_cycle_supplier_FM-1FD38510",
+          "regime": "symmetric_cycle",
+          "subtype": "Supplier",
+          "gt": false,
+          "expected": "https://t-fm-1fd38510.ex",
+          "extracted_transitions": [
+            [
+              "https://t-fm-1fd38510.ex",
+              "https://b-fm-1.ex"
+            ],
+            [
+              "https://b-fm-1.ex",
+              "https://t-fm-1fd38510.ex"
+            ]
+          ],
+          "latest_tl": "rejected",
+          "setdiff_tl": "inconclusive",
+          "judge_tl": "rejected",
+          "llm_no_alg_tl": "rejected",
+          "tbv_tl": "inconclusive",
+          "esc_verdict": "rejected",
+          "latest_final": "rejected",
+          "setdiff_final": "rejected",
+          "judge_final": "rejected",
+          "llm_no_alg_final": "rejected",
+          "tbv_final": "rejected",
+          "usd": 0.040179
+        },
+        {
+          "record_id": "symmetric_cycle_supplier_FM-69B86DDA",
+          "regime": "symmetric_cycle",
+          "subtype": "Supplier",
+          "gt": false,
+          "expected": "https://t-fm-69b86dda.ex",
+          "extracted_transitions": [
+            [
+              "https://t-fm-69b86dda.ex",
+              "https://b-fm-6.ex"
+            ],
+            [
+              "https://b-fm-6.ex",
+              "https://t-fm-69b86dda.ex"
+            ]
+          ],
+          "latest_tl": "rejected",
+          "setdiff_tl": "inconclusive",
+          "judge_tl": "rejected",
+          "llm_no_alg_tl": "rejected",
+          "tbv_tl": "inconclusive",
+          "esc_verdict": "rejected",
+          "latest_final": "rejected",
+          "setdiff_final": "rejected",
+          "judge_final": "rejected",
+          "llm_no_alg_final": "rejected",
+          "tbv_final": "rejected",
+          "usd": 0.038229
+        },
+        {
+          "record_id": "symmetric_cycle_supplier_FM-89ACF4EA",
+          "regime": "symmetric_cycle",
+          "subtype": "Supplier",
+          "gt": true,
+          "expected": "https://t-fm-89acf4ea.ex",
+          "extracted_transitions": [
+            [
+              "https://b-fm-8.ex",
+              "https://t-fm-89acf4ea.ex"
+            ],
+            [
+              "https://t-fm-89acf4ea.ex",
+              "https://b-fm-8.ex"
+            ]
+          ],
+          "latest_tl": "verified",
+          "setdiff_tl": "inconclusive",
+          "judge_tl": "verified",
+          "llm_no_alg_tl": "verified",
+          "tbv_tl": "inconclusive",
+          "esc_verdict": "verified",
+          "latest_final": "verified",
+          "setdiff_final": "verified",
+          "judge_final": "verified",
+          "llm_no_alg_final": "verified",
+          "tbv_final": "verified",
+          "usd": 0.039948
+        },
+        {
+          "record_id": "symmetric_cycle_supplier_FM-B753753E",
+          "regime": "symmetric_cycle",
+          "subtype": "Supplier",
+          "gt": true,
+          "expected": "https://t-fm-b753753e.ex",
+          "extracted_transitions": [
+            [
+              "https://b-fm-b.ex",
+              "https://t-fm-b753753e.ex"
+            ],
+            [
+              "https://t-fm-b753753e.ex",
+              "https://b-fm-b.ex"
+            ]
+          ],
+          "latest_tl": "verified",
+          "setdiff_tl": "inconclusive",
+          "judge_tl": "verified",
+          "llm_no_alg_tl": "verified",
+          "tbv_tl": "inconclusive",
+          "esc_verdict": "verified",
+          "latest_final": "verified",
+          "setdiff_final": "verified",
+          "judge_final": "verified",
+          "llm_no_alg_final": "verified",
+          "tbv_final": "verified",
+          "usd": 0.037875
+        }
+      ]
+    }
+  }
+}
