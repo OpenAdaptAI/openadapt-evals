@@ -570,7 +570,7 @@ def evaluate_pairwise_second_opinion(
     y1_te = np.asarray(y_first_correct_te, dtype=float)
     y2_te = np.asarray(y_second_correct_te, dtype=float)
     n_te = len(y1_te)
-    max_k = int(math.floor(budget_frac * n_te + 1e-12))
+    max_k = int((Decimal(str(budget_frac)) * Decimal(n_te)).to_integral_value(rounding=ROUND_FLOOR))
 
     mask_unc = floor_budget_mask(sg_te, budget_frac, seed=seed)
     acc_unc = float(np.mean(np.where(mask_unc, y2_te, y1_te)))
