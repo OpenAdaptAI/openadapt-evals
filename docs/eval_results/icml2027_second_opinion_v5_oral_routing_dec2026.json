@@ -1,0 +1,385 @@
+{
+  "reliability_20pct_matched": {
+    "n_matched_calls": 73893,
+    "brier_1d": 0.2081,
+    "brier_2d": 0.1616,
+    "cal_1d": {
+      "intercept": 0.0055,
+      "slope": 1.023,
+      "ece": 0.0079,
+      "bins": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.1,
+          "n": 122,
+          "mean_pred": 0.0907,
+          "mean_obs": 0.0902
+        },
+        {
+          "bin_lo": 0.1,
+          "bin_hi": 0.2,
+          "n": 3736,
+          "mean_pred": 0.1658,
+          "mean_obs": 0.1643
+        },
+        {
+          "bin_lo": 0.2,
+          "bin_hi": 0.3,
+          "n": 12161,
+          "mean_pred": 0.2482,
+          "mean_obs": 0.2466
+        },
+        {
+          "bin_lo": 0.3,
+          "bin_hi": 0.4,
+          "n": 11271,
+          "mean_pred": 0.3497,
+          "mean_obs": 0.3517
+        },
+        {
+          "bin_lo": 0.4,
+          "bin_hi": 0.5,
+          "n": 9869,
+          "mean_pred": 0.4495,
+          "mean_obs": 0.4321
+        },
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6,
+          "n": 10136,
+          "mean_pred": 0.5495,
+          "mean_obs": 0.5665
+        },
+        {
+          "bin_lo": 0.6,
+          "bin_hi": 0.7,
+          "n": 11300,
+          "mean_pred": 0.6504,
+          "mean_obs": 0.6521
+        },
+        {
+          "bin_lo": 0.7,
+          "bin_hi": 0.8,
+          "n": 11780,
+          "mean_pred": 0.7533,
+          "mean_obs": 0.7629
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "n": 3382,
+          "mean_pred": 0.8344,
+          "mean_obs": 0.8179
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "n": 136,
+          "mean_pred": 0.9083,
+          "mean_obs": 0.9559
+        }
+      ]
+    },
+    "cal_2d": {
+      "intercept": 0.0135,
+      "slope": 1.0008,
+      "ece": 0.0301,
+      "bins": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.1,
+          "n": 7042,
+          "mean_pred": 0.0658,
+          "mean_obs": 0.103
+        },
+        {
+          "bin_lo": 0.1,
+          "bin_hi": 0.2,
+          "n": 9704,
+          "mean_pred": 0.1478,
+          "mean_obs": 0.1353
+        },
+        {
+          "bin_lo": 0.2,
+          "bin_hi": 0.3,
+          "n": 7644,
+          "mean_pred": 0.2485,
+          "mean_obs": 0.2125
+        },
+        {
+          "bin_lo": 0.3,
+          "bin_hi": 0.4,
+          "n": 6778,
+          "mean_pred": 0.3497,
+          "mean_obs": 0.312
+        },
+        {
+          "bin_lo": 0.4,
+          "bin_hi": 0.5,
+          "n": 6085,
+          "mean_pred": 0.4493,
+          "mean_obs": 0.4296
+        },
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6,
+          "n": 6119,
+          "mean_pred": 0.5501,
+          "mean_obs": 0.5771
+        },
+        {
+          "bin_lo": 0.6,
+          "bin_hi": 0.7,
+          "n": 6826,
+          "mean_pred": 0.6516,
+          "mean_obs": 0.6953
+        },
+        {
+          "bin_lo": 0.7,
+          "bin_hi": 0.8,
+          "n": 7661,
+          "mean_pred": 0.7514,
+          "mean_obs": 0.7952
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "n": 9309,
+          "mean_pred": 0.8522,
+          "mean_obs": 0.8664
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "n": 6725,
+          "mean_pred": 0.9335,
+          "mean_obs": 0.8953
+        }
+      ]
+    }
+  },
+  "context_aware_routing": {
+    "5pct": {
+      "budget": 0.05,
+      "foldwise_cap": 147,
+      "weaker_total": 378,
+      "mean_calls_pct": {
+        "scalar_unc": 3.67,
+        "context_unc": 3.94,
+        "theo_ov": 4.38,
+        "matched_theo_ov": 3.94
+      },
+      "mean_gain_over_first": {
+        "scalar_unc_cat2d": {
+          "mean_pp": 0.3731,
+          "ci95_pp": [
+            0.319,
+            0.43
+          ]
+        },
+        "context_unc_cat2d": {
+          "mean_pp": 0.3387,
+          "ci95_pp": [
+            0.285,
+            0.394
+          ]
+        },
+        "theo_ov_cat2d": {
+          "mean_pp": 0.5953,
+          "ci95_pp": [
+            0.528,
+            0.664
+          ]
+        },
+        "matched_theo_ov_cat2d": {
+          "mean_pp": 0.5562,
+          "ci95_pp": [
+            0.493,
+            0.619
+          ]
+        }
+      },
+      "paired_comparisons": {
+        "theo_ov_minus_scalar_unc": {
+          "mean_pp": 0.2223,
+          "ci95_pp": [
+            0.159,
+            0.284
+          ]
+        },
+        "theo_ov_minus_context_unc": {
+          "mean_pp": 0.2566,
+          "ci95_pp": [
+            0.201,
+            0.314
+          ]
+        },
+        "matched_theo_ov_minus_context_unc": {
+          "mean_pp": 0.2174,
+          "ci95_pp": [
+            0.165,
+            0.27
+          ]
+        }
+      },
+      "win_tie_loss_theo_ov_vs_context_unc": [
+        273,
+        13,
+        92
+      ],
+      "win_tie_loss_matched_ov_vs_context_unc": [
+        264,
+        30,
+        84
+      ]
+    },
+    "10pct": {
+      "budget": 0.1,
+      "foldwise_cap": 296,
+      "weaker_total": 378,
+      "mean_calls_pct": {
+        "scalar_unc": 7.63,
+        "context_unc": 7.87,
+        "theo_ov": 8.4,
+        "matched_theo_ov": 7.87
+      },
+      "mean_gain_over_first": {
+        "scalar_unc_cat2d": {
+          "mean_pp": 0.575,
+          "ci95_pp": [
+            0.506,
+            0.645
+          ]
+        },
+        "context_unc_cat2d": {
+          "mean_pp": 0.5892,
+          "ci95_pp": [
+            0.516,
+            0.665
+          ]
+        },
+        "theo_ov_cat2d": {
+          "mean_pp": 0.9383,
+          "ci95_pp": [
+            0.853,
+            1.025
+          ]
+        },
+        "matched_theo_ov_cat2d": {
+          "mean_pp": 0.8992,
+          "ci95_pp": [
+            0.815,
+            0.983
+          ]
+        }
+      },
+      "paired_comparisons": {
+        "theo_ov_minus_scalar_unc": {
+          "mean_pp": 0.3633,
+          "ci95_pp": [
+            0.296,
+            0.432
+          ]
+        },
+        "theo_ov_minus_context_unc": {
+          "mean_pp": 0.3491,
+          "ci95_pp": [
+            0.279,
+            0.419
+          ]
+        },
+        "matched_theo_ov_minus_context_unc": {
+          "mean_pp": 0.31,
+          "ci95_pp": [
+            0.245,
+            0.376
+          ]
+        }
+      },
+      "win_tie_loss_theo_ov_vs_context_unc": [
+        260,
+        15,
+        103
+      ],
+      "win_tie_loss_matched_ov_vs_context_unc": [
+        243,
+        33,
+        102
+      ]
+    },
+    "20pct": {
+      "budget": 0.2,
+      "foldwise_cap": 594,
+      "weaker_total": 378,
+      "mean_calls_pct": {
+        "scalar_unc": 15.63,
+        "context_unc": 16.09,
+        "theo_ov": 15.22,
+        "matched_theo_ov": 16.09
+      },
+      "mean_gain_over_first": {
+        "scalar_unc_cat2d": {
+          "mean_pp": 0.7963,
+          "ci95_pp": [
+            0.716,
+            0.875
+          ]
+        },
+        "context_unc_cat2d": {
+          "mean_pp": 0.9743,
+          "ci95_pp": [
+            0.873,
+            1.076
+          ]
+        },
+        "theo_ov_cat2d": {
+          "mean_pp": 1.2988,
+          "ci95_pp": [
+            1.199,
+            1.401
+          ]
+        },
+        "matched_theo_ov_cat2d": {
+          "mean_pp": 1.2799,
+          "ci95_pp": [
+            1.179,
+            1.383
+          ]
+        }
+      },
+      "paired_comparisons": {
+        "theo_ov_minus_scalar_unc": {
+          "mean_pp": 0.5025,
+          "ci95_pp": [
+            0.43,
+            0.576
+          ]
+        },
+        "theo_ov_minus_context_unc": {
+          "mean_pp": 0.3245,
+          "ci95_pp": [
+            0.254,
+            0.394
+          ]
+        },
+        "matched_theo_ov_minus_context_unc": {
+          "mean_pp": 0.3056,
+          "ci95_pp": [
+            0.239,
+            0.372
+          ]
+        }
+      },
+      "win_tie_loss_theo_ov_vs_context_unc": [
+        231,
+        30,
+        117
+      ],
+      "win_tie_loss_matched_ov_vs_context_unc": [
+        221,
+        57,
+        100
+      ]
+    }
+  }
+}
