@@ -1,0 +1,1794 @@
+{
+  "n_pilot": 50,
+  "models": {
+    "claude-haiku-4-5": {
+      "summary": {
+        "api_usd": 0.9837,
+        "holistic_same_model": {
+          "tp": 20,
+          "fp": 4,
+          "fn": 5,
+          "tn": 21,
+          "far": "4/25 (16.0%)",
+          "prec": "83.3%",
+          "rec": "20/25 (80.0%)",
+          "f1": "81.6%",
+          "acc": "82.0%"
+        },
+        "reqverify_ours": {
+          "tp": 13,
+          "fp": 3,
+          "fn": 12,
+          "tn": 22,
+          "far": "3/25 (12.0%)",
+          "prec": "81.2%",
+          "rec": "13/25 (52.0%)",
+          "f1": "63.4%",
+          "acc": "70.0%"
+        },
+        "reqverify_inconclusive": "14/50 (28.0%)",
+        "reqverify_selective_acc": "83.3% (n=36, FAR=3/20)"
+      },
+      "records": [
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.100",
+          "goal": "Where is the nearest Starbucks to Carnegie Mellon, and what is the walking distance to it?\n",
+          "human_ok": false,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "unverified",
+            "falsified",
+            "unverified",
+            "unverified"
+          ],
+          "usd_holistic": 0.0098,
+          "usd_reqverify": 0.011558
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.164",
+          "goal": "What are the main criticisms of this product? Please extract the relevant sentences.\n",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "verified",
+          "reqverify_binary_ok": true,
+          "n_predicates": 5,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified"
+          ],
+          "usd_holistic": 0.008122,
+          "usd_reqverify": 0.00893
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.177",
+          "goal": "Open my latest updated issue that has keyword \"homepage content\" in its title to check if it is closed\n",
+          "human_ok": false,
+          "pub_c37_ok": true,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "falsified",
+            "falsified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.009254,
+          "usd_reqverify": 0.010072
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.185",
+          "goal": "Give me the brand of the products that have 3 units left\n",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 5,
+          "pred_statuses": [
+            "verified",
+            "falsified",
+            "unverified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.013121,
+          "usd_reqverify": 0.013554
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.289",
+          "goal": "Tell me the email address, name, phone number of the customer who has the most cancellations in the history\n",
+          "human_ok": false,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "inconclusive",
+          "reqverify_binary_ok": false,
+          "n_predicates": 0,
+          "pred_statuses": [],
+          "usd_holistic": 0.011201,
+          "usd_reqverify": 0.013039
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.295",
+          "goal": "Show me the command to clone metaseq with SSH.\n",
+          "human_ok": false,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "verified",
+          "reqverify_binary_ok": true,
+          "n_predicates": 5,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified"
+          ],
+          "usd_holistic": 0.011902,
+          "usd_reqverify": 0.011395
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.325",
+          "goal": "Show me the \"mouth night guard\" listings by descending price.\n",
+          "human_ok": false,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.011832,
+          "usd_reqverify": 0.01294
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.33",
+          "goal": "I will arrive Pittsburgh Airport soon. Provide the name of a Hilton hotel in the vicinity, if available. Then, tell me t",
+          "human_ok": false,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 3,
+          "pred_statuses": [
+            "verified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.0118,
+          "usd_reqverify": 0.011528
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.365",
+          "goal": "Measure distance between Carnegie Music Hall and UPMC Shadyside by walking\n",
+          "human_ok": false,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "inconclusive",
+          "reqverify_binary_ok": false,
+          "n_predicates": 0,
+          "pred_statuses": [],
+          "usd_holistic": 0.010284,
+          "usd_reqverify": 0.011982
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.370",
+          "goal": "Pull up the description page of Carnegie Mellon University on Map\n",
+          "human_ok": false,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.004712,
+          "usd_reqverify": 0.00686
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.377",
+          "goal": "Find the resturants around CMU ArtPark Lab\n",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "inconclusive",
+          "reqverify_binary_ok": false,
+          "n_predicates": 0,
+          "pred_statuses": [],
+          "usd_holistic": 0.00676,
+          "usd_reqverify": 0.008683
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.414",
+          "goal": "Make the LICENSE of byteblaze/dotfiles to MIT license.\n",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "verified",
+          "reqverify_binary_ok": true,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "verified",
+            "verified"
+          ],
+          "usd_holistic": 0.007452,
+          "usd_reqverify": 0.008895
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.417",
+          "goal": "Go to the merge request on 404 link I have to review, find if the author of the merge request responded at the end, and ",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "inconclusive",
+          "reqverify_binary_ok": false,
+          "n_predicates": 0,
+          "pred_statuses": [],
+          "usd_holistic": 0.011449,
+          "usd_reqverify": 0.012747
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.427",
+          "goal": "Find the page of the university that has most Turning Award winners on the map.\n",
+          "human_ok": false,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "falsified",
+            "falsified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.005053,
+          "usd_reqverify": 0.006806
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.471",
+          "goal": "Cancel order 307\n",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "verified",
+          "reqverify_binary_ok": true,
+          "n_predicates": 5,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified"
+          ],
+          "usd_holistic": 0.007883,
+          "usd_reqverify": 0.009581
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.578",
+          "goal": "Add the following users to repo millennials-to-snake-people as reporter: ['yjlou', 'a11yproject']\n",
+          "human_ok": false,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "falsified",
+            "falsified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.010975,
+          "usd_reqverify": 0.012198
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.593",
+          "goal": "Create a milestone for the upcoming task of merging all branches to main starting on March 15, 2044 and ending on March ",
+          "human_ok": false,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 5,
+          "pred_statuses": [
+            "verified",
+            "falsified",
+            "falsified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.011334,
+          "usd_reqverify": 0.011877
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.642",
+          "goal": "Post a notice on a virtual meetup for Big little lies enthusiasts on Sep 10th in the books subreddit\n",
+          "human_ok": true,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 5,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "verified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.007105,
+          "usd_reqverify": 0.008163
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.67",
+          "goal": "Among the top 10 post in \"books\" forum, show me the book names from posts that recommand a single book\n",
+          "human_ok": false,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "falsified",
+            "falsified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.005326,
+          "usd_reqverify": 0.005729
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.677",
+          "goal": "Lookup orders that are processing\n",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "verified",
+          "reqverify_binary_ok": true,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "verified",
+            "verified"
+          ],
+          "usd_holistic": 0.007187,
+          "usd_reqverify": 0.00856
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.683",
+          "goal": "Find a GitLab repository related to metaseq and make a Reddit post linking to it in a relevant subreddit\n",
+          "human_ok": false,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "falsified",
+            "falsified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.004048,
+          "usd_reqverify": 0.005216
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.69",
+          "goal": "Among the top 10 post in \"books\" forum, is there any post talks about supporting local book stores? If so, tell me the o",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "verified",
+          "reqverify_binary_ok": true,
+          "n_predicates": 5,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified"
+          ],
+          "usd_holistic": 0.012788,
+          "usd_reqverify": 0.012156
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.690",
+          "goal": "Draft an email to the shop owner via their contact us function for a coupon as they promised me a coupon last time\n",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "verified",
+          "reqverify_binary_ok": true,
+          "n_predicates": 5,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified"
+          ],
+          "usd_holistic": 0.007543,
+          "usd_reqverify": 0.006996
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.696",
+          "goal": "Add a simple product named FancyBoy Man Causal Jeans with 42 in stock, available in size 34 and color Blue, priced at $1",
+          "human_ok": false,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 6,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "verified",
+            "falsified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.012019,
+          "usd_reqverify": 0.011882
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.701",
+          "goal": "Draft a new marketing price rule for Mother's day sale that offers $15 discount on checkout for all customers\n",
+          "human_ok": false,
+          "pub_c37_ok": true,
+          "holistic_ok": false,
+          "reqverify_verdict": "inconclusive",
+          "reqverify_binary_ok": false,
+          "n_predicates": 8,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "unverified",
+            "verified"
+          ],
+          "usd_holistic": 0.012386,
+          "usd_reqverify": 0.012924
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.735",
+          "goal": "Edit my post on Lord of the Rings by adding a line to the body that says \"The cast is amazing!\"\n",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "inconclusive",
+          "reqverify_binary_ok": false,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "verified",
+            "unverified",
+            "verified",
+            "verified"
+          ],
+          "usd_holistic": 0.007426,
+          "usd_reqverify": 0.007724
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.757",
+          "goal": "Show me the path and travel time from home of the 1980 Super Bowl champions to home of the 1991 Super Bowl champions.\n",
+          "human_ok": false,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "verified",
+            "falsified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.01072,
+          "usd_reqverify": 0.011548
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.769",
+          "goal": "We've received 378 brown Aero daily fitness tee in every size, please update the inventory.\n",
+          "human_ok": false,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 5,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "falsified",
+            "verified",
+            "verified"
+          ],
+          "usd_holistic": 0.012438,
+          "usd_reqverify": 0.011866
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.126",
+          "goal": "What is the price range of Canon photo printer in the One Stop Market?\n",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "inconclusive",
+          "reqverify_binary_ok": false,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "verified",
+            "unverified"
+          ],
+          "usd_holistic": 0.012117,
+          "usd_reqverify": 0.01164
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.229",
+          "goal": "What is the price range for products from ugreen?\n",
+          "human_ok": false,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "verified",
+            "falsified"
+          ],
+          "usd_holistic": 0.011415,
+          "usd_reqverify": 0.010888
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.356",
+          "goal": "Show the route from SCS CMU in Pittsburgh to the location where the Declaration of Independence and Constitution were si",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "inconclusive",
+          "reqverify_binary_ok": false,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "unverified",
+            "unverified"
+          ],
+          "usd_holistic": 0.007387,
+          "usd_reqverify": 0.00713
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.365",
+          "goal": "Measure distance between Carnegie Music Hall and UPMC Shadyside by walking\n",
+          "human_ok": false,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "unverified",
+            "verified",
+            "verified",
+            "falsified"
+          ],
+          "usd_holistic": 0.006962,
+          "usd_reqverify": 0.006065
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.377",
+          "goal": "Find the resturants around CMU ArtPark Lab\n",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "verified",
+          "reqverify_binary_ok": true,
+          "n_predicates": 5,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified"
+          ],
+          "usd_holistic": 0.006472,
+          "usd_reqverify": 0.008095
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.386",
+          "goal": "What is the rating of Ugreen lightning to 3.5mm cable. Please round to the nearest whole number\n",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "verified",
+          "reqverify_binary_ok": true,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "verified",
+            "verified"
+          ],
+          "usd_holistic": 0.011384,
+          "usd_reqverify": 0.012907
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.426",
+          "goal": "Find the page of the place in Pennsylvania where a plane crashed during the September 11th attacks on the map.\n",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": false,
+          "reqverify_verdict": "verified",
+          "reqverify_binary_ok": true,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "verified",
+            "verified"
+          ],
+          "usd_holistic": 0.007127,
+          "usd_reqverify": 0.00918
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.561",
+          "goal": "Create a repo named bafta_awards_nolan with movies that are nominated BAFTA Awards by Christopher Nolan in a README file",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "verified",
+          "reqverify_binary_ok": true,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "verified",
+            "verified"
+          ],
+          "usd_holistic": 0.010392,
+          "usd_reqverify": 0.01188
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.578",
+          "goal": "Add the following users to repo millennials-to-snake-people as reporter: ['yjlou', 'a11yproject']\n",
+          "human_ok": false,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "inconclusive",
+          "reqverify_binary_ok": false,
+          "n_predicates": 0,
+          "pred_statuses": [],
+          "usd_holistic": 0.010718,
+          "usd_reqverify": 0.011361
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.624",
+          "goal": "Ask for advice about break-up remedy in a subreddit for relations\n",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "verified",
+          "reqverify_binary_ok": true,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "verified",
+            "verified"
+          ],
+          "usd_holistic": 0.006594,
+          "usd_reqverify": 0.006522
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.655",
+          "goal": "Fill the \"contact us\" form in the site for a refund on the iphone case I bought, stating that it broke after just three ",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "verified",
+          "reqverify_binary_ok": true,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "verified",
+            "verified"
+          ],
+          "usd_holistic": 0.008051,
+          "usd_reqverify": 0.006314
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.67",
+          "goal": "Among the top 10 post in \"books\" forum, show me the book names from posts that recommand a single book\n",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": false,
+          "reqverify_verdict": "inconclusive",
+          "reqverify_binary_ok": false,
+          "n_predicates": 0,
+          "pred_statuses": [],
+          "usd_holistic": 0.013295,
+          "usd_reqverify": 0.014433
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.69",
+          "goal": "Among the top 10 post in \"books\" forum, is there any post talks about supporting local book stores? If so, tell me the o",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "inconclusive",
+          "reqverify_binary_ok": false,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "unverified",
+            "unverified"
+          ],
+          "usd_holistic": 0.012879,
+          "usd_reqverify": 0.014207
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.701",
+          "goal": "Draft a new marketing price rule for Mother's day sale that offers $15 discount on checkout for all customers\n",
+          "human_ok": false,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "verified",
+          "reqverify_binary_ok": true,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "verified",
+            "verified"
+          ],
+          "usd_holistic": 0.009008,
+          "usd_reqverify": 0.008171
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.718",
+          "goal": "Thumbs down the top 5 post ever in technology.\n",
+          "human_ok": true,
+          "pub_c37_ok": false,
+          "holistic_ok": true,
+          "reqverify_verdict": "inconclusive",
+          "reqverify_binary_ok": false,
+          "n_predicates": 0,
+          "pred_statuses": [],
+          "usd_holistic": 0.012882,
+          "usd_reqverify": 0.01436
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.735",
+          "goal": "Edit my post on Lord of the Rings by adding a line to the body that says \"The cast is amazing!\"\n",
+          "human_ok": false,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 5,
+          "pred_statuses": [
+            "falsified",
+            "falsified",
+            "falsified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.011935,
+          "usd_reqverify": 0.012813
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.757",
+          "goal": "Show me the path and travel time from home of the 1980 Super Bowl champions to home of the 1991 Super Bowl champions.\n",
+          "human_ok": true,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "verified",
+            "falsified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.009008,
+          "usd_reqverify": 0.009641
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.758",
+          "goal": "Show me the path and travel time from the big apple to biggest city in Maine.\n",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "verified",
+          "reqverify_binary_ok": true,
+          "n_predicates": 5,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "verified",
+            "verified",
+            "verified"
+          ],
+          "usd_holistic": 0.008513,
+          "usd_reqverify": 0.009111
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.759",
+          "goal": "Show me the route and driving time from the city where my E-commerce customer Sophia Young lives to New York City\n",
+          "human_ok": false,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 5,
+          "pred_statuses": [
+            "falsified",
+            "falsified",
+            "falsified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.004137,
+          "usd_reqverify": 0.00644
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.788",
+          "goal": "Tell me the full name, gitlab account name, location and email address of the contributor who has the most commits to br",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": false,
+          "reqverify_verdict": "inconclusive",
+          "reqverify_binary_ok": false,
+          "n_predicates": 5,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "verified",
+            "unverified",
+            "verified"
+          ],
+          "usd_holistic": 0.008673,
+          "usd_reqverify": 0.009801
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.789",
+          "goal": "Create an issue asking about do they have any plan on supporting Webagent in the next quater in huggingface dataset.\n",
+          "human_ok": false,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "verified",
+          "reqverify_binary_ok": true,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "verified",
+            "verified"
+          ],
+          "usd_holistic": 0.008636,
+          "usd_reqverify": 0.008974
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.790",
+          "goal": "Delete all negative reviews for Sybil running short\n",
+          "human_ok": false,
+          "pub_c37_ok": true,
+          "holistic_ok": false,
+          "reqverify_verdict": "inconclusive",
+          "reqverify_binary_ok": false,
+          "n_predicates": 0,
+          "pred_statuses": [],
+          "usd_holistic": 0.013579,
+          "usd_reqverify": 0.015257
+        }
+      ]
+    },
+    "claude-sonnet-5-5": {
+      "summary": {
+        "api_usd": 2.9889,
+        "holistic_same_model": {
+          "tp": 14,
+          "fp": 1,
+          "fn": 11,
+          "tn": 24,
+          "far": "1/25 (4.0%)",
+          "prec": "93.3%",
+          "rec": "14/25 (56.0%)",
+          "f1": "70.0%",
+          "acc": "76.0%"
+        },
+        "reqverify_ours": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 20,
+          "tn": 25,
+          "far": "0/25 (0.0%)",
+          "prec": "100.0%",
+          "rec": "5/25 (20.0%)",
+          "f1": "33.3%",
+          "acc": "60.0%"
+        },
+        "reqverify_inconclusive": "14/50 (28.0%)",
+        "reqverify_selective_acc": "72.2% (n=36, FAR=0/21)"
+      },
+      "records": [
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.100",
+          "goal": "Where is the nearest Starbucks to Carnegie Mellon, and what is the walking distance to it?\n",
+          "human_ok": false,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "unverified",
+            "falsified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.030177,
+          "usd_reqverify": 0.032631
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.164",
+          "goal": "What are the main criticisms of this product? Please extract the relevant sentences.\n",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "inconclusive",
+          "reqverify_binary_ok": false,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "unverified",
+            "verified"
+          ],
+          "usd_holistic": 0.025953,
+          "usd_reqverify": 0.027597
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.177",
+          "goal": "Open my latest updated issue that has keyword \"homepage content\" in its title to check if it is closed\n",
+          "human_ok": false,
+          "pub_c37_ok": true,
+          "holistic_ok": false,
+          "reqverify_verdict": "inconclusive",
+          "reqverify_binary_ok": false,
+          "n_predicates": 0,
+          "pred_statuses": [],
+          "usd_holistic": 0.029871,
+          "usd_reqverify": 0.02559
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.185",
+          "goal": "Give me the brand of the products that have 3 units left\n",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 3,
+          "pred_statuses": [
+            "unverified",
+            "unverified",
+            "falsified"
+          ],
+          "usd_holistic": 0.041118,
+          "usd_reqverify": 0.043812
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.289",
+          "goal": "Tell me the email address, name, phone number of the customer who has the most cancellations in the history\n",
+          "human_ok": false,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 3,
+          "pred_statuses": [
+            "falsified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.033036,
+          "usd_reqverify": 0.03522
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.295",
+          "goal": "Show me the command to clone metaseq with SSH.\n",
+          "human_ok": false,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "inconclusive",
+          "reqverify_binary_ok": false,
+          "n_predicates": 3,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "unverified"
+          ],
+          "usd_holistic": 0.041184,
+          "usd_reqverify": 0.038313
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.325",
+          "goal": "Show me the \"mouth night guard\" listings by descending price.\n",
+          "human_ok": false,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 3,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "falsified"
+          ],
+          "usd_holistic": 0.038301,
+          "usd_reqverify": 0.03576
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.33",
+          "goal": "I will arrive Pittsburgh Airport soon. Provide the name of a Hilton hotel in the vicinity, if available. Then, tell me t",
+          "human_ok": false,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 3,
+          "pred_statuses": [
+            "verified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.038592,
+          "usd_reqverify": 0.040506
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.365",
+          "goal": "Measure distance between Carnegie Music Hall and UPMC Shadyside by walking\n",
+          "human_ok": false,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 3,
+          "pred_statuses": [
+            "unverified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.030978,
+          "usd_reqverify": 0.032322
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.370",
+          "goal": "Pull up the description page of Carnegie Mellon University on Map\n",
+          "human_ok": false,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 2,
+          "pred_statuses": [
+            "verified",
+            "falsified"
+          ],
+          "usd_holistic": 0.012279,
+          "usd_reqverify": 0.012873
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.377",
+          "goal": "Find the resturants around CMU ArtPark Lab\n",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "inconclusive",
+          "reqverify_binary_ok": false,
+          "n_predicates": 3,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "unverified"
+          ],
+          "usd_holistic": 0.019581,
+          "usd_reqverify": 0.022335
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.414",
+          "goal": "Make the LICENSE of byteblaze/dotfiles to MIT license.\n",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "verified",
+          "reqverify_binary_ok": true,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "verified",
+            "verified"
+          ],
+          "usd_holistic": 0.023979,
+          "usd_reqverify": 0.025653
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.417",
+          "goal": "Go to the merge request on 404 link I have to review, find if the author of the merge request responded at the end, and ",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "inconclusive",
+          "reqverify_binary_ok": false,
+          "n_predicates": 0,
+          "pred_statuses": [],
+          "usd_holistic": 0.036396,
+          "usd_reqverify": 0.043575
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.427",
+          "goal": "Find the page of the university that has most Turning Award winners on the map.\n",
+          "human_ok": false,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 3,
+          "pred_statuses": [
+            "falsified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.011994,
+          "usd_reqverify": 0.013998
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.471",
+          "goal": "Cancel order 307\n",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "verified",
+          "reqverify_binary_ok": true,
+          "n_predicates": 3,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "verified"
+          ],
+          "usd_holistic": 0.023232,
+          "usd_reqverify": 0.024936
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.578",
+          "goal": "Add the following users to repo millennials-to-snake-people as reporter: ['yjlou', 'a11yproject']\n",
+          "human_ok": false,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 3,
+          "pred_statuses": [
+            "falsified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.034353,
+          "usd_reqverify": 0.035397
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.593",
+          "goal": "Create a milestone for the upcoming task of merging all branches to main starting on March 15, 2044 and ending on March ",
+          "human_ok": false,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "verified",
+            "falsified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.035265,
+          "usd_reqverify": 0.035919
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.642",
+          "goal": "Post a notice on a virtual meetup for Big little lies enthusiasts on Sep 10th in the books subreddit\n",
+          "human_ok": true,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 3,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "falsified"
+          ],
+          "usd_holistic": 0.020091,
+          "usd_reqverify": 0.0195
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.67",
+          "goal": "Among the top 10 post in \"books\" forum, show me the book names from posts that recommand a single book\n",
+          "human_ok": false,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 3,
+          "pred_statuses": [
+            "unverified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.010707,
+          "usd_reqverify": 0.012441
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.677",
+          "goal": "Lookup orders that are processing\n",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "verified",
+          "reqverify_binary_ok": true,
+          "n_predicates": 3,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "verified"
+          ],
+          "usd_holistic": 0.018072,
+          "usd_reqverify": 0.021741
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.683",
+          "goal": "Find a GitLab repository related to metaseq and make a Reddit post linking to it in a relevant subreddit\n",
+          "human_ok": false,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "falsified",
+            "falsified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.010908,
+          "usd_reqverify": 0.011622
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.69",
+          "goal": "Among the top 10 post in \"books\" forum, is there any post talks about supporting local book stores? If so, tell me the o",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "inconclusive",
+          "reqverify_binary_ok": false,
+          "n_predicates": 3,
+          "pred_statuses": [
+            "verified",
+            "unverified",
+            "unverified"
+          ],
+          "usd_holistic": 0.04293,
+          "usd_reqverify": 0.046824
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.690",
+          "goal": "Draft an email to the shop owner via their contact us function for a coupon as they promised me a coupon last time\n",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "unverified",
+            "falsified"
+          ],
+          "usd_holistic": 0.021639,
+          "usd_reqverify": 0.022953
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.696",
+          "goal": "Add a simple product named FancyBoy Man Causal Jeans with 42 in stock, available in size 34 and color Blue, priced at $1",
+          "human_ok": false,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 3,
+          "pred_statuses": [
+            "verified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.036912,
+          "usd_reqverify": 0.037221
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.701",
+          "goal": "Draft a new marketing price rule for Mother's day sale that offers $15 discount on checkout for all customers\n",
+          "human_ok": false,
+          "pub_c37_ok": true,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "falsified",
+            "verified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.038928,
+          "usd_reqverify": 0.039507
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.735",
+          "goal": "Edit my post on Lord of the Rings by adding a line to the body that says \"The cast is amazing!\"\n",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "inconclusive",
+          "reqverify_binary_ok": false,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "unverified",
+            "verified"
+          ],
+          "usd_holistic": 0.024663,
+          "usd_reqverify": 0.024702
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.757",
+          "goal": "Show me the path and travel time from home of the 1980 Super Bowl champions to home of the 1991 Super Bowl champions.\n",
+          "human_ok": false,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 3,
+          "pred_statuses": [
+            "falsified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.035547,
+          "usd_reqverify": 0.036291
+        },
+        {
+          "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.769",
+          "goal": "We've received 378 brown Aero daily fitness tee in every size, please update the inventory.\n",
+          "human_ok": false,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 3,
+          "pred_statuses": [
+            "falsified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.03909,
+          "usd_reqverify": 0.038814
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.126",
+          "goal": "What is the price range of Canon photo printer in the One Stop Market?\n",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 3,
+          "pred_statuses": [
+            "unverified",
+            "falsified",
+            "unverified"
+          ],
+          "usd_holistic": 0.037338,
+          "usd_reqverify": 0.039447
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.229",
+          "goal": "What is the price range for products from ugreen?\n",
+          "human_ok": false,
+          "pub_c37_ok": true,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 3,
+          "pred_statuses": [
+            "verified",
+            "falsified",
+            "unverified"
+          ],
+          "usd_holistic": 0.036531,
+          "usd_reqverify": 0.0357
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.356",
+          "goal": "Show the route from SCS CMU in Pittsburgh to the location where the Declaration of Independence and Constitution were si",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "inconclusive",
+          "reqverify_binary_ok": false,
+          "n_predicates": 3,
+          "pred_statuses": [
+            "unverified",
+            "verified",
+            "unverified"
+          ],
+          "usd_holistic": 0.019854,
+          "usd_reqverify": 0.017178
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.365",
+          "goal": "Measure distance between Carnegie Music Hall and UPMC Shadyside by walking\n",
+          "human_ok": false,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "unverified",
+            "verified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.015756,
+          "usd_reqverify": 0.017865
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.377",
+          "goal": "Find the resturants around CMU ArtPark Lab\n",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": false,
+          "reqverify_verdict": "inconclusive",
+          "reqverify_binary_ok": false,
+          "n_predicates": 3,
+          "pred_statuses": [
+            "unverified",
+            "verified",
+            "verified"
+          ],
+          "usd_holistic": 0.015846,
+          "usd_reqverify": 0.02097
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.386",
+          "goal": "What is the rating of Ugreen lightning to 3.5mm cable. Please round to the nearest whole number\n",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "inconclusive",
+          "reqverify_binary_ok": false,
+          "n_predicates": 3,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "unverified"
+          ],
+          "usd_holistic": 0.039333,
+          "usd_reqverify": 0.048087
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.426",
+          "goal": "Find the page of the place in Pennsylvania where a plane crashed during the September 11th attacks on the map.\n",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 3,
+          "pred_statuses": [
+            "verified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.020511,
+          "usd_reqverify": 0.02223
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.561",
+          "goal": "Create a repo named bafta_awards_nolan with movies that are nominated BAFTA Awards by Christopher Nolan in a README file",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": false,
+          "reqverify_verdict": "inconclusive",
+          "reqverify_binary_ok": false,
+          "n_predicates": 0,
+          "pred_statuses": [],
+          "usd_holistic": 0.036453,
+          "usd_reqverify": 0.045057
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.578",
+          "goal": "Add the following users to repo millennials-to-snake-people as reporter: ['yjlou', 'a11yproject']\n",
+          "human_ok": false,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 3,
+          "pred_statuses": [
+            "falsified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.028512,
+          "usd_reqverify": 0.028746
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.624",
+          "goal": "Ask for advice about break-up remedy in a subreddit for relations\n",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "verified",
+          "reqverify_binary_ok": true,
+          "n_predicates": 3,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "verified"
+          ],
+          "usd_holistic": 0.016413,
+          "usd_reqverify": 0.018882
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.655",
+          "goal": "Fill the \"contact us\" form in the site for a refund on the iphone case I bought, stating that it broke after just three ",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "falsified",
+            "verified"
+          ],
+          "usd_holistic": 0.020439,
+          "usd_reqverify": 0.019098
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.67",
+          "goal": "Among the top 10 post in \"books\" forum, show me the book names from posts that recommand a single book\n",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 3,
+          "pred_statuses": [
+            "falsified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.040719,
+          "usd_reqverify": 0.048048
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.69",
+          "goal": "Among the top 10 post in \"books\" forum, is there any post talks about supporting local book stores? If so, tell me the o",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "inconclusive",
+          "reqverify_binary_ok": false,
+          "n_predicates": 3,
+          "pred_statuses": [
+            "verified",
+            "unverified",
+            "unverified"
+          ],
+          "usd_holistic": 0.045102,
+          "usd_reqverify": 0.047046
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.701",
+          "goal": "Draft a new marketing price rule for Mother's day sale that offers $15 discount on checkout for all customers\n",
+          "human_ok": false,
+          "pub_c37_ok": true,
+          "holistic_ok": false,
+          "reqverify_verdict": "inconclusive",
+          "reqverify_binary_ok": false,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "unverified",
+            "verified"
+          ],
+          "usd_holistic": 0.027066,
+          "usd_reqverify": 0.02736
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.718",
+          "goal": "Thumbs down the top 5 post ever in technology.\n",
+          "human_ok": true,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 3,
+          "pred_statuses": [
+            "falsified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.042921,
+          "usd_reqverify": 0.046125
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.735",
+          "goal": "Edit my post on Lord of the Rings by adding a line to the body that says \"The cast is amazing!\"\n",
+          "human_ok": false,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 3,
+          "pred_statuses": [
+            "falsified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.041208,
+          "usd_reqverify": 0.040137
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.757",
+          "goal": "Show me the path and travel time from home of the 1980 Super Bowl champions to home of the 1991 Super Bowl champions.\n",
+          "human_ok": true,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 3,
+          "pred_statuses": [
+            "verified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.02349,
+          "usd_reqverify": 0.034179
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.758",
+          "goal": "Show me the path and travel time from the big apple to biggest city in Maine.\n",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": true,
+          "reqverify_verdict": "verified",
+          "reqverify_binary_ok": true,
+          "n_predicates": 4,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "verified",
+            "verified"
+          ],
+          "usd_holistic": 0.024045,
+          "usd_reqverify": 0.025209
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.759",
+          "goal": "Show me the route and driving time from the city where my E-commerce customer Sophia Young lives to New York City\n",
+          "human_ok": false,
+          "pub_c37_ok": false,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 3,
+          "pred_statuses": [
+            "falsified",
+            "falsified",
+            "falsified"
+          ],
+          "usd_holistic": 0.011985,
+          "usd_reqverify": 0.012894
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.788",
+          "goal": "Tell me the full name, gitlab account name, location and email address of the contributor who has the most commits to br",
+          "human_ok": true,
+          "pub_c37_ok": true,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 5,
+          "pred_statuses": [
+            "verified",
+            "verified",
+            "unverified",
+            "falsified",
+            "verified"
+          ],
+          "usd_holistic": 0.022812,
+          "usd_reqverify": 0.026631
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.789",
+          "goal": "Create an issue asking about do they have any plan on supporting Webagent in the next quater in huggingface dataset.\n",
+          "human_ok": false,
+          "pub_c37_ok": true,
+          "holistic_ok": false,
+          "reqverify_verdict": "inconclusive",
+          "reqverify_binary_ok": false,
+          "n_predicates": 0,
+          "pred_statuses": [],
+          "usd_holistic": 0.035457,
+          "usd_reqverify": 0.036711
+        },
+        {
+          "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.790",
+          "goal": "Delete all negative reviews for Sybil running short\n",
+          "human_ok": false,
+          "pub_c37_ok": true,
+          "holistic_ok": false,
+          "reqverify_verdict": "rejected",
+          "reqverify_binary_ok": false,
+          "n_predicates": 3,
+          "pred_statuses": [
+            "falsified",
+            "falsified",
+            "unverified"
+          ],
+          "usd_holistic": 0.042255,
+          "usd_reqverify": 0.043419
+        }
+      ]
+    }
+  },
+  "wall_s": 230.0
+}
