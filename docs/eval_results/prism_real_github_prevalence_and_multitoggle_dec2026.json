@@ -1,0 +1,6874 @@
+{
+  "summary": {
+    "n_prevalence": 111,
+    "prevalence_any_stale": "15/111 (13.5%)",
+    "prevalence_stale_state": "3/111 (2.7%)",
+    "prevalence_reopened_ge2": "13/111 (11.7%)",
+    "n_total_parsed": 265,
+    "n_multi_toggle_ge3": 27,
+    "n_symmetric_cycles": 15,
+    "n_setdiff_empty_tbv_identified": 14,
+    "tbv_accuracy_on_setdiff_empty": "14/14",
+    "n_collapsed_load_more_ge2": 34
+  },
+  "records": [
+    {
+      "cohort": "prevalence",
+      "repo": "microsoft/vscode",
+      "number": 353537,
+      "url": "https://github.com/microsoft/vscode/issues/353537",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 2,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 4,
+        "labeled": 6
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "incomplete",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "microsoft/vscode",
+      "number": 353536,
+      "url": "https://github.com/microsoft/vscode/issues/353536",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "microsoft/vscode",
+      "number": 353534,
+      "url": "https://github.com/microsoft/vscode/issues/353534",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "microsoft/vscode",
+      "number": 353528,
+      "url": "https://github.com/microsoft/vscode/issues/353528",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 2,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 4
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "incomplete",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "microsoft/vscode",
+      "number": 353525,
+      "url": "https://github.com/microsoft/vscode/issues/353525",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "microsoft/vscode",
+      "number": 353524,
+      "url": "https://github.com/microsoft/vscode/issues/353524",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "microsoft/vscode",
+      "number": 353523,
+      "url": "https://github.com/microsoft/vscode/issues/353523",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "microsoft/vscode",
+      "number": 353522,
+      "url": "https://github.com/microsoft/vscode/issues/353522",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "microsoft/vscode",
+      "number": 353504,
+      "url": "https://github.com/microsoft/vscode/issues/353504",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "microsoft/vscode",
+      "number": 353497,
+      "url": "https://github.com/microsoft/vscode/issues/353497",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "microsoft/vscode",
+      "number": 353494,
+      "url": "https://github.com/microsoft/vscode/issues/353494",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 4,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "microsoft/vscode",
+      "number": 353492,
+      "url": "https://github.com/microsoft/vscode/issues/353492",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 2,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "incomplete",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "microsoft/vscode",
+      "number": 353490,
+      "url": "https://github.com/microsoft/vscode/issues/353490",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "microsoft/vscode",
+      "number": 353487,
+      "url": "https://github.com/microsoft/vscode/issues/353487",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "microsoft/vscode",
+      "number": 353485,
+      "url": "https://github.com/microsoft/vscode/issues/353485",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "microsoft/vscode",
+      "number": 353479,
+      "url": "https://github.com/microsoft/vscode/issues/353479",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "microsoft/vscode",
+      "number": 353478,
+      "url": "https://github.com/microsoft/vscode/issues/353478",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 2,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 2
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "incomplete",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "microsoft/vscode",
+      "number": 353477,
+      "url": "https://github.com/microsoft/vscode/issues/353477",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 6
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "microsoft/vscode",
+      "number": 353472,
+      "url": "https://github.com/microsoft/vscode/issues/353472",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 2,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 6
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "incomplete",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "microsoft/vscode",
+      "number": 353471,
+      "url": "https://github.com/microsoft/vscode/issues/353471",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "microsoft/vscode",
+      "number": 353468,
+      "url": "https://github.com/microsoft/vscode/issues/353468",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "microsoft/vscode",
+      "number": 353465,
+      "url": "https://github.com/microsoft/vscode/issues/353465",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "microsoft/vscode",
+      "number": 353463,
+      "url": "https://github.com/microsoft/vscode/issues/353463",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "microsoft/vscode",
+      "number": 353462,
+      "url": "https://github.com/microsoft/vscode/issues/353462",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "microsoft/vscode",
+      "number": 353461,
+      "url": "https://github.com/microsoft/vscode/issues/353461",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "microsoft/vscode",
+      "number": 353458,
+      "url": "https://github.com/microsoft/vscode/issues/353458",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "microsoft/vscode",
+      "number": 353457,
+      "url": "https://github.com/microsoft/vscode/issues/353457",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "microsoft/vscode",
+      "number": 353453,
+      "url": "https://github.com/microsoft/vscode/issues/353453",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 2,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 2
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "incomplete",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "microsoft/vscode",
+      "number": 353448,
+      "url": "https://github.com/microsoft/vscode/issues/353448",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 2
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "microsoft/vscode",
+      "number": 353441,
+      "url": "https://github.com/microsoft/vscode/issues/353441",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "microsoft/vscode",
+      "number": 353439,
+      "url": "https://github.com/microsoft/vscode/issues/353439",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "pytorch/pytorch",
+      "number": 209664,
+      "url": "https://github.com/pytorch/pytorch/issues/209664",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 16
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "pytorch/pytorch",
+      "number": 209663,
+      "url": "https://github.com/pytorch/pytorch/issues/209663",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 12
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "pytorch/pytorch",
+      "number": 209659,
+      "url": "https://github.com/pytorch/pytorch/issues/209659",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 16
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "pytorch/pytorch",
+      "number": 209622,
+      "url": "https://github.com/pytorch/pytorch/issues/209622",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 4
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "pytorch/pytorch",
+      "number": 209621,
+      "url": "https://github.com/pytorch/pytorch/issues/209621",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 4
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "pytorch/pytorch",
+      "number": 209620,
+      "url": "https://github.com/pytorch/pytorch/issues/209620",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 4
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "pytorch/pytorch",
+      "number": 209619,
+      "url": "https://github.com/pytorch/pytorch/issues/209619",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 6
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "pytorch/pytorch",
+      "number": 209615,
+      "url": "https://github.com/pytorch/pytorch/issues/209615",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 16
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "pytorch/pytorch",
+      "number": 209614,
+      "url": "https://github.com/pytorch/pytorch/issues/209614",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 10
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "pytorch/pytorch",
+      "number": 209613,
+      "url": "https://github.com/pytorch/pytorch/issues/209613",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 4
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "pytorch/pytorch",
+      "number": 209605,
+      "url": "https://github.com/pytorch/pytorch/issues/209605",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 10
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "pytorch/pytorch",
+      "number": 209604,
+      "url": "https://github.com/pytorch/pytorch/issues/209604",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 14
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "pytorch/pytorch",
+      "number": 209601,
+      "url": "https://github.com/pytorch/pytorch/issues/209601",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 10
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "pytorch/pytorch",
+      "number": 209597,
+      "url": "https://github.com/pytorch/pytorch/issues/209597",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 12
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "pytorch/pytorch",
+      "number": 209594,
+      "url": "https://github.com/pytorch/pytorch/issues/209594",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 10
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "pytorch/pytorch",
+      "number": 209593,
+      "url": "https://github.com/pytorch/pytorch/issues/209593",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 12
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "pytorch/pytorch",
+      "number": 209591,
+      "url": "https://github.com/pytorch/pytorch/issues/209591",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 4
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "pytorch/pytorch",
+      "number": 209588,
+      "url": "https://github.com/pytorch/pytorch/issues/209588",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 4,
+        "labeled": 16
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "pytorch/pytorch",
+      "number": 209582,
+      "url": "https://github.com/pytorch/pytorch/issues/209582",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 14
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "pytorch/pytorch",
+      "number": 209581,
+      "url": "https://github.com/pytorch/pytorch/issues/209581",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 14
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "pytorch/pytorch",
+      "number": 209580,
+      "url": "https://github.com/pytorch/pytorch/issues/209580",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 6,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 14
+      },
+      "has_load_more": false,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "incomplete",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "pytorch/pytorch",
+      "number": 209578,
+      "url": "https://github.com/pytorch/pytorch/issues/209578",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 18
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "pytorch/pytorch",
+      "number": 209577,
+      "url": "https://github.com/pytorch/pytorch/issues/209577",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 14
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "pytorch/pytorch",
+      "number": 209576,
+      "url": "https://github.com/pytorch/pytorch/issues/209576",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 16
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "pytorch/pytorch",
+      "number": 209575,
+      "url": "https://github.com/pytorch/pytorch/issues/209575",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 16
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "facebook/react",
+      "number": 38752,
+      "url": "https://github.com/facebook/react/issues/38752",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 2,
+        "unlabeled": 0,
+        "labeled": 4
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "facebook/react",
+      "number": 38749,
+      "url": "https://github.com/facebook/react/issues/38749",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "facebook/react",
+      "number": 38745,
+      "url": "https://github.com/facebook/react/issues/38745",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "facebook/react",
+      "number": 38742,
+      "url": "https://github.com/facebook/react/issues/38742",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "facebook/react",
+      "number": 38741,
+      "url": "https://github.com/facebook/react/issues/38741",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 2,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "incomplete",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "facebook/react",
+      "number": 38739,
+      "url": "https://github.com/facebook/react/issues/38739",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 6
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "facebook/react",
+      "number": 38735,
+      "url": "https://github.com/facebook/react/issues/38735",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "facebook/react",
+      "number": 38734,
+      "url": "https://github.com/facebook/react/issues/38734",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 8,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 6
+      },
+      "has_load_more": false,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "incomplete",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "facebook/react",
+      "number": 38732,
+      "url": "https://github.com/facebook/react/issues/38732",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "facebook/react",
+      "number": 38719,
+      "url": "https://github.com/facebook/react/issues/38719",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "facebook/react",
+      "number": 38718,
+      "url": "https://github.com/facebook/react/issues/38718",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "facebook/react",
+      "number": 38713,
+      "url": "https://github.com/facebook/react/issues/38713",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 2
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "facebook/react",
+      "number": 38704,
+      "url": "https://github.com/facebook/react/issues/38704",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "facebook/react",
+      "number": 38701,
+      "url": "https://github.com/facebook/react/issues/38701",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 2
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "facebook/react",
+      "number": 38700,
+      "url": "https://github.com/facebook/react/issues/38700",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 4
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "facebook/react",
+      "number": 38696,
+      "url": "https://github.com/facebook/react/issues/38696",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 2
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "facebook/react",
+      "number": 38691,
+      "url": "https://github.com/facebook/react/issues/38691",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "facebook/react",
+      "number": 38690,
+      "url": "https://github.com/facebook/react/issues/38690",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 4
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "facebook/react",
+      "number": 38689,
+      "url": "https://github.com/facebook/react/issues/38689",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 4
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "facebook/react",
+      "number": 38686,
+      "url": "https://github.com/facebook/react/issues/38686",
+      "current_state": "Open",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ]
+      ],
+      "n_state_transitions": 4,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 2
+      },
+      "has_load_more": false,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "symmetric_cycle",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "facebook/react",
+      "number": 38685,
+      "url": "https://github.com/facebook/react/issues/38685",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 2
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "facebook/react",
+      "number": 38684,
+      "url": "https://github.com/facebook/react/issues/38684",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 2
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "facebook/react",
+      "number": 38683,
+      "url": "https://github.com/facebook/react/issues/38683",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 2
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "facebook/react",
+      "number": 38679,
+      "url": "https://github.com/facebook/react/issues/38679",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "facebook/react",
+      "number": 38672,
+      "url": "https://github.com/facebook/react/issues/38672",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 4
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "facebook/react",
+      "number": 38658,
+      "url": "https://github.com/facebook/react/issues/38658",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 2,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 6
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "incomplete",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "facebook/react",
+      "number": 38654,
+      "url": "https://github.com/facebook/react/issues/38654",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "facebook/react",
+      "number": 38653,
+      "url": "https://github.com/facebook/react/issues/38653",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "facebook/react",
+      "number": 38652,
+      "url": "https://github.com/facebook/react/issues/38652",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "kubernetes/kubernetes",
+      "number": 144945,
+      "url": "https://github.com/kubernetes/kubernetes/issues/144945",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 8
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "kubernetes/kubernetes",
+      "number": 144944,
+      "url": "https://github.com/kubernetes/kubernetes/issues/144944",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 8
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "kubernetes/kubernetes",
+      "number": 144943,
+      "url": "https://github.com/kubernetes/kubernetes/issues/144943",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 6
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "kubernetes/kubernetes",
+      "number": 144939,
+      "url": "https://github.com/kubernetes/kubernetes/issues/144939",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 8
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "kubernetes/kubernetes",
+      "number": 144934,
+      "url": "https://github.com/kubernetes/kubernetes/issues/144934",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 6
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "kubernetes/kubernetes",
+      "number": 144930,
+      "url": "https://github.com/kubernetes/kubernetes/issues/144930",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 2,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 8
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "incomplete",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "kubernetes/kubernetes",
+      "number": 144929,
+      "url": "https://github.com/kubernetes/kubernetes/issues/144929",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 8
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "kubernetes/kubernetes",
+      "number": 144927,
+      "url": "https://github.com/kubernetes/kubernetes/issues/144927",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 8
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "kubernetes/kubernetes",
+      "number": 144924,
+      "url": "https://github.com/kubernetes/kubernetes/issues/144924",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 6
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "kubernetes/kubernetes",
+      "number": 144922,
+      "url": "https://github.com/kubernetes/kubernetes/issues/144922",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 2,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 4
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "incomplete",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "kubernetes/kubernetes",
+      "number": 144917,
+      "url": "https://github.com/kubernetes/kubernetes/issues/144917",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 6
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "kubernetes/kubernetes",
+      "number": 144913,
+      "url": "https://github.com/kubernetes/kubernetes/issues/144913",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 6
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "kubernetes/kubernetes",
+      "number": 144912,
+      "url": "https://github.com/kubernetes/kubernetes/issues/144912",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 10
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "kubernetes/kubernetes",
+      "number": 144909,
+      "url": "https://github.com/kubernetes/kubernetes/issues/144909",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 6
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "kubernetes/kubernetes",
+      "number": 144904,
+      "url": "https://github.com/kubernetes/kubernetes/issues/144904",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 6
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "kubernetes/kubernetes",
+      "number": 144901,
+      "url": "https://github.com/kubernetes/kubernetes/issues/144901",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 6
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "kubernetes/kubernetes",
+      "number": 144898,
+      "url": "https://github.com/kubernetes/kubernetes/issues/144898",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 6
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "kubernetes/kubernetes",
+      "number": 144892,
+      "url": "https://github.com/kubernetes/kubernetes/issues/144892",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 8
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "kubernetes/kubernetes",
+      "number": 144887,
+      "url": "https://github.com/kubernetes/kubernetes/issues/144887",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 10
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "kubernetes/kubernetes",
+      "number": 144877,
+      "url": "https://github.com/kubernetes/kubernetes/issues/144877",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 6
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "kubernetes/kubernetes",
+      "number": 144876,
+      "url": "https://github.com/kubernetes/kubernetes/issues/144876",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 6
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "kubernetes/kubernetes",
+      "number": 144865,
+      "url": "https://github.com/kubernetes/kubernetes/issues/144865",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 8
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "kubernetes/kubernetes",
+      "number": 144861,
+      "url": "https://github.com/kubernetes/kubernetes/issues/144861",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 10
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "kubernetes/kubernetes",
+      "number": 144855,
+      "url": "https://github.com/kubernetes/kubernetes/issues/144855",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 6
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "kubernetes/kubernetes",
+      "number": 144850,
+      "url": "https://github.com/kubernetes/kubernetes/issues/144850",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 8
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "prevalence",
+      "repo": "kubernetes/kubernetes",
+      "number": 144848,
+      "url": "https://github.com/kubernetes/kubernetes/issues/144848",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 8
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 348291,
+      "url": "https://github.com/microsoft/vscode/issues/348291",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 5,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 4,
+        "labeled": 8
+      },
+      "has_load_more": true,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 271382,
+      "url": "https://github.com/microsoft/vscode/issues/271382",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 3,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 4
+      },
+      "has_load_more": true,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 116494,
+      "url": "https://github.com/pytorch/pytorch/issues/116494",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 4,
+      "other_events": {
+        "renamed": 2,
+        "unlabeled": 2,
+        "labeled": 14
+      },
+      "has_load_more": true,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "incomplete",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 174181,
+      "url": "https://github.com/pytorch/pytorch/issues/174181",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 6,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 10
+      },
+      "has_load_more": false,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "incomplete",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 271233,
+      "url": "https://github.com/microsoft/vscode/issues/271233",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 1,
+        "labeled": 5
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 195800,
+      "url": "https://github.com/microsoft/vscode/issues/195800",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 10
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 32693,
+      "url": "https://github.com/microsoft/vscode/issues/32693",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 2,
+        "unlabeled": 2,
+        "labeled": 4
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 189784,
+      "url": "https://github.com/microsoft/vscode/issues/189784",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 3,
+      "other_events": {
+        "renamed": 1,
+        "unlabeled": 2,
+        "labeled": 6
+      },
+      "has_load_more": true,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 158309,
+      "url": "https://github.com/microsoft/vscode/issues/158309",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 1,
+        "unlabeled": 0,
+        "labeled": 3
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 869,
+      "url": "https://github.com/microsoft/vscode/issues/869",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 6
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 271791,
+      "url": "https://github.com/microsoft/vscode/issues/271791",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 4
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 84297,
+      "url": "https://github.com/microsoft/vscode/issues/84297",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 2,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 9
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "incomplete",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 318545,
+      "url": "https://github.com/microsoft/vscode/issues/318545",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ]
+      ],
+      "n_state_transitions": 2,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": true,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "symmetric_cycle",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 247685,
+      "url": "https://github.com/microsoft/vscode/issues/247685",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 4
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 168671,
+      "url": "https://github.com/microsoft/vscode/issues/168671",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 1,
+        "unlabeled": 0,
+        "labeled": 3
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 168406,
+      "url": "https://github.com/microsoft/vscode/issues/168406",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 1,
+        "labeled": 4
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 30925,
+      "url": "https://github.com/microsoft/vscode/issues/30925",
+      "current_state": "Open",
+      "state_transitions": [
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ]
+      ],
+      "n_state_transitions": 3,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 3,
+        "labeled": 5
+      },
+      "has_load_more": true,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "identified",
+      "tbv_inferred": "Open",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 332085,
+      "url": "https://github.com/microsoft/vscode/issues/332085",
+      "current_state": "Closed",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 1,
+        "labeled": 3
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 257939,
+      "url": "https://github.com/microsoft/vscode/issues/257939",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 3,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 8
+      },
+      "has_load_more": true,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 334285,
+      "url": "https://github.com/microsoft/vscode/issues/334285",
+      "current_state": "Closed",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 1
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 347616,
+      "url": "https://github.com/microsoft/vscode/issues/347616",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 1,
+        "labeled": 1
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 290290,
+      "url": "https://github.com/microsoft/vscode/issues/290290",
+      "current_state": "Closed",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 2
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 146993,
+      "url": "https://github.com/microsoft/vscode/issues/146993",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 3,
+        "labeled": 12
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 100730,
+      "url": "https://github.com/microsoft/vscode/issues/100730",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 2,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 3
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "incomplete",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 342038,
+      "url": "https://github.com/microsoft/vscode/issues/342038",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 2,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 2
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "incomplete",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 286663,
+      "url": "https://github.com/microsoft/vscode/issues/286663",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 1
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 182034,
+      "url": "https://github.com/microsoft/vscode/issues/182034",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 5
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 52116,
+      "url": "https://github.com/microsoft/vscode/issues/52116",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 3,
+        "unlabeled": 0,
+        "labeled": 2
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 122050,
+      "url": "https://github.com/microsoft/vscode/issues/122050",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 5
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 320369,
+      "url": "https://github.com/microsoft/vscode/issues/320369",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 3,
+        "labeled": 10
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 335153,
+      "url": "https://github.com/microsoft/vscode/issues/335153",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 6,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 0
+      },
+      "has_load_more": true,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "incomplete",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 126960,
+      "url": "https://github.com/microsoft/vscode/issues/126960",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 1,
+        "labeled": 4
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 344044,
+      "url": "https://github.com/microsoft/vscode/issues/344044",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 2
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 311819,
+      "url": "https://github.com/microsoft/vscode/issues/311819",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 3,
+        "labeled": 9
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 77138,
+      "url": "https://github.com/microsoft/vscode/issues/77138",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 1,
+        "unlabeled": 1,
+        "labeled": 6
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 167939,
+      "url": "https://github.com/microsoft/vscode/issues/167939",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 4,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 7
+      },
+      "has_load_more": true,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "symmetric_cycle",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 43154,
+      "url": "https://github.com/microsoft/vscode/issues/43154",
+      "current_state": "Open",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 3,
+        "unlabeled": 0,
+        "labeled": 4
+      },
+      "has_load_more": true,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": false
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 176467,
+      "url": "https://github.com/microsoft/vscode/issues/176467",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 1,
+        "labeled": 8
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 334228,
+      "url": "https://github.com/microsoft/vscode/issues/334228",
+      "current_state": "Closed",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 4
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 326179,
+      "url": "https://github.com/microsoft/vscode/issues/326179",
+      "current_state": "Open",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 2
+      },
+      "has_load_more": true,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": false
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 216928,
+      "url": "https://github.com/microsoft/vscode/issues/216928",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 8
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 31078,
+      "url": "https://github.com/microsoft/vscode/issues/31078",
+      "current_state": "Open",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ]
+      ],
+      "n_state_transitions": 2,
+      "other_events": {
+        "renamed": 1,
+        "unlabeled": 2,
+        "labeled": 4
+      },
+      "has_load_more": true,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "symmetric_cycle",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 271104,
+      "url": "https://github.com/microsoft/vscode/issues/271104",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 4
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 84746,
+      "url": "https://github.com/microsoft/vscode/issues/84746",
+      "current_state": "Open",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 1,
+        "labeled": 7
+      },
+      "has_load_more": true,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": false
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 281840,
+      "url": "https://github.com/microsoft/vscode/issues/281840",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 2,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 2
+      },
+      "has_load_more": true,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "symmetric_cycle",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 100335,
+      "url": "https://github.com/microsoft/vscode/issues/100335",
+      "current_state": "Closed",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 2
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 299786,
+      "url": "https://github.com/microsoft/vscode/issues/299786",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 5,
+        "labeled": 10
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 117180,
+      "url": "https://github.com/microsoft/vscode/issues/117180",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 5,
+        "labeled": 9
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 298221,
+      "url": "https://github.com/microsoft/vscode/issues/298221",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 4
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 344748,
+      "url": "https://github.com/microsoft/vscode/issues/344748",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 6
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 183199,
+      "url": "https://github.com/microsoft/vscode/issues/183199",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 2
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 280071,
+      "url": "https://github.com/microsoft/vscode/issues/280071",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 1,
+        "unlabeled": 1,
+        "labeled": 5
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 209652,
+      "url": "https://github.com/microsoft/vscode/issues/209652",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 1,
+        "labeled": 3
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "microsoft/vscode",
+      "number": 134461,
+      "url": "https://github.com/microsoft/vscode/issues/134461",
+      "current_state": "Closed",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 1,
+        "unlabeled": 1,
+        "labeled": 6
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 198596,
+      "url": "https://github.com/pytorch/pytorch/issues/198596",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 5
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 198595,
+      "url": "https://github.com/pytorch/pytorch/issues/198595",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 6
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 191009,
+      "url": "https://github.com/pytorch/pytorch/issues/191009",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 5
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 104053,
+      "url": "https://github.com/pytorch/pytorch/issues/104053",
+      "current_state": "Open",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ]
+      ],
+      "n_state_transitions": 2,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 5
+      },
+      "has_load_more": true,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "symmetric_cycle",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 68407,
+      "url": "https://github.com/pytorch/pytorch/issues/68407",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 1,
+        "labeled": 9
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 115640,
+      "url": "https://github.com/pytorch/pytorch/issues/115640",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 1,
+        "labeled": 9
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 161129,
+      "url": "https://github.com/pytorch/pytorch/issues/161129",
+      "current_state": "Closed",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 1,
+        "unlabeled": 2,
+        "labeled": 6
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 67653,
+      "url": "https://github.com/pytorch/pytorch/issues/67653",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 8
+      },
+      "has_load_more": false,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 202458,
+      "url": "https://github.com/pytorch/pytorch/issues/202458",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 1,
+        "labeled": 6
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 207155,
+      "url": "https://github.com/pytorch/pytorch/issues/207155",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 1,
+        "labeled": 4
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 208961,
+      "url": "https://github.com/pytorch/pytorch/issues/208961",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 10
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 192461,
+      "url": "https://github.com/pytorch/pytorch/issues/192461",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 11,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 5
+      },
+      "has_load_more": true,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 20686,
+      "url": "https://github.com/pytorch/pytorch/issues/20686",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 1,
+        "labeled": 4
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 122029,
+      "url": "https://github.com/pytorch/pytorch/issues/122029",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 4
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 177906,
+      "url": "https://github.com/pytorch/pytorch/issues/177906",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 1,
+        "labeled": 10
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 189756,
+      "url": "https://github.com/pytorch/pytorch/issues/189756",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 3,
+        "unlabeled": 2,
+        "labeled": 8
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 203481,
+      "url": "https://github.com/pytorch/pytorch/issues/203481",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 1,
+        "labeled": 11
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 195901,
+      "url": "https://github.com/pytorch/pytorch/issues/195901",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 4
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 198734,
+      "url": "https://github.com/pytorch/pytorch/issues/198734",
+      "current_state": "Open",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ]
+      ],
+      "n_state_transitions": 2,
+      "other_events": {
+        "renamed": 1,
+        "unlabeled": 2,
+        "labeled": 10
+      },
+      "has_load_more": true,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "symmetric_cycle",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 201672,
+      "url": "https://github.com/pytorch/pytorch/issues/201672",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 1,
+        "labeled": 7
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 187202,
+      "url": "https://github.com/pytorch/pytorch/issues/187202",
+      "current_state": "Open",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ]
+      ],
+      "n_state_transitions": 12,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 5
+      },
+      "has_load_more": true,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "symmetric_cycle",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 13246,
+      "url": "https://github.com/pytorch/pytorch/issues/13246",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 1,
+        "labeled": 2
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 191746,
+      "url": "https://github.com/pytorch/pytorch/issues/191746",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ]
+      ],
+      "n_state_transitions": 12,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 5
+      },
+      "has_load_more": true,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "symmetric_cycle",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 194171,
+      "url": "https://github.com/pytorch/pytorch/issues/194171",
+      "current_state": "Open",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ]
+      ],
+      "n_state_transitions": 12,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 5
+      },
+      "has_load_more": true,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "symmetric_cycle",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 131774,
+      "url": "https://github.com/pytorch/pytorch/issues/131774",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 4
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 181939,
+      "url": "https://github.com/pytorch/pytorch/issues/181939",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 5
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 26340,
+      "url": "https://github.com/pytorch/pytorch/issues/26340",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 5
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 194900,
+      "url": "https://github.com/pytorch/pytorch/issues/194900",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 5
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 194899,
+      "url": "https://github.com/pytorch/pytorch/issues/194899",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 5
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 153996,
+      "url": "https://github.com/pytorch/pytorch/issues/153996",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 3
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 157989,
+      "url": "https://github.com/pytorch/pytorch/issues/157989",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 3,
+        "unlabeled": 0,
+        "labeled": 3
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 202035,
+      "url": "https://github.com/pytorch/pytorch/issues/202035",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 1,
+        "labeled": 7
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 146508,
+      "url": "https://github.com/pytorch/pytorch/issues/146508",
+      "current_state": "Closed",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 4
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 197554,
+      "url": "https://github.com/pytorch/pytorch/issues/197554",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 1,
+        "unlabeled": 2,
+        "labeled": 8
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 91692,
+      "url": "https://github.com/pytorch/pytorch/issues/91692",
+      "current_state": "Closed",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 6
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 182279,
+      "url": "https://github.com/pytorch/pytorch/issues/182279",
+      "current_state": "Open",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ]
+      ],
+      "n_state_transitions": 2,
+      "other_events": {
+        "renamed": 1,
+        "unlabeled": 1,
+        "labeled": 8
+      },
+      "has_load_more": true,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "symmetric_cycle",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 196238,
+      "url": "https://github.com/pytorch/pytorch/issues/196238",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 4,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 6
+      },
+      "has_load_more": true,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "symmetric_cycle",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 181318,
+      "url": "https://github.com/pytorch/pytorch/issues/181318",
+      "current_state": "Open",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ]
+      ],
+      "n_state_transitions": 12,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 5
+      },
+      "has_load_more": true,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "symmetric_cycle",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 58054,
+      "url": "https://github.com/pytorch/pytorch/issues/58054",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 2
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 198143,
+      "url": "https://github.com/pytorch/pytorch/issues/198143",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 9,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 4
+      },
+      "has_load_more": true,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 198151,
+      "url": "https://github.com/pytorch/pytorch/issues/198151",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 9,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 4
+      },
+      "has_load_more": true,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 198149,
+      "url": "https://github.com/pytorch/pytorch/issues/198149",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 9,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 4
+      },
+      "has_load_more": true,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 198150,
+      "url": "https://github.com/pytorch/pytorch/issues/198150",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 9,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 4
+      },
+      "has_load_more": true,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 198147,
+      "url": "https://github.com/pytorch/pytorch/issues/198147",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 9,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 4
+      },
+      "has_load_more": true,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 198145,
+      "url": "https://github.com/pytorch/pytorch/issues/198145",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 8,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 4
+      },
+      "has_load_more": true,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "incomplete",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 198146,
+      "url": "https://github.com/pytorch/pytorch/issues/198146",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 9,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 4
+      },
+      "has_load_more": true,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 198152,
+      "url": "https://github.com/pytorch/pytorch/issues/198152",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 9,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 4
+      },
+      "has_load_more": true,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 198144,
+      "url": "https://github.com/pytorch/pytorch/issues/198144",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ],
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 9,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 4
+      },
+      "has_load_more": true,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 173173,
+      "url": "https://github.com/pytorch/pytorch/issues/173173",
+      "current_state": "Open",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ]
+      ],
+      "n_state_transitions": 2,
+      "other_events": {
+        "renamed": 4,
+        "unlabeled": 1,
+        "labeled": 6
+      },
+      "has_load_more": true,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "symmetric_cycle",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "pytorch/pytorch",
+      "number": 176662,
+      "url": "https://github.com/pytorch/pytorch/issues/176662",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 3
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 130799,
+      "url": "https://github.com/kubernetes/kubernetes/issues/130799",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 3,
+        "labeled": 7
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 138765,
+      "url": "https://github.com/kubernetes/kubernetes/issues/138765",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 4,
+        "labeled": 9
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 7890,
+      "url": "https://github.com/kubernetes/kubernetes/issues/7890",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 1,
+        "unlabeled": 3,
+        "labeled": 5
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 104107,
+      "url": "https://github.com/kubernetes/kubernetes/issues/104107",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 3,
+        "labeled": 8
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 141354,
+      "url": "https://github.com/kubernetes/kubernetes/issues/141354",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 5
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 144751,
+      "url": "https://github.com/kubernetes/kubernetes/issues/144751",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 1,
+        "labeled": 9
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 131554,
+      "url": "https://github.com/kubernetes/kubernetes/issues/131554",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 3,
+        "labeled": 7
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 141471,
+      "url": "https://github.com/kubernetes/kubernetes/issues/141471",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 3,
+        "labeled": 8
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 130292,
+      "url": "https://github.com/kubernetes/kubernetes/issues/130292",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 5,
+        "labeled": 9
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 139582,
+      "url": "https://github.com/kubernetes/kubernetes/issues/139582",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 4
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 9085,
+      "url": "https://github.com/kubernetes/kubernetes/issues/9085",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 4,
+        "labeled": 11
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 112228,
+      "url": "https://github.com/kubernetes/kubernetes/issues/112228",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 3,
+        "labeled": 6
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 137993,
+      "url": "https://github.com/kubernetes/kubernetes/issues/137993",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 5,
+        "labeled": 7
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 139690,
+      "url": "https://github.com/kubernetes/kubernetes/issues/139690",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 3,
+        "labeled": 8
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 127693,
+      "url": "https://github.com/kubernetes/kubernetes/issues/127693",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 2,
+        "unlabeled": 3,
+        "labeled": 7
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 139833,
+      "url": "https://github.com/kubernetes/kubernetes/issues/139833",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 4,
+        "labeled": 9
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 47862,
+      "url": "https://github.com/kubernetes/kubernetes/issues/47862",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 4
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 144507,
+      "url": "https://github.com/kubernetes/kubernetes/issues/144507",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 4
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 130069,
+      "url": "https://github.com/kubernetes/kubernetes/issues/130069",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 1,
+        "labeled": 6
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 116982,
+      "url": "https://github.com/kubernetes/kubernetes/issues/116982",
+      "current_state": "Closed",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 1,
+        "unlabeled": 5,
+        "labeled": 8
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 128675,
+      "url": "https://github.com/kubernetes/kubernetes/issues/128675",
+      "current_state": "Closed",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 3,
+        "labeled": 8
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 142855,
+      "url": "https://github.com/kubernetes/kubernetes/issues/142855",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 6
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 131953,
+      "url": "https://github.com/kubernetes/kubernetes/issues/131953",
+      "current_state": "Closed",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 3,
+        "labeled": 9
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 138402,
+      "url": "https://github.com/kubernetes/kubernetes/issues/138402",
+      "current_state": "Open",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ],
+        [
+          "Closed",
+          "Open"
+        ]
+      ],
+      "n_state_transitions": 2,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 6
+      },
+      "has_load_more": true,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "symmetric_cycle",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 144817,
+      "url": "https://github.com/kubernetes/kubernetes/issues/144817",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 8
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 141838,
+      "url": "https://github.com/kubernetes/kubernetes/issues/141838",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 4
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 115939,
+      "url": "https://github.com/kubernetes/kubernetes/issues/115939",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 5
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 81132,
+      "url": "https://github.com/kubernetes/kubernetes/issues/81132",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 1,
+        "unlabeled": 4,
+        "labeled": 9
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 142572,
+      "url": "https://github.com/kubernetes/kubernetes/issues/142572",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 3,
+        "labeled": 9
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 144131,
+      "url": "https://github.com/kubernetes/kubernetes/issues/144131",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 5
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 123911,
+      "url": "https://github.com/kubernetes/kubernetes/issues/123911",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 6,
+        "labeled": 11
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 139042,
+      "url": "https://github.com/kubernetes/kubernetes/issues/139042",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 7
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 140181,
+      "url": "https://github.com/kubernetes/kubernetes/issues/140181",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 5
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 80609,
+      "url": "https://github.com/kubernetes/kubernetes/issues/80609",
+      "current_state": "Open",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 3,
+        "labeled": 7
+      },
+      "has_load_more": true,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": false
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 130358,
+      "url": "https://github.com/kubernetes/kubernetes/issues/130358",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 3,
+        "labeled": 6
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 144544,
+      "url": "https://github.com/kubernetes/kubernetes/issues/144544",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 1,
+        "labeled": 5
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 121070,
+      "url": "https://github.com/kubernetes/kubernetes/issues/121070",
+      "current_state": "Closed",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 4,
+        "labeled": 7
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": true
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 92911,
+      "url": "https://github.com/kubernetes/kubernetes/issues/92911",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 9
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 128043,
+      "url": "https://github.com/kubernetes/kubernetes/issues/128043",
+      "current_state": "Closed",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 3,
+        "labeled": 8
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 128820,
+      "url": "https://github.com/kubernetes/kubernetes/issues/128820",
+      "current_state": "Closed",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 3,
+        "labeled": 8
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 73986,
+      "url": "https://github.com/kubernetes/kubernetes/issues/73986",
+      "current_state": "Open",
+      "state_transitions": [
+        [
+          "Open",
+          "Closed"
+        ]
+      ],
+      "n_state_transitions": 1,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 7
+      },
+      "has_load_more": true,
+      "has_stale_state_event": true,
+      "has_any_stale_event": true,
+      "set_diff": [
+        "Closed"
+      ],
+      "tbv_status": "identified",
+      "tbv_inferred": "Closed",
+      "tbv_matches_gt": false
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 142011,
+      "url": "https://github.com/kubernetes/kubernetes/issues/142011",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 1,
+        "labeled": 3
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 144569,
+      "url": "https://github.com/kubernetes/kubernetes/issues/144569",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 0,
+        "labeled": 5
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": false,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 107920,
+      "url": "https://github.com/kubernetes/kubernetes/issues/107920",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 1,
+        "unlabeled": 8,
+        "labeled": 11
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 141491,
+      "url": "https://github.com/kubernetes/kubernetes/issues/141491",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 2,
+        "labeled": 8
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 132621,
+      "url": "https://github.com/kubernetes/kubernetes/issues/132621",
+      "current_state": "Closed",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 5,
+        "labeled": 8
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 142330,
+      "url": "https://github.com/kubernetes/kubernetes/issues/142330",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 1,
+        "labeled": 7
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 134002,
+      "url": "https://github.com/kubernetes/kubernetes/issues/134002",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 3,
+        "labeled": 7
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 116481,
+      "url": "https://github.com/kubernetes/kubernetes/issues/116481",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 0,
+        "unlabeled": 3,
+        "labeled": 8
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    },
+    {
+      "cohort": "multi_toggle",
+      "repo": "kubernetes/kubernetes",
+      "number": 139818,
+      "url": "https://github.com/kubernetes/kubernetes/issues/139818",
+      "current_state": "Open",
+      "state_transitions": [],
+      "n_state_transitions": 0,
+      "other_events": {
+        "renamed": 1,
+        "unlabeled": 3,
+        "labeled": 7
+      },
+      "has_load_more": true,
+      "has_stale_state_event": false,
+      "has_any_stale_event": true,
+      "set_diff": [],
+      "tbv_status": "empty",
+      "tbv_inferred": null,
+      "tbv_matches_gt": null
+    }
+  ]
+}

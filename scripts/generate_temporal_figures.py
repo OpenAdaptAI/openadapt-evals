@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate clean vector PDF & 300-DPI PNG figures for ICML 2027 (no shell escaping bugs)."""
+"""Generate clean vector PDF & 300-DPI PNG figures for ICML 2027 (zero legend/bar overlap)."""
 
 from __future__ import annotations
 
@@ -12,41 +12,43 @@ import numpy as np
 FIG_DIR = Path("/Users/abrichr/oa/worktrees/openadapt-internal--prism-desktop-paper/papers/prism_desktop_2026/figures")
 plt.rcParams.update({
     "font.family": "sans-serif",
-    "font.size": 9.5,
+    "font.size": 9.3,
     "axes.spines.top": False,
     "axes.spines.right": False,
 })
 
 
 def make_fig2() -> None:
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 3.9))
-    labels = ["Full-DOM\n($0)", "Naive Active\n(K=1..2)", "Provenance-Typed\n(K=2)", "Prompted Judge\n(K=2)"]
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.1))
+    labels = ["Whole-Page\n($0)", "Naive Active\n(K=1..2)", "History-Excl.\n(K=2)", "Prompted Judge\n(K=2)"]
     erp_vals = [100.0, 100.0, 0.0, 0.0]
     git_vals = [100.0, 66.7, 0.0, 0.0]
     x = np.arange(len(labels))
-    w = 0.35
+    w = 0.34
     b1 = ax1.bar(x - w / 2, erp_vals, w, label="ERPNext v15 (n=20 on-screen stale neg)", color="#d95f02", edgecolor="#222")
     b2 = ax1.bar(x + w / 2, git_vals, w, label="Gitea 1.23.6 (n=15 on-screen stale neg)", color="#7570b3", edgecolor="#222")
     for b in list(b1) + list(b2):
         h = b.get_height()
-        ax1.text(b.get_x() + b.get_width() / 2, h + 2.0, f"{h:.0f}%", ha="center", va="bottom", fontsize=8, fontweight="bold")
+        ax1.text(b.get_x() + b.get_width() / 2, h + 2.2, f"{h:.0f}%", ha="center", va="bottom", fontsize=8, fontweight="bold")
     ax1.set_xticks(x)
     ax1.set_xticklabels(labels, fontsize=8.3)
     ax1.set_ylabel("Stale-Evidence False-Accept Rate (%) ↓")
-    ax1.set_ylim(0, 115)
-    ax1.legend(frameon=False, loc="upper right", fontsize=8.2)
+    ax1.set_ylim(0, 128)
+    ax1.legend(frameon=False, loc="upper right", fontsize=8.0)
     ax1.grid(axis="y", alpha=0.25, linestyle="--")
+    ax1.set_title("(a) Controlled Discovery Pilot (n=35 on-screen; n=40 total)", fontsize=9.5, fontweight="bold", pad=8)
 
     ks = [0, 1, 2]
-    ax2.plot(ks, [28.6, 85.7, 85.7], "o-", color="#d95f02", lw=2.3, ms=7, label="Naive Active V4 (Claude 5.5, n=35)")
-    ax2.plot(ks, [0.0, 0.0, 0.0], "D-", color="#1b9e77", lw=2.5, ms=7.5, label="Provenance-Typed / Prompted Judge (0/35)")
-    ax2.axhline(100.0, color="#666", ls=":", lw=1.6, label="Full-DOM Text Match ($0, K=0: 35/35)")
+    ax2.plot(ks, [28.6, 85.7, 85.7], "o-", color="#d95f02", lw=2.3, ms=7, label="Naive Active (on-screen n=35: 10→30/35)")
+    ax2.plot(ks, [25.0, 75.0, 75.0], "s--", color="#e7298a", lw=1.9, ms=6, label="Naive Active (all stale n=40: 10→30/40)")
+    ax2.plot(ks, [0.0, 0.0, 0.0], "D-", color="#1b9e77", lw=2.4, ms=7, label="History-Excl. / Prompted Judge (0/40)")
     ax2.set_xticks(ks)
     ax2.set_xticklabels(["K=0\n(Single-Shot)", "K=1\n(+1 Scroll)", "K=2\n(+2 Scrolls)"])
-    ax2.set_ylabel("On-Screen Stale-Evidence FAR (%, n=35) ↓")
-    ax2.set_ylim(-5, 110)
-    ax2.legend(frameon=False, loc="center right", fontsize=8.0)
+    ax2.set_ylabel("Stale-Evidence FAR (%) ↓")
+    ax2.set_ylim(-6, 118)
+    ax2.legend(frameon=False, loc="upper left", fontsize=7.8)
     ax2.grid(alpha=0.25, linestyle="--")
+    ax2.set_title("(b) Exploration Budget vs. Stale-Evidence FAR", fontsize=9.5, fontweight="bold", pad=8)
 
     fig.tight_layout()
     for ext in ("png", "pdf"):
@@ -55,47 +57,50 @@ def make_fig2() -> None:
 
 
 def make_fig3() -> None:
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 3.9))
-    regimes = ["4-Hop Revisits\n(n=16 neg)", "Sym. Cycles\n(n=8 neg)", "Silent-Write\n(n=8 neg)"]
-    x = np.arange(len(regimes))
-    w = 0.26
-    wa_far = [100.0, 100.0, 100.0]
-    judge_far = [0.0, 0.0, 0.0]
-    tbv_far = [0.0, 0.0, 0.0]
+    """Real-world 45-issue public GitHub 6-baseline + active-escalation bakeoff."""
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.6, 4.2))
 
-    b1 = ax1.bar(x - w, wa_far, w, label="WebArena HTML must_include ($0)", color="#d95f02", edgecolor="#222")
-    b2 = ax1.bar(x, judge_far, w, label="Prompted Judge (s0+s1, 0/32)", color="#7570b3", edgecolor="#222")
-    b3 = ax1.bar(x + w, tbv_far, w, label="TransitionBalance (s0+s1, 0/32)", color="#1b9e77", edgecolor="#222")
-    for b in list(b1) + list(b2) + list(b3):
-        h = b.get_height()
-        ax1.text(b.get_x() + b.get_width() / 2, h + 2.0, f"{h:.0f}%", ha="center", va="bottom", fontsize=8, fontweight="bold")
+    # Panel (a): 3-seed Claude Haiku 4.5 ($0.32/seed) vs Frontier Claude Sonnet 5.5 ($1.07)
+    methods = [
+        "Substring\n($0)",
+        "Ext-No-Alg\n(Haiku)",
+        "Latest Edit\n(Haiku)",
+        "Judge+Esc\n(Haiku 3-seed)",
+        "TBV+Esc\n(Haiku 3-seed)",
+        "Judge/TBV+Esc\n(Sonnet 5.5)",
+    ]
+    far_vals = [100.0, 28.9, 22.2, 19.3, 7.4, 4.4]
+    far_err = [0.0, 0.0, 0.0, 3.4, 1.3, 0.0]
+    colors = ["#b35806", "#d95f02", "#e6ab02", "#7570b3", "#1b9e77", "#386cb0"]
+    x = np.arange(len(methods))
+    bars = ax1.bar(x, far_vals, yerr=far_err, capsize=3.5, width=0.58, color=colors, edgecolor="#222")
+    for b, v, e in zip(bars, far_vals, far_err):
+        ax1.text(b.get_x() + b.get_width() / 2, v + e + 2.2, f"{v:.1f}%", ha="center", va="bottom", fontsize=7.9, fontweight="bold")
     ax1.set_xticks(x)
-    ax1.set_xticklabels(regimes, fontsize=8.5)
-    ax1.set_ylabel("False-Accept Rate (%) ↓")
+    ax1.set_xticklabels(methods, fontsize=7.8)
+    ax1.set_ylabel("False-Accept Rate on Real GitHub Issues (%) ↓")
     ax1.set_ylim(0, 118)
-    ax1.legend(frameon=False, loc="center right", fontsize=8.0)
     ax1.grid(axis="y", alpha=0.25, linestyle="--")
+    ax1.set_title("(a) 45 Real Public GitHub Issues (90 Balanced Claims; 3-Seed Haiku)", fontsize=9.2, fontweight="bold", pad=8)
 
-    # Panel (b): Three-Valued Outcomes on Fair 64-Record Multi-Hop Benchmark (Equal [s0, s1] Screenshots)
-    cats = ["4-Hop Revisits\n(n=32)", "Sym. Cycles\n(n=16)", "Silent-Write\n(n=16)"]
-    x2 = np.arange(len(cats))
-    w2 = 0.26
-    j_rec = [15 / 16 * 100, 8 / 8 * 100, 8 / 8 * 100]
-    tbv_rec = [16 / 16 * 100, 4 / 8 * 100, 8 / 8 * 100]
-    tbv_inc = [0.0, 8 / 16 * 100, 0.0]
-
-    c1 = ax2.bar(x2 - w2, j_rec, w2, label="Prompted Judge Recall (%)", color="#7570b3", edgecolor="#222")
-    c2 = ax2.bar(x2, tbv_rec, w2, label="TransitionBalance Recall (%)", color="#1b9e77", edgecolor="#222")
-    c3 = ax2.bar(x2 + w2, tbv_inc, w2, label="TransitionBalance Certified Inconclusive (%)", color="#f59e0b", edgecolor="#222")
-    for b in list(c1) + list(c2) + list(c3):
+    # Panel (b): 14 Real Multi-Toggle Issues (Open->Closed->Open->Closed; set(new)-set(old) = empty)
+    mt_methods = ["Latest\nEdit", "Ext-No-\nAlgebra", "Prompted\nJudge+Esc", "SetDiff\n+Esc", "TBV+Esc\n(Ours)"]
+    mt_far = [8 / 14 * 100, 8 / 14 * 100, 5 / 14 * 100, 0.0, 0.0]
+    mt_rec = [4 / 14 * 100, 6 / 14 * 100, 9 / 14 * 100, 14 / 14 * 100, 14 / 14 * 100]
+    x2 = np.arange(len(mt_methods))
+    w = 0.35
+    c1 = ax2.bar(x2 - w / 2, mt_far, w, label="False-Accept Rate (%) ↓", color="#d95f02", edgecolor="#222")
+    c2 = ax2.bar(x2 + w / 2, mt_rec, w, label="True Recall (%) ↑", color="#1b9e77", edgecolor="#222")
+    for b in list(c1) + list(c2):
         h = b.get_height()
         ax2.text(b.get_x() + b.get_width() / 2, h + 2.0, f"{h:.0f}%", ha="center", va="bottom", fontsize=7.8, fontweight="bold")
     ax2.set_xticks(x2)
-    ax2.set_xticklabels(cats, fontsize=8.5)
+    ax2.set_xticklabels(mt_methods, fontsize=8.1)
     ax2.set_ylabel("Rate (%)")
-    ax2.set_ylim(0, 118)
-    ax2.legend(frameon=False, loc="lower left", fontsize=7.8)
+    ax2.set_ylim(0, 128)
+    ax2.legend(frameon=False, loc="upper left", ncol=2, fontsize=8.0)
     ax2.grid(axis="y", alpha=0.25, linestyle="--")
+    ax2.set_title("(b) 14 Real Multi-Toggle Issues (Haiku 4.5; TBV uses 20% fewer esc. than SetDiff)", fontsize=8.9, fontweight="bold", pad=8)
 
     fig.tight_layout()
     for ext in ("png", "pdf"):
@@ -106,4 +111,4 @@ def make_fig3() -> None:
 if __name__ == "__main__":
     make_fig2()
     make_fig3()
-    print("Regenerated clean Figure 2 and Figure 3 (.png and .pdf) with proper $0 labels!")
+    print("Regenerated clean Figure 2 and Figure 3 (.png and .pdf) with zero legend overlap!")

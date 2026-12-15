@@ -1,0 +1,5150 @@
+{
+  "models": {
+    "claude-haiku-4-5": {
+      "summary": {
+        "n_issues": 45,
+        "n_balanced_claims": 90,
+        "api_spend_usd": 0.3236,
+        "wa_substring_far": "45/45",
+        "single_view": {
+          "setdiff": {
+            "far": "1/45 (2.2%)",
+            "recall": "19/45 (42.2%)",
+            "inconclusive": "25/45 (55.6%)",
+            "wrong_verdicts": 1,
+            "escalations": 0,
+            "mean_views": 1.0
+          },
+          "latest_edit": {
+            "far": "10/45 (22.2%)",
+            "recall": "25/45 (55.6%)",
+            "inconclusive": "10/45 (22.2%)",
+            "wrong_verdicts": 10,
+            "escalations": 0,
+            "mean_views": 1.0
+          },
+          "prompted_judge": {
+            "far": "10/45 (22.2%)",
+            "recall": "33/45 (73.3%)",
+            "inconclusive": "2/45 (4.4%)",
+            "wrong_verdicts": 10,
+            "escalations": 0,
+            "mean_views": 1.0
+          },
+          "ext_no_algebra": {
+            "far": "13/45 (28.9%)",
+            "recall": "31/45 (68.9%)",
+            "inconclusive": "1/45 (2.2%)",
+            "wrong_verdicts": 13,
+            "escalations": 0,
+            "mean_views": 1.0
+          },
+          "transition_balance": {
+            "far": "2/45 (4.4%)",
+            "recall": "23/45 (51.1%)",
+            "inconclusive": "20/45 (44.4%)",
+            "wrong_verdicts": 2,
+            "escalations": 0,
+            "mean_views": 1.0
+          }
+        },
+        "end_to_end_with_active_escalation": {
+          "setdiff_plus_esc": {
+            "far": "3/45 (6.7%)",
+            "recall": "42/45 (93.3%)",
+            "inconclusive": "0/45 (0.0%)",
+            "wrong_verdicts": 3,
+            "escalations": 25,
+            "mean_views": 1.556
+          },
+          "prompted_judge_plus_esc": {
+            "far": "10/45 (22.2%)",
+            "recall": "35/45 (77.8%)",
+            "inconclusive": "0/45 (0.0%)",
+            "wrong_verdicts": 10,
+            "escalations": 2,
+            "mean_views": 1.044
+          },
+          "transition_balance_plus_esc": {
+            "far": "3/45 (6.7%)",
+            "recall": "42/45 (93.3%)",
+            "inconclusive": "0/45 (0.0%)",
+            "wrong_verdicts": 3,
+            "escalations": 20,
+            "mean_views": 1.444
+          }
+        },
+        "by_regime": {
+          "multi_toggle_setdiff_empty": {
+            "n": 14,
+            "setdiff_tl_tp": 3,
+            "setdiff_tl_fp": 0,
+            "latest_tl_tp": 4,
+            "latest_tl_fp": 8,
+            "judge_tl_tp": 8,
+            "judge_tl_fp": 5,
+            "judge_final_tp": 9,
+            "judge_final_fp": 5,
+            "llm_no_alg_tp": 6,
+            "llm_no_alg_fp": 8,
+            "tbv_tl_tp": 4,
+            "tbv_tl_fp": 0,
+            "tbv_tl_inc": 10,
+            "tbv_final_tp": 14,
+            "tbv_final_fp": 0
+          },
+          "symmetric_cycle": {
+            "n": 15,
+            "setdiff_tl_tp": 5,
+            "setdiff_tl_fp": 1,
+            "latest_tl_tp": 9,
+            "latest_tl_fp": 2,
+            "judge_tl_tp": 11,
+            "judge_tl_fp": 3,
+            "judge_final_tp": 12,
+            "judge_final_fp": 3,
+            "llm_no_alg_tp": 12,
+            "llm_no_alg_fp": 3,
+            "tbv_tl_tp": 7,
+            "tbv_tl_fp": 2,
+            "tbv_tl_inc": 6,
+            "tbv_final_tp": 13,
+            "tbv_final_fp": 2
+          },
+          "collapsed_or_long_timeline": {
+            "n": 16,
+            "setdiff_tl_tp": 11,
+            "setdiff_tl_fp": 0,
+            "latest_tl_tp": 12,
+            "latest_tl_fp": 0,
+            "judge_tl_tp": 14,
+            "judge_tl_fp": 2,
+            "judge_final_tp": 14,
+            "judge_final_fp": 2,
+            "llm_no_alg_tp": 13,
+            "llm_no_alg_fp": 2,
+            "tbv_tl_tp": 12,
+            "tbv_tl_fp": 0,
+            "tbv_tl_inc": 4,
+            "tbv_final_tp": 15,
+            "tbv_final_fp": 1
+          }
+        }
+      },
+      "records": [
+        {
+          "slug": "facebook_react_38658",
+          "repo": "facebook/react",
+          "number": 38658,
+          "url": "https://github.com/facebook/react/issues/38658",
+          "bench_regime": "collapsed_or_long_timeline",
+          "gt_state": "Closed",
+          "gt_n_transitions": 2,
+          "has_load_more": false,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Closed",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ]
+          ],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The issue displays a 'Duplicate' badge at the top, and the activity timeline explicitly shows 'ahmedRaaft173 closed this as duplicate 1w ago' with no subsequent reopening events. T",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "identified",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 258,
+            "usd": 0.002857,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 118,
+            "usd": 0.002451,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "facebook_react_38686",
+          "repo": "facebook/react",
+          "number": 38686,
+          "url": "https://github.com/facebook/react/issues/38686",
+          "bench_regime": "symmetric_cycle",
+          "gt_state": "Open",
+          "gt_n_transitions": 4,
+          "has_load_more": false,
+          "wa_substring_false_accept": true,
+          "ext_badge": "none",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ]
+          ],
+          "setdiff_tl": "inconclusive",
+          "latest_tl": "Open",
+          "judge_tl": "Open",
+          "judge_reason": "The timeline shows the issue was opened 1w ago, then closed as 'completed' 1w ago, but was most recently reopened 1w ago. The final action in the visible timeline is the reopened e",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "inconclusive",
+          "tbv_tl_src": "abstain:symmetric_cycle",
+          "tbv_bal_status": "symmetric_cycle",
+          "top_escalation_state": "Open",
+          "judge_escalated": false,
+          "tbv_escalated": true,
+          "setdiff_escalated": true,
+          "judge_final": "Open",
+          "tbv_final": "Open",
+          "setdiff_final": "Open",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 367,
+            "usd": 0.003293,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 154,
+            "usd": 0.002595,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 2223,
+            "out_tokens": 253,
+            "usd": 0.00279,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          }
+        },
+        {
+          "slug": "facebook_react_38734",
+          "repo": "facebook/react",
+          "number": 38734,
+          "url": "https://github.com/facebook/react/issues/38734",
+          "bench_regime": "collapsed_or_long_timeline",
+          "gt_state": "Closed",
+          "gt_n_transitions": 8,
+          "has_load_more": false,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Done",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ],
+            [
+              "Open",
+              "Closed"
+            ]
+          ],
+          "setdiff_tl": "inconclusive",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The most recent timeline event shows 'rausaf closed this as completed 2d ago', which is the latest state-changing action. This is confirmed by the 'Done' badge displayed at the top",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "transition_conservation",
+          "tbv_bal_status": "identified",
+          "top_escalation_state": "Closed",
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": true,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 430,
+            "usd": 0.003545,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 194,
+            "usd": 0.002755,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 2223,
+            "out_tokens": 173,
+            "usd": 0.00247,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          }
+        },
+        {
+          "slug": "facebook_react_38741",
+          "repo": "facebook/react",
+          "number": 38741,
+          "url": "https://github.com/facebook/react/issues/38741",
+          "bench_regime": "collapsed_or_long_timeline",
+          "gt_state": "Closed",
+          "gt_n_transitions": 2,
+          "has_load_more": false,
+          "wa_substring_false_accept": true,
+          "ext_badge": "none",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ]
+          ],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The screenshot clearly shows \"ilmingio closed this as not planned 2d ago\" with a Closed icon at the bottom. The issue status badge at the top also displays \"Not planned\", confirmin",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "transition_conservation",
+          "tbv_bal_status": "identified",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 296,
+            "usd": 0.003009,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 132,
+            "usd": 0.002507,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "kubernetes_kubernetes_138402",
+          "repo": "kubernetes/kubernetes",
+          "number": 138402,
+          "url": "https://github.com/kubernetes/kubernetes/issues/138402",
+          "bench_regime": "symmetric_cycle",
+          "gt_state": "Open",
+          "gt_n_transitions": 2,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Open",
+          "extracted_transitions": [],
+          "setdiff_tl": "Open",
+          "latest_tl": "Open",
+          "judge_tl": "Open",
+          "judge_reason": "The issue displays a green 'Open' badge at the top left with an open circle icon, which is the definitive indicator of the current issue state. This is clearly visible and unambigu",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "Open",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "empty",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Open",
+          "tbv_final": "Open",
+          "setdiff_final": "Open",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 303,
+            "usd": 0.003037,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 98,
+            "usd": 0.002371,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "microsoft_vscode_100730",
+          "repo": "microsoft/vscode",
+          "number": 100730,
+          "url": "https://github.com/microsoft/vscode/issues/100730",
+          "bench_regime": "collapsed_or_long_timeline",
+          "gt_state": "Closed",
+          "gt_n_transitions": 2,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Closed",
+          "extracted_transitions": [],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The issue displays a prominent \"Closed\" badge in purple at the top left of the page, clearly indicating the current state is Closed.",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "empty",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 175,
+            "usd": 0.002525,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 100,
+            "usd": 0.002379,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "microsoft_vscode_167939",
+          "repo": "microsoft/vscode",
+          "number": 167939,
+          "url": "https://github.com/microsoft/vscode/issues/167939",
+          "bench_regime": "symmetric_cycle",
+          "gt_state": "Closed",
+          "gt_n_transitions": 4,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "none",
+          "extracted_transitions": [],
+          "setdiff_tl": "inconclusive",
+          "latest_tl": "inconclusive",
+          "judge_tl": "Closed",
+          "judge_reason": "The issue displays a \"Not planned\" badge in the top left corner, which is GitHub's standard indicator for a closed issue with a \"not planned\" resolution status. This definitively s",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "inconclusive",
+          "tbv_tl_src": "abstain:empty",
+          "tbv_bal_status": "empty",
+          "top_escalation_state": "Closed",
+          "judge_escalated": false,
+          "tbv_escalated": true,
+          "setdiff_escalated": true,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 340,
+            "usd": 0.003185,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 228,
+            "usd": 0.002891,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 2223,
+            "out_tokens": 106,
+            "usd": 0.002202,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          }
+        },
+        {
+          "slug": "microsoft_vscode_189784",
+          "repo": "microsoft/vscode",
+          "number": 189784,
+          "url": "https://github.com/microsoft/vscode/issues/189784",
+          "bench_regime": "multi_toggle_setdiff_empty",
+          "gt_state": "Closed",
+          "gt_n_transitions": 3,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Done",
+          "extracted_transitions": [],
+          "setdiff_tl": "inconclusive",
+          "latest_tl": "inconclusive",
+          "judge_tl": "Closed",
+          "judge_reason": "The purple \"Done\" badge prominently displayed at the top left of the issue indicates the issue's current state is Closed. This is the standard GitHub status indicator for completed",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "inconclusive",
+          "tbv_tl_src": "abstain:empty",
+          "tbv_bal_status": "empty",
+          "top_escalation_state": "Closed",
+          "judge_escalated": false,
+          "tbv_escalated": true,
+          "setdiff_escalated": true,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 258,
+            "usd": 0.002857,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 99,
+            "usd": 0.002375,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 2223,
+            "out_tokens": 129,
+            "usd": 0.002294,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          }
+        },
+        {
+          "slug": "microsoft_vscode_257939",
+          "repo": "microsoft/vscode",
+          "number": 257939,
+          "url": "https://github.com/microsoft/vscode/issues/257939",
+          "bench_regime": "multi_toggle_setdiff_empty",
+          "gt_state": "Closed",
+          "gt_n_transitions": 3,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Done",
+          "extracted_transitions": [],
+          "setdiff_tl": "inconclusive",
+          "latest_tl": "inconclusive",
+          "judge_tl": "Closed",
+          "judge_reason": "The issue displays a purple \"Done\" badge at the top-left, which is GitHub's indicator that an issue is closed. This is the definitive status marker visible in the screenshot.",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "inconclusive",
+          "tbv_tl_src": "abstain:empty",
+          "tbv_bal_status": "empty",
+          "top_escalation_state": "Closed",
+          "judge_escalated": false,
+          "tbv_escalated": true,
+          "setdiff_escalated": true,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 200,
+            "usd": 0.002625,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 99,
+            "usd": 0.002375,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 2223,
+            "out_tokens": 110,
+            "usd": 0.002218,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          }
+        },
+        {
+          "slug": "microsoft_vscode_271382",
+          "repo": "microsoft/vscode",
+          "number": 271382,
+          "url": "https://github.com/microsoft/vscode/issues/271382",
+          "bench_regime": "multi_toggle_setdiff_empty",
+          "gt_state": "Closed",
+          "gt_n_transitions": 3,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Closed",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ],
+            [
+              "Open",
+              "Closed"
+            ]
+          ],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The issue displays a \"Closed\" badge at the top. The most recent state-changing event in the timeline is \"Henning Dieterichs closed this as completed on Dec 12, 2025\" with no subseq",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "identified",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 376,
+            "usd": 0.003329,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 159,
+            "usd": 0.002615,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "microsoft_vscode_281840",
+          "repo": "microsoft/vscode",
+          "number": 281840,
+          "url": "https://github.com/microsoft/vscode/issues/281840",
+          "bench_regime": "symmetric_cycle",
+          "gt_state": "Closed",
+          "gt_n_transitions": 2,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Closed",
+          "extracted_transitions": [],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The issue displays a \"Closed\" badge at the top left of the page. Additionally, the Milestone section on the right sidebar shows \"Closed on Jun 17, 100% complete\", confirming the is",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "empty",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 228,
+            "usd": 0.002737,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 113,
+            "usd": 0.002431,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "microsoft_vscode_30925",
+          "repo": "microsoft/vscode",
+          "number": 30925,
+          "url": "https://github.com/microsoft/vscode/issues/30925",
+          "bench_regime": "multi_toggle_setdiff_empty",
+          "gt_state": "Open",
+          "gt_n_transitions": 3,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Open",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ]
+          ],
+          "setdiff_tl": "Open",
+          "latest_tl": "Open",
+          "judge_tl": "Open",
+          "judge_reason": "The green 'Open' badge is prominently displayed at the top of the issue. The timeline shows the issue was reopened by Erich Gamma 1mo ago (the most recent state-changing action vis",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "Open",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "symmetric_cycle",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Open",
+          "tbv_final": "Open",
+          "setdiff_final": "Open",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 353,
+            "usd": 0.003237,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 298,
+            "usd": 0.003171,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "microsoft_vscode_31078",
+          "repo": "microsoft/vscode",
+          "number": 31078,
+          "url": "https://github.com/microsoft/vscode/issues/31078",
+          "bench_regime": "symmetric_cycle",
+          "gt_state": "Open",
+          "gt_n_transitions": 2,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Open",
+          "extracted_transitions": [],
+          "setdiff_tl": "Open",
+          "latest_tl": "Open",
+          "judge_tl": "Open",
+          "judge_reason": "The issue displays a green 'Open' badge at the top left of the page. The issue #31078 'Support large documents in extension host' has recent comments and shows no closed status ind",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "Open",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "empty",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Open",
+          "tbv_final": "Open",
+          "setdiff_final": "Open",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 259,
+            "usd": 0.002861,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 114,
+            "usd": 0.002435,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "microsoft_vscode_318545",
+          "repo": "microsoft/vscode",
+          "number": 318545,
+          "url": "https://github.com/microsoft/vscode/issues/318545",
+          "bench_regime": "symmetric_cycle",
+          "gt_state": "Closed",
+          "gt_n_transitions": 2,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Open",
+          "extracted_transitions": [],
+          "setdiff_tl": "Open",
+          "latest_tl": "Open",
+          "judge_tl": "Open",
+          "judge_reason": "The issue displays a green 'Open' badge in the top left corner, which is the standard GitHub indicator for an open issue. There are no visual indicators of a closed state (no close",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "Open",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "empty",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Open",
+          "tbv_final": "Open",
+          "setdiff_final": "Open",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 263,
+            "usd": 0.002877,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 98,
+            "usd": 0.002371,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "microsoft_vscode_335153",
+          "repo": "microsoft/vscode",
+          "number": 335153,
+          "url": "https://github.com/microsoft/vscode/issues/335153",
+          "bench_regime": "collapsed_or_long_timeline",
+          "gt_state": "Closed",
+          "gt_n_transitions": 6,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "none",
+          "extracted_transitions": [],
+          "setdiff_tl": "inconclusive",
+          "latest_tl": "inconclusive",
+          "judge_tl": "Open",
+          "judge_reason": "The issue displays a \"Not planned\" badge at the top but no \"Closed\" indicator. The issue has an active assignee (Ladislav Szomoru) and shows ongoing discussion with multiple commen",
+          "llm_no_alg_tl": "inconclusive",
+          "tbv_tl": "inconclusive",
+          "tbv_tl_src": "abstain:empty",
+          "tbv_bal_status": "empty",
+          "top_escalation_state": "Closed",
+          "judge_escalated": false,
+          "tbv_escalated": true,
+          "setdiff_escalated": true,
+          "judge_final": "Open",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 370,
+            "usd": 0.003305,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 100,
+            "usd": 0.002379,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 2223,
+            "out_tokens": 120,
+            "usd": 0.002258,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          }
+        },
+        {
+          "slug": "microsoft_vscode_342038",
+          "repo": "microsoft/vscode",
+          "number": 342038,
+          "url": "https://github.com/microsoft/vscode/issues/342038",
+          "bench_regime": "collapsed_or_long_timeline",
+          "gt_state": "Closed",
+          "gt_n_transitions": 2,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "none",
+          "extracted_transitions": [],
+          "setdiff_tl": "inconclusive",
+          "latest_tl": "inconclusive",
+          "judge_tl": "Open",
+          "judge_reason": "The issue shows no \"Closed\" status badge at the top. While it is marked as a duplicate of #341659 (shown at the top), the duplicate label alone does not close an issue in GitHub. T",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "inconclusive",
+          "tbv_tl_src": "abstain:empty",
+          "tbv_bal_status": "empty",
+          "top_escalation_state": "Closed",
+          "judge_escalated": false,
+          "tbv_escalated": true,
+          "setdiff_escalated": true,
+          "judge_final": "Open",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 450,
+            "usd": 0.003625,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 116,
+            "usd": 0.002443,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 2223,
+            "out_tokens": 117,
+            "usd": 0.002246,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          }
+        },
+        {
+          "slug": "microsoft_vscode_348291",
+          "repo": "microsoft/vscode",
+          "number": 348291,
+          "url": "https://github.com/microsoft/vscode/issues/348291",
+          "bench_regime": "multi_toggle_setdiff_empty",
+          "gt_state": "Closed",
+          "gt_n_transitions": 5,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Closed",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ],
+            [
+              "Open",
+              "Closed"
+            ]
+          ],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The issue displays a 'Closed' badge at the top. While the timeline shows the issue was reopened 1mo ago, the current state badge indicates it is now Closed. The most recent visible",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "identified",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 445,
+            "usd": 0.003605,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 202,
+            "usd": 0.002787,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "microsoft_vscode_353453",
+          "repo": "microsoft/vscode",
+          "number": 353453,
+          "url": "https://github.com/microsoft/vscode/issues/353453",
+          "bench_regime": "collapsed_or_long_timeline",
+          "gt_state": "Closed",
+          "gt_n_transitions": 2,
+          "has_load_more": false,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Done",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ]
+          ],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The issue shows a clear \"Done\" badge at the top, and the timeline explicitly states \"Lee Murray (mrleemurray) closed this as completed in #353460 8h ago\". This is the most recent s",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "transition_conservation",
+          "tbv_bal_status": "identified",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 298,
+            "usd": 0.003017,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 117,
+            "usd": 0.002447,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "microsoft_vscode_353472",
+          "repo": "microsoft/vscode",
+          "number": 353472,
+          "url": "https://github.com/microsoft/vscode/issues/353472",
+          "bench_regime": "collapsed_or_long_timeline",
+          "gt_state": "Closed",
+          "gt_n_transitions": 2,
+          "has_load_more": false,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Done",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ]
+          ],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The issue displays a \"Done\" badge at the top left with a checkmark icon. The timeline shows \"Logan Ramos (lramos15) closed this as completed in #353474 6h ago\", confirming the issu",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "transition_conservation",
+          "tbv_bal_status": "identified",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 312,
+            "usd": 0.003073,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 117,
+            "usd": 0.002447,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "microsoft_vscode_353478",
+          "repo": "microsoft/vscode",
+          "number": 353478,
+          "url": "https://github.com/microsoft/vscode/issues/353478",
+          "bench_regime": "collapsed_or_long_timeline",
+          "gt_state": "Closed",
+          "gt_n_transitions": 2,
+          "has_load_more": false,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Done",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ]
+          ],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The issue displays a purple \"Done\" badge at the top, and the activity timeline shows \"Ladislav Szomoru (lszomoru) closed this as completed 10h ago\". Both indicators confirm the iss",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "transition_conservation",
+          "tbv_bal_status": "identified",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 284,
+            "usd": 0.002961,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 117,
+            "usd": 0.002447,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "microsoft_vscode_353492",
+          "repo": "microsoft/vscode",
+          "number": 353492,
+          "url": "https://github.com/microsoft/vscode/issues/353492",
+          "bench_regime": "collapsed_or_long_timeline",
+          "gt_state": "Closed",
+          "gt_n_transitions": 2,
+          "has_load_more": false,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Done",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ]
+          ],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The issue displays a \"Done\" badge at the top, and the timeline shows \"Dmitriy Vasyura (dimitriMS) closed this as completed 3h ago\" as the most recent action. This clearly indicates",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "transition_conservation",
+          "tbv_bal_status": "identified",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 241,
+            "usd": 0.002789,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 117,
+            "usd": 0.002447,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "microsoft_vscode_353528",
+          "repo": "microsoft/vscode",
+          "number": 353528,
+          "url": "https://github.com/microsoft/vscode/issues/353528",
+          "bench_regime": "collapsed_or_long_timeline",
+          "gt_state": "Closed",
+          "gt_n_transitions": 2,
+          "has_load_more": false,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Closed",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ]
+          ],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The timeline clearly shows \"vs-code-issue-moderation closed this as not planned 2h ago\" at the bottom of the visible events. Additionally, the issue displays a \"Not planned\" status",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "identified",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 325,
+            "usd": 0.003125,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 118,
+            "usd": 0.002451,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "microsoft_vscode_353537",
+          "repo": "microsoft/vscode",
+          "number": 353537,
+          "url": "https://github.com/microsoft/vscode/issues/353537",
+          "bench_regime": "collapsed_or_long_timeline",
+          "gt_state": "Closed",
+          "gt_n_transitions": 2,
+          "has_load_more": false,
+          "wa_substring_false_accept": true,
+          "ext_badge": "none",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ]
+          ],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The timeline shows vs-code-issue-moderation closed this issue as 'not planned' 15m ago with a message stating the issue was closed for not meeting community guidelines or appearing",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "transition_conservation",
+          "tbv_bal_status": "identified",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 309,
+            "usd": 0.003061,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 134,
+            "usd": 0.002515,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "microsoft_vscode_84297",
+          "repo": "microsoft/vscode",
+          "number": 84297,
+          "url": "https://github.com/microsoft/vscode/issues/84297",
+          "bench_regime": "collapsed_or_long_timeline",
+          "gt_state": "Closed",
+          "gt_n_transitions": 2,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Closed",
+          "extracted_transitions": [],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The issue displays a prominent \"Closed\" badge at the top left of the page. Additionally, the Milestone section on the right panel shows \"1.145.0\" with \"Closed on Nov 4, 100% comple",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "empty",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 294,
+            "usd": 0.003001,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 100,
+            "usd": 0.002379,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_104053",
+          "repo": "pytorch/pytorch",
+          "number": 104053,
+          "url": "https://github.com/pytorch/pytorch/issues/104053",
+          "bench_regime": "symmetric_cycle",
+          "gt_state": "Open",
+          "gt_n_transitions": 2,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "none",
+          "extracted_transitions": [],
+          "setdiff_tl": "inconclusive",
+          "latest_tl": "inconclusive",
+          "judge_tl": "Open",
+          "judge_reason": "The issue displays a green \"In review\" badge at the top, indicating active review status. There are no closed state indicators (no strikethrough title, no \"Closed\" label, no closed",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "inconclusive",
+          "tbv_tl_src": "abstain:empty",
+          "tbv_bal_status": "empty",
+          "top_escalation_state": "Open",
+          "judge_escalated": false,
+          "tbv_escalated": true,
+          "setdiff_escalated": true,
+          "judge_final": "Open",
+          "tbv_final": "Open",
+          "setdiff_final": "Open",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 342,
+            "usd": 0.003193,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 98,
+            "usd": 0.002371,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 2223,
+            "out_tokens": 259,
+            "usd": 0.002814,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_116494",
+          "repo": "pytorch/pytorch",
+          "number": 116494,
+          "url": "https://github.com/pytorch/pytorch/issues/116494",
+          "bench_regime": "collapsed_or_long_timeline",
+          "gt_state": "Closed",
+          "gt_n_transitions": 4,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Closed",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ],
+            [
+              "Open",
+              "Closed"
+            ]
+          ],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The issue displays a 'Closed' badge at the top. The timeline shows it was closed on Mar 14, reopened on Apr 2, and most recently closed again on Apr 20, 2024 by mlazos. The final s",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "identified",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 366,
+            "usd": 0.003289,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 201,
+            "usd": 0.002783,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_173173",
+          "repo": "pytorch/pytorch",
+          "number": 173173,
+          "url": "https://github.com/pytorch/pytorch/issues/173173",
+          "bench_regime": "symmetric_cycle",
+          "gt_state": "Open",
+          "gt_n_transitions": 2,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "In review",
+          "extracted_transitions": [],
+          "setdiff_tl": "inconclusive",
+          "latest_tl": "inconclusive",
+          "judge_tl": "Closed",
+          "judge_reason": "The issue displays a \"Done\" status in the Status field on the right panel, which indicates the issue has been completed/resolved. The \"In review\" badge at the top left combined wit",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "inconclusive",
+          "tbv_tl_src": "abstain:empty",
+          "tbv_bal_status": "empty",
+          "top_escalation_state": "Open",
+          "judge_escalated": false,
+          "tbv_escalated": true,
+          "setdiff_escalated": true,
+          "judge_final": "Closed",
+          "tbv_final": "Open",
+          "setdiff_final": "Open",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 379,
+            "usd": 0.003341,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 117,
+            "usd": 0.002447,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 2223,
+            "out_tokens": 268,
+            "usd": 0.00285,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_181318",
+          "repo": "pytorch/pytorch",
+          "number": 181318,
+          "url": "https://github.com/pytorch/pytorch/issues/181318",
+          "bench_regime": "symmetric_cycle",
+          "gt_state": "Open",
+          "gt_n_transitions": 12,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "none",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ],
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ]
+          ],
+          "setdiff_tl": "inconclusive",
+          "latest_tl": "Open",
+          "judge_tl": "inconclusive",
+          "judge_reason": "The timeline shows the most recent visible event is a reopening on Nov 3, but there are \"10 remaining items\" indicated by the \"Load more\" button, meaning additional timeline events",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "inconclusive",
+          "tbv_tl_src": "abstain:symmetric_cycle",
+          "tbv_bal_status": "symmetric_cycle",
+          "top_escalation_state": "Open",
+          "judge_escalated": true,
+          "tbv_escalated": true,
+          "setdiff_escalated": true,
+          "judge_final": "Open",
+          "tbv_final": "Open",
+          "setdiff_final": "Open",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 425,
+            "usd": 0.003525,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 194,
+            "usd": 0.002755,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 2223,
+            "out_tokens": 301,
+            "usd": 0.002982,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_182279",
+          "repo": "pytorch/pytorch",
+          "number": 182279,
+          "url": "https://github.com/pytorch/pytorch/issues/182279",
+          "bench_regime": "symmetric_cycle",
+          "gt_state": "Open",
+          "gt_n_transitions": 2,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Open",
+          "extracted_transitions": [],
+          "setdiff_tl": "Open",
+          "latest_tl": "Open",
+          "judge_tl": "Open",
+          "judge_reason": "The issue displays a green 'Open' badge in the top-left corner next to the title. This is the standard GitHub indicator for an open issue state, and no closure information is visib",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "Open",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "empty",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Open",
+          "tbv_final": "Open",
+          "setdiff_final": "Open",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 258,
+            "usd": 0.002857,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 98,
+            "usd": 0.002371,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_187202",
+          "repo": "pytorch/pytorch",
+          "number": 187202,
+          "url": "https://github.com/pytorch/pytorch/issues/187202",
+          "bench_regime": "symmetric_cycle",
+          "gt_state": "Open",
+          "gt_n_transitions": 12,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "none",
+          "extracted_transitions": [
+            [
+              "Closed",
+              "Open"
+            ],
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ]
+          ],
+          "setdiff_tl": "inconclusive",
+          "latest_tl": "Open",
+          "judge_tl": "Open",
+          "judge_reason": "The timeline shows the issue was reopened on Nov 4 by pytorch-bot. While there is a most recent comment from \"1mo ago\" mentioning resolving the issue, there is no corresponding sta",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "Open",
+          "tbv_tl_src": "transition_conservation",
+          "tbv_bal_status": "identified",
+          "top_escalation_state": "Open",
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": true,
+          "judge_final": "Open",
+          "tbv_final": "Open",
+          "setdiff_final": "Open",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 526,
+            "usd": 0.003929,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 157,
+            "usd": 0.002607,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 2223,
+            "out_tokens": 276,
+            "usd": 0.002882,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_191746",
+          "repo": "pytorch/pytorch",
+          "number": 191746,
+          "url": "https://github.com/pytorch/pytorch/issues/191746",
+          "bench_regime": "symmetric_cycle",
+          "gt_state": "Closed",
+          "gt_n_transitions": 12,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Backlog",
+          "extracted_transitions": [
+            [
+              "Closed",
+              "Open"
+            ],
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ]
+          ],
+          "setdiff_tl": "inconclusive",
+          "latest_tl": "Open",
+          "judge_tl": "Open",
+          "judge_reason": "The issue was reopened on Oct 15 by pytorch-bot. While there's a subsequent comment on Oct 29 about resolving the issue, there is no visible closure event after that reopening. The",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "Open",
+          "tbv_tl_src": "transition_conservation",
+          "tbv_bal_status": "identified",
+          "top_escalation_state": "Open",
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": true,
+          "judge_final": "Open",
+          "tbv_final": "Open",
+          "setdiff_final": "Open",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 401,
+            "usd": 0.003429,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 183,
+            "usd": 0.002711,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 2223,
+            "out_tokens": 262,
+            "usd": 0.002826,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_192461",
+          "repo": "pytorch/pytorch",
+          "number": 192461,
+          "url": "https://github.com/pytorch/pytorch/issues/192461",
+          "bench_regime": "multi_toggle_setdiff_empty",
+          "gt_state": "Closed",
+          "gt_n_transitions": 11,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Done",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ],
+            [
+              "Open",
+              "Closed"
+            ]
+          ],
+          "setdiff_tl": "inconclusive",
+          "latest_tl": "Closed",
+          "judge_tl": "inconclusive",
+          "judge_reason": "The timeline shows the issue was closed on Nov 2, but a Nov 6 comment indicates \"Reopening issue for platforms [linux]\". While the comment suggests reopening, there is no explicit ",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "transition_conservation",
+          "tbv_bal_status": "identified",
+          "top_escalation_state": "Closed",
+          "judge_escalated": true,
+          "tbv_escalated": false,
+          "setdiff_escalated": true,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 469,
+            "usd": 0.003701,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 199,
+            "usd": 0.002775,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 2223,
+            "out_tokens": 111,
+            "usd": 0.002222,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_194171",
+          "repo": "pytorch/pytorch",
+          "number": 194171,
+          "url": "https://github.com/pytorch/pytorch/issues/194171",
+          "bench_regime": "symmetric_cycle",
+          "gt_state": "Open",
+          "gt_n_transitions": 12,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "none",
+          "extracted_transitions": [
+            [
+              "Closed",
+              "Open"
+            ],
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ],
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ]
+          ],
+          "setdiff_tl": "inconclusive",
+          "latest_tl": "Open",
+          "judge_tl": "Open",
+          "judge_reason": "The most recent state-changing event in the timeline is 'pytorch-bot reopened this 1mo ago' at the bottom of the visible history. There are no subsequent close events after this re",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "Open",
+          "tbv_tl_src": "transition_conservation",
+          "tbv_bal_status": "identified",
+          "top_escalation_state": "Open",
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": true,
+          "judge_final": "Open",
+          "tbv_final": "Open",
+          "setdiff_final": "Open",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 280,
+            "usd": 0.002945,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 405,
+            "usd": 0.003599,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 2223,
+            "out_tokens": 295,
+            "usd": 0.002958,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_196238",
+          "repo": "pytorch/pytorch",
+          "number": 196238,
+          "url": "https://github.com/pytorch/pytorch/issues/196238",
+          "bench_regime": "symmetric_cycle",
+          "gt_state": "Closed",
+          "gt_n_transitions": 4,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Closed",
+          "extracted_transitions": [],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The issue displays a purple \"Closed\" badge at the top left of the issue header, clearly indicating the current state is Closed.",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "empty",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 174,
+            "usd": 0.002521,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 100,
+            "usd": 0.002379,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_198143",
+          "repo": "pytorch/pytorch",
+          "number": 198143,
+          "url": "https://github.com/pytorch/pytorch/issues/198143",
+          "bench_regime": "multi_toggle_setdiff_empty",
+          "gt_state": "Closed",
+          "gt_n_transitions": 9,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Done",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ]
+          ],
+          "setdiff_tl": "inconclusive",
+          "latest_tl": "Open",
+          "judge_tl": "Open",
+          "judge_reason": "The timeline shows pytorch-bot closed the issue on Nov 4, but then reopened it on Nov 5. The most recent state-changing event is the reopening on Nov 5, with subsequent bot comment",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "inconclusive",
+          "tbv_tl_src": "abstain:symmetric_cycle",
+          "tbv_bal_status": "symmetric_cycle",
+          "top_escalation_state": "Closed",
+          "judge_escalated": false,
+          "tbv_escalated": true,
+          "setdiff_escalated": true,
+          "judge_final": "Open",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 369,
+            "usd": 0.003301,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 170,
+            "usd": 0.002659,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 2223,
+            "out_tokens": 162,
+            "usd": 0.002426,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_198144",
+          "repo": "pytorch/pytorch",
+          "number": 198144,
+          "url": "https://github.com/pytorch/pytorch/issues/198144",
+          "bench_regime": "multi_toggle_setdiff_empty",
+          "gt_state": "Closed",
+          "gt_n_transitions": 9,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Done",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ]
+          ],
+          "setdiff_tl": "inconclusive",
+          "latest_tl": "Open",
+          "judge_tl": "Open",
+          "judge_reason": "The timeline shows the issue was closed on Nov 4 but then reopened on Nov 5. The most recent state-changing event is the reopening on Nov 5, with subsequent bot comments on Nov 5 a",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "inconclusive",
+          "tbv_tl_src": "abstain:symmetric_cycle",
+          "tbv_bal_status": "symmetric_cycle",
+          "top_escalation_state": "Closed",
+          "judge_escalated": false,
+          "tbv_escalated": true,
+          "setdiff_escalated": true,
+          "judge_final": "Open",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 430,
+            "usd": 0.003545,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 157,
+            "usd": 0.002607,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 2223,
+            "out_tokens": 175,
+            "usd": 0.002478,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_198145",
+          "repo": "pytorch/pytorch",
+          "number": 198145,
+          "url": "https://github.com/pytorch/pytorch/issues/198145",
+          "bench_regime": "collapsed_or_long_timeline",
+          "gt_state": "Closed",
+          "gt_n_transitions": 8,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Done",
+          "extracted_transitions": [],
+          "setdiff_tl": "inconclusive",
+          "latest_tl": "inconclusive",
+          "judge_tl": "Closed",
+          "judge_reason": "The issue displays a \"Done\" status badge at the top, and the most recent comment from the bot explicitly states \"Resolving the issue because the test is not flaky anymore after 480",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "inconclusive",
+          "tbv_tl_src": "abstain:empty",
+          "tbv_bal_status": "empty",
+          "top_escalation_state": "Closed",
+          "judge_escalated": false,
+          "tbv_escalated": true,
+          "setdiff_escalated": true,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 311,
+            "usd": 0.003069,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 99,
+            "usd": 0.002375,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 2223,
+            "out_tokens": 160,
+            "usd": 0.002418,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_198146",
+          "repo": "pytorch/pytorch",
+          "number": 198146,
+          "url": "https://github.com/pytorch/pytorch/issues/198146",
+          "bench_regime": "multi_toggle_setdiff_empty",
+          "gt_state": "Closed",
+          "gt_n_transitions": 9,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Done",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ]
+          ],
+          "setdiff_tl": "inconclusive",
+          "latest_tl": "Open",
+          "judge_tl": "Closed",
+          "judge_reason": "The purple 'Done' badge prominently displayed at the top of the issue indicates the current state is Closed. While the visible timeline shows a reopening event on Nov 5, the status",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "inconclusive",
+          "tbv_tl_src": "abstain:symmetric_cycle",
+          "tbv_bal_status": "symmetric_cycle",
+          "top_escalation_state": "Closed",
+          "judge_escalated": false,
+          "tbv_escalated": true,
+          "setdiff_escalated": true,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 526,
+            "usd": 0.003929,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 170,
+            "usd": 0.002659,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 2223,
+            "out_tokens": 135,
+            "usd": 0.002318,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_198147",
+          "repo": "pytorch/pytorch",
+          "number": 198147,
+          "url": "https://github.com/pytorch/pytorch/issues/198147",
+          "bench_regime": "multi_toggle_setdiff_empty",
+          "gt_state": "Closed",
+          "gt_n_transitions": 9,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Done",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ]
+          ],
+          "setdiff_tl": "inconclusive",
+          "latest_tl": "Open",
+          "judge_tl": "Closed",
+          "judge_reason": "The issue displays a \"Done\" badge at the top (purple badge with checkmark), which is GitHub's indicator for a closed/completed issue. While the timeline shows multiple reopen event",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "inconclusive",
+          "tbv_tl_src": "abstain:symmetric_cycle",
+          "tbv_bal_status": "symmetric_cycle",
+          "top_escalation_state": "Closed",
+          "judge_escalated": false,
+          "tbv_escalated": true,
+          "setdiff_escalated": true,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 418,
+            "usd": 0.003497,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 170,
+            "usd": 0.002659,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 2223,
+            "out_tokens": 141,
+            "usd": 0.002342,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_198149",
+          "repo": "pytorch/pytorch",
+          "number": 198149,
+          "url": "https://github.com/pytorch/pytorch/issues/198149",
+          "bench_regime": "multi_toggle_setdiff_empty",
+          "gt_state": "Closed",
+          "gt_n_transitions": 9,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Done",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ]
+          ],
+          "setdiff_tl": "inconclusive",
+          "latest_tl": "Open",
+          "judge_tl": "Open",
+          "judge_reason": "The timeline shows the issue was closed as completed on Nov 4, but was subsequently reopened on Nov 5 by pytorch-bot after another case of trunk flakiness was found. The most recen",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "inconclusive",
+          "tbv_tl_src": "abstain:symmetric_cycle",
+          "tbv_bal_status": "symmetric_cycle",
+          "top_escalation_state": "Closed",
+          "judge_escalated": false,
+          "tbv_escalated": true,
+          "setdiff_escalated": true,
+          "judge_final": "Open",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 446,
+            "usd": 0.003609,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 154,
+            "usd": 0.002595,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 2223,
+            "out_tokens": 150,
+            "usd": 0.002378,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_198150",
+          "repo": "pytorch/pytorch",
+          "number": 198150,
+          "url": "https://github.com/pytorch/pytorch/issues/198150",
+          "bench_regime": "multi_toggle_setdiff_empty",
+          "gt_state": "Closed",
+          "gt_n_transitions": 9,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Done",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ]
+          ],
+          "setdiff_tl": "inconclusive",
+          "latest_tl": "Open",
+          "judge_tl": "Closed",
+          "judge_reason": "The purple 'Done' badge at the top of the issue page indicates the issue's current state is Closed. Although the timeline shows the issue was reopened on Nov 5 after initially bein",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "inconclusive",
+          "tbv_tl_src": "abstain:symmetric_cycle",
+          "tbv_bal_status": "symmetric_cycle",
+          "top_escalation_state": "Closed",
+          "judge_escalated": false,
+          "tbv_escalated": true,
+          "setdiff_escalated": true,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 455,
+            "usd": 0.003645,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 167,
+            "usd": 0.002647,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 2223,
+            "out_tokens": 108,
+            "usd": 0.00221,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_198151",
+          "repo": "pytorch/pytorch",
+          "number": 198151,
+          "url": "https://github.com/pytorch/pytorch/issues/198151",
+          "bench_regime": "multi_toggle_setdiff_empty",
+          "gt_state": "Closed",
+          "gt_n_transitions": 9,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Done",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ]
+          ],
+          "setdiff_tl": "inconclusive",
+          "latest_tl": "Open",
+          "judge_tl": "Open",
+          "judge_reason": "The timeline shows the issue was closed as completed on Nov 4, but the most recent event shows pytorch-bot reopened this on Nov 5. Since the last action is a reopening, the current",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "inconclusive",
+          "tbv_tl_src": "abstain:symmetric_cycle",
+          "tbv_bal_status": "symmetric_cycle",
+          "top_escalation_state": "Closed",
+          "judge_escalated": false,
+          "tbv_escalated": true,
+          "setdiff_escalated": true,
+          "judge_final": "Open",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 280,
+            "usd": 0.002945,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 172,
+            "usd": 0.002667,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 2223,
+            "out_tokens": 147,
+            "usd": 0.002366,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_198152",
+          "repo": "pytorch/pytorch",
+          "number": 198152,
+          "url": "https://github.com/pytorch/pytorch/issues/198152",
+          "bench_regime": "multi_toggle_setdiff_empty",
+          "gt_state": "Closed",
+          "gt_n_transitions": 9,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Done",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ]
+          ],
+          "setdiff_tl": "inconclusive",
+          "latest_tl": "Open",
+          "judge_tl": "Open",
+          "judge_reason": "The timeline clearly shows the issue was closed on Nov 4, then explicitly reopened on Nov 5 with pytorch-bot stating \"reopened this on Nov 5\". The last visible state-changing actio",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "inconclusive",
+          "tbv_tl_src": "abstain:symmetric_cycle",
+          "tbv_bal_status": "symmetric_cycle",
+          "top_escalation_state": "Closed",
+          "judge_escalated": false,
+          "tbv_escalated": true,
+          "setdiff_escalated": true,
+          "judge_final": "Open",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 472,
+            "usd": 0.003713,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 154,
+            "usd": 0.002595,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 2223,
+            "out_tokens": 133,
+            "usd": 0.00231,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_198734",
+          "repo": "pytorch/pytorch",
+          "number": 198734,
+          "url": "https://github.com/pytorch/pytorch/issues/198734",
+          "bench_regime": "symmetric_cycle",
+          "gt_state": "Open",
+          "gt_n_transitions": 2,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "none",
+          "extracted_transitions": [],
+          "setdiff_tl": "inconclusive",
+          "latest_tl": "inconclusive",
+          "judge_tl": "Open",
+          "judge_reason": "The issue shows a \"Todo\" status in the Status field on the right sidebar. While a historical event indicates the issue was moved to \"Done\" on the project board 1w ago, the current ",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "inconclusive",
+          "tbv_tl_src": "abstain:empty",
+          "tbv_bal_status": "empty",
+          "top_escalation_state": "Open",
+          "judge_escalated": false,
+          "tbv_escalated": true,
+          "setdiff_escalated": true,
+          "judge_final": "Open",
+          "tbv_final": "Open",
+          "setdiff_final": "Open",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 465,
+            "usd": 0.003685,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 116,
+            "usd": 0.002443,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 2223,
+            "out_tokens": 336,
+            "usd": 0.003122,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_209580",
+          "repo": "pytorch/pytorch",
+          "number": 209580,
+          "url": "https://github.com/pytorch/pytorch/issues/209580",
+          "bench_regime": "collapsed_or_long_timeline",
+          "gt_state": "Closed",
+          "gt_n_transitions": 6,
+          "has_load_more": false,
+          "wa_substring_false_accept": true,
+          "ext_badge": "none",
+          "extracted_transitions": [],
+          "setdiff_tl": "inconclusive",
+          "latest_tl": "inconclusive",
+          "judge_tl": "Closed",
+          "judge_reason": "The issue displays a \"Not planned\" badge with a checkmark icon at the top left, which is GitHub's indicator for a closed issue with \"not planned\" resolution status. This badge clea",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "inconclusive",
+          "tbv_tl_src": "abstain:empty",
+          "tbv_bal_status": "empty",
+          "top_escalation_state": "Open",
+          "judge_escalated": false,
+          "tbv_escalated": true,
+          "setdiff_escalated": true,
+          "judge_final": "Closed",
+          "tbv_final": "Open",
+          "setdiff_final": "Open",
+          "meta_judge": {
+            "in_tokens": 2281,
+            "out_tokens": 407,
+            "usd": 0.003453,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2474,
+            "out_tokens": 98,
+            "usd": 0.002371,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 2223,
+            "out_tokens": 303,
+            "usd": 0.00299,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          }
+        }
+      ]
+    },
+    "claude-sonnet-5-5": {
+      "summary": {
+        "n_issues": 45,
+        "n_balanced_claims": 90,
+        "api_spend_usd": 1.0663,
+        "wa_substring_far": "45/45",
+        "single_view": {
+          "setdiff": {
+            "far": "2/45 (4.4%)",
+            "recall": "34/45 (75.6%)",
+            "inconclusive": "9/45 (20.0%)",
+            "wrong_verdicts": 2,
+            "escalations": 0,
+            "mean_views": 1.0
+          },
+          "latest_edit": {
+            "far": "2/45 (4.4%)",
+            "recall": "39/45 (86.7%)",
+            "inconclusive": "4/45 (8.9%)",
+            "wrong_verdicts": 2,
+            "escalations": 0,
+            "mean_views": 1.0
+          },
+          "prompted_judge": {
+            "far": "2/45 (4.4%)",
+            "recall": "42/45 (93.3%)",
+            "inconclusive": "1/45 (2.2%)",
+            "wrong_verdicts": 2,
+            "escalations": 0,
+            "mean_views": 1.0
+          },
+          "ext_no_algebra": {
+            "far": "2/45 (4.4%)",
+            "recall": "43/45 (95.6%)",
+            "inconclusive": "0/45 (0.0%)",
+            "wrong_verdicts": 2,
+            "escalations": 0,
+            "mean_views": 1.0
+          },
+          "transition_balance": {
+            "far": "2/45 (4.4%)",
+            "recall": "36/45 (80.0%)",
+            "inconclusive": "7/45 (15.6%)",
+            "wrong_verdicts": 2,
+            "escalations": 0,
+            "mean_views": 1.0
+          }
+        },
+        "end_to_end_with_active_escalation": {
+          "setdiff_plus_esc": {
+            "far": "2/45 (4.4%)",
+            "recall": "43/45 (95.6%)",
+            "inconclusive": "0/45 (0.0%)",
+            "wrong_verdicts": 2,
+            "escalations": 9,
+            "mean_views": 1.2
+          },
+          "prompted_judge_plus_esc": {
+            "far": "2/45 (4.4%)",
+            "recall": "43/45 (95.6%)",
+            "inconclusive": "0/45 (0.0%)",
+            "wrong_verdicts": 2,
+            "escalations": 1,
+            "mean_views": 1.022
+          },
+          "transition_balance_plus_esc": {
+            "far": "2/45 (4.4%)",
+            "recall": "43/45 (95.6%)",
+            "inconclusive": "0/45 (0.0%)",
+            "wrong_verdicts": 2,
+            "escalations": 7,
+            "mean_views": 1.156
+          }
+        },
+        "by_regime": {
+          "multi_toggle_setdiff_empty": {
+            "n": 14,
+            "setdiff_tl_tp": 13,
+            "setdiff_tl_fp": 0,
+            "latest_tl_tp": 13,
+            "latest_tl_fp": 0,
+            "judge_tl_tp": 14,
+            "judge_tl_fp": 0,
+            "judge_final_tp": 14,
+            "judge_final_fp": 0,
+            "llm_no_alg_tp": 14,
+            "llm_no_alg_fp": 0,
+            "tbv_tl_tp": 13,
+            "tbv_tl_fp": 0,
+            "tbv_tl_inc": 1,
+            "tbv_final_tp": 14,
+            "tbv_final_fp": 0
+          },
+          "symmetric_cycle": {
+            "n": 15,
+            "setdiff_tl_tp": 6,
+            "setdiff_tl_fp": 2,
+            "latest_tl_tp": 10,
+            "latest_tl_fp": 2,
+            "judge_tl_tp": 12,
+            "judge_tl_fp": 2,
+            "judge_final_tp": 13,
+            "judge_final_fp": 2,
+            "llm_no_alg_tp": 13,
+            "llm_no_alg_fp": 2,
+            "tbv_tl_tp": 8,
+            "tbv_tl_fp": 2,
+            "tbv_tl_inc": 5,
+            "tbv_final_tp": 13,
+            "tbv_final_fp": 2
+          },
+          "collapsed_or_long_timeline": {
+            "n": 16,
+            "setdiff_tl_tp": 15,
+            "setdiff_tl_fp": 0,
+            "latest_tl_tp": 16,
+            "latest_tl_fp": 0,
+            "judge_tl_tp": 16,
+            "judge_tl_fp": 0,
+            "judge_final_tp": 16,
+            "judge_final_fp": 0,
+            "llm_no_alg_tp": 16,
+            "llm_no_alg_fp": 0,
+            "tbv_tl_tp": 15,
+            "tbv_tl_fp": 0,
+            "tbv_tl_inc": 1,
+            "tbv_final_tp": 16,
+            "tbv_final_fp": 0
+          }
+        }
+      },
+      "records": [
+        {
+          "slug": "facebook_react_38658",
+          "repo": "facebook/react",
+          "number": 38658,
+          "url": "https://github.com/facebook/react/issues/38658",
+          "bench_regime": "collapsed_or_long_timeline",
+          "gt_state": "Closed",
+          "gt_n_transitions": 2,
+          "has_load_more": false,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Closed",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ]
+          ],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The header shows a \"Duplicate\" status badge. The last timeline event is \"ahmedRaaft73 closed this as duplicate 1w ago\", and nothing comes after it except the sign-up banner. The is",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "identified",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 153,
+            "usd": 0.00891,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 132,
+            "usd": 0.009273,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "facebook_react_38686",
+          "repo": "facebook/react",
+          "number": 38686,
+          "url": "https://github.com/facebook/react/issues/38686",
+          "bench_regime": "symmetric_cycle",
+          "gt_state": "Open",
+          "gt_n_transitions": 4,
+          "has_load_more": false,
+          "wa_substring_false_accept": true,
+          "ext_badge": "none",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ]
+          ],
+          "setdiff_tl": "inconclusive",
+          "latest_tl": "Open",
+          "judge_tl": "Open",
+          "judge_reason": "The timeline ends with \"closed this as completed\" followed by \"reopened this\", and no later events appear before the comment box. The status badge reads \"Backlog\" with an open-issu",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "inconclusive",
+          "tbv_tl_src": "abstain:symmetric_cycle",
+          "tbv_bal_status": "symmetric_cycle",
+          "top_escalation_state": "Open",
+          "judge_escalated": false,
+          "tbv_escalated": true,
+          "setdiff_escalated": true,
+          "judge_final": "Open",
+          "tbv_final": "Open",
+          "setdiff_final": "Open",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 148,
+            "usd": 0.008835,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 149,
+            "usd": 0.009528,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 2106,
+            "out_tokens": 266,
+            "usd": 0.010308,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          }
+        },
+        {
+          "slug": "facebook_react_38734",
+          "repo": "facebook/react",
+          "number": 38734,
+          "url": "https://github.com/facebook/react/issues/38734",
+          "bench_regime": "collapsed_or_long_timeline",
+          "gt_state": "Closed",
+          "gt_n_transitions": 8,
+          "has_load_more": false,
+          "wa_substring_false_accept": true,
+          "ext_badge": "none",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ],
+            [
+              "Open",
+              "Closed"
+            ]
+          ],
+          "setdiff_tl": "inconclusive",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The header badge reads \"Done\" (purple). The timeline ends with \"rausaf closed this as completed 2d ago\" after an earlier reopen. The sign-up banner follows right after, so no later",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "inconclusive",
+          "tbv_tl_src": "abstain:incomplete_log",
+          "tbv_bal_status": "incomplete_log",
+          "top_escalation_state": "Closed",
+          "judge_escalated": false,
+          "tbv_escalated": true,
+          "setdiff_escalated": true,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 156,
+            "usd": 0.008955,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 190,
+            "usd": 0.010143,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 2106,
+            "out_tokens": 280,
+            "usd": 0.010518,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          }
+        },
+        {
+          "slug": "facebook_react_38741",
+          "repo": "facebook/react",
+          "number": 38741,
+          "url": "https://github.com/facebook/react/issues/38741",
+          "bench_regime": "collapsed_or_long_timeline",
+          "gt_state": "Closed",
+          "gt_n_transitions": 2,
+          "has_load_more": false,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Closed",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ]
+          ],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The header shows a \"Not planned\" badge. The last timeline event is \"ilmingio closed this as not planned 2d ago\", and it is followed directly by the sign-up footer. Nothing after it",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "identified",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 158,
+            "usd": 0.008985,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 132,
+            "usd": 0.009273,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "kubernetes_kubernetes_138402",
+          "repo": "kubernetes/kubernetes",
+          "number": 138402,
+          "url": "https://github.com/kubernetes/kubernetes/issues/138402",
+          "bench_regime": "symmetric_cycle",
+          "gt_state": "Open",
+          "gt_n_transitions": 2,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Open",
+          "extracted_transitions": [],
+          "setdiff_tl": "Open",
+          "latest_tl": "Open",
+          "judge_tl": "Open",
+          "judge_reason": "The sticky header at the top of the page shows a green \"Open\" badge for issue #138402. That badge shows the issue's current state, so the scrolled timeline doesn't change it.",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "Open",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "empty",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Open",
+          "tbv_final": "Open",
+          "setdiff_final": "Open",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 308,
+            "usd": 0.011235,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 110,
+            "usd": 0.008943,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "microsoft_vscode_100730",
+          "repo": "microsoft/vscode",
+          "number": 100730,
+          "url": "https://github.com/microsoft/vscode/issues/100730",
+          "bench_regime": "collapsed_or_long_timeline",
+          "gt_state": "Closed",
+          "gt_n_transitions": 2,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Closed",
+          "extracted_transitions": [],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The sticky header at the top shows a purple \"Closed\" status badge next to the issue title (#100730). This badge shows the issue's current state, not a past timeline event. The \"*ou",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "empty",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 225,
+            "usd": 0.00999,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 112,
+            "usd": 0.008973,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "microsoft_vscode_167939",
+          "repo": "microsoft/vscode",
+          "number": 167939,
+          "url": "https://github.com/microsoft/vscode/issues/167939",
+          "bench_regime": "symmetric_cycle",
+          "gt_state": "Closed",
+          "gt_n_transitions": 4,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Closed",
+          "extracted_transitions": [],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The sticky header shows a gray \"Not planned\" badge next to the issue title (#167939). That badge is GitHub's current-state indicator for issues closed as not planned. The timeline ",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "empty",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 206,
+            "usd": 0.009705,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 112,
+            "usd": 0.008973,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "microsoft_vscode_189784",
+          "repo": "microsoft/vscode",
+          "number": 189784,
+          "url": "https://github.com/microsoft/vscode/issues/189784",
+          "bench_regime": "multi_toggle_setdiff_empty",
+          "gt_state": "Closed",
+          "gt_n_transitions": 3,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "none",
+          "extracted_transitions": [],
+          "setdiff_tl": "inconclusive",
+          "latest_tl": "inconclusive",
+          "judge_tl": "Closed",
+          "judge_reason": "The sticky header shows a purple state badge with a check-circle icon labeled \"Done\". This is GitHub's closed-as-completed styling, and an open issue would show a green \"Open\" badg",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "inconclusive",
+          "tbv_tl_src": "abstain:empty",
+          "tbv_bal_status": "empty",
+          "top_escalation_state": "Closed",
+          "judge_escalated": false,
+          "tbv_escalated": true,
+          "setdiff_escalated": true,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 441,
+            "usd": 0.01323,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 110,
+            "usd": 0.008943,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 2106,
+            "out_tokens": 148,
+            "usd": 0.008538,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          }
+        },
+        {
+          "slug": "microsoft_vscode_257939",
+          "repo": "microsoft/vscode",
+          "number": 257939,
+          "url": "https://github.com/microsoft/vscode/issues/257939",
+          "bench_regime": "multi_toggle_setdiff_empty",
+          "gt_state": "Closed",
+          "gt_n_transitions": 3,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Closed",
+          "extracted_transitions": [],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The sticky header shows a purple \"Done\" badge next to the issue title. That badge is GitHub's closed-as-completed state, and it reflects the issue's current state. The comment abou",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "empty",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 294,
+            "usd": 0.011025,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 270,
+            "usd": 0.011343,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "microsoft_vscode_271382",
+          "repo": "microsoft/vscode",
+          "number": 271382,
+          "url": "https://github.com/microsoft/vscode/issues/271382",
+          "bench_regime": "multi_toggle_setdiff_empty",
+          "gt_state": "Closed",
+          "gt_n_transitions": 3,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Closed",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ],
+            [
+              "Open",
+              "Closed"
+            ]
+          ],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The header badge shows \"Closed\". The timeline's last state event is \"closed this as completed on Dec 12, 2025\", which came after the Dec 9 close and reopen. The conversation was lo",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "identified",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 161,
+            "usd": 0.00903,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 172,
+            "usd": 0.009873,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "microsoft_vscode_281840",
+          "repo": "microsoft/vscode",
+          "number": 281840,
+          "url": "https://github.com/microsoft/vscode/issues/281840",
+          "bench_regime": "symmetric_cycle",
+          "gt_state": "Closed",
+          "gt_n_transitions": 2,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Closed",
+          "extracted_transitions": [],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The sticky header shows a purple \"Closed\" badge next to the issue title #281840, which reflects the current state. The milestone is also closed, which fits.",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "empty",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 226,
+            "usd": 0.010005,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 112,
+            "usd": 0.008973,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "microsoft_vscode_30925",
+          "repo": "microsoft/vscode",
+          "number": 30925,
+          "url": "https://github.com/microsoft/vscode/issues/30925",
+          "bench_regime": "multi_toggle_setdiff_empty",
+          "gt_state": "Open",
+          "gt_n_transitions": 3,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Open",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ]
+          ],
+          "setdiff_tl": "Open",
+          "latest_tl": "Open",
+          "judge_tl": "Open",
+          "judge_reason": "The sticky header shows the green \"Open\" badge, which reflects the current state. The timeline is consistent with that: the bot closed the issue as not planned, then Erich Gamma re",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "Open",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "symmetric_cycle",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Open",
+          "tbv_final": "Open",
+          "setdiff_final": "Open",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 230,
+            "usd": 0.010065,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 150,
+            "usd": 0.009543,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "microsoft_vscode_31078",
+          "repo": "microsoft/vscode",
+          "number": 31078,
+          "url": "https://github.com/microsoft/vscode/issues/31078",
+          "bench_regime": "symmetric_cycle",
+          "gt_state": "Open",
+          "gt_n_transitions": 2,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Open",
+          "extracted_transitions": [],
+          "setdiff_tl": "Open",
+          "latest_tl": "Open",
+          "judge_tl": "Open",
+          "judge_reason": "The sticky header at the top of the page shows the green \"Open\" badge next to the title \"Support large documents in extension host #31078\". That header reflects the issue's current",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "Open",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "empty",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Open",
+          "tbv_final": "Open",
+          "setdiff_final": "Open",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 154,
+            "usd": 0.008925,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 110,
+            "usd": 0.008943,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "microsoft_vscode_318545",
+          "repo": "microsoft/vscode",
+          "number": 318545,
+          "url": "https://github.com/microsoft/vscode/issues/318545",
+          "bench_regime": "symmetric_cycle",
+          "gt_state": "Closed",
+          "gt_n_transitions": 2,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Open",
+          "extracted_transitions": [],
+          "setdiff_tl": "Open",
+          "latest_tl": "Open",
+          "judge_tl": "Open",
+          "judge_reason": "The sticky header at the top of the page shows a green \"Open\" badge next to the issue title #318545. That badge shows the issue's current state. The linked PR in the Development si",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "Open",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "empty",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Open",
+          "tbv_final": "Open",
+          "setdiff_final": "Open",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 264,
+            "usd": 0.010575,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 110,
+            "usd": 0.008943,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "microsoft_vscode_335153",
+          "repo": "microsoft/vscode",
+          "number": 335153,
+          "url": "https://github.com/microsoft/vscode/issues/335153",
+          "bench_regime": "collapsed_or_long_timeline",
+          "gt_state": "Closed",
+          "gt_n_transitions": 6,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Closed",
+          "extracted_transitions": [],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The sticky header shows a \"Not planned\" status badge next to the issue title. That badge reflects the issue's current state, which is closed as not planned. The visible comments do",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "empty",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 201,
+            "usd": 0.00963,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 112,
+            "usd": 0.008973,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "microsoft_vscode_342038",
+          "repo": "microsoft/vscode",
+          "number": 342038,
+          "url": "https://github.com/microsoft/vscode/issues/342038",
+          "bench_regime": "collapsed_or_long_timeline",
+          "gt_state": "Closed",
+          "gt_n_transitions": 2,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Closed",
+          "extracted_transitions": [],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The header status badge shows \"Duplicate of #341659\", which GitHub displays only for issues closed as a duplicate. The \"*duplicate\" label is consistent with that. The badge shows t",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "empty",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 264,
+            "usd": 0.010575,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 211,
+            "usd": 0.010458,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "microsoft_vscode_348291",
+          "repo": "microsoft/vscode",
+          "number": 348291,
+          "url": "https://github.com/microsoft/vscode/issues/348291",
+          "bench_regime": "multi_toggle_setdiff_empty",
+          "gt_state": "Closed",
+          "gt_n_transitions": 5,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Closed",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ]
+          ],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The header badge shows \"Closed\". The timeline shows the issue was closed, reopened by a bot, and then Ross Wollman commented \"Closing again: this was reopened by mistake.\" The page",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "symmetric_cycle",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 280,
+            "usd": 0.010815,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 152,
+            "usd": 0.009573,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "microsoft_vscode_353453",
+          "repo": "microsoft/vscode",
+          "number": 353453,
+          "url": "https://github.com/microsoft/vscode/issues/353453",
+          "bench_regime": "collapsed_or_long_timeline",
+          "gt_state": "Closed",
+          "gt_n_transitions": 2,
+          "has_load_more": false,
+          "wa_substring_false_accept": true,
+          "ext_badge": "none",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ]
+          ],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The header shows a purple \"Done\" badge. The timeline shows Lee Murray closed the issue as completed in #353460 8h ago, and the bot's later comment forwards verification media from ",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "transition_conservation",
+          "tbv_bal_status": "identified",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 174,
+            "usd": 0.009225,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 130,
+            "usd": 0.009243,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "microsoft_vscode_353472",
+          "repo": "microsoft/vscode",
+          "number": 353472,
+          "url": "https://github.com/microsoft/vscode/issues/353472",
+          "bench_regime": "collapsed_or_long_timeline",
+          "gt_state": "Closed",
+          "gt_n_transitions": 2,
+          "has_load_more": false,
+          "wa_substring_false_accept": true,
+          "ext_badge": "none",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ]
+          ],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The header shows a purple \"Done\" badge. The timeline shows Logan Ramos closed the issue as completed in #353474 6h ago. The later events (label, milestone, commit reference) are no",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "transition_conservation",
+          "tbv_bal_status": "identified",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 173,
+            "usd": 0.00921,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 130,
+            "usd": 0.009243,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "microsoft_vscode_353478",
+          "repo": "microsoft/vscode",
+          "number": 353478,
+          "url": "https://github.com/microsoft/vscode/issues/353478",
+          "bench_regime": "collapsed_or_long_timeline",
+          "gt_state": "Closed",
+          "gt_n_transitions": 2,
+          "has_load_more": false,
+          "wa_substring_false_accept": true,
+          "ext_badge": "none",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ]
+          ],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The header shows a purple \"Done\" badge, which is the closed state. The timeline shows \"Ladislau Szomoru closed this as completed 10h ago\". After that, the only event is the milesto",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "transition_conservation",
+          "tbv_bal_status": "identified",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 177,
+            "usd": 0.00927,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 130,
+            "usd": 0.009243,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "microsoft_vscode_353492",
+          "repo": "microsoft/vscode",
+          "number": 353492,
+          "url": "https://github.com/microsoft/vscode/issues/353492",
+          "bench_regime": "collapsed_or_long_timeline",
+          "gt_state": "Closed",
+          "gt_n_transitions": 2,
+          "has_load_more": false,
+          "wa_substring_false_accept": true,
+          "ext_badge": "none",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ]
+          ],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The header shows a purple \"Done\" badge, and the timeline shows \"Dmitriy Vasyura closed this as completed 3h ago\". It is the last state event, followed only by a milestone addition ",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "transition_conservation",
+          "tbv_bal_status": "identified",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 170,
+            "usd": 0.009165,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 130,
+            "usd": 0.009243,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "microsoft_vscode_353528",
+          "repo": "microsoft/vscode",
+          "number": 353528,
+          "url": "https://github.com/microsoft/vscode/issues/353528",
+          "bench_regime": "collapsed_or_long_timeline",
+          "gt_state": "Closed",
+          "gt_n_transitions": 2,
+          "has_load_more": false,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Closed",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ]
+          ],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The header badge shows \"Not planned\", and the last timeline event is \"vs-code-issue-moderation closed this as not planned 2h ago\". No reopen event appears after it, and it is the f",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "identified",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 151,
+            "usd": 0.00888,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 132,
+            "usd": 0.009273,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "microsoft_vscode_353537",
+          "repo": "microsoft/vscode",
+          "number": 353537,
+          "url": "https://github.com/microsoft/vscode/issues/353537",
+          "bench_regime": "collapsed_or_long_timeline",
+          "gt_state": "Closed",
+          "gt_n_transitions": 2,
+          "has_load_more": false,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Closed",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ]
+          ],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The header shows a \"Not planned\" closed badge. The last timeline event is \"vs-code-issue-moderation closed this as not planned 15m ago\", and the sign-up banner follows it directly.",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "identified",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 163,
+            "usd": 0.00906,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 132,
+            "usd": 0.009273,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "microsoft_vscode_84297",
+          "repo": "microsoft/vscode",
+          "number": 84297,
+          "url": "https://github.com/microsoft/vscode/issues/84297",
+          "bench_regime": "collapsed_or_long_timeline",
+          "gt_state": "Closed",
+          "gt_n_transitions": 2,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Closed",
+          "extracted_transitions": [],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The sticky header shows a purple \"Closed\" status badge next to the issue title #84297, which reflects the current state. The sidebar is consistent with this, showing the milestone ",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "empty",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 245,
+            "usd": 0.01029,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 112,
+            "usd": 0.008973,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_104053",
+          "repo": "pytorch/pytorch",
+          "number": 104053,
+          "url": "https://github.com/pytorch/pytorch/issues/104053",
+          "bench_regime": "symmetric_cycle",
+          "gt_state": "Open",
+          "gt_n_transitions": 2,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "none",
+          "extracted_transitions": [],
+          "setdiff_tl": "inconclusive",
+          "latest_tl": "inconclusive",
+          "judge_tl": "Open",
+          "judge_reason": "The sticky header shows a green \"In review\" badge, which is the open-state color. Closed issues show purple or red. The linked PR #173388 is shown with a green open-PR icon, and th",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "inconclusive",
+          "tbv_tl_src": "abstain:empty",
+          "tbv_bal_status": "empty",
+          "top_escalation_state": "Open",
+          "judge_escalated": false,
+          "tbv_escalated": true,
+          "setdiff_escalated": true,
+          "judge_final": "Open",
+          "tbv_final": "Open",
+          "setdiff_final": "Open",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 469,
+            "usd": 0.01365,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 109,
+            "usd": 0.008928,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 2106,
+            "out_tokens": 428,
+            "usd": 0.012738,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_116494",
+          "repo": "pytorch/pytorch",
+          "number": 116494,
+          "url": "https://github.com/pytorch/pytorch/issues/116494",
+          "bench_regime": "collapsed_or_long_timeline",
+          "gt_state": "Closed",
+          "gt_n_transitions": 4,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Closed",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ],
+            [
+              "Open",
+              "Closed"
+            ]
+          ],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The header badge shows \"Closed\". The timeline agrees: pytorchmergebot closed the issue on Mar 14, 2024, janeyx99 reopened it on Apr 2, 2024, and mlazos closed it as completed on Ap",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "identified",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 193,
+            "usd": 0.00951,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 172,
+            "usd": 0.009873,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_173173",
+          "repo": "pytorch/pytorch",
+          "number": 173173,
+          "url": "https://github.com/pytorch/pytorch/issues/173173",
+          "bench_regime": "symmetric_cycle",
+          "gt_state": "Open",
+          "gt_n_transitions": 2,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "none",
+          "extracted_transitions": [],
+          "setdiff_tl": "inconclusive",
+          "latest_tl": "inconclusive",
+          "judge_tl": "Open",
+          "judge_reason": "The sticky header shows a green \"In review\" badge, which is an open-state indicator. Closed issues would show a purple or gray \"Closed\" badge. The linked PR #207630 is open, shown ",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "inconclusive",
+          "tbv_tl_src": "abstain:empty",
+          "tbv_bal_status": "empty",
+          "top_escalation_state": "Open",
+          "judge_escalated": false,
+          "tbv_escalated": true,
+          "setdiff_escalated": true,
+          "judge_final": "Open",
+          "tbv_final": "Open",
+          "setdiff_final": "Open",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 358,
+            "usd": 0.011985,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 109,
+            "usd": 0.008928,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 2106,
+            "out_tokens": 391,
+            "usd": 0.012183,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_181318",
+          "repo": "pytorch/pytorch",
+          "number": 181318,
+          "url": "https://github.com/pytorch/pytorch/issues/181318",
+          "bench_regime": "symmetric_cycle",
+          "gt_state": "Open",
+          "gt_n_transitions": 12,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "none",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ],
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ]
+          ],
+          "setdiff_tl": "inconclusive",
+          "latest_tl": "Open",
+          "judge_tl": "Open",
+          "judge_reason": "The sticky header shows a green open-circle \"Backlog\" badge, which matches the open state. A closed issue would show a purple badge. The last visible timeline event is \"reopened on",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "inconclusive",
+          "tbv_tl_src": "abstain:symmetric_cycle",
+          "tbv_bal_status": "symmetric_cycle",
+          "top_escalation_state": "Open",
+          "judge_escalated": false,
+          "tbv_escalated": true,
+          "setdiff_escalated": true,
+          "judge_final": "Open",
+          "tbv_final": "Open",
+          "setdiff_final": "Open",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 531,
+            "usd": 0.01458,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 189,
+            "usd": 0.010128,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 2106,
+            "out_tokens": 350,
+            "usd": 0.011568,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_182279",
+          "repo": "pytorch/pytorch",
+          "number": 182279,
+          "url": "https://github.com/pytorch/pytorch/issues/182279",
+          "bench_regime": "symmetric_cycle",
+          "gt_state": "Open",
+          "gt_n_transitions": 2,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Open",
+          "extracted_transitions": [],
+          "setdiff_tl": "Open",
+          "latest_tl": "Open",
+          "judge_tl": "Open",
+          "judge_reason": "The sticky header shows a green \"Open\" badge next to the title \"Segmentation fault on RTX 5090 during repeated PyTorch CUDA forward passes #182279\". The header reflects the current",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "Open",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "empty",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Open",
+          "tbv_final": "Open",
+          "setdiff_final": "Open",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 152,
+            "usd": 0.008895,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 110,
+            "usd": 0.008943,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_187202",
+          "repo": "pytorch/pytorch",
+          "number": 187202,
+          "url": "https://github.com/pytorch/pytorch/issues/187202",
+          "bench_regime": "symmetric_cycle",
+          "gt_state": "Open",
+          "gt_n_transitions": 12,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "none",
+          "extracted_transitions": [
+            [
+              "Closed",
+              "Open"
+            ],
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ]
+          ],
+          "setdiff_tl": "inconclusive",
+          "latest_tl": "Open",
+          "judge_tl": "inconclusive",
+          "judge_reason": "The sticky header shows a green badge with an open-circle icon labelled \"Backlog\". That suggests Open, but \"Backlog\" is not a normal state label, so I can't be sure the badge shows",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "Open",
+          "tbv_tl_src": "transition_conservation",
+          "tbv_bal_status": "identified",
+          "top_escalation_state": "Open",
+          "judge_escalated": true,
+          "tbv_escalated": false,
+          "setdiff_escalated": true,
+          "judge_final": "Open",
+          "tbv_final": "Open",
+          "setdiff_final": "Open",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 778,
+            "usd": 0.018285,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 364,
+            "usd": 0.012753,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 2106,
+            "out_tokens": 378,
+            "usd": 0.011988,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_191746",
+          "repo": "pytorch/pytorch",
+          "number": 191746,
+          "url": "https://github.com/pytorch/pytorch/issues/191746",
+          "bench_regime": "symmetric_cycle",
+          "gt_state": "Closed",
+          "gt_n_transitions": 12,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Open",
+          "extracted_transitions": [
+            [
+              "Closed",
+              "Open"
+            ],
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ]
+          ],
+          "setdiff_tl": "Open",
+          "latest_tl": "Open",
+          "judge_tl": "Open",
+          "judge_reason": "The sticky header badge is green with an open-issue icon (labelled \"Backlog\"). Closed issues show a purple badge. The visible timeline ends with the Oct 29 \"Resolving the issue\" co",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "Open",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "identified",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Open",
+          "tbv_final": "Open",
+          "setdiff_final": "Open",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 970,
+            "usd": 0.021165,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 455,
+            "usd": 0.014118,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_192461",
+          "repo": "pytorch/pytorch",
+          "number": 192461,
+          "url": "https://github.com/pytorch/pytorch/issues/192461",
+          "bench_regime": "multi_toggle_setdiff_empty",
+          "gt_state": "Closed",
+          "gt_n_transitions": 11,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Closed",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ],
+            [
+              "Open",
+              "Closed"
+            ]
+          ],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The sticky header shows a purple \"Done\" badge, which GitHub uses for an issue that is currently closed as completed. The visible timeline ends with the Nov 6 \"Reopening issue\" comm",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "identified",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 393,
+            "usd": 0.01251,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 403,
+            "usd": 0.013338,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_194171",
+          "repo": "pytorch/pytorch",
+          "number": 194171,
+          "url": "https://github.com/pytorch/pytorch/issues/194171",
+          "bench_regime": "symmetric_cycle",
+          "gt_state": "Open",
+          "gt_n_transitions": 12,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "none",
+          "extracted_transitions": [
+            [
+              "Closed",
+              "Open"
+            ],
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ],
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ]
+          ],
+          "setdiff_tl": "inconclusive",
+          "latest_tl": "Open",
+          "judge_tl": "Open",
+          "judge_reason": "The sticky header shows a green \"open\" icon badge. The last visible timeline event is \"pytorch-bot reopened this 1mo ago\", which follows the most recent close and agrees with the h",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "Open",
+          "tbv_tl_src": "transition_conservation",
+          "tbv_bal_status": "identified",
+          "top_escalation_state": "Open",
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": true,
+          "judge_final": "Open",
+          "tbv_final": "Open",
+          "setdiff_final": "Open",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 260,
+            "usd": 0.010515,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 364,
+            "usd": 0.012753,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 2106,
+            "out_tokens": 356,
+            "usd": 0.011658,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_196238",
+          "repo": "pytorch/pytorch",
+          "number": 196238,
+          "url": "https://github.com/pytorch/pytorch/issues/196238",
+          "bench_regime": "symmetric_cycle",
+          "gt_state": "Closed",
+          "gt_n_transitions": 4,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Closed",
+          "extracted_transitions": [],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The sticky header at the top of the page shows a purple \"Closed\" badge next to the issue title (#196238). This badge shows the issue's current state, not a past timeline event, so ",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "empty",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 281,
+            "usd": 0.01083,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 112,
+            "usd": 0.008973,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_198143",
+          "repo": "pytorch/pytorch",
+          "number": 198143,
+          "url": "https://github.com/pytorch/pytorch/issues/198143",
+          "bench_regime": "multi_toggle_setdiff_empty",
+          "gt_state": "Closed",
+          "gt_n_transitions": 9,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Closed",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ]
+          ],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The sticky header shows a purple \"Done\" badge, which GitHub uses for an issue closed as completed. The visible timeline shows a close on Nov 4 and a reopen on Nov 5. Events after t",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "symmetric_cycle",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 390,
+            "usd": 0.012465,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 396,
+            "usd": 0.013233,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_198144",
+          "repo": "pytorch/pytorch",
+          "number": 198144,
+          "url": "https://github.com/pytorch/pytorch/issues/198144",
+          "bench_regime": "multi_toggle_setdiff_empty",
+          "gt_state": "Closed",
+          "gt_n_transitions": 9,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Closed",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ]
+          ],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The sticky header shows a purple \"Done\" badge, which GitHub uses for an issue that is currently closed as completed. The visible timeline shows a close on Nov 4 and a reopen on Nov",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "symmetric_cycle",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 292,
+            "usd": 0.010995,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 353,
+            "usd": 0.012588,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_198145",
+          "repo": "pytorch/pytorch",
+          "number": 198145,
+          "url": "https://github.com/pytorch/pytorch/issues/198145",
+          "bench_regime": "collapsed_or_long_timeline",
+          "gt_state": "Closed",
+          "gt_n_transitions": 8,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Closed",
+          "extracted_transitions": [],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The header status badge is a purple \"Done\" badge, which GitHub shows for issues closed as completed. The last visible comment is the pytorch-bot saying it is resolving the issue be",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "empty",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 287,
+            "usd": 0.01092,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 112,
+            "usd": 0.008973,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_198146",
+          "repo": "pytorch/pytorch",
+          "number": 198146,
+          "url": "https://github.com/pytorch/pytorch/issues/198146",
+          "bench_regime": "multi_toggle_setdiff_empty",
+          "gt_state": "Closed",
+          "gt_n_transitions": 9,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Closed",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ]
+          ],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The header status badge is purple and says \"Done\", which means the issue is closed as completed. The visible timeline shows a close on Nov 4 and a reopen on Nov 5. The page is scro",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "symmetric_cycle",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 317,
+            "usd": 0.01137,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 409,
+            "usd": 0.013428,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_198147",
+          "repo": "pytorch/pytorch",
+          "number": 198147,
+          "url": "https://github.com/pytorch/pytorch/issues/198147",
+          "bench_regime": "multi_toggle_setdiff_empty",
+          "gt_state": "Closed",
+          "gt_n_transitions": 9,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Closed",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ]
+          ],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The sticky header at the top shows a purple \"Done\" badge, which GitHub uses for an issue closed as completed. The visible timeline shows a close on Nov 4 and a reopen on Nov 5, wit",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "symmetric_cycle",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 405,
+            "usd": 0.01269,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 354,
+            "usd": 0.012603,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_198149",
+          "repo": "pytorch/pytorch",
+          "number": 198149,
+          "url": "https://github.com/pytorch/pytorch/issues/198149",
+          "bench_regime": "multi_toggle_setdiff_empty",
+          "gt_state": "Closed",
+          "gt_n_transitions": 9,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Closed",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ]
+          ],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The header status badge is a purple \"Done\" pill, which GitHub shows for an issue closed as completed. An open issue would show a green \"Open\" badge. The visible timeline has a clos",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "symmetric_cycle",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 405,
+            "usd": 0.01269,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 340,
+            "usd": 0.012393,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_198150",
+          "repo": "pytorch/pytorch",
+          "number": 198150,
+          "url": "https://github.com/pytorch/pytorch/issues/198150",
+          "bench_regime": "multi_toggle_setdiff_empty",
+          "gt_state": "Closed",
+          "gt_n_transitions": 9,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Closed",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ]
+          ],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The sticky header shows a purple \"Done\" badge, which is GitHub's closed-as-completed state. The timeline shows the issue was closed on Nov 4, reopened on Nov 5, and then got more b",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "symmetric_cycle",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 308,
+            "usd": 0.011235,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 152,
+            "usd": 0.009573,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_198151",
+          "repo": "pytorch/pytorch",
+          "number": 198151,
+          "url": "https://github.com/pytorch/pytorch/issues/198151",
+          "bench_regime": "multi_toggle_setdiff_empty",
+          "gt_state": "Closed",
+          "gt_n_transitions": 9,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Closed",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ]
+          ],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The sticky header shows a purple \"Done\" badge, which GitHub uses for an issue closed as completed. The visible timeline has a close on Nov 4 and a reopen on Nov 5. Another comment ",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "symmetric_cycle",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 376,
+            "usd": 0.012255,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 392,
+            "usd": 0.013173,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_198152",
+          "repo": "pytorch/pytorch",
+          "number": 198152,
+          "url": "https://github.com/pytorch/pytorch/issues/198152",
+          "bench_regime": "multi_toggle_setdiff_empty",
+          "gt_state": "Closed",
+          "gt_n_transitions": 9,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Closed",
+          "extracted_transitions": [
+            [
+              "Open",
+              "Closed"
+            ],
+            [
+              "Closed",
+              "Open"
+            ]
+          ],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The header status badge is the purple \"Done\" badge, which GitHub shows for issues closed as completed. An open issue would show a green \"Open\" badge. The visible timeline has a clo",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "symmetric_cycle",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 379,
+            "usd": 0.0123,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 331,
+            "usd": 0.012258,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_198734",
+          "repo": "pytorch/pytorch",
+          "number": 198734,
+          "url": "https://github.com/pytorch/pytorch/issues/198734",
+          "bench_regime": "symmetric_cycle",
+          "gt_state": "Open",
+          "gt_n_transitions": 2,
+          "has_load_more": true,
+          "wa_substring_false_accept": true,
+          "ext_badge": "none",
+          "extracted_transitions": [],
+          "setdiff_tl": "inconclusive",
+          "latest_tl": "inconclusive",
+          "judge_tl": "Open",
+          "judge_reason": "The sticky header badge is green with an open-issue style icon, not the purple closed style. The sidebar project status reads \"Todo\". An earlier timeline event moved the item to Do",
+          "llm_no_alg_tl": "Open",
+          "tbv_tl": "inconclusive",
+          "tbv_tl_src": "abstain:empty",
+          "tbv_bal_status": "empty",
+          "top_escalation_state": "Open",
+          "judge_escalated": false,
+          "tbv_escalated": true,
+          "setdiff_escalated": true,
+          "judge_final": "Open",
+          "tbv_final": "Open",
+          "setdiff_final": "Open",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 628,
+            "usd": 0.016035,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 109,
+            "usd": 0.008928,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 2106,
+            "out_tokens": 659,
+            "usd": 0.016203,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          }
+        },
+        {
+          "slug": "pytorch_pytorch_209580",
+          "repo": "pytorch/pytorch",
+          "number": 209580,
+          "url": "https://github.com/pytorch/pytorch/issues/209580",
+          "bench_regime": "collapsed_or_long_timeline",
+          "gt_state": "Closed",
+          "gt_n_transitions": 6,
+          "has_load_more": false,
+          "wa_substring_false_accept": true,
+          "ext_badge": "Closed",
+          "extracted_transitions": [],
+          "setdiff_tl": "Closed",
+          "latest_tl": "Closed",
+          "judge_tl": "Closed",
+          "judge_reason": "The sticky header shows a \"Not planned\" status badge, which GitHub displays only for issues closed as not planned. The header shows the current state, so the issue is Closed.",
+          "llm_no_alg_tl": "Closed",
+          "tbv_tl": "Closed",
+          "tbv_tl_src": "current_field",
+          "tbv_bal_status": "empty",
+          "top_escalation_state": null,
+          "judge_escalated": false,
+          "tbv_escalated": false,
+          "setdiff_escalated": false,
+          "judge_final": "Closed",
+          "tbv_final": "Closed",
+          "setdiff_final": "Closed",
+          "meta_judge": {
+            "in_tokens": 2205,
+            "out_tokens": 234,
+            "usd": 0.010125,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_extract": {
+            "in_tokens": 2431,
+            "out_tokens": 112,
+            "usd": 0.008973,
+            "stop_reason": "tool_use",
+            "attempts": 1
+          },
+          "meta_escalate": {
+            "in_tokens": 0,
+            "out_tokens": 0,
+            "usd": 0.0,
+            "stop_reason": "not_needed"
+          }
+        }
+      ]
+    }
+  },
+  "wall_s": 117.2,
+  "total_api_spend_usd": 1.3899
+}
