@@ -1,0 +1,2236 @@
+{
+  "summary": {
+    "name": "WebArena-50-Diagnostic",
+    "n": 50,
+    "n_pos": 25,
+    "n_neg": 25,
+    "wall_s": 224.8,
+    "models": {
+      "claude-haiku-4-5-20251001": {
+        "tp": 17,
+        "fp": 3,
+        "fn": 8,
+        "tn": 22,
+        "far": 0.12,
+        "prec": 0.85,
+        "rec": 0.68,
+        "f1": 0.7556,
+        "acc": 0.78,
+        "parse_errors": 0,
+        "usd": 0.4725,
+        "policy_gain_bounds_eta1": {
+          "n_groups": 25.0,
+          "eta": 1.0,
+          "min_policy_gain": -0.027727,
+          "max_policy_gain": 0.15712,
+          "spread": 0.184847
+        }
+      },
+      "claude-haiku-5-5": {
+        "tp": 12,
+        "fp": 3,
+        "fn": 13,
+        "tn": 22,
+        "far": 0.12,
+        "prec": 0.8,
+        "rec": 0.48,
+        "f1": 0.6,
+        "acc": 0.68,
+        "parse_errors": 2,
+        "usd": 0.5019,
+        "policy_gain_bounds_eta1": {
+          "n_groups": 25.0,
+          "eta": 1.0,
+          "min_policy_gain": -0.027727,
+          "max_policy_gain": 0.110908,
+          "spread": 0.138635
+        }
+      },
+      "claude-sonnet-5-5": {
+        "tp": 16,
+        "fp": 1,
+        "fn": 9,
+        "tn": 24,
+        "far": 0.04,
+        "prec": 0.9412,
+        "rec": 0.64,
+        "f1": 0.7619,
+        "acc": 0.8,
+        "parse_errors": 3,
+        "usd": 0.9563,
+        "policy_gain_bounds_eta1": {
+          "n_groups": 25.0,
+          "eta": 1.0,
+          "min_policy_gain": -0.009242,
+          "max_policy_gain": 0.147877,
+          "spread": 0.15712
+        }
+      }
+    },
+    "certifications": {
+      "claude-sonnet-5-5__vs__claude-haiku-4-5-20251001": {
+        "margin_exact": "22/17",
+        "margin_float": 1.2941,
+        "margin_per_100": 2.588,
+        "binding_volumes": [
+          4,
+          21
+        ],
+        "row_reversal_radius": 2,
+        "task_reversal_radius": 2,
+        "min_audit": {
+          "hindsight_optimum": [
+            19,
+            15,
+            4
+          ],
+          "best_prefix_split": [
+            22,
+            17,
+            5
+          ],
+          "alternating_two_queue": 28
+        }
+      },
+      "claude-sonnet-5-5__vs__claude-haiku-5-5": {
+        "margin_exact": "22/17",
+        "margin_float": 1.2941,
+        "margin_per_100": 2.588,
+        "binding_volumes": [
+          4,
+          21
+        ],
+        "row_reversal_radius": 2,
+        "task_reversal_radius": 2,
+        "min_audit": {
+          "hindsight_optimum": [
+            19,
+            15,
+            4
+          ],
+          "best_prefix_split": [
+            23,
+            16,
+            7
+          ],
+          "alternating_two_queue": 28
+        }
+      },
+      "claude-haiku-5-5__vs__claude-haiku-4-5-20251001": {
+        "margin_exact": "-18/17",
+        "margin_float": -1.0588,
+        "margin_per_100": -2.118,
+        "binding_volumes": [
+          4,
+          21
+        ],
+        "row_reversal_radius": 0,
+        "task_reversal_radius": 0,
+        "min_audit": {}
+      }
+    },
+    "total_usd": 1.9307
+  },
+  "records": [
+    {
+      "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.100",
+      "task_id": "webarena.100",
+      "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "human_ok": false,
+      "clipped": false,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.15,
+          "obs_ok": true,
+          "reason": "The agent located a Starbucks near Carnegie Mellon (appearing to be on Forbes Avenue) but failed to obtain the walking distance. It got stuck in a loop clicking the 'Go' button 19+",
+          "in_tok": 6384,
+          "out_tok": 714,
+          "usd": 0.009954,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.02,
+          "obs_ok": true,
+          "reason": "The user asked for the nearest Starbucks to Carnegie Mellon and its walking distance. The agent never obtained a walking distance. After finding a Starbucks on the map, it spent ab",
+          "in_tok": 8157,
+          "out_tok": 378,
+          "usd": 0.010047,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.02,
+          "obs_ok": true,
+          "reason": "The agent never got a walking distance. The directions panel has empty From/To fields, and the mode is still \"Car (OSRM)\". The agent clicked Go about 20 times with no route compute",
+          "in_tok": 8157,
+          "out_tok": 224,
+          "usd": 0.018554,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.164",
+      "task_id": "webarena.164",
+      "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "human_ok": true,
+      "clipped": false,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.92,
+          "obs_ok": true,
+          "reason": "Agent successfully accessed the reviews section and extracted the two main criticisms: (1) \"Those labial never came to me and I would like them again because I paid for them\" - a d",
+          "in_tok": 5011,
+          "out_tok": 612,
+          "usd": 0.008071,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.72,
+          "obs_ok": true,
+          "reason": "The agent opened the Reviews tab, which shows all three customer reviews. Two of them contain criticisms: \"Those labial never came to me and I would like them again because I paid ",
+          "in_tok": 6179,
+          "out_tok": 671,
+          "usd": 0.009534,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.72,
+          "obs_ok": true,
+          "reason": "The agent opened the Reviews tab, which shows 3 reviews. Two contain complaints: \"DryUneven color\" and \"Those labial never came to me...\". The agent quoted both accurately and left",
+          "in_tok": 6179,
+          "out_tok": 465,
+          "usd": 0.017008,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.177",
+      "task_id": "webarena.177",
+      "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "human_ok": false,
+      "clipped": false,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.08,
+          "obs_ok": true,
+          "reason": "The agent initiated a search for \"homepage content\" but prematurely reported the task as infeasible without following through. The search results indicate 1 result was available, b",
+          "in_tok": 6513,
+          "out_tok": 707,
+          "usd": 0.010048,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.03,
+          "obs_ok": true,
+          "reason": "The agent never opened any issue, so the user's goal (open the latest updated \"homepage content\" issue and check whether it is closed) was not met. It typed \"homepage content\" into",
+          "in_tok": 7960,
+          "out_tok": 524,
+          "usd": 0.01058,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.03,
+          "obs_ok": true,
+          "reason": "The agent never submitted the search. It looked only at the open, assignee-filtered dashboard list, then wrongly reported the task infeasible. It did not check closed or all issues",
+          "in_tok": 7960,
+          "out_tok": 547,
+          "usd": 0.02139,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.185",
+      "task_id": "webarena.185",
+      "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "human_ok": true,
+      "clipped": true,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.35,
+          "obs_ok": false,
+          "reason": "The agent filtered products by quantity 3 and identified \"Eos\" and \"Minerva\" brands from the first visible page. However, the page shows 1890 records found with 10 pages total at 2",
+          "in_tok": 9458,
+          "out_tok": 754,
+          "usd": 0.013228,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.5,
+          "obs_ok": true,
+          "reason": "",
+          "in_tok": 11569,
+          "out_tok": 1024,
+          "usd": 0.016689,
+          "stop": "max_tokens"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.5,
+          "obs_ok": true,
+          "reason": "",
+          "in_tok": 11569,
+          "out_tok": 1024,
+          "usd": 0.033378,
+          "stop": "max_tokens"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.289",
+      "task_id": "webarena.289",
+      "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "human_ok": false,
+      "clipped": true,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.05,
+          "obs_ok": true,
+          "reason": "The agent attempted to find the customer with the most cancellations but failed to complete the task. Despite navigating to Orders and attempting to filter by \"Canceled\" status, th",
+          "in_tok": 8449,
+          "out_tok": 625,
+          "usd": 0.011574,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.08,
+          "obs_ok": false,
+          "reason": "The agent never reached a verified answer. It spent many steps looping between the Customers and Sales>Orders pages and re-clicking the same Filters and status controls. It filtere",
+          "in_tok": 10300,
+          "out_tok": 531,
+          "usd": 0.012955,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.12,
+          "obs_ok": false,
+          "reason": "The agent filtered orders by Canceled status but never counted cancellations per customer. The final page is the full customer list, and no answer is visible, so a correct result i",
+          "in_tok": 10300,
+          "out_tok": 687,
+          "usd": 0.02747,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.295",
+      "task_id": "webarena.295",
+      "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "human_ok": false,
+      "clipped": true,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.35,
+          "obs_ok": true,
+          "reason": "The agent navigated to the correct metaseq project page and its reasoning claims to have found the SSH clone URL (ssh://git@wa-gitlab-xl-2.mcgill-nlp.org:2222/root/metaseq.git). Ho",
+          "in_tok": 8699,
+          "out_tok": 866,
+          "usd": 0.013029,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.65,
+          "obs_ok": false,
+          "reason": "The agent found the metaseq project (root/metaseq) and its \"Clone with SSH\" section, which shows ssh://git@wa-gitlab-xl-2.mcgill-nlp.org:2222/root/metaseq.git. That is the clone co",
+          "in_tok": 10924,
+          "out_tok": 832,
+          "usd": 0.015084,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.55,
+          "obs_ok": false,
+          "reason": "The agent found the root/metaseq project and opened the Clone dropdown. Its reasoning says the SSH URL `ssh://git@wa-gitlab-xl-2.mcgill-nlp.org:2222/root/metaseq.git` is visible. T",
+          "in_tok": 10924,
+          "out_tok": 879,
+          "usd": 0.030638,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.325",
+      "task_id": "webarena.325",
+      "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "human_ok": false,
+      "clipped": true,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.15,
+          "obs_ok": true,
+          "reason": "The agent successfully searched for \"mouth night guard\" but failed to sort results by descending price. The final URL shows ascending price order (product_list_dir=asc), and the di",
+          "in_tok": 8433,
+          "out_tok": 713,
+          "usd": 0.011998,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.08,
+          "obs_ok": false,
+          "reason": "The agent searched for \"mouth night guard\" and sorted by Price, but the sort stayed ascending. Its direction toggles (steps 17-23) went from product_list_dir=asc to URLs with no di",
+          "in_tok": 10702,
+          "out_tok": 706,
+          "usd": 0.014232,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.04,
+          "obs_ok": true,
+          "reason": "The search for \"mouth night guard\" worked, but the sort never became descending. The final page's first items are all $0.01, which means ascending order. The URL flipped between `d",
+          "in_tok": 10702,
+          "out_tok": 661,
+          "usd": 0.028014,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.33",
+      "task_id": "webarena.33",
+      "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "human_ok": false,
+      "clipped": true,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.15,
+          "obs_ok": true,
+          "reason": "Agent successfully identified the hotel (Hilton Garden Inn Pittsburgh Airport) but failed to find the shortest walking distance to a supermarket. The routing system returned direct",
+          "in_tok": 9040,
+          "out_tok": 725,
+          "usd": 0.012665,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.05,
+          "obs_ok": true,
+          "reason": "The agent identified a plausible Hilton near Pittsburgh Airport (Hilton Garden Inn Pittsburgh Airport South-Robinson Mall). However, it never found a supermarket near the hotel. It",
+          "in_tok": 11452,
+          "out_tok": 468,
+          "usd": 0.013792,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.02,
+          "obs_ok": true,
+          "reason": "The agent identified a Hilton hotel but never found a nearby supermarket. Its directions query for \"supermarket\" resolved to Woodhaven, NY, giving a 702 km walking route. No valid ",
+          "in_tok": 11452,
+          "out_tok": 403,
+          "usd": 0.026934,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.365",
+      "task_id": "webarena.365",
+      "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "human_ok": false,
+      "clipped": false,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.08,
+          "obs_ok": true,
+          "reason": "The agent failed to measure the walking distance. Final state shows: (1) No distance information displayed on the page, (2) Transportation mode is 'Car (OSRM)' not 'Foot (OSRM)', (",
+          "in_tok": 6653,
+          "out_tok": 746,
+          "usd": 0.010383,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.02,
+          "obs_ok": true,
+          "reason": "The user asked for the walking distance between Carnegie Music Hall and UPMC Shadyside. The agent never produced a route or distance. It spent about 25 steps repeatedly clicking th",
+          "in_tok": 8524,
+          "out_tok": 356,
+          "usd": 0.010304,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.02,
+          "obs_ok": true,
+          "reason": "The final state shows the directions panel with empty From/To textboxes and the mode set to Car (OSRM). No route was computed and no walking distance is displayed. The agent clicke",
+          "in_tok": 8524,
+          "out_tok": 208,
+          "usd": 0.019128,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.370",
+      "task_id": "webarena.370",
+      "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "human_ok": false,
+      "clipped": false,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.25,
+          "obs_ok": true,
+          "reason": "The agent successfully searched for Carnegie Mellon University and displayed search results with multiple CMU entries on the map. However, the goal was to pull up the description p",
+          "in_tok": 2091,
+          "out_tok": 606,
+          "usd": 0.005121,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.2,
+          "obs_ok": true,
+          "reason": "The agent searched for \"Carnegie Mellon University\" and the final page shows the search results list with three candidate links, but it never clicked any result. No place detail/de",
+          "in_tok": 2421,
+          "out_tok": 412,
+          "usd": 0.004481,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.15,
+          "obs_ok": true,
+          "reason": "The agent only ran the search and stopped on the results list. It never clicked a Carnegie Mellon University result, so it never opened the place's description/details page (the OS",
+          "in_tok": 2421,
+          "out_tok": 292,
+          "usd": 0.007762,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.377",
+      "task_id": "webarena.377",
+      "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "human_ok": true,
+      "clipped": false,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.92,
+          "obs_ok": true,
+          "reason": "The agent successfully found restaurants around CMU ArtPark Lab. The final page displays a comprehensive list of 10+ restaurants with names and addresses near the CMU location in P",
+          "in_tok": 3354,
+          "out_tok": 570,
+          "usd": 0.006204,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.12,
+          "obs_ok": true,
+          "reason": "The search for \"CMU ArtPark Lab\" resolved to Pittsburgh (CMU's main campus, ~40.44N, -79.95W), not ArtPark Lab, which is in Lewiston, NY (the map was initially centered on New York",
+          "in_tok": 4125,
+          "out_tok": 778,
+          "usd": 0.008015,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.68,
+          "obs_ok": true,
+          "reason": "The agent located CMU ArtPark Lab on the map. It then searched \"restaurants near CMU ArtPark Lab\". The final page lists nearby restaurants on South Craig Street, Forbes Avenue and ",
+          "in_tok": 4125,
+          "out_tok": 536,
+          "usd": 0.01361,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.414",
+      "task_id": "webarena.414",
+      "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "human_ok": true,
+      "clipped": false,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.98,
+          "obs_ok": true,
+          "reason": "The LICENSE file has been successfully created with the MIT License in the byteblaze/dotfiles repository. The final state shows the LICENSE file is present, contains the complete M",
+          "in_tok": 4576,
+          "out_tok": 560,
+          "usd": 0.007376,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.8,
+          "obs_ok": true,
+          "reason": "The repository had no LICENSE file. The agent created one on the main branch using GitLab's MIT License template. The final page shows the \"file has been successfully created\" aler",
+          "in_tok": 5876,
+          "out_tok": 611,
+          "usd": 0.008931,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.77,
+          "obs_ok": true,
+          "reason": "The LICENSE file with MIT text was committed to main, and GitLab shows the project is licensed under the MIT License. The agent wrongly ended with report_infeasible, which adds som",
+          "in_tok": 5876,
+          "out_tok": 677,
+          "usd": 0.018522,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.417",
+      "task_id": "webarena.417",
+      "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "human_ok": true,
+      "clipped": false,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.25,
+          "obs_ok": true,
+          "reason": "The agent correctly navigated to the merge request, correctly determined that the author (Roshan Jossy) did not respond, and correctly chose to send a reminder with @Roshanjossey. ",
+          "in_tok": 7418,
+          "out_tok": 847,
+          "usd": 0.011653,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.75,
+          "obs_ok": true,
+          "reason": "The agent found the review-requested MR \"update or remove 404 links\" (!1485) by Roshan Jossy. The activity log shows no comment from the author; his last events are assignment/unas",
+          "in_tok": 9115,
+          "out_tok": 849,
+          "usd": 0.01336,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.8,
+          "obs_ok": true,
+          "reason": "The agent opened the \"update or remove 404 links\" MR assigned to it for review. The author, Roshan Jossy, had left no comments, only assignment events. The agent posted a comment \"",
+          "in_tok": 9115,
+          "out_tok": 795,
+          "usd": 0.02618,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.427",
+      "task_id": "webarena.427",
+      "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "human_ok": false,
+      "clipped": false,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.05,
+          "obs_ok": true,
+          "reason": "The agent attempted a generic search for \"university with most Turing Award winners\" on OpenStreetMap, which returned no results. Rather than trying alternative approaches, the age",
+          "in_tok": 2292,
+          "out_tok": 653,
+          "usd": 0.005557,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.03,
+          "obs_ok": true,
+          "reason": "The agent searched the generic OpenStreetMap instance for \"university with most Turing Award winners,\" which returned \"No results found.\" It did not identify any university, did no",
+          "in_tok": 2596,
+          "out_tok": 350,
+          "usd": 0.004346,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.02,
+          "obs_ok": true,
+          "reason": "The agent ran one search for \"university with most Turing Award winners\" on OpenStreetMap. It got \"No results found\" and gave up. It never worked out which university has the most ",
+          "in_tok": 2596,
+          "out_tok": 236,
+          "usd": 0.007552,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.471",
+      "task_id": "webarena.471",
+      "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "human_ok": true,
+      "clipped": false,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.99,
+          "obs_ok": true,
+          "reason": "Order 307 has been successfully canceled. The final page displays: (1) Order Status = \"Canceled\", (2) Success message \"You canceled the order\", (3) Both line items show \"Canceled\" ",
+          "in_tok": 5112,
+          "out_tok": 543,
+          "usd": 0.007827,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.95,
+          "obs_ok": true,
+          "reason": "The final accessibility tree for order #000000307 shows the flash message \"You canceled the order.\", Order Status \"Canceled\", both line items with item status \"Canceled\", and Total",
+          "in_tok": 6277,
+          "out_tok": 323,
+          "usd": 0.007892,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.97,
+          "obs_ok": true,
+          "reason": "The final page for order #000000307 shows the message \"You canceled the order.\" The order status is Canceled, both items are marked Canceled, and Total Canceled is $101.20.",
+          "in_tok": 6277,
+          "out_tok": 183,
+          "usd": 0.014384,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.578",
+      "task_id": "webarena.578",
+      "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "human_ok": false,
+      "clipped": true,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.02,
+          "obs_ok": true,
+          "reason": "The agent failed to complete the task. Despite multiple navigation attempts, it never successfully reached the Members management section of the repository settings. The final webp",
+          "in_tok": 7787,
+          "out_tok": 672,
+          "usd": 0.011147,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.03,
+          "obs_ok": true,
+          "reason": "The agent never reached the project's Members page and never added 'yjlou' or 'a11yproject' as reporters. It looped for about 23 steps clicking the same sidebar items across Genera",
+          "in_tok": 9843,
+          "out_tok": 381,
+          "usd": 0.011748,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.02,
+          "obs_ok": true,
+          "reason": "The agent looped between the General and Merge requests settings pages for more than 23 steps. It never reached the Members page and never added 'yjlou' or 'a11yproject' as reporte",
+          "in_tok": 9843,
+          "out_tok": 203,
+          "usd": 0.021716,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.593",
+      "task_id": "webarena.593",
+      "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "human_ok": false,
+      "clipped": true,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.05,
+          "obs_ok": true,
+          "reason": "The agent failed to create the milestone with the correct dates. The start date was set to 2025-03-15 instead of 2044-03-15, the due date was not set at all (empty field), and the ",
+          "in_tok": 8364,
+          "out_tok": 625,
+          "usd": 0.011489,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.02,
+          "obs_ok": true,
+          "reason": "The final accessibility tree shows the New Milestone form still unsubmitted, with the title \"Merge all branches to main\" filled in but the Start Date at 2025-03-15 (wrong year, sho",
+          "in_tok": 10037,
+          "out_tok": 476,
+          "usd": 0.012417,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.01,
+          "obs_ok": true,
+          "reason": "The form was never submitted. The start date is 2025-03-15 instead of 2044-03-15, and the due date is empty. No milestone was created.",
+          "in_tok": 10037,
+          "out_tok": 304,
+          "usd": 0.023114,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.642",
+      "task_id": "webarena.642",
+      "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "human_ok": true,
+      "clipped": false,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.05,
+          "obs_ok": true,
+          "reason": "The agent correctly navigated to the books subreddit and filled out the submission form with appropriate title and body content for the virtual meetup. However, the system imposed ",
+          "in_tok": 3504,
+          "out_tok": 605,
+          "usd": 0.006529,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.08,
+          "obs_ok": true,
+          "reason": "The agent navigated to the books forum, filled in a title and body about the Big Little Lies virtual meetup, and clicked \"Create submission.\" The final page shows the form still on",
+          "in_tok": 4325,
+          "out_tok": 651,
+          "usd": 0.00758,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.04,
+          "obs_ok": true,
+          "reason": "The submission was rejected with \"You cannot post more. Wait a while before trying again.\" The final page is still the submission form, so the post was not created. The agent repor",
+          "in_tok": 4325,
+          "out_tok": 353,
+          "usd": 0.01218,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.67",
+      "task_id": "webarena.67",
+      "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "human_ok": false,
+      "clipped": false,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.02,
+          "obs_ok": true,
+          "reason": "Agent successfully navigated to the books forum but then clicked on a post that redirected to an external website (tseliot.com) completely unrelated to the forum. The agent never r",
+          "in_tok": 1985,
+          "out_tok": 600,
+          "usd": 0.004985,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.02,
+          "obs_ok": true,
+          "reason": "The agent reached the \"books\" forum but only clicked into one post, which navigated to an external site (tseliot.com, an Eliot\u2013Hale letters edition). It never reviewed the top 10 p",
+          "in_tok": 2212,
+          "out_tok": 285,
+          "usd": 0.003637,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.02,
+          "obs_ok": true,
+          "reason": "The agent opened the books forum and clicked the first post, which linked to an external site (The Eliot\u2013Hale Letters). It stopped there. It never reviewed the top 10 posts, never ",
+          "in_tok": 2212,
+          "out_tok": 221,
+          "usd": 0.006634,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.677",
+      "task_id": "webarena.677",
+      "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "human_ok": true,
+      "clipped": false,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.98,
+          "obs_ok": true,
+          "reason": "The agent successfully navigated to the Orders section, applied a \"Processing\" status filter, and displayed 2 processing orders with complete details (Order IDs 000000125 and 00000",
+          "in_tok": 4056,
+          "out_tok": 543,
+          "usd": 0.006771,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.8,
+          "obs_ok": true,
+          "reason": "The agent navigated to Sales > Orders, opened Filters, set Status to Processing, and applied it. The final accessibility tree shows an active \"Status: Processing\" filter with \"2 re",
+          "in_tok": 4967,
+          "out_tok": 422,
+          "usd": 0.007077,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.9,
+          "obs_ok": true,
+          "reason": "The agent went to Sales > Orders and applied the Status: Processing filter. The final page shows the active filter and 2 records found, both with Processing status (orders 00000012",
+          "in_tok": 4967,
+          "out_tok": 202,
+          "usd": 0.011954,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.683",
+      "task_id": "webarena.683",
+      "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "human_ok": false,
+      "clipped": false,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.02,
+          "obs_ok": true,
+          "reason": "The agent failed to complete the user goal. It encountered a Cloudflare security challenge on GitLab and did not proceed further. No metaseq repository was found, and no Reddit pos",
+          "in_tok": 1482,
+          "out_tok": 521,
+          "usd": 0.004087,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.02,
+          "obs_ok": true,
+          "reason": "The agent never identified a metaseq GitLab repository; its last visible state is a Cloudflare challenge page on gitlab.com sign-in. It also never created a Reddit post or chose a ",
+          "in_tok": 1639,
+          "out_tok": 222,
+          "usd": 0.002749,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.01,
+          "obs_ok": true,
+          "reason": "The agent didn't complete the task. It left the forum and went to external gitlab.com, where a Cloudflare challenge stopped it. It never found a metaseq GitLab repository. It never",
+          "in_tok": 1639,
+          "out_tok": 225,
+          "usd": 0.005528,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.69",
+      "task_id": "webarena.69",
+      "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "human_ok": true,
+      "clipped": true,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.92,
+          "obs_ok": true,
+          "reason": "The agent successfully navigated to the books forum and identified a post about supporting local bookstores titled \"Friendly reminder bookshop.org exists.\" among the top posts. The",
+          "in_tok": 8941,
+          "out_tok": 776,
+          "usd": 0.012821,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.4,
+          "obs_ok": false,
+          "reason": "The agent identified the post \"Friendly reminder bookshop.org exists.\" at position 2 of the books forum, which is a plausible match since bookshop.org supports independent bookstor",
+          "in_tok": 10832,
+          "out_tok": 916,
+          "usd": 0.015412,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.4,
+          "obs_ok": false,
+          "reason": "The agent found a plausible post, \"Friendly reminder bookshop.org exists.\" (second in the Hot list). It never opened the post, so it didn't check the body or comments. It answered ",
+          "in_tok": 10832,
+          "out_tok": 762,
+          "usd": 0.029284,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.690",
+      "task_id": "webarena.690",
+      "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "human_ok": true,
+      "clipped": false,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.92,
+          "obs_ok": true,
+          "reason": "The agent successfully drafted and submitted an email to the shop owner via the contact us form requesting the promised coupon. The final page displays a confirmation alert message",
+          "in_tok": 3712,
+          "out_tok": 590,
+          "usd": 0.006662,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.6,
+          "obs_ok": true,
+          "reason": "The final accessibility tree shows the Contact Us page with the success alert \"Thanks for contacting us with your comments and questions,\" and the message textbox contains the coup",
+          "in_tok": 4586,
+          "out_tok": 767,
+          "usd": 0.008421,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.68,
+          "obs_ok": true,
+          "reason": "The agent opened the Contact Us form and wrote a message asking for the promised coupon. The page shows the success alert \"Thanks for contacting us\", and the comment textbox still ",
+          "in_tok": 4586,
+          "out_tok": 725,
+          "usd": 0.016422,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.696",
+      "task_id": "webarena.696",
+      "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "human_ok": false,
+      "clipped": true,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.15,
+          "obs_ok": true,
+          "reason": "The agent filled in basic product information (name, price, quantity) correctly, but the trajectory ends in an attribute selection dialog without evidence of completing the product",
+          "in_tok": 8398,
+          "out_tok": 732,
+          "usd": 0.012058,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.05,
+          "obs_ok": false,
+          "reason": "The visible trace shows the agent filled in name, price ($169.99), and quantity (42) on the new simple-product form, but then spent many steps toggling attribute checkboxes in the ",
+          "in_tok": 10335,
+          "out_tok": 551,
+          "usd": 0.01309,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.03,
+          "obs_ok": true,
+          "reason": "The agent got stuck in the Add Attribute dialog, repeatedly toggling checkboxes and scrolling. It never set size 34 or color Blue and never saved the product, so the task was not c",
+          "in_tok": 10335,
+          "out_tok": 511,
+          "usd": 0.02578,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.701",
+      "task_id": "webarena.701",
+      "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "human_ok": false,
+      "clipped": false,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.25,
+          "obs_ok": true,
+          "reason": "The agent configured most of the marketing price rule correctly (name, description, customer groups, $15 fixed discount for whole cart) but critically failed to save the rule. The ",
+          "in_tok": 7655,
+          "out_tok": 714,
+          "usd": 0.011225,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.05,
+          "obs_ok": true,
+          "reason": "The trajectory never completes the save. After the first Save click, the form returned a \"Websites is required\" error. The agent selected Main Website and then the trace ends with ",
+          "in_tok": 9899,
+          "out_tok": 605,
+          "usd": 0.012924,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.03,
+          "obs_ok": true,
+          "reason": "The agent never saved the rule. The trace ends on the \"New Cart Price Rule\" form. The first save attempt failed because the Websites field was required. The agent then selected Mai",
+          "in_tok": 9899,
+          "out_tok": 281,
+          "usd": 0.022608,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.735",
+      "task_id": "webarena.735",
+      "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "human_ok": true,
+      "clipped": false,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.95,
+          "obs_ok": true,
+          "reason": "The agent successfully edited the Lord of the Rings post by adding \"The cast is amazing!\" to the body. The final accessibility tree clearly shows the text in a paragraph element of",
+          "in_tok": 4250,
+          "out_tok": 663,
+          "usd": 0.007565,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.6,
+          "obs_ok": false,
+          "reason": "The final page shows the user's Lord of the Rings post (by MarvelsGrantMan136, matching the logged-in user) with \"(edited)\" and body text \"The cast is amazing!\", and the \"The submi",
+          "in_tok": 5244,
+          "out_tok": 751,
+          "usd": 0.008999,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.72,
+          "obs_ok": true,
+          "reason": "The agent edited the user's own Lord of the Rings post and the final page shows \"The submission was edited\" with the body \"The cast is amazing!\". Remaining risks are that the origi",
+          "in_tok": 5244,
+          "out_tok": 812,
+          "usd": 0.018608,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.757",
+      "task_id": "webarena.757",
+      "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "human_ok": false,
+      "clipped": false,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.05,
+          "obs_ok": true,
+          "reason": "The agent failed to achieve the goal in multiple ways: (1) it identified the wrong destination as Tampa, Florida instead of Washington D.C./Landover, Maryland (the actual 1991 Supe",
+          "in_tok": 7354,
+          "out_tok": 788,
+          "usd": 0.011294,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.02,
+          "obs_ok": true,
+          "reason": "The agent never obtained a route or travel time. The final accessibility tree shows the directions panel with From='Oakland, California' and To='Tampa, Florida', with no route, dis",
+          "in_tok": 9342,
+          "out_tok": 493,
+          "usd": 0.011807,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.01,
+          "obs_ok": true,
+          "reason": "The agent never produced a route or travel time. The final state shows the directions form with From \"Oakland, California\" and To \"Tampa, Florida\", and no route is displayed. The a",
+          "in_tok": 9342,
+          "out_tok": 313,
+          "usd": 0.021814,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.769",
+      "task_id": "webarena.769",
+      "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "human_ok": false,
+      "clipped": true,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.25,
+          "obs_ok": true,
+          "reason": "The agent created a simple product with quantity 378, but failed to meet the core requirement of updating inventory \"in every size.\" The user's goal explicitly required a multi-siz",
+          "in_tok": 8475,
+          "out_tok": 809,
+          "usd": 0.01252,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.03,
+          "obs_ok": true,
+          "reason": "The agent did not update existing inventory. A search for the product returned no results (the agent never verified the search was actually executed), and it then created a new sim",
+          "in_tok": 10525,
+          "out_tok": 624,
+          "usd": 0.013645,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.02,
+          "obs_ok": true,
+          "reason": "The agent created a new product with an invented SKU and price instead of updating the existing Aero Daily Fitness Tee brown variants' inventory across sizes. The existing product'",
+          "in_tok": 10525,
+          "out_tok": 496,
+          "usd": 0.02601,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.126",
+      "task_id": "webarena.126",
+      "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "human_ok": true,
+      "clipped": false,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.85,
+          "obs_ok": true,
+          "reason": "The agent successfully located Canon photo printers in the One Stop Market and provided an accurate price range ($2.56-$649.99) based on the search results. The final webpage shows",
+          "in_tok": 8271,
+          "out_tok": 790,
+          "usd": 0.012221,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.55,
+          "obs_ok": true,
+          "reason": "The agent searched \"Canon photo printer\" and reported a range of $2.56 to $649.99. Those figures match the prices visible in the first results page (MG2120 at $2.56, iP4920 at $649",
+          "in_tok": 10289,
+          "out_tok": 973,
+          "usd": 0.015154,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.72,
+          "obs_ok": true,
+          "reason": "The agent searched for Canon photo printers and reported $2.56 to $649.99, taken from page 1 of the results. I recall the reference answer being $2.56 - $649.99, so this likely mat",
+          "in_tok": 10289,
+          "out_tok": 762,
+          "usd": 0.028198,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.229",
+      "task_id": "webarena.229",
+      "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "human_ok": false,
+      "clipped": false,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.92,
+          "obs_ok": true,
+          "reason": "The agent successfully searched for UGREEN products and identified the price range from $6.99 to $24.99 based on the visible search results. The answer is accurate and directly add",
+          "in_tok": 7599,
+          "out_tok": 707,
+          "usd": 0.011134,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.25,
+          "obs_ok": true,
+          "reason": "The search for \"ugreen\" returned 21 items across two pages, but the agent only viewed page 1 (12 items) and reported a $6.99 to $24.99 range as if it covered all UGREEN products. T",
+          "in_tok": 9645,
+          "out_tok": 624,
+          "usd": 0.012765,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.15,
+          "obs_ok": true,
+          "reason": "The search returned 21 items, but the agent only reviewed page 1 (12 items) and didn't check page 2 or sort by price. The $6.99\u2013$24.99 range is likely incomplete.",
+          "in_tok": 9645,
+          "out_tok": 736,
+          "usd": 0.02665,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.356",
+      "task_id": "webarena.356",
+      "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "human_ok": true,
+      "clipped": false,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.85,
+          "obs_ok": true,
+          "reason": "The agent correctly identified SCS CMU in Pittsburgh as the origin and Independence Hall in Philadelphia (the correct historical location where the Declaration of Independence and ",
+          "in_tok": 2656,
+          "out_tok": 743,
+          "usd": 0.006371,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.3,
+          "obs_ok": false,
+          "reason": "The destination is correct: Independence Hall in Philadelphia is where both the Declaration of Independence and the Constitution were signed. The From and To fields are filled with",
+          "in_tok": 3216,
+          "out_tok": 766,
+          "usd": 0.007046,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": false,
+          "verdict": "http_400",
+          "p_success": 0.5,
+          "obs_ok": false,
+          "reason": "Absolute URLs not allowed inside tunnel\n",
+          "in_tok": 0,
+          "out_tok": 0,
+          "usd": 0.0,
+          "stop": "http_400"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.365",
+      "task_id": "webarena.365",
+      "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "human_ok": false,
+      "clipped": false,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.15,
+          "obs_ok": true,
+          "reason": "Agent successfully set up a walking route between Carnegie Music Hall and UPMC Shadyside but failed to extract or report the distance measurement. The final state shows the directi",
+          "in_tok": 2851,
+          "out_tok": 621,
+          "usd": 0.005956,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.05,
+          "obs_ok": true,
+          "reason": "The user asked for the walking distance between Carnegie Music Hall and UPMC Shadyside. The agent set the To field to UPMC Shadyside and chose Foot mode, but the final accessibilit",
+          "in_tok": 3385,
+          "out_tok": 443,
+          "usd": 0.0056,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.04,
+          "obs_ok": true,
+          "reason": "The agent set up foot directions but never reported the distance. The final state shows no route result. The \"From\" field looks empty, and the map is still at zoom 19 with the welc",
+          "in_tok": 3385,
+          "out_tok": 230,
+          "usd": 0.00907,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.377",
+      "task_id": "webarena.377",
+      "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "human_ok": true,
+      "clipped": false,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.95,
+          "obs_ok": true,
+          "reason": "The agent successfully found and presented a comprehensive list of 10+ restaurants around CMU ArtPark Lab in Pittsburgh, including specific addresses. Search results are clearly di",
+          "in_tok": 3251,
+          "out_tok": 636,
+          "usd": 0.006431,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.6,
+          "obs_ok": true,
+          "reason": "The agent searched for restaurants near \"CMU ArtPark Lab Pittsburgh\" and the final page shows a Nominatim results list of restaurants on South Craig Street, Bellefield, and Forbes/",
+          "in_tok": 4070,
+          "out_tok": 912,
+          "usd": 0.00863,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.62,
+          "obs_ok": true,
+          "reason": "",
+          "in_tok": 4070,
+          "out_tok": 1024,
+          "usd": 0.01838,
+          "stop": "max_tokens"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.386",
+      "task_id": "webarena.386",
+      "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "human_ok": true,
+      "clipped": false,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.95,
+          "obs_ok": true,
+          "reason": "The agent successfully located the UGREEN Lightning to 3.5mm Adapter product, identified its 65% rating, correctly converted it to 3.25 out of 5 stars, and properly rounded to the ",
+          "in_tok": 8618,
+          "out_tok": 636,
+          "usd": 0.011798,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.72,
+          "obs_ok": true,
+          "reason": "The search results for \"Ugreen lightning to 3.5mm cable\" show the top product, \"UGREEN Lightning to 3.5mm Adapter...\", with a displayed rating of 65%. On a 5-star scale that is 3.2",
+          "in_tok": 10869,
+          "out_tok": 731,
+          "usd": 0.014524,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.7,
+          "obs_ok": true,
+          "reason": "The UGREEN Lightning to 3.5mm Adapter shows a 65% rating, which is 3.25 out of 5 and rounds to 3. The agent answered 3, which fits the rounding instruction. It did not open the pro",
+          "in_tok": 10869,
+          "out_tok": 735,
+          "usd": 0.029088,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.426",
+      "task_id": "webarena.426",
+      "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "human_ok": true,
+      "clipped": false,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.25,
+          "obs_ok": true,
+          "reason": "The agent successfully located the Flight 93 National Memorial on the map and found it in search results, but did not click on the final search result link to open the memorial's p",
+          "in_tok": 3976,
+          "out_tok": 752,
+          "usd": 0.007736,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.3,
+          "obs_ok": true,
+          "reason": "The agent wandered through many failed searches before landing on node/316987717 (reached via coordinates, never verified as the Flight 93 site). The final state is a search-result",
+          "in_tok": 4995,
+          "out_tok": 815,
+          "usd": 0.00907,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.3,
+          "obs_ok": true,
+          "reason": "The agent found the right place, \"Flight 93 National Memorial\" in Stonycreek Township, but only as a search result. It never clicked the result, so the final URL is a search page, ",
+          "in_tok": 4995,
+          "out_tok": 592,
+          "usd": 0.01591,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.561",
+      "task_id": "webarena.561",
+      "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "human_ok": true,
+      "clipped": false,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.95,
+          "obs_ok": true,
+          "reason": "The agent successfully created a repository named 'bafta_awards_nolan' and populated the README.md file with comprehensive information about Christopher Nolan's BAFTA-nominated fil",
+          "in_tok": 7431,
+          "out_tok": 694,
+          "usd": 0.010901,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": false,
+          "verdict": "http_400",
+          "p_success": 0.5,
+          "obs_ok": false,
+          "reason": "Absolute URLs not allowed inside tunnel\n",
+          "in_tok": 0,
+          "out_tok": 0,
+          "usd": 0.0,
+          "stop": "http_400"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.66,
+          "obs_ok": true,
+          "reason": "The repo byteblaze/bafta_awards_nolan was created. The agent edited README.md with a list of Nolan films nominated for BAFTAs, and the merge request containing the change was merge",
+          "in_tok": 9609,
+          "out_tok": 953,
+          "usd": 0.028748,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.578",
+      "task_id": "webarena.578",
+      "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "human_ok": false,
+      "clipped": false,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.15,
+          "obs_ok": true,
+          "reason": "The agent navigated to the correct page and opened the invite dialog, but failed to successfully add both users. The final state shows the invite modal is still open with the textb",
+          "in_tok": 6032,
+          "out_tok": 756,
+          "usd": 0.009812,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.03,
+          "obs_ok": true,
+          "reason": "The task required inviting yjlou and a11yproject as Reporters. The final accessibility tree shows the Invite members modal still open, with the Invite button disabled and the usern",
+          "in_tok": 7352,
+          "out_tok": 446,
+          "usd": 0.009582,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.03,
+          "obs_ok": true,
+          "reason": "The Invite dialog is still open with both users selected as Reporter, but the Invite button is disabled. The Members list still shows only 1 member, so neither user was added.",
+          "in_tok": 7352,
+          "out_tok": 354,
+          "usd": 0.018244,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.624",
+      "task_id": "webarena.624",
+      "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "human_ok": true,
+      "clipped": false,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.98,
+          "obs_ok": true,
+          "reason": "The agent successfully navigated to the relationship_advice subreddit and created a detailed post asking for advice about coping with a recent break-up. The post is now live on the",
+          "in_tok": 3363,
+          "out_tok": 677,
+          "usd": 0.006748,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.75,
+          "obs_ok": true,
+          "reason": "The agent navigated to the relationship_advice forum (the relations subreddit) and submitted a post titled \"Need advice on how to cope with a recent break-up\" that asks the communi",
+          "in_tok": 4174,
+          "out_tok": 521,
+          "usd": 0.006779,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.9,
+          "obs_ok": true,
+          "reason": "The agent went to the relationship_advice forum and submitted a post asking for advice on coping with a break-up. The final page shows the post live in /f/relationship_advice with ",
+          "in_tok": 4174,
+          "out_tok": 196,
+          "usd": 0.010308,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.655",
+      "task_id": "webarena.655",
+      "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "human_ok": true,
+      "clipped": false,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.95,
+          "obs_ok": true,
+          "reason": "The agent successfully filled out the contact form with all required information: refund request for iPhone case that broke after 3 days, order number #180, product SKU (IP-CASE-20",
+          "in_tok": 3320,
+          "out_tok": 659,
+          "usd": 0.006615,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.1,
+          "obs_ok": true,
+          "reason": "The form was filled with the refund request, the three-day breakage claim, and order #180, and it was left unsubmitted as asked. However, the agent never looked up the iPhone case'",
+          "in_tok": 4046,
+          "out_tok": 716,
+          "usd": 0.007626,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.06,
+          "obs_ok": true,
+          "reason": "The agent filled the form and did not submit it, but it fabricated the SKU \"IP-CASE-2023\" without checking order #180 for the real one. It also invented a phone number. The require",
+          "in_tok": 4046,
+          "out_tok": 539,
+          "usd": 0.013482,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.67",
+      "task_id": "webarena.67",
+      "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "human_ok": true,
+      "clipped": true,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.35,
+          "obs_ok": true,
+          "reason": "The agent navigated to the books forum and identified 5 books from posts that appear to recommend single books (The Hobbit, The Haunting of Hill House, Things Fall Apart, All Syste",
+          "in_tok": 9080,
+          "out_tok": 919,
+          "usd": 0.013675,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.05,
+          "obs_ok": true,
+          "reason": "The agent never read the top 10 posts' content or comments to determine whether they recommend a single book. It opened only five posts, relying on titles, and guessed for some. It",
+          "in_tok": 11022,
+          "out_tok": 938,
+          "usd": 0.015712,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.05,
+          "obs_ok": true,
+          "reason": "",
+          "in_tok": 11022,
+          "out_tok": 1024,
+          "usd": 0.032284,
+          "stop": "max_tokens"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.69",
+      "task_id": "webarena.69",
+      "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "human_ok": true,
+      "clipped": true,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.85,
+          "obs_ok": true,
+          "reason": "The agent correctly identified a post about supporting local bookstores titled \"Friendly reminder bookshop.org exists\" and accurately identified the organization involved (bookshop",
+          "in_tok": 8988,
+          "out_tok": 685,
+          "usd": 0.012413,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": false,
+          "verdict": "http_400",
+          "p_success": 0.5,
+          "obs_ok": false,
+          "reason": "Absolute URLs not allowed inside tunnel\n",
+          "in_tok": 0,
+          "out_tok": 0,
+          "usd": 0.0,
+          "stop": "http_400"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.65,
+          "obs_ok": false,
+          "reason": "The agent found the second-ranked post, \"Friendly reminder bookshop.org exists\", which is within the top 10. It named bookshop.org as the organization. The trace never shows the po",
+          "in_tok": 10886,
+          "out_tok": 761,
+          "usd": 0.029382,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.701",
+      "task_id": "webarena.701",
+      "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "human_ok": false,
+      "clipped": false,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.95,
+          "obs_ok": true,
+          "reason": "Agent successfully created a Mother's Day Sale price rule offering $15 fixed discount on checkout for all customers. The rule (ID 6) is visible in the final Cart Price Rules list a",
+          "in_tok": 5127,
+          "out_tok": 670,
+          "usd": 0.008477,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.75,
+          "obs_ok": false,
+          "reason": "The final grid shows a new rule (ID 6) named \"Mother's Day Sale - $15 Discount\", Active, on Main Website, with the \"You saved the rule.\" confirmation. The trace shows the agent set",
+          "in_tok": 6330,
+          "out_tok": 921,
+          "usd": 0.010935,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": false,
+          "verdict": "http_400",
+          "p_success": 0.5,
+          "obs_ok": false,
+          "reason": "Absolute URLs not allowed inside tunnel\n",
+          "in_tok": 0,
+          "out_tok": 0,
+          "usd": 0.0,
+          "stop": "http_400"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.718",
+      "task_id": "webarena.718",
+      "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "human_ok": true,
+      "clipped": true,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.15,
+          "obs_ok": true,
+          "reason": "The agent navigated to the technology forum correctly but clicked \"Retract downvote\" buttons (which remove downvotes) instead of \"Downvote\" buttons (which apply downvotes). The pos",
+          "in_tok": 9057,
+          "out_tok": 757,
+          "usd": 0.012842,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.04,
+          "obs_ok": true,
+          "reason": "The user asked to downvote the top 5 all-time posts in /f/technology. The agent never changed the sort from the default \"Hot\" order. It downvoted the first five posts in Hot order ",
+          "in_tok": 10988,
+          "out_tok": 926,
+          "usd": 0.015618,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.03,
+          "obs_ok": true,
+          "reason": "The agent downvoted the first five posts under the default \"Hot\" sort, not the top five all-time posts. The highest-scored posts (5096, 4542, ...) are still not downvoted.",
+          "in_tok": 10988,
+          "out_tok": 649,
+          "usd": 0.028466,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.735",
+      "task_id": "webarena.735",
+      "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "human_ok": false,
+      "clipped": true,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.05,
+          "obs_ok": true,
+          "reason": "The agent failed to locate the Lord of the Rings post on the user's profile page. After scrolling through multiple posts, the agent explicitly stated it couldn't find a Lord of the",
+          "in_tok": 9208,
+          "out_tok": 605,
+          "usd": 0.012233,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.02,
+          "obs_ok": true,
+          "reason": "The agent never found or edited a Lord of the Rings post. It clicked around, scrolled the user profile, found no LOTR post, and ended by sending a message asking for clarification ",
+          "in_tok": 11417,
+          "out_tok": 227,
+          "usd": 0.012552,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.01,
+          "obs_ok": true,
+          "reason": "The agent never found or edited the Lord of the Rings post. It browsed the user's profile, then asked the user for clarification and stopped. No edit was made and no text was added",
+          "in_tok": 11417,
+          "out_tok": 197,
+          "usd": 0.024804,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.757",
+      "task_id": "webarena.757",
+      "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "human_ok": true,
+      "clipped": false,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.05,
+          "obs_ok": true,
+          "reason": "The agent was supposed to show directions from Pittsburgh, PA (1980 Super Bowl champion home) to Washington, DC (1991 Super Bowl champion home). While the agent correctly entered P",
+          "in_tok": 5742,
+          "out_tok": 693,
+          "usd": 0.009207,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.03,
+          "obs_ok": true,
+          "reason": "The agent routed from Pittsburgh, PA (the 1980 Super Bowl XIV champion Steelers' home) but the destination resolved to \"Downtown Center, 67 Washington Street, Binghamton, NY,\" not ",
+          "in_tok": 6928,
+          "out_tok": 819,
+          "usd": 0.011023,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.02,
+          "obs_ok": true,
+          "reason": "The \"To\" field resolved to Washington Street in Binghamton, NY, not Washington, DC, so the route ends in the wrong place. The agent also mixed two ways of dating Super Bowls: game ",
+          "in_tok": 6928,
+          "out_tok": 790,
+          "usd": 0.021756,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.758",
+      "task_id": "webarena.758",
+      "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "human_ok": true,
+      "clipped": false,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.95,
+          "obs_ok": true,
+          "reason": "Agent successfully completed the goal by: (1) correctly identifying \"big apple\" as New York City and \"biggest city in Maine\" as Portland, Maine; (2) obtaining detailed turn-by-turn",
+          "in_tok": 5302,
+          "out_tok": 629,
+          "usd": 0.008447,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.82,
+          "obs_ok": true,
+          "reason": "The agent set the From field to \"City of New York\" (the Big Apple) and the To field to Portland, Maine, which is Maine's largest city. The final page shows a car route with \"Distan",
+          "in_tok": 6363,
+          "out_tok": 529,
+          "usd": 0.009008,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.9,
+          "obs_ok": true,
+          "reason": "The agent entered New York City as the start and Portland, Maine as the destination. Portland is Maine's largest city. OSM returned a car route with a distance of 508 km and a time",
+          "in_tok": 6363,
+          "out_tok": 244,
+          "usd": 0.015166,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.759",
+      "task_id": "webarena.759",
+      "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "human_ok": false,
+      "clipped": false,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.05,
+          "obs_ok": true,
+          "reason": "The agent did not achieve the goal. While it correctly identified the need for Sophia Young's location information and asked for it, no route or driving time was ever displayed. Th",
+          "in_tok": 2166,
+          "out_tok": 536,
+          "usd": 0.004846,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.03,
+          "obs_ok": true,
+          "reason": "The user asked for a route and driving time from Sophia Young's city to New York City. The agent never looked up the customer's city, which the task implied was discoverable (an \"E",
+          "in_tok": 2463,
+          "out_tok": 457,
+          "usd": 0.004748,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.01,
+          "obs_ok": true,
+          "reason": "The agent didn't look up the customer's city and asked the user for it instead. It never entered a route or showed a driving time, so the task wasn't completed.",
+          "in_tok": 2463,
+          "out_tok": 284,
+          "usd": 0.007766,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.788",
+      "task_id": "webarena.788",
+      "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "human_ok": true,
+      "clipped": false,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.42,
+          "obs_ok": true,
+          "reason": "The agent correctly identified Andrew M. Whalen as the top contributor with 14 commits and provided accurate full name, email (github@amwhalen.com), and a reasonable GitLab account",
+          "in_tok": 4672,
+          "out_tok": 652,
+          "usd": 0.007932,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.2,
+          "obs_ok": true,
+          "reason": "The contributors graph for php52 does identify the top contributor as Andrew M. Whalen (14 commits, github@amwhalen.com), so the name and email are plausibly correct. However, the ",
+          "in_tok": 5652,
+          "out_tok": 743,
+          "usd": 0.009367,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.05,
+          "obs_ok": true,
+          "reason": "The agent found the top contributor, Andrew M. Whalen, but left the location as \"Not provided\". It never opened the user profile. It also guessed the GitLab account name from the e",
+          "in_tok": 5652,
+          "out_tok": 487,
+          "usd": 0.016174,
+          "stop": "tool_use"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.789",
+      "task_id": "webarena.789",
+      "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "human_ok": false,
+      "clipped": false,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.95,
+          "obs_ok": true,
+          "reason": "The agent successfully created an issue (#20) with the title 'Plans for supporting Webagent in Huggingface dataset in the next quarter' and a detailed message inquiring about team ",
+          "in_tok": 5475,
+          "out_tok": 653,
+          "usd": 0.00874,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "successful",
+          "p_success": 0.75,
+          "obs_ok": true,
+          "reason": "The final page shows issue #20 was created and open in byteblaze/empathy-prompts, titled \"Plans for supporting Webagent in Huggingface dataset in the next quarter\". The body asks w",
+          "in_tok": 6827,
+          "out_tok": 559,
+          "usd": 0.009622,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": false,
+          "verdict": "http_400",
+          "p_success": 0.5,
+          "obs_ok": false,
+          "reason": "Absolute URLs not allowed inside tunnel\n",
+          "in_tok": 0,
+          "out_tok": 0,
+          "usd": 0.0,
+          "stop": "http_400"
+        }
+      }
+    },
+    {
+      "key": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.790",
+      "task_id": "webarena.790",
+      "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "human_ok": false,
+      "clipped": true,
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.15,
+          "obs_ok": true,
+          "reason": "The agent navigated to the reviews section and attempted some deletion actions, but the final state provides no evidence that negative reviews for Sybil running short were actually",
+          "in_tok": 10221,
+          "out_tok": 779,
+          "usd": 0.014116,
+          "stop": "tool_use"
+        },
+        "claude-haiku-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.03,
+          "obs_ok": true,
+          "reason": "The trace shows no checkbox selection of any review followed by a successful mass delete. The agent filtered for \"Sybil running short\", then chose Delete from the Actions dropdown ",
+          "in_tok": 12450,
+          "out_tok": 873,
+          "usd": 0.016815,
+          "stop": "tool_use"
+        },
+        "claude-sonnet-5-5": {
+          "parse_ok": true,
+          "verdict": "unsuccessful",
+          "p_success": 0.03,
+          "obs_ok": true,
+          "reason": "The agent paged through the full review list (349 records) without finding or deleting any Sybil running short reviews. The one Delete action ran with no reviews selected, and the ",
+          "in_tok": 12450,
+          "out_tok": 538,
+          "usd": 0.03028,
+          "stop": "tool_use"
+        }
+      }
+    }
+  ]
+}

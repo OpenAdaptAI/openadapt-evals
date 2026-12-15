@@ -1,0 +1,46 @@
+{
+  "claude-sonnet-5-5__vs__claude-haiku-4-5-20251001": {
+    "random": {
+      "median": 394.0,
+      "min": 288,
+      "max": 458
+    },
+    "uncertainty_first": {
+      "median": 290.0,
+      "min": 268,
+      "max": 307
+    },
+    "disagreement_first": {
+      "median": 299.5,
+      "min": 240,
+      "max": 348
+    },
+    "two_queue_ours": {
+      "median": 128.0,
+      "min": 127,
+      "max": 131
+    }
+  },
+  "claude-sonnet-5-5__vs__claude-haiku-5-5": {
+    "random": {
+      "median": 357.5,
+      "min": 294,
+      "max": 442
+    },
+    "uncertainty_first": {
+      "median": 184.0,
+      "min": 156,
+      "max": 190
+    },
+    "disagreement_first": {
+      "median": 295.5,
+      "min": 234,
+      "max": 364
+    },
+    "two_queue_ours": {
+      "median": 112.0,
+      "min": 111,
+      "max": 118
+    }
+  }
+}
