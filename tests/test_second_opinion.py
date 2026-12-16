@@ -15,9 +15,11 @@ import numpy as np
 
 from openadapt_evals.prism.second_opinion import (
     active_contact_breaks_menu_collapse,
+    adaptive_cascade_collapse_common_price,
     evaluate_pairwise_second_opinion,
     floor_budget_mask,
     full_coupling_minimax_oracle_lp,
+    linial_nisan_small_menu_bound,
     minimax_budgeted_frontier_dual,
     minimax_budgeted_frontier_lp,
     minimax_leaderboard_guarantee_constant_price,
@@ -209,3 +211,35 @@ def test_option_value_router_beats_uncertainty_and_respects_strict_floor_budget(
     # Verify exact floor count on n=299 (must be 59, NOT 60!)
     m299 = floor_budget_mask(np.zeros(299), 0.20)
     assert int(m299.sum()) == math.floor(0.20 * 299) == 59
+
+
+def test_theorem4_linial_nisan_bounds_and_corollary1_adaptive_collapse() -> None:
+    """Verify Theorem 4 exact C_{J,k} constants (including J=27 RewardBench menu) and
+    Corollary 1 arbitrary-depth adaptive cascade collapse at common price c."""
+    # Exact closed forms: C_{J,1} = J, C_{J,2} = floor((J+1)^2/4)/J, C_{J,J} = 1
+    for J in (5, 10, 27):
+        c1, _ = linial_nisan_small_menu_bound(J, 1)
+        c2, _ = linial_nisan_small_menu_bound(J, 2)
+        cJ, _ = linial_nisan_small_menu_bound(J, J)
+        assert abs(c1 - float(J)) < 1e-9
+        assert abs(c2 - ((J + 1) ** 2 // 4) / float(J)) < 1e-9
+        assert abs(cJ - 1.0) < 1e-9
+    # Verify RewardBench J=27 table values: k=1 -> 27.0, k=2 -> 196/27 (7.259259...), k=3 -> 3.600
+    c27_2, _ = linial_nisan_small_menu_bound(27, 2)
+    c27_3, _ = linial_nisan_small_menu_bound(27, 3)
+    assert abs(c27_2 - 196.0 / 27.0) < 1e-9
+    assert abs(c27_3 - 3.6) < 1e-3
+
+    # Verify Corollary 1 matches Theorem 1 constant-price formula when c_j == c
+    rng = random.Random(202707)
+    for _ in range(20):
+        M = rng.randint(4, 10)
+        J = rng.randint(2, 6)
+        p_raw = [rng.uniform(0.1, 2.0) for _ in range(M)]
+        p_x = [v / sum(p_raw) for v in p_raw]
+        r_x = [rng.uniform(0.0, 0.5) for _ in range(M)]
+        R_list = [rng.uniform(0.02, 0.45) for _ in range(J)]
+        c = rng.uniform(0.0, 0.25)
+        g_adapt = adaptive_cascade_collapse_common_price(r_x, p_x, R_list, c)
+        g_t1, _ = minimax_leaderboard_guarantee_constant_price(r_x, p_x, R_list, [c] * J)
+        assert abs(g_adapt - g_t1) < 1e-12

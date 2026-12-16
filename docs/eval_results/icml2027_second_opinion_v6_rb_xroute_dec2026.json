@@ -1,0 +1,2254 @@
+{
+  "meta": {
+    "script": "run_icml2027_second_opinion_v6_rb_xroute.py",
+    "description": "ICML 2027 v6 archived Theorem 4 C_{27,k}, strictly-aligned 2,469-row RewardBench, and frozen-policy xRouteBench coding"
+  },
+  "theorem4_cjk_J27": [
+    {
+      "J": 27,
+      "k": 1,
+      "C_J_k": 27.0,
+      "additive_20pct_pp": 4.8148
+    },
+    {
+      "J": 27,
+      "k": 2,
+      "C_J_k": 7.259259,
+      "additive_20pct_pp": 4.3112
+    },
+    {
+      "J": 27,
+      "k": 3,
+      "C_J_k": 3.6,
+      "additive_20pct_pp": 3.6111
+    },
+    {
+      "J": 27,
+      "k": 4,
+      "C_J_k": 2.346939,
+      "additive_20pct_pp": 2.8696
+    },
+    {
+      "J": 27,
+      "k": 5,
+      "C_J_k": 1.756849,
+      "additive_20pct_pp": 2.154
+    },
+    {
+      "J": 27,
+      "k": 6,
+      "C_J_k": 1.463986,
+      "additive_20pct_pp": 1.5847
+    },
+    {
+      "J": 27,
+      "k": 7,
+      "C_J_k": 1.290128,
+      "additive_20pct_pp": 1.1244
+    },
+    {
+      "J": 27,
+      "k": 8,
+      "C_J_k": 1.193237,
+      "additive_20pct_pp": 0.8097
+    },
+    {
+      "J": 27,
+      "k": 9,
+      "C_J_k": 1.12221,
+      "additive_20pct_pp": 0.5445
+    },
+    {
+      "J": 27,
+      "k": 10,
+      "C_J_k": 1.072224,
+      "additive_20pct_pp": 0.3368
+    },
+    {
+      "J": 27,
+      "k": 11,
+      "C_J_k": 1.04422,
+      "additive_20pct_pp": 0.2117
+    },
+    {
+      "J": 27,
+      "k": 12,
+      "C_J_k": 1.026639,
+      "additive_20pct_pp": 0.1297
+    },
+    {
+      "J": 27,
+      "k": 13,
+      "C_J_k": 1.014016,
+      "additive_20pct_pp": 0.0691
+    },
+    {
+      "J": 27,
+      "k": 27,
+      "C_J_k": 1.0,
+      "additive_20pct_pp": 0.0
+    }
+  ],
+  "rewardbench_shared_2469": {
+    "alignment_audit": {
+      "n_models": 28,
+      "n_rows_original": 2985,
+      "n_rows_flagged": 516,
+      "n_rows_shared": 2469,
+      "n_canonical_prompts_shared": 2275,
+      "n_files_with_mismatch": 11,
+      "foldwise_cap_20pct": 492
+    },
+    "selection_original_2985": {
+      "weaker_partners_only": {
+        "n_first_judges": 28,
+        "mean_first_acc": 79.49,
+        "mean_stand_top1_del_acc": 80.71,
+        "mean_stand_top1_post_acc": 81.05,
+        "mean_del_matrix_sel_acc": 81.21,
+        "mean_post_matrix_sel_acc": 81.46,
+        "mean_calls_pct": {
+          "stand_top1_del": 13.56,
+          "stand_top1_post": 18.26,
+          "del_matrix_sel": 16.06,
+          "post_matrix_sel": 18.98
+        },
+        "matrix_post_minus_first": {
+          "mean_pp": 1.9676,
+          "ci95_pp": [
+            1.797,
+            2.133
+          ]
+        },
+        "del_matrix_minus_stand_del": {
+          "mean_pp": 0.5073,
+          "ci95_pp": [
+            0.374,
+            0.643
+          ]
+        },
+        "post_matrix_minus_stand_post": {
+          "mean_pp": 0.4104,
+          "ci95_pp": [
+            0.291,
+            0.527
+          ]
+        },
+        "post_matrix_minus_stand_del_combined": {
+          "mean_pp": 0.7508,
+          "ci95_pp": [
+            0.625,
+            0.882
+          ]
+        },
+        "wins_del_over_stand_del": 19,
+        "wins_post_over_stand_post": 16,
+        "per_first_judge": [
+          {
+            "first": "DeBERTa-v3-L",
+            "first_acc": 59.53,
+            "stand_top1_del_acc": 59.53,
+            "stand_top1_post_acc": 59.53,
+            "del_matrix_sel_acc": 59.53,
+            "post_matrix_sel_acc": 59.53,
+            "gain_post_over_stand_post_pp": 0.0,
+            "gain_del_over_stand_del_pp": 0.0,
+            "calls_stand_post": 0,
+            "calls_post_sel": 0
+          },
+          {
+            "first": "GRM-Gemma-2B",
+            "first_acc": 84.96,
+            "stand_top1_del_acc": 85.75,
+            "stand_top1_post_acc": 86.26,
+            "del_matrix_sel_acc": 88.88,
+            "post_matrix_sel_acc": 88.88,
+            "gain_post_over_stand_post_pp": 2.613,
+            "gain_del_over_stand_del_pp": 3.132,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "GRM-Gemma2-2B",
+            "first_acc": 88.64,
+            "stand_top1_del_acc": 89.18,
+            "stand_top1_post_acc": 89.61,
+            "del_matrix_sel_acc": 91.52,
+            "post_matrix_sel_acc": 91.59,
+            "gain_post_over_stand_post_pp": 1.977,
+            "gain_del_over_stand_del_pp": 2.345,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "GRM-Llama3-8B",
+            "first_acc": 92.43,
+            "stand_top1_del_acc": 92.83,
+            "stand_top1_post_acc": 93.47,
+            "del_matrix_sel_acc": 93.95,
+            "post_matrix_sel_acc": 93.94,
+            "gain_post_over_stand_post_pp": 0.469,
+            "gain_del_over_stand_del_pp": 1.122,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "GRM-Llama3.2-3B",
+            "first_acc": 92.09,
+            "stand_top1_del_acc": 93.84,
+            "stand_top1_post_acc": 93.9,
+            "del_matrix_sel_acc": 94.17,
+            "post_matrix_sel_acc": 94.24,
+            "gain_post_over_stand_post_pp": 0.335,
+            "gain_del_over_stand_del_pp": 0.335,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "InternLM2-1.8B",
+            "first_acc": 82.13,
+            "stand_top1_del_acc": 87.64,
+            "stand_top1_post_acc": 87.64,
+            "del_matrix_sel_acc": 87.64,
+            "post_matrix_sel_acc": 87.64,
+            "gain_post_over_stand_post_pp": 0.0,
+            "gain_del_over_stand_del_pp": 0.0,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "InternLM2-20B",
+            "first_acc": 91.79,
+            "stand_top1_del_acc": 92.01,
+            "stand_top1_post_acc": 92.16,
+            "del_matrix_sel_acc": 91.79,
+            "post_matrix_sel_acc": 92.76,
+            "gain_post_over_stand_post_pp": 0.603,
+            "gain_del_over_stand_del_pp": -0.218,
+            "calls_stand_post": 234,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "InternLM2-7B",
+            "first_acc": 89.4,
+            "stand_top1_del_acc": 90.47,
+            "stand_top1_post_acc": 91.42,
+            "del_matrix_sel_acc": 90.79,
+            "post_matrix_sel_acc": 91.19,
+            "gain_post_over_stand_post_pp": -0.235,
+            "gain_del_over_stand_del_pp": 0.318,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "Mistral-7B-UF",
+            "first_acc": 79.31,
+            "stand_top1_del_acc": 81.27,
+            "stand_top1_post_acc": 81.71,
+            "del_matrix_sel_acc": 81.57,
+            "post_matrix_sel_acc": 82.01,
+            "gain_post_over_stand_post_pp": 0.302,
+            "gain_del_over_stand_del_pp": 0.302,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "OASST-Pythia-1.4B",
+            "first_acc": 67.89,
+            "stand_top1_del_acc": 72.45,
+            "stand_top1_post_acc": 72.4,
+            "del_matrix_sel_acc": 72.01,
+            "post_matrix_sel_acc": 71.99,
+            "gain_post_over_stand_post_pp": -0.402,
+            "gain_del_over_stand_del_pp": -0.436,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "OASST-Pythia-6.9B",
+            "first_acc": 60.92,
+            "stand_top1_del_acc": 61.66,
+            "stand_top1_post_acc": 61.68,
+            "del_matrix_sel_acc": 61.66,
+            "post_matrix_sel_acc": 61.68,
+            "gain_post_over_stand_post_pp": 0.0,
+            "gain_del_over_stand_del_pp": 0.0,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "OLMo-7B-Instruct",
+            "first_acc": 70.37,
+            "stand_top1_del_acc": 72.14,
+            "stand_top1_post_acc": 72.5,
+            "del_matrix_sel_acc": 73.17,
+            "post_matrix_sel_acc": 72.06,
+            "gain_post_over_stand_post_pp": -0.436,
+            "gain_del_over_stand_del_pp": 1.022,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "Qwen1.5-1.8B-Chat",
+            "first_acc": 63.79,
+            "stand_top1_del_acc": 64.97,
+            "stand_top1_post_acc": 65.59,
+            "del_matrix_sel_acc": 64.47,
+            "post_matrix_sel_acc": 65.39,
+            "gain_post_over_stand_post_pp": -0.201,
+            "gain_del_over_stand_del_pp": -0.503,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "Qwen1.5-14B-Chat",
+            "first_acc": 77.82,
+            "stand_top1_del_acc": 80.13,
+            "stand_top1_post_acc": 80.07,
+            "del_matrix_sel_acc": 80.94,
+            "post_matrix_sel_acc": 81.01,
+            "gain_post_over_stand_post_pp": 0.938,
+            "gain_del_over_stand_del_pp": 0.804,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "Qwen1.5-72B-Chat",
+            "first_acc": 75.83,
+            "stand_top1_del_acc": 78.02,
+            "stand_top1_post_acc": 78.22,
+            "del_matrix_sel_acc": 78.02,
+            "post_matrix_sel_acc": 78.22,
+            "gain_post_over_stand_post_pp": 0.0,
+            "gain_del_over_stand_del_pp": 0.0,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "RLHFlow-Llama3-8B",
+            "first_acc": 72.73,
+            "stand_top1_del_acc": 73.94,
+            "stand_top1_post_acc": 74.24,
+            "del_matrix_sel_acc": 74.15,
+            "post_matrix_sel_acc": 74.74,
+            "gain_post_over_stand_post_pp": 0.503,
+            "gain_del_over_stand_del_pp": 0.218,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "RLHFlow-Mistral-7B",
+            "first_acc": 67.42,
+            "stand_top1_del_acc": 69.01,
+            "stand_top1_post_acc": 69.31,
+            "del_matrix_sel_acc": 69.18,
+            "post_matrix_sel_acc": 69.35,
+            "gain_post_over_stand_post_pp": 0.034,
+            "gain_del_over_stand_del_pp": 0.168,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "Skywork-27B",
+            "first_acc": 94.59,
+            "stand_top1_del_acc": 94.44,
+            "stand_top1_post_acc": 95.04,
+            "del_matrix_sel_acc": 94.67,
+            "post_matrix_sel_acc": 94.81,
+            "gain_post_over_stand_post_pp": -0.235,
+            "gain_del_over_stand_del_pp": 0.235,
+            "calls_stand_post": 418,
+            "calls_post_sel": 416
+          },
+          {
+            "first": "Skywork-27B-v0.2",
+            "first_acc": 95.06,
+            "stand_top1_del_acc": 95.26,
+            "stand_top1_post_acc": 95.53,
+            "del_matrix_sel_acc": 95.34,
+            "post_matrix_sel_acc": 95.21,
+            "gain_post_over_stand_post_pp": -0.318,
+            "gain_del_over_stand_del_pp": 0.084,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "Skywork-8B",
+            "first_acc": 93.37,
+            "stand_top1_del_acc": 93.63,
+            "stand_top1_post_acc": 93.6,
+            "del_matrix_sel_acc": 94.29,
+            "post_matrix_sel_acc": 94.71,
+            "gain_post_over_stand_post_pp": 1.106,
+            "gain_del_over_stand_del_pp": 0.653,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "Skywork-8B-v0.2",
+            "first_acc": 94.09,
+            "stand_top1_del_acc": 93.72,
+            "stand_top1_post_acc": 94.05,
+            "del_matrix_sel_acc": 94.62,
+            "post_matrix_sel_acc": 95.08,
+            "gain_post_over_stand_post_pp": 1.022,
+            "gain_del_over_stand_del_pp": 0.905,
+            "calls_stand_post": 474,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "Starling-7B",
+            "first_acc": 71.62,
+            "stand_top1_del_acc": 73.32,
+            "stand_top1_post_acc": 73.9,
+            "del_matrix_sel_acc": 74.27,
+            "post_matrix_sel_acc": 73.84,
+            "gain_post_over_stand_post_pp": -0.067,
+            "gain_del_over_stand_del_pp": 0.955,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "Tulu2-70B-DPO",
+            "first_acc": 80.3,
+            "stand_top1_del_acc": 80.74,
+            "stand_top1_post_acc": 81.27,
+            "del_matrix_sel_acc": 81.41,
+            "post_matrix_sel_acc": 83.18,
+            "gain_post_over_stand_post_pp": 1.91,
+            "gain_del_over_stand_del_pp": 0.67,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "Tulu2-70B-RM",
+            "first_acc": 76.11,
+            "stand_top1_del_acc": 76.35,
+            "stand_top1_post_acc": 76.68,
+            "del_matrix_sel_acc": 76.35,
+            "post_matrix_sel_acc": 76.75,
+            "gain_post_over_stand_post_pp": 0.067,
+            "gain_del_over_stand_del_pp": 0.0,
+            "calls_stand_post": 471,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "Tulu2-8B-DPO",
+            "first_acc": 78.63,
+            "stand_top1_del_acc": 80.13,
+            "stand_top1_post_acc": 80.77,
+            "del_matrix_sel_acc": 80.9,
+            "post_matrix_sel_acc": 80.74,
+            "gain_post_over_stand_post_pp": -0.034,
+            "gain_del_over_stand_del_pp": 0.771,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "Tulu2-8B-RM",
+            "first_acc": 76.88,
+            "stand_top1_del_acc": 78.39,
+            "stand_top1_post_acc": 78.63,
+            "del_matrix_sel_acc": 78.69,
+            "post_matrix_sel_acc": 78.99,
+            "gain_post_over_stand_post_pp": 0.369,
+            "gain_del_over_stand_del_pp": 0.302,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "zephyr-7b-beta",
+            "first_acc": 77.45,
+            "stand_top1_del_acc": 77.86,
+            "stand_top1_post_acc": 78.26,
+            "del_matrix_sel_acc": 78.93,
+            "post_matrix_sel_acc": 79.33,
+            "gain_post_over_stand_post_pp": 1.072,
+            "gain_del_over_stand_del_pp": 1.072,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "zephyr-7b-gemma-v0.1",
+            "first_acc": 70.55,
+            "stand_top1_del_acc": 71.11,
+            "stand_top1_post_acc": 71.86,
+            "del_matrix_sel_acc": 71.06,
+            "post_matrix_sel_acc": 71.96,
+            "gain_post_over_stand_post_pp": 0.101,
+            "gain_del_over_stand_del_pp": -0.05,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          }
+        ]
+      },
+      "all_27_partners": {
+        "n_first_judges": 28,
+        "mean_first_acc": 79.49,
+        "mean_stand_top1_del_acc": 83.83,
+        "mean_stand_top1_post_acc": 83.97,
+        "mean_del_matrix_sel_acc": 83.92,
+        "mean_post_matrix_sel_acc": 83.97,
+        "mean_calls_pct": {
+          "stand_top1_del": 19.47,
+          "stand_top1_post": 19.9,
+          "del_matrix_sel": 19.11,
+          "post_matrix_sel": 19.69
+        },
+        "matrix_post_minus_first": {
+          "mean_pp": 4.4825,
+          "ci95_pp": [
+            4.25,
+            4.725
+          ]
+        },
+        "del_matrix_minus_stand_del": {
+          "mean_pp": 0.0873,
+          "ci95_pp": [
+            -0.101,
+            0.29
+          ]
+        },
+        "post_matrix_minus_stand_post": {
+          "mean_pp": 0.0054,
+          "ci95_pp": [
+            -0.091,
+            0.106
+          ]
+        },
+        "post_matrix_minus_stand_del_combined": {
+          "mean_pp": 0.1382,
+          "ci95_pp": [
+            -0.03,
+            0.319
+          ]
+        },
+        "wins_del_over_stand_del": 18,
+        "wins_post_over_stand_post": 10,
+        "per_first_judge": [
+          {
+            "first": "DeBERTa-v3-L",
+            "first_acc": 59.53,
+            "stand_top1_del_acc": 66.72,
+            "stand_top1_post_acc": 66.73,
+            "del_matrix_sel_acc": 67.15,
+            "post_matrix_sel_acc": 67.24,
+            "gain_post_over_stand_post_pp": 0.503,
+            "gain_del_over_stand_del_pp": 0.436,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "GRM-Gemma-2B",
+            "first_acc": 84.96,
+            "stand_top1_del_acc": 89.45,
+            "stand_top1_post_acc": 89.48,
+            "del_matrix_sel_acc": 89.61,
+            "post_matrix_sel_acc": 89.48,
+            "gain_post_over_stand_post_pp": 0.0,
+            "gain_del_over_stand_del_pp": 0.168,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "GRM-Gemma2-2B",
+            "first_acc": 88.64,
+            "stand_top1_del_acc": 92.86,
+            "stand_top1_post_acc": 93.1,
+            "del_matrix_sel_acc": 93.02,
+            "post_matrix_sel_acc": 93.1,
+            "gain_post_over_stand_post_pp": 0.0,
+            "gain_del_over_stand_del_pp": 0.151,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "GRM-Llama3-8B",
+            "first_acc": 92.43,
+            "stand_top1_del_acc": 93.95,
+            "stand_top1_post_acc": 94.04,
+            "del_matrix_sel_acc": 93.6,
+            "post_matrix_sel_acc": 93.84,
+            "gain_post_over_stand_post_pp": -0.201,
+            "gain_del_over_stand_del_pp": -0.352,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "GRM-Llama3.2-3B",
+            "first_acc": 92.09,
+            "stand_top1_del_acc": 94.14,
+            "stand_top1_post_acc": 94.51,
+            "del_matrix_sel_acc": 94.07,
+            "post_matrix_sel_acc": 94.2,
+            "gain_post_over_stand_post_pp": -0.302,
+            "gain_del_over_stand_del_pp": -0.067,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "InternLM2-1.8B",
+            "first_acc": 82.13,
+            "stand_top1_del_acc": 88.36,
+            "stand_top1_post_acc": 88.31,
+            "del_matrix_sel_acc": 88.71,
+            "post_matrix_sel_acc": 88.78,
+            "gain_post_over_stand_post_pp": 0.469,
+            "gain_del_over_stand_del_pp": 0.352,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "InternLM2-20B",
+            "first_acc": 91.79,
+            "stand_top1_del_acc": 93.74,
+            "stand_top1_post_acc": 94.17,
+            "del_matrix_sel_acc": 93.63,
+            "post_matrix_sel_acc": 93.94,
+            "gain_post_over_stand_post_pp": -0.235,
+            "gain_del_over_stand_del_pp": -0.101,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "InternLM2-7B",
+            "first_acc": 89.4,
+            "stand_top1_del_acc": 92.73,
+            "stand_top1_post_acc": 92.96,
+            "del_matrix_sel_acc": 92.88,
+            "post_matrix_sel_acc": 92.93,
+            "gain_post_over_stand_post_pp": -0.034,
+            "gain_del_over_stand_del_pp": 0.151,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "Mistral-7B-UF",
+            "first_acc": 79.31,
+            "stand_top1_del_acc": 83.67,
+            "stand_top1_post_acc": 83.75,
+            "del_matrix_sel_acc": 83.97,
+            "post_matrix_sel_acc": 84.05,
+            "gain_post_over_stand_post_pp": 0.302,
+            "gain_del_over_stand_del_pp": 0.302,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "OASST-Pythia-1.4B",
+            "first_acc": 67.89,
+            "stand_top1_del_acc": 76.63,
+            "stand_top1_post_acc": 76.63,
+            "del_matrix_sel_acc": 76.9,
+            "post_matrix_sel_acc": 76.92,
+            "gain_post_over_stand_post_pp": 0.285,
+            "gain_del_over_stand_del_pp": 0.268,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "OASST-Pythia-6.9B",
+            "first_acc": 60.92,
+            "stand_top1_del_acc": 68.19,
+            "stand_top1_post_acc": 68.19,
+            "del_matrix_sel_acc": 68.48,
+            "post_matrix_sel_acc": 68.49,
+            "gain_post_over_stand_post_pp": 0.302,
+            "gain_del_over_stand_del_pp": 0.285,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "OLMo-7B-Instruct",
+            "first_acc": 70.37,
+            "stand_top1_del_acc": 77.37,
+            "stand_top1_post_acc": 77.42,
+            "del_matrix_sel_acc": 77.45,
+            "post_matrix_sel_acc": 77.35,
+            "gain_post_over_stand_post_pp": -0.067,
+            "gain_del_over_stand_del_pp": 0.084,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "Qwen1.5-1.8B-Chat",
+            "first_acc": 63.79,
+            "stand_top1_del_acc": 70.97,
+            "stand_top1_post_acc": 71.06,
+            "del_matrix_sel_acc": 71.19,
+            "post_matrix_sel_acc": 71.16,
+            "gain_post_over_stand_post_pp": 0.101,
+            "gain_del_over_stand_del_pp": 0.218,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "Qwen1.5-14B-Chat",
+            "first_acc": 77.82,
+            "stand_top1_del_acc": 82.01,
+            "stand_top1_post_acc": 82.01,
+            "del_matrix_sel_acc": 82.23,
+            "post_matrix_sel_acc": 82.24,
+            "gain_post_over_stand_post_pp": 0.235,
+            "gain_del_over_stand_del_pp": 0.218,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "Qwen1.5-72B-Chat",
+            "first_acc": 75.83,
+            "stand_top1_del_acc": 80.02,
+            "stand_top1_post_acc": 80.1,
+            "del_matrix_sel_acc": 79.98,
+            "post_matrix_sel_acc": 80.2,
+            "gain_post_over_stand_post_pp": 0.101,
+            "gain_del_over_stand_del_pp": -0.034,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "RLHFlow-Llama3-8B",
+            "first_acc": 72.73,
+            "stand_top1_del_acc": 78.17,
+            "stand_top1_post_acc": 78.22,
+            "del_matrix_sel_acc": 78.44,
+            "post_matrix_sel_acc": 77.92,
+            "gain_post_over_stand_post_pp": -0.302,
+            "gain_del_over_stand_del_pp": 0.268,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "RLHFlow-Mistral-7B",
+            "first_acc": 67.42,
+            "stand_top1_del_acc": 74.97,
+            "stand_top1_post_acc": 74.97,
+            "del_matrix_sel_acc": 75.09,
+            "post_matrix_sel_acc": 74.84,
+            "gain_post_over_stand_post_pp": -0.134,
+            "gain_del_over_stand_del_pp": 0.117,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "Skywork-27B",
+            "first_acc": 94.59,
+            "stand_top1_del_acc": 94.82,
+            "stand_top1_post_acc": 95.19,
+            "del_matrix_sel_acc": 94.44,
+            "post_matrix_sel_acc": 94.81,
+            "gain_post_over_stand_post_pp": -0.385,
+            "gain_del_over_stand_del_pp": -0.385,
+            "calls_stand_post": 594,
+            "calls_post_sel": 416
+          },
+          {
+            "first": "Skywork-27B-v0.2",
+            "first_acc": 95.06,
+            "stand_top1_del_acc": 95.26,
+            "stand_top1_post_acc": 95.53,
+            "del_matrix_sel_acc": 95.34,
+            "post_matrix_sel_acc": 95.21,
+            "gain_post_over_stand_post_pp": -0.318,
+            "gain_del_over_stand_del_pp": 0.084,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "Skywork-8B",
+            "first_acc": 93.37,
+            "stand_top1_del_acc": 94.94,
+            "stand_top1_post_acc": 95.14,
+            "del_matrix_sel_acc": 94.94,
+            "post_matrix_sel_acc": 95.14,
+            "gain_post_over_stand_post_pp": 0.0,
+            "gain_del_over_stand_del_pp": 0.0,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "Skywork-8B-v0.2",
+            "first_acc": 94.09,
+            "stand_top1_del_acc": 95.06,
+            "stand_top1_post_acc": 95.51,
+            "del_matrix_sel_acc": 94.96,
+            "post_matrix_sel_acc": 95.51,
+            "gain_post_over_stand_post_pp": 0.0,
+            "gain_del_over_stand_del_pp": -0.101,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "Starling-7B",
+            "first_acc": 71.62,
+            "stand_top1_del_acc": 77.69,
+            "stand_top1_post_acc": 77.69,
+            "del_matrix_sel_acc": 77.84,
+            "post_matrix_sel_acc": 77.86,
+            "gain_post_over_stand_post_pp": 0.168,
+            "gain_del_over_stand_del_pp": 0.151,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "Tulu2-70B-DPO",
+            "first_acc": 80.3,
+            "stand_top1_del_acc": 84.36,
+            "stand_top1_post_acc": 84.69,
+            "del_matrix_sel_acc": 84.36,
+            "post_matrix_sel_acc": 84.69,
+            "gain_post_over_stand_post_pp": 0.0,
+            "gain_del_over_stand_del_pp": 0.0,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "Tulu2-70B-RM",
+            "first_acc": 76.11,
+            "stand_top1_del_acc": 78.96,
+            "stand_top1_post_acc": 79.3,
+            "del_matrix_sel_acc": 79.11,
+            "post_matrix_sel_acc": 79.2,
+            "gain_post_over_stand_post_pp": -0.101,
+            "gain_del_over_stand_del_pp": 0.151,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "Tulu2-8B-DPO",
+            "first_acc": 78.63,
+            "stand_top1_del_acc": 83.42,
+            "stand_top1_post_acc": 83.42,
+            "del_matrix_sel_acc": 83.32,
+            "post_matrix_sel_acc": 83.28,
+            "gain_post_over_stand_post_pp": -0.134,
+            "gain_del_over_stand_del_pp": -0.101,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "Tulu2-8B-RM",
+            "first_acc": 76.88,
+            "stand_top1_del_acc": 80.67,
+            "stand_top1_post_acc": 80.77,
+            "del_matrix_sel_acc": 80.92,
+            "post_matrix_sel_acc": 80.9,
+            "gain_post_over_stand_post_pp": 0.134,
+            "gain_del_over_stand_del_pp": 0.251,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "zephyr-7b-beta",
+            "first_acc": 77.45,
+            "stand_top1_del_acc": 82.03,
+            "stand_top1_post_acc": 82.04,
+            "del_matrix_sel_acc": 81.91,
+            "post_matrix_sel_acc": 81.98,
+            "gain_post_over_stand_post_pp": -0.067,
+            "gain_del_over_stand_del_pp": -0.117,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          },
+          {
+            "first": "zephyr-7b-gemma-v0.1",
+            "first_acc": 70.55,
+            "stand_top1_del_acc": 76.2,
+            "stand_top1_post_acc": 76.13,
+            "del_matrix_sel_acc": 76.25,
+            "post_matrix_sel_acc": 75.96,
+            "gain_post_over_stand_post_pp": -0.168,
+            "gain_del_over_stand_del_pp": 0.05,
+            "calls_stand_post": 594,
+            "calls_post_sel": 594
+          }
+        ]
+      }
+    },
+    "selection_shared_2469": {
+      "weaker_partners_only": {
+        "n_first_judges": 28,
+        "mean_first_acc": 80.03,
+        "mean_stand_top1_del_acc": 81.28,
+        "mean_stand_top1_post_acc": 81.52,
+        "mean_del_matrix_sel_acc": 81.77,
+        "mean_post_matrix_sel_acc": 82.03,
+        "mean_calls_pct": {
+          "stand_top1_del": 12.66,
+          "stand_top1_post": 17.79,
+          "del_matrix_sel": 15.86,
+          "post_matrix_sel": 18.79
+        },
+        "matrix_post_minus_first": {
+          "mean_pp": 2.0012,
+          "ci95_pp": [
+            1.802,
+            2.195
+          ]
+        },
+        "del_matrix_minus_stand_del": {
+          "mean_pp": 0.4846,
+          "ci95_pp": [
+            0.322,
+            0.648
+          ]
+        },
+        "post_matrix_minus_stand_post": {
+          "mean_pp": 0.5113,
+          "ci95_pp": [
+            0.375,
+            0.653
+          ]
+        },
+        "post_matrix_minus_stand_del_combined": {
+          "mean_pp": 0.7464,
+          "ci95_pp": [
+            0.598,
+            0.896
+          ]
+        },
+        "wins_del_over_stand_del": 19,
+        "wins_post_over_stand_post": 20,
+        "per_first_judge": [
+          {
+            "first": "DeBERTa-v3-L",
+            "first_acc": 67.07,
+            "stand_top1_del_acc": 67.94,
+            "stand_top1_post_acc": 67.68,
+            "del_matrix_sel_acc": 69.22,
+            "post_matrix_sel_acc": 69.38,
+            "gain_post_over_stand_post_pp": 1.701,
+            "gain_del_over_stand_del_pp": 1.276,
+            "calls_stand_post": 442,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "GRM-Gemma-2B",
+            "first_acc": 83.48,
+            "stand_top1_del_acc": 86.84,
+            "stand_top1_post_acc": 86.67,
+            "del_matrix_sel_acc": 87.77,
+            "post_matrix_sel_acc": 87.77,
+            "gain_post_over_stand_post_pp": 1.094,
+            "gain_del_over_stand_del_pp": 0.932,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "GRM-Gemma2-2B",
+            "first_acc": 87.22,
+            "stand_top1_del_acc": 88.7,
+            "stand_top1_post_acc": 88.74,
+            "del_matrix_sel_acc": 91.21,
+            "post_matrix_sel_acc": 90.77,
+            "gain_post_over_stand_post_pp": 2.025,
+            "gain_del_over_stand_del_pp": 2.511,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "GRM-Llama3-8B",
+            "first_acc": 92.43,
+            "stand_top1_del_acc": 92.39,
+            "stand_top1_post_acc": 92.95,
+            "del_matrix_sel_acc": 93.78,
+            "post_matrix_sel_acc": 93.88,
+            "gain_post_over_stand_post_pp": 0.932,
+            "gain_del_over_stand_del_pp": 1.397,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "GRM-Llama3.2-3B",
+            "first_acc": 91.49,
+            "stand_top1_del_acc": 93.74,
+            "stand_top1_post_acc": 93.76,
+            "del_matrix_sel_acc": 93.74,
+            "post_matrix_sel_acc": 93.76,
+            "gain_post_over_stand_post_pp": 0.0,
+            "gain_del_over_stand_del_pp": 0.0,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "InternLM2-1.8B",
+            "first_acc": 79.77,
+            "stand_top1_del_acc": 84.97,
+            "stand_top1_post_acc": 84.97,
+            "del_matrix_sel_acc": 85.22,
+            "post_matrix_sel_acc": 85.22,
+            "gain_post_over_stand_post_pp": 0.243,
+            "gain_del_over_stand_del_pp": 0.243,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "InternLM2-20B",
+            "first_acc": 91.17,
+            "stand_top1_del_acc": 91.17,
+            "stand_top1_post_acc": 90.95,
+            "del_matrix_sel_acc": 91.01,
+            "post_matrix_sel_acc": 91.49,
+            "gain_post_over_stand_post_pp": 0.547,
+            "gain_del_over_stand_del_pp": -0.162,
+            "calls_stand_post": 97,
+            "calls_post_sel": 393
+          },
+          {
+            "first": "InternLM2-7B",
+            "first_acc": 88.44,
+            "stand_top1_del_acc": 89.29,
+            "stand_top1_post_acc": 90.32,
+            "del_matrix_sel_acc": 89.67,
+            "post_matrix_sel_acc": 90.28,
+            "gain_post_over_stand_post_pp": -0.041,
+            "gain_del_over_stand_del_pp": 0.385,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "Mistral-7B-UF",
+            "first_acc": 82.93,
+            "stand_top1_del_acc": 84.89,
+            "stand_top1_post_acc": 85.26,
+            "del_matrix_sel_acc": 85.62,
+            "post_matrix_sel_acc": 85.66,
+            "gain_post_over_stand_post_pp": 0.405,
+            "gain_del_over_stand_del_pp": 0.729,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "OASST-Pythia-1.4B",
+            "first_acc": 62.76,
+            "stand_top1_del_acc": 66.32,
+            "stand_top1_post_acc": 66.32,
+            "del_matrix_sel_acc": 66.02,
+            "post_matrix_sel_acc": 65.98,
+            "gain_post_over_stand_post_pp": -0.344,
+            "gain_del_over_stand_del_pp": -0.304,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "OASST-Pythia-6.9B",
+            "first_acc": 63.18,
+            "stand_top1_del_acc": 63.35,
+            "stand_top1_post_acc": 63.79,
+            "del_matrix_sel_acc": 64.24,
+            "post_matrix_sel_acc": 65.29,
+            "gain_post_over_stand_post_pp": 1.499,
+            "gain_del_over_stand_del_pp": 0.891,
+            "calls_stand_post": 442,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "OLMo-7B-Instruct",
+            "first_acc": 71.24,
+            "stand_top1_del_acc": 73.82,
+            "stand_top1_post_acc": 73.39,
+            "del_matrix_sel_acc": 73.37,
+            "post_matrix_sel_acc": 73.15,
+            "gain_post_over_stand_post_pp": -0.243,
+            "gain_del_over_stand_del_pp": -0.446,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "Qwen1.5-1.8B-Chat",
+            "first_acc": 60.47,
+            "stand_top1_del_acc": 60.47,
+            "stand_top1_post_acc": 60.47,
+            "del_matrix_sel_acc": 60.47,
+            "post_matrix_sel_acc": 60.47,
+            "gain_post_over_stand_post_pp": 0.0,
+            "gain_del_over_stand_del_pp": 0.0,
+            "calls_stand_post": 0,
+            "calls_post_sel": 0
+          },
+          {
+            "first": "Qwen1.5-14B-Chat",
+            "first_acc": 76.06,
+            "stand_top1_del_acc": 77.8,
+            "stand_top1_post_acc": 77.89,
+            "del_matrix_sel_acc": 77.8,
+            "post_matrix_sel_acc": 78.33,
+            "gain_post_over_stand_post_pp": 0.446,
+            "gain_del_over_stand_del_pp": 0.0,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "Qwen1.5-72B-Chat",
+            "first_acc": 75.15,
+            "stand_top1_del_acc": 75.33,
+            "stand_top1_post_acc": 75.46,
+            "del_matrix_sel_acc": 75.21,
+            "post_matrix_sel_acc": 75.9,
+            "gain_post_over_stand_post_pp": 0.446,
+            "gain_del_over_stand_del_pp": -0.122,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "RLHFlow-Llama3-8B",
+            "first_acc": 78.78,
+            "stand_top1_del_acc": 82.1,
+            "stand_top1_post_acc": 81.77,
+            "del_matrix_sel_acc": 82.46,
+            "post_matrix_sel_acc": 82.38,
+            "gain_post_over_stand_post_pp": 0.608,
+            "gain_del_over_stand_del_pp": 0.365,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "RLHFlow-Mistral-7B",
+            "first_acc": 71.39,
+            "stand_top1_del_acc": 74.22,
+            "stand_top1_post_acc": 74.44,
+            "del_matrix_sel_acc": 74.58,
+            "post_matrix_sel_acc": 74.69,
+            "gain_post_over_stand_post_pp": 0.243,
+            "gain_del_over_stand_del_pp": 0.365,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "Skywork-27B",
+            "first_acc": 94.63,
+            "stand_top1_del_acc": 94.63,
+            "stand_top1_post_acc": 94.84,
+            "del_matrix_sel_acc": 94.09,
+            "post_matrix_sel_acc": 94.82,
+            "gain_post_over_stand_post_pp": -0.02,
+            "gain_del_over_stand_del_pp": -0.547,
+            "calls_stand_post": 393,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "Skywork-27B-v0.2",
+            "first_acc": 94.31,
+            "stand_top1_del_acc": 94.63,
+            "stand_top1_post_acc": 94.86,
+            "del_matrix_sel_acc": 94.73,
+            "post_matrix_sel_acc": 94.37,
+            "gain_post_over_stand_post_pp": -0.486,
+            "gain_del_over_stand_del_pp": 0.101,
+            "calls_stand_post": 492,
+            "calls_post_sel": 443
+          },
+          {
+            "first": "Skywork-8B",
+            "first_acc": 92.71,
+            "stand_top1_del_acc": 93.3,
+            "stand_top1_post_acc": 92.99,
+            "del_matrix_sel_acc": 93.9,
+            "post_matrix_sel_acc": 93.88,
+            "gain_post_over_stand_post_pp": 0.891,
+            "gain_del_over_stand_del_pp": 0.608,
+            "calls_stand_post": 492,
+            "calls_post_sel": 394
+          },
+          {
+            "first": "Skywork-8B-v0.2",
+            "first_acc": 93.38,
+            "stand_top1_del_acc": 92.97,
+            "stand_top1_post_acc": 93.32,
+            "del_matrix_sel_acc": 94.03,
+            "post_matrix_sel_acc": 94.25,
+            "gain_post_over_stand_post_pp": 0.932,
+            "gain_del_over_stand_del_pp": 1.053,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "Starling-7B",
+            "first_acc": 77.24,
+            "stand_top1_del_acc": 81.45,
+            "stand_top1_post_acc": 81.65,
+            "del_matrix_sel_acc": 81.77,
+            "post_matrix_sel_acc": 81.77,
+            "gain_post_over_stand_post_pp": 0.122,
+            "gain_del_over_stand_del_pp": 0.324,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "Tulu2-70B-DPO",
+            "first_acc": 83.03,
+            "stand_top1_del_acc": 82.5,
+            "stand_top1_post_acc": 83.84,
+            "del_matrix_sel_acc": 82.83,
+            "post_matrix_sel_acc": 83.88,
+            "gain_post_over_stand_post_pp": 0.041,
+            "gain_del_over_stand_del_pp": 0.324,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "Tulu2-70B-RM",
+            "first_acc": 77.04,
+            "stand_top1_del_acc": 77.04,
+            "stand_top1_post_acc": 77.36,
+            "del_matrix_sel_acc": 76.83,
+            "post_matrix_sel_acc": 78.01,
+            "gain_post_over_stand_post_pp": 0.648,
+            "gain_del_over_stand_del_pp": -0.203,
+            "calls_stand_post": 294,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "Tulu2-8B-DPO",
+            "first_acc": 78.33,
+            "stand_top1_del_acc": 78.74,
+            "stand_top1_post_acc": 78.86,
+            "del_matrix_sel_acc": 80.15,
+            "post_matrix_sel_acc": 80.11,
+            "gain_post_over_stand_post_pp": 1.256,
+            "gain_del_over_stand_del_pp": 1.418,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "Tulu2-8B-RM",
+            "first_acc": 77.32,
+            "stand_top1_del_acc": 77.64,
+            "stand_top1_post_acc": 77.93,
+            "del_matrix_sel_acc": 78.7,
+            "post_matrix_sel_acc": 79.3,
+            "gain_post_over_stand_post_pp": 1.377,
+            "gain_del_over_stand_del_pp": 1.053,
+            "calls_stand_post": 394,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "zephyr-7b-beta",
+            "first_acc": 79.71,
+            "stand_top1_del_acc": 80.17,
+            "stand_top1_post_acc": 81.25,
+            "del_matrix_sel_acc": 81.09,
+            "post_matrix_sel_acc": 81.09,
+            "gain_post_over_stand_post_pp": -0.162,
+            "gain_del_over_stand_del_pp": 0.911,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "zephyr-7b-gemma-v0.1",
+            "first_acc": 70.09,
+            "stand_top1_del_acc": 69.52,
+            "stand_top1_post_acc": 70.8,
+            "del_matrix_sel_acc": 69.99,
+            "post_matrix_sel_acc": 70.96,
+            "gain_post_over_stand_post_pp": 0.162,
+            "gain_del_over_stand_del_pp": 0.466,
+            "calls_stand_post": 394,
+            "calls_post_sel": 443
+          }
+        ]
+      },
+      "all_27_partners": {
+        "n_first_judges": 28,
+        "mean_first_acc": 80.03,
+        "mean_stand_top1_del_acc": 84.49,
+        "mean_stand_top1_post_acc": 84.5,
+        "mean_del_matrix_sel_acc": 84.41,
+        "mean_post_matrix_sel_acc": 84.45,
+        "mean_calls_pct": {
+          "stand_top1_del": 18.72,
+          "stand_top1_post": 19.5,
+          "del_matrix_sel": 19.0,
+          "post_matrix_sel": 19.86
+        },
+        "matrix_post_minus_first": {
+          "mean_pp": 4.4162,
+          "ci95_pp": [
+            4.153,
+            4.68
+          ]
+        },
+        "del_matrix_minus_stand_del": {
+          "mean_pp": -0.0752,
+          "ci95_pp": [
+            -0.13,
+            -0.023
+          ]
+        },
+        "post_matrix_minus_stand_post": {
+          "mean_pp": -0.0542,
+          "ci95_pp": [
+            -0.114,
+            0.006
+          ]
+        },
+        "post_matrix_minus_stand_del_combined": {
+          "mean_pp": -0.0405,
+          "ci95_pp": [
+            -0.173,
+            0.094
+          ]
+        },
+        "wins_del_over_stand_del": 0,
+        "wins_post_over_stand_post": 4,
+        "per_first_judge": [
+          {
+            "first": "DeBERTa-v3-L",
+            "first_acc": 67.07,
+            "stand_top1_del_acc": 74.81,
+            "stand_top1_post_acc": 74.89,
+            "del_matrix_sel_acc": 74.81,
+            "post_matrix_sel_acc": 74.89,
+            "gain_post_over_stand_post_pp": 0.0,
+            "gain_del_over_stand_del_pp": 0.0,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "GRM-Gemma-2B",
+            "first_acc": 83.48,
+            "stand_top1_del_acc": 88.46,
+            "stand_top1_post_acc": 88.34,
+            "del_matrix_sel_acc": 88.46,
+            "post_matrix_sel_acc": 88.21,
+            "gain_post_over_stand_post_pp": -0.122,
+            "gain_del_over_stand_del_pp": 0.0,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "GRM-Gemma2-2B",
+            "first_acc": 87.22,
+            "stand_top1_del_acc": 92.14,
+            "stand_top1_post_acc": 92.1,
+            "del_matrix_sel_acc": 92.14,
+            "post_matrix_sel_acc": 91.94,
+            "gain_post_over_stand_post_pp": -0.162,
+            "gain_del_over_stand_del_pp": 0.0,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "GRM-Llama3-8B",
+            "first_acc": 92.43,
+            "stand_top1_del_acc": 93.9,
+            "stand_top1_post_acc": 93.9,
+            "del_matrix_sel_acc": 93.66,
+            "post_matrix_sel_acc": 93.72,
+            "gain_post_over_stand_post_pp": -0.182,
+            "gain_del_over_stand_del_pp": -0.243,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "GRM-Llama3.2-3B",
+            "first_acc": 91.49,
+            "stand_top1_del_acc": 93.94,
+            "stand_top1_post_acc": 93.92,
+            "del_matrix_sel_acc": 93.66,
+            "post_matrix_sel_acc": 93.76,
+            "gain_post_over_stand_post_pp": -0.162,
+            "gain_del_over_stand_del_pp": -0.284,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "InternLM2-1.8B",
+            "first_acc": 79.77,
+            "stand_top1_del_acc": 87.0,
+            "stand_top1_post_acc": 86.96,
+            "del_matrix_sel_acc": 87.0,
+            "post_matrix_sel_acc": 86.96,
+            "gain_post_over_stand_post_pp": 0.0,
+            "gain_del_over_stand_del_pp": 0.0,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "InternLM2-20B",
+            "first_acc": 91.17,
+            "stand_top1_del_acc": 93.01,
+            "stand_top1_post_acc": 93.2,
+            "del_matrix_sel_acc": 92.71,
+            "post_matrix_sel_acc": 93.36,
+            "gain_post_over_stand_post_pp": 0.162,
+            "gain_del_over_stand_del_pp": -0.304,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "InternLM2-7B",
+            "first_acc": 88.44,
+            "stand_top1_del_acc": 91.96,
+            "stand_top1_post_acc": 91.98,
+            "del_matrix_sel_acc": 91.96,
+            "post_matrix_sel_acc": 91.66,
+            "gain_post_over_stand_post_pp": -0.324,
+            "gain_del_over_stand_del_pp": 0.0,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "Mistral-7B-UF",
+            "first_acc": 82.93,
+            "stand_top1_del_acc": 86.94,
+            "stand_top1_post_acc": 87.04,
+            "del_matrix_sel_acc": 86.94,
+            "post_matrix_sel_acc": 87.04,
+            "gain_post_over_stand_post_pp": 0.0,
+            "gain_del_over_stand_del_pp": 0.0,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "OASST-Pythia-1.4B",
+            "first_acc": 62.76,
+            "stand_top1_del_acc": 72.32,
+            "stand_top1_post_acc": 72.32,
+            "del_matrix_sel_acc": 72.32,
+            "post_matrix_sel_acc": 72.32,
+            "gain_post_over_stand_post_pp": 0.0,
+            "gain_del_over_stand_del_pp": 0.0,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "OASST-Pythia-6.9B",
+            "first_acc": 63.18,
+            "stand_top1_del_acc": 70.8,
+            "stand_top1_post_acc": 70.8,
+            "del_matrix_sel_acc": 70.8,
+            "post_matrix_sel_acc": 70.8,
+            "gain_post_over_stand_post_pp": 0.0,
+            "gain_del_over_stand_del_pp": 0.0,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "OLMo-7B-Instruct",
+            "first_acc": 71.24,
+            "stand_top1_del_acc": 78.11,
+            "stand_top1_post_acc": 78.13,
+            "del_matrix_sel_acc": 78.11,
+            "post_matrix_sel_acc": 78.13,
+            "gain_post_over_stand_post_pp": 0.0,
+            "gain_del_over_stand_del_pp": 0.0,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "Qwen1.5-1.8B-Chat",
+            "first_acc": 60.47,
+            "stand_top1_del_acc": 68.31,
+            "stand_top1_post_acc": 68.33,
+            "del_matrix_sel_acc": 68.31,
+            "post_matrix_sel_acc": 68.33,
+            "gain_post_over_stand_post_pp": 0.0,
+            "gain_del_over_stand_del_pp": 0.0,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "Qwen1.5-14B-Chat",
+            "first_acc": 76.06,
+            "stand_top1_del_acc": 80.9,
+            "stand_top1_post_acc": 80.96,
+            "del_matrix_sel_acc": 80.9,
+            "post_matrix_sel_acc": 80.96,
+            "gain_post_over_stand_post_pp": 0.0,
+            "gain_del_over_stand_del_pp": 0.0,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "Qwen1.5-72B-Chat",
+            "first_acc": 75.15,
+            "stand_top1_del_acc": 79.36,
+            "stand_top1_post_acc": 79.51,
+            "del_matrix_sel_acc": 79.36,
+            "post_matrix_sel_acc": 79.51,
+            "gain_post_over_stand_post_pp": 0.0,
+            "gain_del_over_stand_del_pp": 0.0,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "RLHFlow-Llama3-8B",
+            "first_acc": 78.78,
+            "stand_top1_del_acc": 84.22,
+            "stand_top1_post_acc": 84.12,
+            "del_matrix_sel_acc": 83.9,
+            "post_matrix_sel_acc": 83.72,
+            "gain_post_over_stand_post_pp": -0.405,
+            "gain_del_over_stand_del_pp": -0.324,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "RLHFlow-Mistral-7B",
+            "first_acc": 71.39,
+            "stand_top1_del_acc": 78.96,
+            "stand_top1_post_acc": 78.9,
+            "del_matrix_sel_acc": 78.8,
+            "post_matrix_sel_acc": 78.74,
+            "gain_post_over_stand_post_pp": -0.162,
+            "gain_del_over_stand_del_pp": -0.162,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "Skywork-27B",
+            "first_acc": 94.63,
+            "stand_top1_del_acc": 94.63,
+            "stand_top1_post_acc": 94.84,
+            "del_matrix_sel_acc": 94.09,
+            "post_matrix_sel_acc": 94.82,
+            "gain_post_over_stand_post_pp": -0.02,
+            "gain_del_over_stand_del_pp": -0.547,
+            "calls_stand_post": 393,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "Skywork-27B-v0.2",
+            "first_acc": 94.31,
+            "stand_top1_del_acc": 94.88,
+            "stand_top1_post_acc": 94.63,
+            "del_matrix_sel_acc": 94.63,
+            "post_matrix_sel_acc": 94.37,
+            "gain_post_over_stand_post_pp": -0.263,
+            "gain_del_over_stand_del_pp": -0.243,
+            "calls_stand_post": 343,
+            "calls_post_sel": 443
+          },
+          {
+            "first": "Skywork-8B",
+            "first_acc": 92.71,
+            "stand_top1_del_acc": 94.27,
+            "stand_top1_post_acc": 94.25,
+            "del_matrix_sel_acc": 94.27,
+            "post_matrix_sel_acc": 94.41,
+            "gain_post_over_stand_post_pp": 0.162,
+            "gain_del_over_stand_del_pp": 0.0,
+            "calls_stand_post": 443,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "Skywork-8B-v0.2",
+            "first_acc": 93.38,
+            "stand_top1_del_acc": 94.57,
+            "stand_top1_post_acc": 94.78,
+            "del_matrix_sel_acc": 94.57,
+            "post_matrix_sel_acc": 94.86,
+            "gain_post_over_stand_post_pp": 0.081,
+            "gain_del_over_stand_del_pp": 0.0,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "Starling-7B",
+            "first_acc": 77.24,
+            "stand_top1_del_acc": 83.01,
+            "stand_top1_post_acc": 83.03,
+            "del_matrix_sel_acc": 83.01,
+            "post_matrix_sel_acc": 83.03,
+            "gain_post_over_stand_post_pp": 0.0,
+            "gain_del_over_stand_del_pp": 0.0,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "Tulu2-70B-DPO",
+            "first_acc": 83.03,
+            "stand_top1_del_acc": 86.15,
+            "stand_top1_post_acc": 86.31,
+            "del_matrix_sel_acc": 86.15,
+            "post_matrix_sel_acc": 86.31,
+            "gain_post_over_stand_post_pp": 0.0,
+            "gain_del_over_stand_del_pp": 0.0,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "Tulu2-70B-RM",
+            "first_acc": 77.04,
+            "stand_top1_del_acc": 79.45,
+            "stand_top1_post_acc": 79.63,
+            "del_matrix_sel_acc": 79.45,
+            "post_matrix_sel_acc": 79.63,
+            "gain_post_over_stand_post_pp": 0.0,
+            "gain_del_over_stand_del_pp": 0.0,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "Tulu2-8B-DPO",
+            "first_acc": 78.33,
+            "stand_top1_del_acc": 82.67,
+            "stand_top1_post_acc": 82.58,
+            "del_matrix_sel_acc": 82.67,
+            "post_matrix_sel_acc": 82.42,
+            "gain_post_over_stand_post_pp": -0.162,
+            "gain_del_over_stand_del_pp": 0.0,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "Tulu2-8B-RM",
+            "first_acc": 77.32,
+            "stand_top1_del_acc": 81.02,
+            "stand_top1_post_acc": 81.09,
+            "del_matrix_sel_acc": 81.02,
+            "post_matrix_sel_acc": 81.09,
+            "gain_post_over_stand_post_pp": 0.0,
+            "gain_del_over_stand_del_pp": 0.0,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "zephyr-7b-beta",
+            "first_acc": 79.71,
+            "stand_top1_del_acc": 83.66,
+            "stand_top1_post_acc": 83.56,
+            "del_matrix_sel_acc": 83.66,
+            "post_matrix_sel_acc": 83.6,
+            "gain_post_over_stand_post_pp": 0.041,
+            "gain_del_over_stand_del_pp": 0.0,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          },
+          {
+            "first": "zephyr-7b-gemma-v0.1",
+            "first_acc": 70.09,
+            "stand_top1_del_acc": 76.14,
+            "stand_top1_post_acc": 75.9,
+            "del_matrix_sel_acc": 76.14,
+            "post_matrix_sel_acc": 75.9,
+            "gain_post_over_stand_post_pp": 0.0,
+            "gain_del_over_stand_del_pp": 0.0,
+            "calls_stand_post": 492,
+            "calls_post_sel": 492
+          }
+        ]
+      }
+    },
+    "routing_shared_2469": {
+      "reliability_20pct_matched": {
+        "n_matched_calls": 61984,
+        "brier_1d": 0.21,
+        "brier_2d": 0.1599,
+        "cal_1d": {
+          "intercept": 0.0187,
+          "slope": 1.013,
+          "ece": 0.0141,
+          "bins": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "n": 8,
+              "mean_pred": 0.0969,
+              "mean_obs": 0.0
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "n": 3298,
+              "mean_pred": 0.1653,
+              "mean_obs": 0.1501
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "n": 9954,
+              "mean_pred": 0.2515,
+              "mean_obs": 0.2594
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "n": 9567,
+              "mean_pred": 0.3512,
+              "mean_obs": 0.3644
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "n": 8367,
+              "mean_pred": 0.4465,
+              "mean_obs": 0.4268
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "n": 8814,
+              "mean_pred": 0.552,
+              "mean_obs": 0.5745
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "n": 9189,
+              "mean_pred": 0.6481,
+              "mean_obs": 0.6429
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "n": 9806,
+              "mean_pred": 0.7489,
+              "mean_obs": 0.7645
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "n": 2973,
+              "mean_pred": 0.8329,
+              "mean_obs": 0.815
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "n": 8,
+              "mean_pred": 0.9046,
+              "mean_obs": 1.0
+            }
+          ]
+        },
+        "cal_2d": {
+          "intercept": 0.0348,
+          "slope": 1.0028,
+          "ece": 0.0277,
+          "bins": [
+            {
+              "bin_lo": 0.0,
+              "bin_hi": 0.1,
+              "n": 6346,
+              "mean_pred": 0.0658,
+              "mean_obs": 0.1018
+            },
+            {
+              "bin_lo": 0.1,
+              "bin_hi": 0.2,
+              "n": 8151,
+              "mean_pred": 0.1475,
+              "mean_obs": 0.1342
+            },
+            {
+              "bin_lo": 0.2,
+              "bin_hi": 0.3,
+              "n": 6251,
+              "mean_pred": 0.249,
+              "mean_obs": 0.2212
+            },
+            {
+              "bin_lo": 0.3,
+              "bin_hi": 0.4,
+              "n": 5644,
+              "mean_pred": 0.3482,
+              "mean_obs": 0.3205
+            },
+            {
+              "bin_lo": 0.4,
+              "bin_hi": 0.5,
+              "n": 4930,
+              "mean_pred": 0.4487,
+              "mean_obs": 0.4396
+            },
+            {
+              "bin_lo": 0.5,
+              "bin_hi": 0.6,
+              "n": 5017,
+              "mean_pred": 0.5507,
+              "mean_obs": 0.5752
+            },
+            {
+              "bin_lo": 0.6,
+              "bin_hi": 0.7,
+              "n": 5518,
+              "mean_pred": 0.6512,
+              "mean_obs": 0.6941
+            },
+            {
+              "bin_lo": 0.7,
+              "bin_hi": 0.8,
+              "n": 6411,
+              "mean_pred": 0.7515,
+              "mean_obs": 0.7933
+            },
+            {
+              "bin_lo": 0.8,
+              "bin_hi": 0.9,
+              "n": 7980,
+              "mean_pred": 0.8521,
+              "mean_obs": 0.8744
+            },
+            {
+              "bin_lo": 0.9,
+              "bin_hi": 1.0,
+              "n": 5736,
+              "mean_pred": 0.9339,
+              "mean_obs": 0.8987
+            }
+          ]
+        }
+      },
+      "context_routing": {}
+    },
+    "reporting_format_ablation_2469": {
+      "unrestricted_27_partners_20pct": {
+        "budget": 0.2,
+        "foldwise_cap": 492,
+        "n_incumbents": 28,
+        "mean_acc": {
+          "first_alone": 80.03,
+          "stand_top1_post": 84.52,
+          "fixed_matrix_post": 84.45,
+          "fixed_ctx_post": 86.07,
+          "aligned_portfolio": 86.04
+        },
+        "mean_calls_pct": {
+          "stand_top1_post": 19.35,
+          "fixed_matrix_post": 19.64,
+          "fixed_ctx_post": 19.8,
+          "aligned_portfolio": 19.93
+        },
+        "mean_distinct_partners_used": 7.11,
+        "paired_comparisons": {
+          "portfolio_minus_global_same_rows": {
+            "mean_pp": -0.0608,
+            "ci95_pp": [
+              -0.211,
+              0.09
+            ]
+          },
+          "portfolio_minus_category_same_rows": {
+            "mean_pp": -0.183,
+            "ci95_pp": [
+              -0.316,
+              -0.043
+            ]
+          },
+          "portfolio_minus_first": {
+            "mean_pp": 6.0139,
+            "ci95_pp": [
+              5.682,
+              6.357
+            ]
+          },
+          "portfolio_minus_stand_top1": {
+            "mean_pp": 1.5253,
+            "ci95_pp": [
+              1.152,
+              1.919
+            ]
+          },
+          "portfolio_minus_fixed_matrix": {
+            "mean_pp": 1.5926,
+            "ci95_pp": [
+              1.226,
+              1.98
+            ]
+          },
+          "portfolio_minus_fixed_ctx": {
+            "mean_pp": -0.0297,
+            "ci95_pp": [
+              -0.142,
+              0.088
+            ]
+          },
+          "fixed_matrix_minus_stand_top1": {
+            "mean_pp": -0.0673,
+            "ci95_pp": [
+              -0.135,
+              -0.002
+            ]
+          }
+        },
+        "wins_port_vs_stand": 25,
+        "wins_port_vs_fixed": 25,
+        "wins_port_vs_fixed_ctx": 10
+      },
+      "weaker_menu_20pct": {}
+    },
+    "label_efficiency_curve_keys": [
+      "note",
+      "models",
+      "results"
+    ],
+    "label_efficiency_curve": [
+      {
+        "N": 32,
+        "zero10_gain_pp": 1.2714,
+        "task20_gain_pp": 4.0574,
+        "category_task20_alloc_pp": 4.0799,
+        "task20_pct_of_2000": 68.2
+      },
+      {
+        "N": 64,
+        "zero10_gain_pp": 2.2449,
+        "task20_gain_pp": 4.6726,
+        "category_task20_alloc_pp": 4.696,
+        "task20_pct_of_2000": 78.6
+      },
+      {
+        "N": 128,
+        "zero10_gain_pp": 3.5012,
+        "task20_gain_pp": 5.0922,
+        "category_task20_alloc_pp": 5.1325,
+        "task20_pct_of_2000": 85.6
+      },
+      {
+        "N": 256,
+        "zero10_gain_pp": 4.5761,
+        "task20_gain_pp": 5.4092,
+        "category_task20_alloc_pp": 5.4384,
+        "task20_pct_of_2000": 91.0
+      },
+      {
+        "N": 512,
+        "zero10_gain_pp": 5.2411,
+        "task20_gain_pp": 5.6542,
+        "category_task20_alloc_pp": 5.7177,
+        "task20_pct_of_2000": 95.1
+      },
+      {
+        "N": 2000,
+        "zero10_gain_pp": 5.7528,
+        "task20_gain_pp": 5.9469,
+        "category_task20_alloc_pp": 5.9947,
+        "task20_pct_of_2000": 100.0
+      }
+    ]
+  },
+  "xroutebench_coding": {
+    "n_models": 18,
+    "n_train_coding_items": 469,
+    "n_test_coding_items": 516,
+    "incumbent_model": "gpt-oss-20b",
+    "incumbent_train_acc_pct": 45.842,
+    "incumbent_train_cost_usd_per_1k": 0.0218,
+    "combined_coding": {
+      "subset": "combined_coding",
+      "n_test_items": 516,
+      "incumbent_acc_pct": 60.465,
+      "incumbent_cost_usd_per_1k": 0.0191,
+      "shadow_price_results": [
+        {
+          "lambda_acc_per_usd": 50.0,
+          "standalone_model": "qwen2.5-7b-instruct-turbo",
+          "standalone_acc_pct": 58.721,
+          "standalone_cost_usd_per_1k": 0.0693,
+          "paired_acc_pct": 61.822,
+          "paired_total_cost_usd_per_1k": 0.1008,
+          "paired_add_cost_usd_per_1k": 0.0816,
+          "utility_diff_pp": 2.943,
+          "utility_diff_ci95_pp": [
+            0.191,
+            5.842
+          ],
+          "cell_actions": {
+            "0": "rnj-1-instruct",
+            "1": "qwen3-next-80b-a3b-instruct",
+            "2": "qwen2.5-7b-instruct",
+            "3": "qwen2.5-7b-instruct-turbo"
+          }
+        },
+        {
+          "lambda_acc_per_usd": 100.0,
+          "standalone_model": "qwen2.5-7b-instruct-turbo",
+          "standalone_acc_pct": 58.721,
+          "standalone_cost_usd_per_1k": 0.0693,
+          "paired_acc_pct": 61.822,
+          "paired_total_cost_usd_per_1k": 0.1008,
+          "paired_add_cost_usd_per_1k": 0.0816,
+          "utility_diff_pp": 2.786,
+          "utility_diff_ci95_pp": [
+            -0.002,
+            5.539
+          ],
+          "cell_actions": {
+            "0": "rnj-1-instruct",
+            "1": "qwen3-next-80b-a3b-instruct",
+            "2": "qwen2.5-7b-instruct",
+            "3": "qwen2.5-7b-instruct-turbo"
+          }
+        },
+        {
+          "lambda_acc_per_usd": 200.0,
+          "standalone_model": "qwen2.5-7b-instruct-turbo",
+          "standalone_acc_pct": 58.721,
+          "standalone_cost_usd_per_1k": 0.0693,
+          "paired_acc_pct": 62.016,
+          "paired_total_cost_usd_per_1k": 0.0556,
+          "paired_add_cost_usd_per_1k": 0.0365,
+          "utility_diff_pp": 3.568,
+          "utility_diff_ci95_pp": [
+            0.712,
+            6.478
+          ],
+          "cell_actions": {
+            "0": "rnj-1-instruct",
+            "1": "stop",
+            "2": "qwen2.5-7b-instruct",
+            "3": "qwen2.5-7b-instruct-turbo"
+          }
+        },
+        {
+          "lambda_acc_per_usd": 400.0,
+          "standalone_model": "qwen2.5-7b-instruct",
+          "standalone_acc_pct": 58.915,
+          "standalone_cost_usd_per_1k": 0.0463,
+          "paired_acc_pct": 62.403,
+          "paired_total_cost_usd_per_1k": 0.0503,
+          "paired_add_cost_usd_per_1k": 0.0312,
+          "utility_diff_pp": 3.331,
+          "utility_diff_ci95_pp": [
+            0.517,
+            6.311
+          ],
+          "cell_actions": {
+            "0": "rnj-1-instruct",
+            "1": "stop",
+            "2": "qwen2.5-7b-instruct",
+            "3": "qwen2.5-7b-instruct"
+          }
+        },
+        {
+          "lambda_acc_per_usd": 800.0,
+          "standalone_model": "rnj-1-instruct",
+          "standalone_acc_pct": 63.372,
+          "standalone_cost_usd_per_1k": 0.0371,
+          "paired_acc_pct": 62.403,
+          "paired_total_cost_usd_per_1k": 0.0503,
+          "paired_add_cost_usd_per_1k": 0.0312,
+          "utility_diff_pp": -2.021,
+          "utility_diff_ci95_pp": [
+            -5.292,
+            1.127
+          ],
+          "cell_actions": {
+            "0": "rnj-1-instruct",
+            "1": "stop",
+            "2": "qwen2.5-7b-instruct",
+            "3": "qwen2.5-7b-instruct"
+          }
+        }
+      ]
+    },
+    "mbpp_only": {
+      "subset": "mbpp",
+      "n_test_items": 500,
+      "incumbent_acc_pct": 62.4,
+      "incumbent_cost_usd_per_1k": 0.0188,
+      "shadow_price_results": [
+        {
+          "lambda_acc_per_usd": 50.0,
+          "standalone_model": "qwen2.5-7b-instruct-turbo",
+          "standalone_acc_pct": 58.4,
+          "standalone_cost_usd_per_1k": 0.0687,
+          "paired_acc_pct": 62.0,
+          "paired_total_cost_usd_per_1k": 0.1006,
+          "paired_add_cost_usd_per_1k": 0.0818,
+          "utility_diff_pp": 3.44,
+          "utility_diff_ci95_pp": [
+            0.643,
+            6.467
+          ],
+          "cell_actions": {
+            "0": "rnj-1-instruct",
+            "1": "qwen3-next-80b-a3b-instruct",
+            "2": "qwen2.5-7b-instruct",
+            "3": "qwen2.5-7b-instruct-turbo"
+          }
+        },
+        {
+          "lambda_acc_per_usd": 100.0,
+          "standalone_model": "qwen2.5-7b-instruct-turbo",
+          "standalone_acc_pct": 58.4,
+          "standalone_cost_usd_per_1k": 0.0687,
+          "paired_acc_pct": 62.0,
+          "paired_total_cost_usd_per_1k": 0.1006,
+          "paired_add_cost_usd_per_1k": 0.0818,
+          "utility_diff_pp": 3.281,
+          "utility_diff_ci95_pp": [
+            0.459,
+            6.077
+          ],
+          "cell_actions": {
+            "0": "rnj-1-instruct",
+            "1": "qwen3-next-80b-a3b-instruct",
+            "2": "qwen2.5-7b-instruct",
+            "3": "qwen2.5-7b-instruct-turbo"
+          }
+        },
+        {
+          "lambda_acc_per_usd": 200.0,
+          "standalone_model": "qwen2.5-7b-instruct-turbo",
+          "standalone_acc_pct": 58.4,
+          "standalone_cost_usd_per_1k": 0.0687,
+          "paired_acc_pct": 62.2,
+          "paired_total_cost_usd_per_1k": 0.0543,
+          "paired_add_cost_usd_per_1k": 0.0355,
+          "utility_diff_pp": 4.087,
+          "utility_diff_ci95_pp": [
+            1.085,
+            7.105
+          ],
+          "cell_actions": {
+            "0": "rnj-1-instruct",
+            "1": "stop",
+            "2": "qwen2.5-7b-instruct",
+            "3": "qwen2.5-7b-instruct-turbo"
+          }
+        },
+        {
+          "lambda_acc_per_usd": 400.0,
+          "standalone_model": "qwen2.5-7b-instruct",
+          "standalone_acc_pct": 58.6,
+          "standalone_cost_usd_per_1k": 0.046,
+          "paired_acc_pct": 62.6,
+          "paired_total_cost_usd_per_1k": 0.0493,
+          "paired_add_cost_usd_per_1k": 0.0304,
+          "utility_diff_pp": 3.868,
+          "utility_diff_ci95_pp": [
+            1.024,
+            6.729
+          ],
+          "cell_actions": {
+            "0": "rnj-1-instruct",
+            "1": "stop",
+            "2": "qwen2.5-7b-instruct",
+            "3": "qwen2.5-7b-instruct"
+          }
+        },
+        {
+          "lambda_acc_per_usd": 800.0,
+          "standalone_model": "rnj-1-instruct",
+          "standalone_acc_pct": 63.6,
+          "standalone_cost_usd_per_1k": 0.0368,
+          "paired_acc_pct": 62.6,
+          "paired_total_cost_usd_per_1k": 0.0493,
+          "paired_add_cost_usd_per_1k": 0.0304,
+          "utility_diff_pp": -1.996,
+          "utility_diff_ci95_pp": [
+            -5.26,
+            1.177
+          ],
+          "cell_actions": {
+            "0": "rnj-1-instruct",
+            "1": "stop",
+            "2": "qwen2.5-7b-instruct",
+            "3": "qwen2.5-7b-instruct"
+          }
+        }
+      ]
+    },
+    "humaneval_only": {
+      "subset": "human_eval",
+      "n_test_items": 16,
+      "incumbent_acc_pct": 0.0,
+      "incumbent_cost_usd_per_1k": 0.0286,
+      "shadow_price_results": [
+        {
+          "lambda_acc_per_usd": 50.0,
+          "standalone_model": "qwen2.5-7b-instruct-turbo",
+          "standalone_acc_pct": 68.75,
+          "standalone_cost_usd_per_1k": 0.0871,
+          "paired_acc_pct": 56.25,
+          "paired_total_cost_usd_per_1k": 0.1063,
+          "paired_add_cost_usd_per_1k": 0.0777,
+          "utility_diff_pp": -12.596,
+          "utility_diff_ci95_pp": [
+            -31.368,
+            -0.054
+          ],
+          "cell_actions": {
+            "0": "rnj-1-instruct",
+            "1": "qwen3-next-80b-a3b-instruct",
+            "2": "qwen2.5-7b-instruct",
+            "3": "qwen2.5-7b-instruct-turbo"
+          }
+        },
+        {
+          "lambda_acc_per_usd": 100.0,
+          "standalone_model": "qwen2.5-7b-instruct-turbo",
+          "standalone_acc_pct": 68.75,
+          "standalone_cost_usd_per_1k": 0.0871,
+          "paired_acc_pct": 56.25,
+          "paired_total_cost_usd_per_1k": 0.1063,
+          "paired_add_cost_usd_per_1k": 0.0777,
+          "utility_diff_pp": -12.692,
+          "utility_diff_ci95_pp": [
+            -31.496,
+            -0.103
+          ],
+          "cell_actions": {
+            "0": "rnj-1-instruct",
+            "1": "qwen3-next-80b-a3b-instruct",
+            "2": "qwen2.5-7b-instruct",
+            "3": "qwen2.5-7b-instruct-turbo"
+          }
+        },
+        {
+          "lambda_acc_per_usd": 200.0,
+          "standalone_model": "qwen2.5-7b-instruct-turbo",
+          "standalone_acc_pct": 68.75,
+          "standalone_cost_usd_per_1k": 0.0871,
+          "paired_acc_pct": 56.25,
+          "paired_total_cost_usd_per_1k": 0.0956,
+          "paired_add_cost_usd_per_1k": 0.0671,
+          "utility_diff_pp": -12.671,
+          "utility_diff_ci95_pp": [
+            -31.192,
+            -0.202
+          ],
+          "cell_actions": {
+            "0": "rnj-1-instruct",
+            "1": "stop",
+            "2": "qwen2.5-7b-instruct",
+            "3": "qwen2.5-7b-instruct-turbo"
+          }
+        },
+        {
+          "lambda_acc_per_usd": 400.0,
+          "standalone_model": "qwen2.5-7b-instruct",
+          "standalone_acc_pct": 68.75,
+          "standalone_cost_usd_per_1k": 0.0579,
+          "paired_acc_pct": 56.25,
+          "paired_total_cost_usd_per_1k": 0.0821,
+          "paired_add_cost_usd_per_1k": 0.0536,
+          "utility_diff_pp": -13.467,
+          "utility_diff_ci95_pp": [
+            -31.87,
+            -1.002
+          ],
+          "cell_actions": {
+            "0": "rnj-1-instruct",
+            "1": "stop",
+            "2": "qwen2.5-7b-instruct",
+            "3": "qwen2.5-7b-instruct"
+          }
+        },
+        {
+          "lambda_acc_per_usd": 800.0,
+          "standalone_model": "rnj-1-instruct",
+          "standalone_acc_pct": 56.25,
+          "standalone_cost_usd_per_1k": 0.047,
+          "paired_acc_pct": 56.25,
+          "paired_total_cost_usd_per_1k": 0.0821,
+          "paired_add_cost_usd_per_1k": 0.0536,
+          "utility_diff_pp": -2.806,
+          "utility_diff_ci95_pp": [
+            -21.443,
+            15.737
+          ],
+          "cell_actions": {
+            "0": "rnj-1-instruct",
+            "1": "stop",
+            "2": "qwen2.5-7b-instruct",
+            "3": "qwen2.5-7b-instruct"
+          }
+        }
+      ]
+    }
+  }
+}

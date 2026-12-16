@@ -1,0 +1,569 @@
+{
+  "n_runs": 37,
+  "n_items": 450,
+  "n_incumbents_with_probs": 35,
+  "n_breaking_at_900ms": 34,
+  "jev_900ms": {
+    "incumbent": "jev",
+    "incumbent_acc": 88.0,
+    "budget_ms": 900.0,
+    "best_single_partner": "drex-max",
+    "best_single_guaranteed_acc": 94.67,
+    "two_specialist_guaranteed_acc": 96.87,
+    "gap_pp": 2.203,
+    "breaks_active_contact": true,
+    "bracketing_partners": [
+      "drex-max",
+      "claude-opus-4-8"
+    ],
+    "boot_pos_frac": 1.0,
+    "boot_ci95_pp": [
+      1.1,
+      2.7
+    ],
+    "partner_drex-max": {
+      "mean_ms": 265.1,
+      "verif_acc": 94.67
+    },
+    "partner_claude-opus-4-8": {
+      "mean_ms": 1610.1,
+      "verif_acc": 99.33
+    }
+  },
+  "reax_reversal": {
+    "incumbent": "reax-1",
+    "p_low_conf": 0.0267,
+    "nominal_100ms_gap_pp": 0.116,
+    "top_cost_inflations": [
+      [
+        "claude-opus-4-8",
+        {
+          "mean_ms": 1610.1,
+          "escalated_ms": 3175.8,
+          "ratio": 1.972
+        }
+      ],
+      [
+        "gliner-decide",
+        {
+          "mean_ms": 404.4,
+          "escalated_ms": 571.6,
+          "ratio": 1.413
+        }
+      ],
+      [
+        "jevk5",
+        {
+          "mean_ms": 310.9,
+          "escalated_ms": 386.3,
+          "ratio": 1.242
+        }
+      ],
+      [
+        "clm",
+        {
+          "mean_ms": 71.1,
+          "escalated_ms": 85.5,
+          "ratio": 1.204
+        }
+      ],
+      [
+        "liquid-d1-2",
+        {
+          "mean_ms": 299.4,
+          "escalated_ms": 355.3,
+          "ratio": 1.187
+        }
+      ]
+    ]
+  },
+  "incumbents": [
+    {
+      "incumbent": "clef-27b",
+      "incumbent_acc": 86.67,
+      "budget_ms": 900.0,
+      "best_single_partner": "drex-max",
+      "best_single_guaranteed_acc": 95.33,
+      "two_specialist_guaranteed_acc": 97.22,
+      "gap_pp": 1.888,
+      "breaks_active_contact": true,
+      "bracketing_partners": [
+        "drex-max",
+        "claude-opus-4-8"
+      ]
+    },
+    {
+      "incumbent": "clef-flash-9b",
+      "incumbent_acc": 69.11,
+      "budget_ms": 900.0,
+      "best_single_partner": "drex-max",
+      "best_single_guaranteed_acc": 96.67,
+      "two_specialist_guaranteed_acc": 97.93,
+      "gap_pp": 1.259,
+      "breaks_active_contact": true,
+      "bracketing_partners": [
+        "drex-max",
+        "claude-opus-4-8"
+      ]
+    },
+    {
+      "incumbent": "clm",
+      "incumbent_acc": 73.56,
+      "budget_ms": 900.0,
+      "best_single_partner": "drex-max",
+      "best_single_guaranteed_acc": 98.0,
+      "two_specialist_guaranteed_acc": 98.73,
+      "gap_pp": 0.734,
+      "breaks_active_contact": true,
+      "bracketing_partners": [
+        "drex-max",
+        "claude-opus-4-8"
+      ]
+    },
+    {
+      "incumbent": "decider-2b",
+      "incumbent_acc": 68.22,
+      "budget_ms": 900.0,
+      "best_single_partner": "liquid-d1-2-ultra",
+      "best_single_guaranteed_acc": 96.89,
+      "two_specialist_guaranteed_acc": 98.14,
+      "gap_pp": 1.253,
+      "breaks_active_contact": true,
+      "bracketing_partners": [
+        "liquid-d1-2-ultra",
+        "claude-opus-4-8"
+      ]
+    },
+    {
+      "incumbent": "decider-4b",
+      "incumbent_acc": 65.78,
+      "budget_ms": 900.0,
+      "best_single_partner": "drex-max",
+      "best_single_guaranteed_acc": 96.67,
+      "two_specialist_guaranteed_acc": 97.93,
+      "gap_pp": 1.259,
+      "breaks_active_contact": true,
+      "bracketing_partners": [
+        "drex-max",
+        "claude-opus-4-8"
+      ]
+    },
+    {
+      "incumbent": "drex-2",
+      "incumbent_acc": 84.0,
+      "budget_ms": 900.0,
+      "best_single_partner": "drex-max",
+      "best_single_guaranteed_acc": 95.33,
+      "two_specialist_guaranteed_acc": 97.22,
+      "gap_pp": 1.888,
+      "breaks_active_contact": true,
+      "bracketing_partners": [
+        "drex-max",
+        "claude-opus-4-8"
+      ]
+    },
+    {
+      "incumbent": "drex-max",
+      "incumbent_acc": 94.44,
+      "budget_ms": 900.0,
+      "best_single_partner": "claude-opus-4-8",
+      "best_single_guaranteed_acc": 97.18,
+      "two_specialist_guaranteed_acc": 97.18,
+      "gap_pp": 0.0,
+      "breaks_active_contact": false,
+      "bracketing_partners": null
+    },
+    {
+      "incumbent": "gemini-decision-1",
+      "incumbent_acc": 91.33,
+      "budget_ms": 900.0,
+      "best_single_partner": "claude-opus-4-8",
+      "best_single_guaranteed_acc": 95.82,
+      "two_specialist_guaranteed_acc": 96.88,
+      "gap_pp": 1.059,
+      "breaks_active_contact": true,
+      "bracketing_partners": [
+        "drex-max",
+        "claude-opus-4-8"
+      ]
+    },
+    {
+      "incumbent": "gliner-decide",
+      "incumbent_acc": 59.33,
+      "budget_ms": 900.0,
+      "best_single_partner": "drex-max",
+      "best_single_guaranteed_acc": 97.56,
+      "two_specialist_guaranteed_acc": 98.71,
+      "gap_pp": 1.154,
+      "breaks_active_contact": true,
+      "bracketing_partners": [
+        "drex-max",
+        "claude-opus-4-8"
+      ]
+    },
+    {
+      "incumbent": "imajev-4b",
+      "incumbent_acc": 78.22,
+      "budget_ms": 900.0,
+      "best_single_partner": "drex-max",
+      "best_single_guaranteed_acc": 96.44,
+      "two_specialist_guaranteed_acc": 97.81,
+      "gap_pp": 1.364,
+      "breaks_active_contact": true,
+      "bracketing_partners": [
+        "drex-max",
+        "claude-opus-4-8"
+      ]
+    },
+    {
+      "incumbent": "jev",
+      "incumbent_acc": 88.0,
+      "budget_ms": 900.0,
+      "best_single_partner": "drex-max",
+      "best_single_guaranteed_acc": 94.67,
+      "two_specialist_guaranteed_acc": 96.87,
+      "gap_pp": 2.203,
+      "breaks_active_contact": true,
+      "bracketing_partners": [
+        "drex-max",
+        "claude-opus-4-8"
+      ]
+    },
+    {
+      "incumbent": "jev-113",
+      "incumbent_acc": 86.22,
+      "budget_ms": 900.0,
+      "best_single_partner": "drex-max",
+      "best_single_guaranteed_acc": 94.67,
+      "two_specialist_guaranteed_acc": 96.87,
+      "gap_pp": 2.203,
+      "breaks_active_contact": true,
+      "bracketing_partners": [
+        "drex-max",
+        "claude-opus-4-8"
+      ]
+    },
+    {
+      "incumbent": "jevk5",
+      "incumbent_acc": 68.22,
+      "budget_ms": 900.0,
+      "best_single_partner": "drex-max",
+      "best_single_guaranteed_acc": 97.11,
+      "two_specialist_guaranteed_acc": 98.16,
+      "gap_pp": 1.049,
+      "breaks_active_contact": true,
+      "bracketing_partners": [
+        "drex-max",
+        "claude-opus-4-8"
+      ]
+    },
+    {
+      "incumbent": "julia-1",
+      "incumbent_acc": 73.11,
+      "budget_ms": 900.0,
+      "best_single_partner": "drex-max",
+      "best_single_guaranteed_acc": 97.78,
+      "two_specialist_guaranteed_acc": 98.51,
+      "gap_pp": 0.734,
+      "breaks_active_contact": true,
+      "bracketing_partners": [
+        "drex-max",
+        "claude-opus-4-8"
+      ]
+    },
+    {
+      "incumbent": "kev-4b",
+      "incumbent_acc": 58.22,
+      "budget_ms": 900.0,
+      "best_single_partner": "drex-max",
+      "best_single_guaranteed_acc": 97.11,
+      "two_specialist_guaranteed_acc": 98.16,
+      "gap_pp": 1.049,
+      "breaks_active_contact": true,
+      "bracketing_partners": [
+        "drex-max",
+        "claude-opus-4-8"
+      ]
+    },
+    {
+      "incumbent": "kev-9b",
+      "incumbent_acc": 64.22,
+      "budget_ms": 900.0,
+      "best_single_partner": "drex-max",
+      "best_single_guaranteed_acc": 97.33,
+      "two_specialist_guaranteed_acc": 98.28,
+      "gap_pp": 0.944,
+      "breaks_active_contact": true,
+      "bracketing_partners": [
+        "drex-max",
+        "claude-opus-4-8"
+      ]
+    },
+    {
+      "incumbent": "laya-typed",
+      "incumbent_acc": 64.67,
+      "budget_ms": 900.0,
+      "best_single_partner": "drex-max",
+      "best_single_guaranteed_acc": 97.11,
+      "two_specialist_guaranteed_acc": 98.37,
+      "gap_pp": 1.259,
+      "breaks_active_contact": true,
+      "bracketing_partners": [
+        "drex-max",
+        "claude-opus-4-8"
+      ]
+    },
+    {
+      "incumbent": "liquid-d1-2",
+      "incumbent_acc": 88.22,
+      "budget_ms": 900.0,
+      "best_single_partner": "drex-max",
+      "best_single_guaranteed_acc": 95.11,
+      "two_specialist_guaranteed_acc": 97.1,
+      "gap_pp": 1.993,
+      "breaks_active_contact": true,
+      "bracketing_partners": [
+        "drex-max",
+        "claude-opus-4-8"
+      ]
+    },
+    {
+      "incumbent": "liquid-d1-2-ultra",
+      "incumbent_acc": 93.11,
+      "budget_ms": 900.0,
+      "best_single_partner": "claude-opus-4-8",
+      "best_single_guaranteed_acc": 96.59,
+      "two_specialist_guaranteed_acc": 96.87,
+      "gap_pp": 0.28,
+      "breaks_active_contact": true,
+      "bracketing_partners": [
+        "drex-max",
+        "claude-opus-4-8"
+      ]
+    },
+    {
+      "incumbent": "ms-decision-1-1",
+      "incumbent_acc": 91.78,
+      "budget_ms": 900.0,
+      "best_single_partner": "claude-opus-4-8",
+      "best_single_guaranteed_acc": 96.0,
+      "two_specialist_guaranteed_acc": 96.99,
+      "gap_pp": 0.986,
+      "breaks_active_contact": true,
+      "bracketing_partners": [
+        "drex-max",
+        "claude-opus-4-8"
+      ]
+    },
+    {
+      "incumbent": "nimble-9b",
+      "incumbent_acc": 78.0,
+      "budget_ms": 900.0,
+      "best_single_partner": "drex-max",
+      "best_single_guaranteed_acc": 96.44,
+      "two_specialist_guaranteed_acc": 97.81,
+      "gap_pp": 1.364,
+      "breaks_active_contact": true,
+      "bracketing_partners": [
+        "drex-max",
+        "claude-opus-4-8"
+      ]
+    },
+    {
+      "incumbent": "openjev-flash-9b",
+      "incumbent_acc": 77.11,
+      "budget_ms": 900.0,
+      "best_single_partner": "drex-max",
+      "best_single_guaranteed_acc": 96.0,
+      "two_specialist_guaranteed_acc": 97.57,
+      "gap_pp": 1.573,
+      "breaks_active_contact": true,
+      "bracketing_partners": [
+        "drex-max",
+        "claude-opus-4-8"
+      ]
+    },
+    {
+      "incumbent": "pplx-decider",
+      "incumbent_acc": 92.44,
+      "budget_ms": 900.0,
+      "best_single_partner": "claude-opus-4-8",
+      "best_single_guaranteed_acc": 96.42,
+      "two_specialist_guaranteed_acc": 96.87,
+      "gap_pp": 0.45,
+      "breaks_active_contact": true,
+      "bracketing_partners": [
+        "drex-max",
+        "claude-opus-4-8"
+      ]
+    },
+    {
+      "incumbent": "pplx-decider-flash",
+      "incumbent_acc": 80.0,
+      "budget_ms": 900.0,
+      "best_single_partner": "drex-max",
+      "best_single_guaranteed_acc": 95.78,
+      "two_specialist_guaranteed_acc": 97.46,
+      "gap_pp": 1.678,
+      "breaks_active_contact": true,
+      "bracketing_partners": [
+        "drex-max",
+        "claude-opus-4-8"
+      ]
+    },
+    {
+      "incumbent": "reax-1",
+      "incumbent_acc": 92.89,
+      "budget_ms": 900.0,
+      "best_single_partner": "claude-opus-4-8",
+      "best_single_guaranteed_acc": 96.61,
+      "two_specialist_guaranteed_acc": 96.87,
+      "gap_pp": 0.255,
+      "breaks_active_contact": true,
+      "bracketing_partners": [
+        "drex-max",
+        "claude-opus-4-8"
+      ]
+    },
+    {
+      "incumbent": "s1-fast",
+      "incumbent_acc": 84.0,
+      "budget_ms": 900.0,
+      "best_single_partner": "drex-max",
+      "best_single_guaranteed_acc": 95.33,
+      "two_specialist_guaranteed_acc": 97.22,
+      "gap_pp": 1.888,
+      "breaks_active_contact": true,
+      "bracketing_partners": [
+        "drex-max",
+        "claude-opus-4-8"
+      ]
+    },
+    {
+      "incumbent": "s1-pro",
+      "incumbent_acc": 92.22,
+      "budget_ms": 900.0,
+      "best_single_partner": "claude-opus-4-8",
+      "best_single_guaranteed_acc": 96.2,
+      "two_specialist_guaranteed_acc": 97.1,
+      "gap_pp": 0.907,
+      "breaks_active_contact": true,
+      "bracketing_partners": [
+        "drex-max",
+        "claude-opus-4-8"
+      ]
+    },
+    {
+      "incumbent": "tev",
+      "incumbent_acc": 75.78,
+      "budget_ms": 900.0,
+      "best_single_partner": "drex-max",
+      "best_single_guaranteed_acc": 96.0,
+      "two_specialist_guaranteed_acc": 97.57,
+      "gap_pp": 1.573,
+      "breaks_active_contact": true,
+      "bracketing_partners": [
+        "drex-max",
+        "claude-opus-4-8"
+      ]
+    },
+    {
+      "incumbent": "yev0-35b-a3b",
+      "incumbent_acc": 88.67,
+      "budget_ms": 900.0,
+      "best_single_partner": "drex-max",
+      "best_single_guaranteed_acc": 95.11,
+      "two_specialist_guaranteed_acc": 97.1,
+      "gap_pp": 1.993,
+      "breaks_active_contact": true,
+      "bracketing_partners": [
+        "drex-max",
+        "claude-opus-4-8"
+      ]
+    },
+    {
+      "incumbent": "yev0-4b",
+      "incumbent_acc": 82.0,
+      "budget_ms": 900.0,
+      "best_single_partner": "drex-max",
+      "best_single_guaranteed_acc": 95.78,
+      "two_specialist_guaranteed_acc": 97.46,
+      "gap_pp": 1.678,
+      "breaks_active_contact": true,
+      "bracketing_partners": [
+        "drex-max",
+        "claude-opus-4-8"
+      ]
+    },
+    {
+      "incumbent": "yev1-4b",
+      "incumbent_acc": 79.78,
+      "budget_ms": 900.0,
+      "best_single_partner": "drex-max",
+      "best_single_guaranteed_acc": 95.78,
+      "two_specialist_guaranteed_acc": 97.46,
+      "gap_pp": 1.678,
+      "breaks_active_contact": true,
+      "bracketing_partners": [
+        "drex-max",
+        "claude-opus-4-8"
+      ]
+    },
+    {
+      "incumbent": "yev2-35b-a3b",
+      "incumbent_acc": 88.0,
+      "budget_ms": 900.0,
+      "best_single_partner": "drex-max",
+      "best_single_guaranteed_acc": 95.33,
+      "two_specialist_guaranteed_acc": 97.22,
+      "gap_pp": 1.888,
+      "breaks_active_contact": true,
+      "bracketing_partners": [
+        "drex-max",
+        "claude-opus-4-8"
+      ]
+    },
+    {
+      "incumbent": "yev2-35b-a3b-fp8",
+      "incumbent_acc": 87.56,
+      "budget_ms": 900.0,
+      "best_single_partner": "drex-max",
+      "best_single_guaranteed_acc": 95.11,
+      "two_specialist_guaranteed_acc": 97.1,
+      "gap_pp": 1.993,
+      "breaks_active_contact": true,
+      "bracketing_partners": [
+        "drex-max",
+        "claude-opus-4-8"
+      ]
+    },
+    {
+      "incumbent": "yev2-qwen36-35b-a3b-fp8",
+      "incumbent_acc": 89.11,
+      "budget_ms": 900.0,
+      "best_single_partner": "drex-max",
+      "best_single_guaranteed_acc": 95.33,
+      "two_specialist_guaranteed_acc": 97.29,
+      "gap_pp": 1.955,
+      "breaks_active_contact": true,
+      "bracketing_partners": [
+        "drex-max",
+        "claude-opus-4-8"
+      ]
+    },
+    {
+      "incumbent": "yev2-qwen36-35b-a3b-nvfp4",
+      "incumbent_acc": 85.11,
+      "budget_ms": 900.0,
+      "best_single_partner": "drex-max",
+      "best_single_guaranteed_acc": 94.67,
+      "two_specialist_guaranteed_acc": 96.87,
+      "gap_pp": 2.203,
+      "breaks_active_contact": true,
+      "bracketing_partners": [
+        "drex-max",
+        "claude-opus-4-8"
+      ]
+    }
+  ]
+}

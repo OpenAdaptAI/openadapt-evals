@@ -414,6 +414,55 @@ def active_contact_breaks_menu_collapse(
     return False, None, None
 
 
+def adaptive_cascade_collapse_common_price(
+    r_x: Sequence[float],
+    p_x: Sequence[float],
+    R_list: Sequence[float],
+    c: float,
+) -> float:
+    """Exact minimax guaranteed risk reduction for arbitrary-depth adaptive cascades at
+    common per-call price c >= 0 (Corollary 1):
+      G_adapt(c) = max(0, E[(r(X) - c)_+] - min_j R_j).
+    """
+    r = np.asarray(r_x, dtype=float)
+    p = np.asarray(p_x, dtype=float)
+    p = p / p.sum()
+    if len(R_list) == 0:
+        return 0.0
+    return max(0.0, float(np.sum(p * np.maximum(r - float(c), 0.0)) - min(float(v) for v in R_list)))
+
+
+def linial_nisan_small_menu_bound(J: int, k: int) -> tuple[float, np.ndarray]:
+    """Exact optimal worst-case ambiguity ratio C_{J,k} for order-k small-menu reports (Theorem 4):
+      C_{J,k} = min_{deg(p) <= k, p(0) = 0} { C : 1 <= p(n) <= C for n = 1..J }.
+    Solved exactly via HiGHS LP in binomial basis p(n) = sum_{s=1}^k c_s * binom(n, s).
+    Returns (C_{J,k}, polynomial_coeffs_in_binomial_basis).
+    """
+    if J < 1 or k < 1 or k > J:
+        raise ValueError(f"Require 1 <= k <= J, got J={J}, k={k}")
+    # Variables: [c_1..c_k, C]
+    c_obj = np.zeros(k + 1, dtype=float)
+    c_obj[k] = 1.0
+    # Constraints for n = 1..J:
+    #   -p(n) <= -1  (i.e. p(n) >= 1)
+    #    p(n) - C <= 0  (i.e. p(n) <= C)
+    A_ub = np.zeros((2 * J, k + 1), dtype=float)
+    b_ub = np.zeros(2 * J, dtype=float)
+    for idx, n_val in enumerate(range(1, J + 1)):
+        for s in range(1, k + 1):
+            b_ns = float(math.comb(n_val, s))
+            A_ub[idx, s - 1] = -b_ns
+            A_ub[J + idx, s - 1] = b_ns
+        b_ub[idx] = -1.0
+        A_ub[J + idx, k] = -1.0
+        b_ub[J + idx] = 0.0
+    bounds = [(None, None)] * k + [(1.0, None)]
+    res = linprog(c_obj, A_ub=A_ub, b_ub=b_ub, bounds=bounds, method="highs")
+    if not res.success:
+        raise RuntimeError(f"Linial-Nisan LP failed: {res.message}")
+    return float(res.x[k]), res.x[:k].copy()
+
+
 def floor_budget_mask(scores: Sequence[float], budget: float, seed: int = 2027) -> np.ndarray:
     """Select EXACT rational floor(budget * n) lowest-score items with deterministic tie-breaking."""
     sc = np.asarray(scores, dtype=float)

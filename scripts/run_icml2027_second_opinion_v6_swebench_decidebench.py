@@ -1,0 +1,340 @@
+#!/usr/bin/env python3
+"""ICML 2027 v6 archival runner: SWE-bench Verified conditional pricing &
+DecideBench v2 real-latency Theorem 2 breaking (with & without Claude Opus).
+
+Zero paid API spend; offline replay on public evaluation logs.
+Outputs: docs/eval_results/icml2027_second_opinion_v6_swebench_decidebench_dec2026.json
+"""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+OUT_PATH = (
+    REPO_ROOT
+    / "docs"
+    / "eval_results"
+    / "icml2027_second_opinion_v6_swebench_decidebench_dec2026.json"
+)
+SWE_DATA_PATH = Path("/Users/abrichr/oa/scratch/second_opinion_v51_pilot/swe_data.json")
+TABLES_PY_PATH = Path("/Users/abrichr/oa/scratch/second_opinion_empirical_20261215/tables.py")
+DECIDE_BOOT_PATH = (
+    REPO_ROOT
+    / "docs"
+    / "eval_results"
+    / "icml2027_second_opinion_v6_decidebench_dec2026.json"
+)
+
+
+def _run_swebench(seed: int = 2027, n_boot: int = 5000) -> dict[str, Any]:
+    raw = json.loads(SWE_DATA_PATH.read_text())
+    rows = raw["rows"]  # 500 x 3 x [resolved, api_calls, cost]
+    names = ["DeepSeek V3.2", "GPT-5.2", "GPT-5 mini"]
+    n = len(rows)
+    assert n == 500
+    # Shape: (3, 500, 3)
+    arr = np.array(rows, dtype=float).transpose(1, 0, 2)
+    rng = np.random.default_rng(seed)
+
+    pairs_order = [(2, 1), (2, 0), (0, 1), (0, 2), (1, 0), (1, 2)]
+    results = []
+    for i, j in pairs_order:
+        a = arr[i]  # (500, 3): resolved, calls, cost
+        b = arr[j]
+        # Deterministic lexical tie-break by original issue ID order
+        order = sorted(range(n), key=lambda t: (-a[t, 1], t))
+        top100 = order[:100]
+        bot100 = order[-100:]
+
+        def _stats(idxs: list[int]) -> dict[str, Any]:
+            rescued = int(np.sum((b[idxs, 0] > a[idxs, 0])))
+            regressed = int(np.sum((b[idxs, 0] < a[idxs, 0])))
+            cost = float(np.sum(b[idxs, 2]))
+            return {
+                "cost": round(cost, 6),
+                "rescued": rescued,
+                "regressed": regressed,
+                "net": rescued - regressed,
+            }
+
+        def _tie_avg(direction: int) -> dict[str, float]:
+            z = order if direction == 1 else list(reversed(order))
+            cutoff = a[z[99], 1]
+            above = [t for t in z if direction * (a[t, 1] - cutoff) > 0]
+            tied = [t for t in z if a[t, 1] == cutoff]
+            frac = (100 - len(above)) / len(tied)
+            v = _stats(above)
+            w = _stats(tied)
+            return {k: round(v[k] + frac * w[k], 6) for k in ("cost", "rescued", "regressed", "net")}
+
+        all_s = _stats(order)
+        hi = _stats(top100)
+        lo = _stats(bot100)
+        forecast = all_s["cost"] / 5.0
+        overspend_pct = 100.0 * (hi["cost"] / forecast - 1.0)
+        high_gain_pp = 100.0 * hi["net"] / n
+        unif_eq_count_pp = 100.0 * (all_s["net"] / 5.0) / n
+        unif_eq_cost_pp = 100.0 * (all_s["net"] * (hi["cost"] / all_s["cost"])) / n
+
+        # 5,000-resample instance-level paired bootstrap for fixed top-100 mask
+        # AND full re-ranking bootstrap (re-selecting top-100 inside each resample)
+        boot_overspend = np.empty(n_boot, dtype=float)
+        boot_high_gain = np.empty(n_boot, dtype=float)
+        boot_eq_count_diff = np.empty(n_boot, dtype=float)
+        boot_eq_cost_diff = np.empty(n_boot, dtype=float)
+
+        a_res, a_calls, b_res, b_cost = a[:, 0], a[:, 1], b[:, 0], b[:, 2]
+        net_vec = b_res - a_res
+        for r in range(n_boot):
+            idx = rng.integers(0, n, size=n)
+            # Re-rank top 100 by first-run calls inside resample
+            c_r = a_calls[idx]
+            # Use lexsort on (idx_pos, -c_r) for fast deterministic top-100
+            top_pos = np.argpartition(-c_r, 99)[:100]
+            top_idx = idx[top_pos]
+            tot_cost = float(np.sum(b_cost[idx]))
+            hi_cost = float(np.sum(b_cost[top_idx]))
+            tot_net = float(np.sum(net_vec[idx]))
+            hi_net = float(np.sum(net_vec[top_idx]))
+            fc = tot_cost / 5.0
+            boot_overspend[r] = 100.0 * (hi_cost / fc - 1.0) if fc > 0 else 0.0
+            hg = 100.0 * hi_net / n
+            uc = 100.0 * (tot_net / 5.0) / n
+            us = 100.0 * (tot_net * (hi_cost / tot_cost)) / n if tot_cost > 0 else 0.0
+            boot_high_gain[r] = hg
+            boot_eq_count_diff[r] = hg - uc
+            boot_eq_cost_diff[r] = hg - us
+
+        def _ci(arr_b: np.ndarray) -> list[float]:
+            lo_q, hi_q = np.percentile(arr_b, [2.5, 97.5])
+            return [round(float(lo_q), 3), round(float(hi_q), 3)]
+
+        results.append(
+            {
+                "first": names[i],
+                "partner": names[j],
+                "first_resolved": int(np.sum(a[:, 0])),
+                "partner_resolved": int(np.sum(b[:, 0])),
+                "first_total_cost_usd": round(float(np.sum(a[:, 2])), 4),
+                "partner_total_cost_usd": round(float(np.sum(b[:, 2])), 4),
+                "forecast_cost_usd": round(forecast, 4),
+                "high_top100": hi,
+                "low_bot100": lo,
+                "cost_spread_ratio": round(hi["cost"] / lo["cost"], 3),
+                "overspend_pct": round(overspend_pct, 2),
+                "overspend_pct_ci95": _ci(boot_overspend),
+                "high_gain_pp": round(high_gain_pp, 3),
+                "high_gain_pp_ci95": _ci(boot_high_gain),
+                "uniform_equal_count_pp": round(unif_eq_count_pp, 3),
+                "uniform_equal_cost_pp": round(unif_eq_cost_pp, 3),
+                "targeted_minus_unif_eq_count_pp": round(high_gain_pp - unif_eq_count_pp, 3),
+                "targeted_minus_unif_eq_count_ci95": _ci(boot_eq_count_diff),
+                "targeted_minus_unif_eq_cost_pp": round(high_gain_pp - unif_eq_cost_pp, 3),
+                "targeted_minus_unif_eq_cost_ci95": _ci(boot_eq_cost_diff),
+                "high_tie_average": _tie_avg(1),
+                "low_tie_average": _tie_avg(-1),
+            }
+        )
+
+    return {
+        "n_issues": n,
+        "runs": raw["runs"],
+        "blob_sha1": raw["sha"],
+        "n_boot": n_boot,
+        "pairs": results,
+    }
+
+
+def _upper_concave_hull(pts: list[tuple[float, float, str]]) -> list[tuple[float, float, str]]:
+    pts_s = sorted(pts, key=lambda p: (p[0], -p[1]))
+    h: list[tuple[float, float, str]] = []
+    for p in pts_s:
+        if h and (abs(p[0] - h[-1][0]) < 1e-12 or p[1] <= h[-1][1] + 1e-10):
+            continue
+        while len(h) > 1:
+            x, y, _ = h[-2]
+            w, z, _ = h[-1]
+            if (z - y) * (p[0] - w) > (p[1] - z) * (w - x) + 1e-10:
+                break
+            h.pop()
+        h.append(p)
+    return h
+
+
+def _eval_hull(h: list[tuple[float, float, str]], budget: float) -> float:
+    for i in range(1, len(h)):
+        if h[i][0] >= budget:
+            x, y, _ = h[i - 1]
+            u, v, _ = h[i]
+            return y + (budget - x) / (u - x) * (v - y)
+    return h[-1][1]
+
+
+def _run_decidebench_latency() -> dict[str, Any]:
+    raw = json.loads(
+        subprocess.check_output(
+            [sys.executable, "-S", "-B", str(TABLES_PY_PATH), "decide"],
+            text=True,
+        )
+    )
+    gold: str = raw["gold"]
+    n = len(gold)
+    models = {k: v for k, v in raw.items() if k not in ("gold", "pair", "cat")}
+    budgets = [100, 200, 500, 900]
+
+    def _compute(omit_opus: bool) -> dict[str, Any]:
+        ids = [k for k in sorted(models) if (not omit_opus) or ("opus" not in k)]
+        out: dict[str, Any] = {}
+        for mid in ids:
+            keys, x_str, _ = models[mid]
+            if "x" in x_str:
+                continue
+            y = [1 if keys[i] == gold[i] else 0 for i in range(n)]
+
+            def _stats_bits(bits: list[int]) -> tuple[list[int], list[int]]:
+                cnt = [0, 0]
+                corr = [0, 0]
+                for i, b in enumerate(bits):
+                    cnt[b] += 1
+                    corr[b] += y[i]
+                err = [min(corr[s], cnt[s] - corr[s]) for s in (0, 1)]
+                return cnt, err
+
+            x_bits = [int(ch) for ch in x_str]
+            counts, e = _stats_bits(x_bits)
+            menu = []
+            for k in ids:
+                if k == mid:
+                    continue
+                k_keys, _, k_lat = models[k]
+                k_bits = [1 if keys[i] == k_keys[i] else 0 for i in range(n)]
+                _, r_vec = _stats_bits(k_bits)
+                w = [0.0, 0.0]
+                for i in range(n):
+                    w[x_bits[i]] += k_lat[i] / n
+                menu.append({"k": k, "R": r_vec[0] + r_vec[1], "w": w, "mean": w[0] + w[1]})
+
+            def _solve(cond: bool) -> dict[str, Any]:
+                all_pts: list[tuple[float, float, str]] = [(0.0, 0.0, "stop")]
+                single_hulls = []
+                for m in menu:
+                    a_c, b_c = m["w"] if cond else [counts[0] / n * m["mean"], counts[1] / n * m["mean"]]
+                    pts = [
+                        (a_c, float(e[0] - m["R"]), f"{m['k']} 0"),
+                        (b_c, float(e[1] - m["R"]), f"{m['k']} 1"),
+                        (a_c + b_c, float(e[0] + e[1] - m["R"]), f"{m['k']} all"),
+                    ]
+                    single_hulls.append(_upper_concave_hull([(0.0, 0.0, "stop")] + pts))
+                    all_pts.extend(pts)
+                if cond:
+                    for m1 in menu:
+                        for m2 in menu:
+                            if m1["k"] != m2["k"]:
+                                all_pts.append(
+                                    (
+                                        m1["w"][0] + m2["w"][1],
+                                        float(e[0] + e[1] - m1["R"] - m2["R"]),
+                                        f"{m1['k']}+{m2['k']}",
+                                    )
+                                )
+                h = _upper_concave_hull(all_pts)
+                gaps = {}
+                for b in budgets:
+                    best_s = max(_eval_hull(sh, b) for sh in single_hulls)
+                    gaps[str(b)] = round((_eval_hull(h, b) - best_s) * 100.0 / n, 4)
+                return {"hull": [[round(p[0], 4), round(p[1], 4), p[2]] for p in h], "gaps_pp": gaps}
+
+            out[mid] = {
+                "counts": counts,
+                "errors": e,
+                "nominal_mean_price": _solve(False),
+                "conditional_state_price": _solve(True),
+            }
+        return out
+
+    all_res = _compute(omit_opus=False)
+    no_opus_res = _compute(omit_opus=True)
+
+    def _summarize(res: dict[str, Any]) -> dict[str, Any]:
+        summ = {}
+        for mode in ("nominal_mean_price", "conditional_state_price"):
+            by_b = {}
+            for b in budgets:
+                vals = [v[mode]["gaps_pp"][str(b)] for v in res.values()]
+                pos = [g for g in vals if g > 1e-6]
+                by_b[str(b)] = {
+                    "n_breaking": len(pos),
+                    "n_total": len(vals),
+                    "max_gap_pp": round(max(vals), 4) if vals else 0.0,
+                    "mean_pos_gap_pp": round(float(np.mean(pos)), 4) if pos else 0.0,
+                }
+            summ[mode] = by_b
+        return summ
+
+    # REAX 1 nominal 100 ms mixture actual conditional latency check
+    reax = all_res["reax-1"]
+    op_lat = models["claude-opus-4-8"][2]
+    reax_bits = models["reax-1"][1]
+    op_low_cond = sum(op_lat[i] for i in range(n) if reax_bits[i] == "0") / n
+    _, op_pt, drex_pt = reax["nominal_mean_price"]["hull"][:3]
+    p_mix = (100.0 - op_pt[0]) / (drex_pt[0] - op_pt[0])
+    reax_actual_ms = (1.0 - p_mix) * op_low_cond + p_mix * drex_pt[0]
+
+    # Attach existing 2,000-resample Jev 1.14 / REAX 1 bootstrap summary if present
+    boot_summary = {}
+    if DECIDE_BOOT_PATH.exists():
+        boot_raw = json.loads(DECIDE_BOOT_PATH.read_text())
+        boot_summary = {
+            "jev_1_14_900ms": boot_raw.get("jev_1_14_900ms"),
+            "reax_1_conditional_latency": boot_raw.get("reax_1_conditional_latency"),
+        }
+
+    return {
+        "n_items": n,
+        "n_models_total": len(models),
+        "n_valid_incumbents": len(all_res),
+        "budgets_ms": budgets,
+        "with_opus_summary": _summarize(all_res),
+        "without_opus_summary": _summarize(no_opus_res),
+        "reax_1_nominal_100ms_actual_conditional_ms": round(reax_actual_ms, 3),
+        "reax_1_low_conf_count": reax["counts"][0],
+        "bootstrap_highlights": boot_summary,
+    }
+
+
+def main() -> None:
+    payload = {
+        "meta": {
+            "script": Path(__file__).name,
+            "description": "ICML 2027 v6 archived SWE-bench Verified conditional pricing & DecideBench v2 real-latency Theorem 2 breaking",
+        },
+        "swebench_verified": _run_swebench(seed=2027, n_boot=5000),
+        "decidebench_v2": _run_decidebench_latency(),
+    }
+    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUT_PATH.write_text(json.dumps(payload, indent=2) + "\n")
+    print(f"Wrote {OUT_PATH}")
+    p0 = payload["swebench_verified"]["pairs"][0]
+    print(
+        f"SWE-bench hero ({p0['first']} -> {p0['partner']}): "
+        f"forecast=${p0['forecast_cost_usd']:.2f}, actual=${p0['high_top100']['cost']:.2f} "
+        f"(+{p0['overspend_pct']:.1f}% CI {p0['overspend_pct_ci95']}), "
+        f"spread={p0['cost_spread_ratio']}x, "
+        f"eq-count delta={p0['targeted_minus_unif_eq_count_pp']:+.3f}pp, "
+        f"eq-cost delta={p0['targeted_minus_unif_eq_cost_pp']:+.3f}pp"
+    )
+    db = payload["decidebench_v2"]
+    print("DecideBench with Opus (cond):", {k: v["n_breaking"] for k, v in db["with_opus_summary"]["conditional_state_price"].items()})
+    print("DecideBench without Opus (cond):", {k: v["n_breaking"] for k, v in db["without_opus_summary"]["conditional_state_price"].items()})
+    print("REAX 1 nominal 100ms actual conditional ms:", db["reax_1_nominal_100ms_actual_conditional_ms"])
+
+
+if __name__ == "__main__":
+    main()

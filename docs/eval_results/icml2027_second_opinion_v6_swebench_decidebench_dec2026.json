@@ -1,0 +1,483 @@
+{
+  "meta": {
+    "script": "run_icml2027_second_opinion_v6_swebench_decidebench.py",
+    "description": "ICML 2027 v6 archived SWE-bench Verified conditional pricing & DecideBench v2 real-latency Theorem 2 breaking"
+  },
+  "swebench_verified": {
+    "n_issues": 500,
+    "runs": [
+      "20260217_mini-v2.0.0_deepseek-3-2-high",
+      "20260217_mini-v2.0.0_gpt-5-2-high",
+      "20260217_mini-v2.0.0_gpt-5-mini"
+    ],
+    "blob_sha1": [
+      "ad4a0b8333a866bb11d1849be15a809866fc8191",
+      "cfdc6c07ad339e60e6d34b4d9050b85243b1bbc8",
+      "22de38049e86540c4d93ddfa2ec6f21664360820"
+    ],
+    "n_boot": 5000,
+    "pairs": [
+      {
+        "first": "GPT-5 mini",
+        "partner": "GPT-5.2",
+        "first_resolved": 281,
+        "partner_resolved": 364,
+        "first_total_cost_usd": 23.6006,
+        "partner_total_cost_usd": 236.7835,
+        "forecast_cost_usd": 47.3567,
+        "high_top100": {
+          "cost": 72.487707,
+          "rescued": 29,
+          "regressed": 5,
+          "net": 24
+        },
+        "low_bot100": {
+          "cost": 26.853637,
+          "rescued": 10,
+          "regressed": 0,
+          "net": 10
+        },
+        "cost_spread_ratio": 2.699,
+        "overspend_pct": 53.07,
+        "overspend_pct_ci95": [
+          37.29,
+          69.776
+        ],
+        "high_gain_pp": 4.8,
+        "high_gain_pp_ci95": [
+          2.4,
+          6.8
+        ],
+        "uniform_equal_count_pp": 3.32,
+        "uniform_equal_cost_pp": 5.082,
+        "targeted_minus_unif_eq_count_pp": 1.48,
+        "targeted_minus_unif_eq_count_ci95": [
+          -0.6,
+          3.12
+        ],
+        "targeted_minus_unif_eq_cost_pp": -0.282,
+        "targeted_minus_unif_eq_cost_ci95": [
+          -2.428,
+          1.473
+        ],
+        "high_tie_average": {
+          "cost": 72.484229,
+          "rescued": 29.333333,
+          "regressed": 5.722222,
+          "net": 23.611111
+        },
+        "low_tie_average": {
+          "cost": 26.606487,
+          "rescued": 9.947368,
+          "regressed": 0.0,
+          "net": 9.947368
+        }
+      },
+      {
+        "first": "GPT-5 mini",
+        "partner": "DeepSeek V3.2",
+        "first_resolved": 281,
+        "partner_resolved": 350,
+        "first_total_cost_usd": 23.6006,
+        "partner_total_cost_usd": 223.9232,
+        "forecast_cost_usd": 44.7846,
+        "high_top100": {
+          "cost": 62.916333,
+          "rescued": 25,
+          "regressed": 6,
+          "net": 19
+        },
+        "low_bot100": {
+          "cost": 27.344524,
+          "rescued": 12,
+          "regressed": 2,
+          "net": 10
+        },
+        "cost_spread_ratio": 2.301,
+        "overspend_pct": 40.49,
+        "overspend_pct_ci95": [
+          30.911,
+          60.788
+        ],
+        "high_gain_pp": 3.8,
+        "high_gain_pp_ci95": [
+          1.6,
+          5.8
+        ],
+        "uniform_equal_count_pp": 2.76,
+        "uniform_equal_cost_pp": 3.877,
+        "targeted_minus_unif_eq_count_pp": 1.04,
+        "targeted_minus_unif_eq_count_ci95": [
+          -0.92,
+          2.8
+        ],
+        "targeted_minus_unif_eq_cost_pp": -0.077,
+        "targeted_minus_unif_eq_cost_ci95": [
+          -2.176,
+          1.614
+        ],
+        "high_tie_average": {
+          "cost": 64.982752,
+          "rescued": 25.611111,
+          "regressed": 6.722222,
+          "net": 18.888889
+        },
+        "low_tie_average": {
+          "cost": 27.259388,
+          "rescued": 12.157895,
+          "regressed": 1.578947,
+          "net": 10.578947
+        }
+      },
+      {
+        "first": "DeepSeek V3.2",
+        "partner": "GPT-5.2",
+        "first_resolved": 350,
+        "partner_resolved": 364,
+        "first_total_cost_usd": 223.9232,
+        "partner_total_cost_usd": 236.7835,
+        "forecast_cost_usd": 47.3567,
+        "high_top100": {
+          "cost": 70.06658,
+          "rescued": 17,
+          "regressed": 6,
+          "net": 11
+        },
+        "low_bot100": {
+          "cost": 27.356043,
+          "rescued": 2,
+          "regressed": 0,
+          "net": 2
+        },
+        "cost_spread_ratio": 2.561,
+        "overspend_pct": 47.95,
+        "overspend_pct_ci95": [
+          34.016,
+          66.682
+        ],
+        "high_gain_pp": 2.2,
+        "high_gain_pp_ci95": [
+          0.4,
+          4.2
+        ],
+        "uniform_equal_count_pp": 0.56,
+        "uniform_equal_cost_pp": 0.829,
+        "targeted_minus_unif_eq_count_pp": 1.64,
+        "targeted_minus_unif_eq_count_ci95": [
+          0.16,
+          3.24
+        ],
+        "targeted_minus_unif_eq_cost_pp": 1.371,
+        "targeted_minus_unif_eq_cost_ci95": [
+          -0.102,
+          2.92
+        ],
+        "high_tie_average": {
+          "cost": 70.06658,
+          "rescued": 17.0,
+          "regressed": 6.0,
+          "net": 11.0
+        },
+        "low_tie_average": {
+          "cost": 27.239062,
+          "rescued": 2.0,
+          "regressed": 0.0,
+          "net": 2.0
+        }
+      },
+      {
+        "first": "DeepSeek V3.2",
+        "partner": "GPT-5 mini",
+        "first_resolved": 350,
+        "partner_resolved": 281,
+        "first_total_cost_usd": 223.9232,
+        "partner_total_cost_usd": 23.6006,
+        "forecast_cost_usd": 4.7201,
+        "high_top100": {
+          "cost": 7.204704,
+          "rescued": 11,
+          "regressed": 23,
+          "net": -12
+        },
+        "low_bot100": {
+          "cost": 3.042582,
+          "rescued": 0,
+          "regressed": 8,
+          "net": -8
+        },
+        "cost_spread_ratio": 2.368,
+        "overspend_pct": 52.64,
+        "overspend_pct_ci95": [
+          36.508,
+          66.062
+        ],
+        "high_gain_pp": -2.4,
+        "high_gain_pp_ci95": [
+          -4.6,
+          -0.2
+        ],
+        "uniform_equal_count_pp": -2.76,
+        "uniform_equal_cost_pp": -4.213,
+        "targeted_minus_unif_eq_count_pp": 0.36,
+        "targeted_minus_unif_eq_count_ci95": [
+          -1.6,
+          2.32
+        ],
+        "targeted_minus_unif_eq_cost_pp": 1.813,
+        "targeted_minus_unif_eq_cost_ci95": [
+          -0.12,
+          3.696
+        ],
+        "high_tie_average": {
+          "cost": 7.204704,
+          "rescued": 11.0,
+          "regressed": 23.0,
+          "net": -12.0
+        },
+        "low_tie_average": {
+          "cost": 3.033473,
+          "rescued": 0.0,
+          "regressed": 8.0,
+          "net": -8.0
+        }
+      },
+      {
+        "first": "GPT-5.2",
+        "partner": "DeepSeek V3.2",
+        "first_resolved": 364,
+        "partner_resolved": 350,
+        "first_total_cost_usd": 236.7835,
+        "partner_total_cost_usd": 223.9232,
+        "forecast_cost_usd": 44.7846,
+        "high_top100": {
+          "cost": 71.473858,
+          "rescued": 10,
+          "regressed": 13,
+          "net": -3
+        },
+        "low_bot100": {
+          "cost": 28.283805,
+          "rescued": 3,
+          "regressed": 3,
+          "net": 0
+        },
+        "cost_spread_ratio": 2.527,
+        "overspend_pct": 59.59,
+        "overspend_pct_ci95": [
+          43.462,
+          75.797
+        ],
+        "high_gain_pp": -0.6,
+        "high_gain_pp_ci95": [
+          -2.6,
+          1.2
+        ],
+        "uniform_equal_count_pp": -0.56,
+        "uniform_equal_cost_pp": -0.894,
+        "targeted_minus_unif_eq_count_pp": -0.04,
+        "targeted_minus_unif_eq_count_ci95": [
+          -1.64,
+          1.44
+        ],
+        "targeted_minus_unif_eq_cost_pp": 0.294,
+        "targeted_minus_unif_eq_cost_ci95": [
+          -1.217,
+          1.638
+        ],
+        "high_tie_average": {
+          "cost": 71.473857,
+          "rescued": 10.0,
+          "regressed": 13.0,
+          "net": -3.0
+        },
+        "low_tie_average": {
+          "cost": 27.630086,
+          "rescued": 3.0,
+          "regressed": 2.428571,
+          "net": 0.571429
+        }
+      },
+      {
+        "first": "GPT-5.2",
+        "partner": "GPT-5 mini",
+        "first_resolved": 364,
+        "partner_resolved": 281,
+        "first_total_cost_usd": 236.7835,
+        "partner_total_cost_usd": 23.6006,
+        "forecast_cost_usd": 4.7201,
+        "high_top100": {
+          "cost": 6.942263,
+          "rescued": 9,
+          "regressed": 30,
+          "net": -21
+        },
+        "low_bot100": {
+          "cost": 2.725297,
+          "rescued": 1,
+          "regressed": 7,
+          "net": -6
+        },
+        "cost_spread_ratio": 2.547,
+        "overspend_pct": 47.08,
+        "overspend_pct_ci95": [
+          33.296,
+          62.128
+        ],
+        "high_gain_pp": -4.2,
+        "high_gain_pp_ci95": [
+          -6.4,
+          -1.8
+        ],
+        "uniform_equal_count_pp": -3.32,
+        "uniform_equal_cost_pp": -4.883,
+        "targeted_minus_unif_eq_count_pp": -0.88,
+        "targeted_minus_unif_eq_count_ci95": [
+          -2.8,
+          1.12
+        ],
+        "targeted_minus_unif_eq_cost_pp": 0.683,
+        "targeted_minus_unif_eq_cost_ci95": [
+          -1.266,
+          2.767
+        ],
+        "high_tie_average": {
+          "cost": 6.942263,
+          "rescued": 9.0,
+          "regressed": 30.0,
+          "net": -21.0
+        },
+        "low_tie_average": {
+          "cost": 2.700672,
+          "rescued": 1.0,
+          "regressed": 7.0,
+          "net": -6.0
+        }
+      }
+    ]
+  },
+  "decidebench_v2": {
+    "n_items": 450,
+    "n_models_total": 37,
+    "n_valid_incumbents": 35,
+    "budgets_ms": [
+      100,
+      200,
+      500,
+      900
+    ],
+    "with_opus_summary": {
+      "nominal_mean_price": {
+        "100": {
+          "n_breaking": 2,
+          "n_total": 35,
+          "max_gap_pp": 0.1163,
+          "mean_pos_gap_pp": 0.1
+        },
+        "200": {
+          "n_breaking": 31,
+          "n_total": 35,
+          "max_gap_pp": 0.8424,
+          "mean_pos_gap_pp": 0.4441
+        },
+        "500": {
+          "n_breaking": 34,
+          "n_total": 35,
+          "max_gap_pp": 0.8228,
+          "mean_pos_gap_pp": 0.5935
+        },
+        "900": {
+          "n_breaking": 34,
+          "n_total": 35,
+          "max_gap_pp": 2.2029,
+          "mean_pos_gap_pp": 1.4011
+        }
+      },
+      "conditional_state_price": {
+        "100": {
+          "n_breaking": 0,
+          "n_total": 35,
+          "max_gap_pp": 0.0,
+          "mean_pos_gap_pp": 0.0
+        },
+        "200": {
+          "n_breaking": 29,
+          "n_total": 35,
+          "max_gap_pp": 0.8424,
+          "mean_pos_gap_pp": 0.4722
+        },
+        "500": {
+          "n_breaking": 34,
+          "n_total": 35,
+          "max_gap_pp": 0.8232,
+          "mean_pos_gap_pp": 0.6004
+        },
+        "900": {
+          "n_breaking": 34,
+          "n_total": 35,
+          "max_gap_pp": 2.2029,
+          "mean_pos_gap_pp": 1.4063
+        }
+      }
+    },
+    "without_opus_summary": {
+      "nominal_mean_price": {
+        "100": {
+          "n_breaking": 0,
+          "n_total": 35,
+          "max_gap_pp": 0.0,
+          "mean_pos_gap_pp": 0.0
+        },
+        "200": {
+          "n_breaking": 28,
+          "n_total": 35,
+          "max_gap_pp": 0.8424,
+          "mean_pos_gap_pp": 0.486
+        },
+        "500": {
+          "n_breaking": 0,
+          "n_total": 35,
+          "max_gap_pp": 0.0,
+          "mean_pos_gap_pp": 0.0
+        },
+        "900": {
+          "n_breaking": 0,
+          "n_total": 35,
+          "max_gap_pp": 0.0,
+          "mean_pos_gap_pp": 0.0
+        }
+      },
+      "conditional_state_price": {
+        "100": {
+          "n_breaking": 0,
+          "n_total": 35,
+          "max_gap_pp": 0.0,
+          "mean_pos_gap_pp": 0.0
+        },
+        "200": {
+          "n_breaking": 28,
+          "n_total": 35,
+          "max_gap_pp": 0.8424,
+          "mean_pos_gap_pp": 0.4863
+        },
+        "500": {
+          "n_breaking": 0,
+          "n_total": 35,
+          "max_gap_pp": 0.0,
+          "mean_pos_gap_pp": 0.0
+        },
+        "900": {
+          "n_breaking": 0,
+          "n_total": 35,
+          "max_gap_pp": 0.0,
+          "mean_pos_gap_pp": 0.0
+        }
+      }
+    },
+    "reax_1_nominal_100ms_actual_conditional_ms": 131.026,
+    "reax_1_low_conf_count": 12,
+    "bootstrap_highlights": {
+      "jev_1_14_900ms": null,
+      "reax_1_conditional_latency": null
+    }
+  }
+}
