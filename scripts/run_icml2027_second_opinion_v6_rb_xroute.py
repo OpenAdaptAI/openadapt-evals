@@ -90,9 +90,9 @@ def _archive_rewardbench_shared() -> dict[str, Any]:
         "selection_shared_2469": sel_sh.get("summary", sel_sh.get("weaker_menu", sel_sh)),
         "routing_shared_2469": {
             "reliability_20pct_matched": {
-                k: v for k, v in rt_sh.get("reliability_20pct_matched", {}).items() if k != "bins"
+                k: v for k, v in rt_sh["reliability_20pct_matched"].items() if k != "bins"
             },
-            "context_routing": rt_sh.get("context_routing", rt_sh.get("budgets", {})),
+            "context_aware_routing": rt_sh["context_aware_routing"],
         },
         "reporting_format_ablation_2469": {
             "unrestricted_27_partners_20pct": {
@@ -100,13 +100,11 @@ def _archive_rewardbench_shared() -> dict[str, Any]:
                 for k, v in mp["unrestricted_27_partners"]["20pct"].items()
                 if k != "per_incumbent"
             },
-            "weaker_menu_20pct": {
+            "weaker_partners_only_20pct": {
                 k: v
-                for k, v in mp.get("weaker_menu", {}).get("20pct", {}).items()
+                for k, v in mp["weaker_partners_only"]["20pct"].items()
                 if k != "per_incumbent"
-            }
-            if "weaker_menu" in mp
-            else {},
+            },
         },
         "label_efficiency_curve_keys": list(pilot.keys()),
         "label_efficiency_curve": label_curve[:10],

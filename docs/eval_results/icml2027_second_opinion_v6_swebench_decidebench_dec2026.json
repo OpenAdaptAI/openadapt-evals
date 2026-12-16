@@ -40,25 +40,25 @@
         "cost_spread_ratio": 2.699,
         "overspend_pct": 53.07,
         "overspend_pct_ci95": [
-          37.29,
-          69.776
+          37.508,
+          70.398
         ],
         "high_gain_pp": 4.8,
         "high_gain_pp_ci95": [
-          2.4,
+          2.6,
           6.8
         ],
         "uniform_equal_count_pp": 3.32,
         "uniform_equal_cost_pp": 5.082,
         "targeted_minus_unif_eq_count_pp": 1.48,
         "targeted_minus_unif_eq_count_ci95": [
-          -0.6,
-          3.12
+          -0.52,
+          3.24
         ],
         "targeted_minus_unif_eq_cost_pp": -0.282,
         "targeted_minus_unif_eq_cost_ci95": [
-          -2.428,
-          1.473
+          -2.385,
+          1.563
         ],
         "high_tie_average": {
           "cost": 72.484229,
@@ -96,25 +96,25 @@
         "cost_spread_ratio": 2.301,
         "overspend_pct": 40.49,
         "overspend_pct_ci95": [
-          30.911,
-          60.788
+          28.825,
+          57.819
         ],
         "high_gain_pp": 3.8,
         "high_gain_pp_ci95": [
           1.6,
-          5.8
+          5.805
         ],
         "uniform_equal_count_pp": 2.76,
         "uniform_equal_cost_pp": 3.877,
         "targeted_minus_unif_eq_count_pp": 1.04,
         "targeted_minus_unif_eq_count_ci95": [
-          -0.92,
-          2.8
+          -0.88,
+          2.84
         ],
         "targeted_minus_unif_eq_cost_pp": -0.077,
         "targeted_minus_unif_eq_cost_ci95": [
-          -2.176,
-          1.614
+          -2.135,
+          1.677
         ],
         "high_tie_average": {
           "cost": 64.982752,
@@ -152,8 +152,8 @@
         "cost_spread_ratio": 2.561,
         "overspend_pct": 47.95,
         "overspend_pct_ci95": [
-          34.016,
-          66.682
+          34.111,
+          66.913
         ],
         "high_gain_pp": 2.2,
         "high_gain_pp_ci95": [
@@ -165,12 +165,12 @@
         "targeted_minus_unif_eq_count_pp": 1.64,
         "targeted_minus_unif_eq_count_ci95": [
           0.16,
-          3.24
+          3.241
         ],
         "targeted_minus_unif_eq_cost_pp": 1.371,
         "targeted_minus_unif_eq_cost_ci95": [
-          -0.102,
-          2.92
+          -0.079,
+          2.93
         ],
         "high_tie_average": {
           "cost": 70.06658,
@@ -208,25 +208,25 @@
         "cost_spread_ratio": 2.368,
         "overspend_pct": 52.64,
         "overspend_pct_ci95": [
-          36.508,
-          66.062
+          36.216,
+          65.855
         ],
         "high_gain_pp": -2.4,
         "high_gain_pp_ci95": [
           -4.6,
-          -0.2
+          0.0
         ],
         "uniform_equal_count_pp": -2.76,
         "uniform_equal_cost_pp": -4.213,
         "targeted_minus_unif_eq_count_pp": 0.36,
         "targeted_minus_unif_eq_count_ci95": [
           -1.6,
-          2.32
+          2.361
         ],
         "targeted_minus_unif_eq_cost_pp": 1.813,
         "targeted_minus_unif_eq_cost_ci95": [
-          -0.12,
-          3.696
+          -0.149,
+          3.719
         ],
         "high_tie_average": {
           "cost": 7.204704,
@@ -264,8 +264,8 @@
         "cost_spread_ratio": 2.527,
         "overspend_pct": 59.59,
         "overspend_pct_ci95": [
-          43.462,
-          75.797
+          43.182,
+          75.713
         ],
         "high_gain_pp": -0.6,
         "high_gain_pp_ci95": [
@@ -276,13 +276,13 @@
         "uniform_equal_cost_pp": -0.894,
         "targeted_minus_unif_eq_count_pp": -0.04,
         "targeted_minus_unif_eq_count_ci95": [
-          -1.64,
-          1.44
+          -1.68,
+          1.4
         ],
         "targeted_minus_unif_eq_cost_pp": 0.294,
         "targeted_minus_unif_eq_cost_ci95": [
-          -1.217,
-          1.638
+          -1.245,
+          1.613
         ],
         "high_tie_average": {
           "cost": 71.473857,
@@ -320,8 +320,8 @@
         "cost_spread_ratio": 2.547,
         "overspend_pct": 47.08,
         "overspend_pct_ci95": [
-          33.296,
-          62.128
+          33.575,
+          62.184
         ],
         "high_gain_pp": -4.2,
         "high_gain_pp_ci95": [
@@ -332,13 +332,13 @@
         "uniform_equal_cost_pp": -4.883,
         "targeted_minus_unif_eq_count_pp": -0.88,
         "targeted_minus_unif_eq_count_ci95": [
-          -2.8,
-          1.12
+          -2.76,
+          1.161
         ],
         "targeted_minus_unif_eq_cost_pp": 0.683,
         "targeted_minus_unif_eq_cost_ci95": [
-          -1.266,
-          2.767
+          -1.218,
+          2.789
         ],
         "high_tie_average": {
           "cost": 6.942263,
@@ -357,6 +357,7 @@
   },
   "decidebench_v2": {
     "n_items": 450,
+    "n_pairs": 225,
     "n_models_total": 37,
     "n_valid_incumbents": 35,
     "budgets_ms": [
@@ -475,9 +476,20 @@
     },
     "reax_1_nominal_100ms_actual_conditional_ms": 131.026,
     "reax_1_low_conf_count": 12,
-    "bootstrap_highlights": {
-      "jev_1_14_900ms": null,
-      "reax_1_conditional_latency": null
+    "jev_1_14_900ms_pair_cluster_bootstrap": {
+      "n_boot": 2000,
+      "n_pair_clusters": 225,
+      "point_gap_pp": 2.2029,
+      "fixed_price_ci95_pp": [
+        1.162,
+        2.731
+      ],
+      "fixed_price_n_positive": 2000,
+      "conditional_price_ci95_pp": [
+        1.178,
+        2.765
+      ],
+      "conditional_price_n_positive": 2000
     }
   }
 }

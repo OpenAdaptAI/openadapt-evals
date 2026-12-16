@@ -242,18 +242,24 @@ def minimax_budgeted_frontier_lp(
         for j in range(J):
             A_ub[m, j * M + m] = 1.0
         b_ub[m] = 1.0
+    spend_scale = max(float(np.max(d)) if d.size else 0.0, float(budget), 1e-300)
     for j in range(J):
         for m in range(M):
             row = M + j * M + m
             A_ub[row, j * M + m] = 1.0
             A_ub[row, n_q + j] = -1.0
-            A_ub[M + n_q, j * M + m] = p[m] * d[j]
-    b_ub[M + n_q] = float(budget)
+            A_ub[M + n_q, j * M + m] = (p[m] * d[j]) / spend_scale
+    b_ub[M + n_q] = float(budget) / spend_scale
 
     res = linprog(c_obj, A_ub=A_ub, b_ub=b_ub, bounds=(0.0, 1.0), method="highs")
     if not res.success:
         raise RuntimeError(f"Budgeted minimax LP failed: {res.message}")
     q_mat = res.x[:n_q].reshape(J, M)
+    realized_spend = float(np.sum(q_mat * (d[:, None] * p[None, :])))
+    if realized_spend > float(budget) + 1e-7 * spend_scale:
+        raise RuntimeError(
+            f"Budgeted minimax LP violated spend budget: {realized_spend} > {budget}"
+        )
     return max(0.0, float(-res.fun)), q_mat
 
 
@@ -661,3 +667,59 @@ def evaluate_pairwise_second_opinion(
         "option_value_minus_first_pp": round((acc_ov - float(y1_te.mean())) * 100.0, 2),
         "option_value_minus_unc_pp": round((acc_ov - acc_unc) * 100.0, 2),
     }
+
+
+def solve_aligned_table_policy(
+    w_h: Sequence[float],
+    D_hj: Sequence[Sequence[float]],
+    budget: float,
+    c_hj: Sequence[Sequence[float]] | None = None,
+    submenu: Sequence[int] | None = None,
+) -> tuple[float, float, np.ndarray]:
+    """Leaderboard 2.0 reference solver for an aligned cell-by-partner table (Theorem 4):
+      max_{q_{hj} >= 0}  sum_{h, j in A} w_h q_{hj} D_{hj}
+      s.t.               sum_{j in A} q_{hj} <= 1              for all h
+                         sum_{h, j in A} w_h q_{hj} c_{hj} <= budget
+    Supports signed gains D_{hj} (automatically abstaining on negative cells) and
+    either unit costs (c_hj=None) or heterogeneous conditional escalated-case costs c_hj.
+    Returns (optimal_gain, realized_spend, q_matrix of shape (H, J)).
+    """
+    w = np.asarray(w_h, dtype=float)
+    w = w / w.sum()
+    D = np.asarray(D_hj, dtype=float)
+    H, J = D.shape
+    C = np.ones((H, J), dtype=float) if c_hj is None else np.asarray(c_hj, dtype=float)
+    if C.shape != (H, J):
+        raise ValueError(f"c_hj shape {C.shape} must match D_hj shape {(H, J)}")
+    active = list(range(J)) if submenu is None else [int(j) for j in submenu]
+    if not active or budget <= 0.0:
+        return 0.0, 0.0, np.zeros((H, J), dtype=float)
+
+    n_a = len(active)
+    n_vars = H * n_a
+    c_obj = np.zeros(n_vars, dtype=float)
+    A_ub = np.zeros((H + 1, n_vars), dtype=float)
+    b_ub = np.zeros(H + 1, dtype=float)
+    spend_scale = max(float(np.max(C[:, active])), float(budget), 1e-300)
+
+    for h in range(H):
+        b_ub[h] = 1.0
+        for idx_a, j in enumerate(active):
+            col = h * n_a + idx_a
+            c_obj[col] = -w[h] * D[h, j]
+            A_ub[h, col] = 1.0
+            A_ub[H, col] = (w[h] * C[h, j]) / spend_scale
+    b_ub[H] = float(budget) / spend_scale
+
+    res = linprog(c_obj, A_ub=A_ub, b_ub=b_ub, bounds=(0.0, 1.0), method="highs")
+    if not res.success:
+        raise RuntimeError(f"Aligned table LP failed: {res.message}")
+
+    q_full = np.zeros((H, J), dtype=float)
+    q_sub = res.x.reshape(H, n_a)
+    for idx_a, j in enumerate(active):
+        q_full[:, j] = q_sub[:, idx_a]
+
+    opt_gain = float(np.sum(w[:, None] * q_full * D))
+    realized_spend = float(np.sum(w[:, None] * q_full * C))
+    return opt_gain, realized_spend, q_full

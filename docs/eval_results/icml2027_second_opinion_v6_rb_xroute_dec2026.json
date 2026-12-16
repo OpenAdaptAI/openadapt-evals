@@ -1791,7 +1791,82 @@
           ]
         }
       },
-      "context_routing": {}
+      "context_aware_routing": {
+        "20pct": {
+          "budget": 0.2,
+          "foldwise_cap": 492,
+          "weaker_total": 378,
+          "mean_calls_pct": {
+            "scalar_unc": 16.11,
+            "context_unc": 16.83,
+            "theo_ov": 15.43,
+            "matched_theo_ov": 16.83
+          },
+          "mean_gain_over_first": {
+            "scalar_unc_cat2d": {
+              "mean_pp": 0.9122,
+              "ci95_pp": [
+                0.816,
+                1.008
+              ]
+            },
+            "context_unc_cat2d": {
+              "mean_pp": 1.0592,
+              "ci95_pp": [
+                0.936,
+                1.18
+              ]
+            },
+            "theo_ov_cat2d": {
+              "mean_pp": 1.3952,
+              "ci95_pp": [
+                1.287,
+                1.504
+              ]
+            },
+            "matched_theo_ov_cat2d": {
+              "mean_pp": 1.3957,
+              "ci95_pp": [
+                1.284,
+                1.508
+              ]
+            }
+          },
+          "paired_comparisons": {
+            "theo_ov_minus_scalar_unc": {
+              "mean_pp": 0.4831,
+              "ci95_pp": [
+                0.409,
+                0.558
+              ]
+            },
+            "theo_ov_minus_context_unc": {
+              "mean_pp": 0.3361,
+              "ci95_pp": [
+                0.261,
+                0.41
+              ]
+            },
+            "matched_theo_ov_minus_context_unc": {
+              "mean_pp": 0.3365,
+              "ci95_pp": [
+                0.266,
+                0.406
+              ]
+            }
+          },
+          "win_tie_loss_theo_ov_vs_context_unc": [
+            239,
+            13,
+            126
+          ],
+          "win_tie_loss_matched_ov_vs_context_unc": [
+            226,
+            61,
+            91
+          ]
+        }
+      }
     },
     "reporting_format_ablation_2469": {
       "unrestricted_27_partners_20pct": {
@@ -1867,7 +1942,79 @@
         "wins_port_vs_fixed": 25,
         "wins_port_vs_fixed_ctx": 10
       },
-      "weaker_menu_20pct": {}
+      "weaker_partners_only_20pct": {
+        "budget": 0.2,
+        "foldwise_cap": 492,
+        "n_incumbents": 28,
+        "mean_acc": {
+          "first_alone": 80.03,
+          "stand_top1_post": 81.68,
+          "fixed_matrix_post": 82.14,
+          "fixed_ctx_post": 83.43,
+          "aligned_portfolio": 83.59
+        },
+        "mean_calls_pct": {
+          "stand_top1_post": 18.0,
+          "fixed_matrix_post": 18.93,
+          "fixed_ctx_post": 19.09,
+          "aligned_portfolio": 19.22
+        },
+        "mean_distinct_partners_used": 5.68,
+        "paired_comparisons": {
+          "portfolio_minus_global_same_rows": {
+            "mean_pp": 1.2693,
+            "ci95_pp": [
+              1.091,
+              1.445
+            ]
+          },
+          "portfolio_minus_category_same_rows": {
+            "mean_pp": 0.1027,
+            "ci95_pp": [
+              -0.029,
+              0.236
+            ]
+          },
+          "portfolio_minus_first": {
+            "mean_pp": 3.5591,
+            "ci95_pp": [
+              3.301,
+              3.809
+            ]
+          },
+          "portfolio_minus_stand_top1": {
+            "mean_pp": 1.9065,
+            "ci95_pp": [
+              1.643,
+              2.162
+            ]
+          },
+          "portfolio_minus_fixed_matrix": {
+            "mean_pp": 1.4458,
+            "ci95_pp": [
+              1.195,
+              1.696
+            ]
+          },
+          "portfolio_minus_fixed_ctx": {
+            "mean_pp": 0.162,
+            "ci95_pp": [
+              0.027,
+              0.297
+            ]
+          },
+          "fixed_matrix_minus_stand_top1": {
+            "mean_pp": 0.4607,
+            "ci95_pp": [
+              0.32,
+              0.598
+            ]
+          }
+        },
+        "wins_port_vs_stand": 25,
+        "wins_port_vs_fixed": 23,
+        "wins_port_vs_fixed_ctx": 15
+      }
     },
     "label_efficiency_curve_keys": [
       "note",

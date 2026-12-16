@@ -94,10 +94,9 @@ def _run_swebench(seed: int = 2027, n_boot: int = 5000) -> dict[str, Any]:
         net_vec = b_res - a_res
         for r in range(n_boot):
             idx = rng.integers(0, n, size=n)
-            # Re-rank top 100 by first-run calls inside resample
+            # Exact lexical tie-breaking matching the point-estimate rule
             c_r = a_calls[idx]
-            # Use lexsort on (idx_pos, -c_r) for fast deterministic top-100
-            top_pos = np.argpartition(-c_r, 99)[:100]
+            top_pos = np.lexsort((idx, -c_r))[:100]
             top_idx = idx[top_pos]
             tot_cost = float(np.sum(b_cost[idx]))
             hi_cost = float(np.sum(b_cost[top_idx]))
@@ -287,17 +286,78 @@ def _run_decidebench_latency() -> dict[str, Any]:
     p_mix = (100.0 - op_pt[0]) / (drex_pt[0] - op_pt[0])
     reax_actual_ms = (1.0 - p_mix) * op_low_cond + p_mix * drex_pt[0]
 
-    # Attach existing 2,000-resample Jev 1.14 / REAX 1 bootstrap summary if present
-    boot_summary = {}
-    if DECIDE_BOOT_PATH.exists():
-        boot_raw = json.loads(DECIDE_BOOT_PATH.read_text())
-        boot_summary = {
-            "jev_1_14_900ms": boot_raw.get("jev_1_14_900ms"),
-            "reax_1_conditional_latency": boot_raw.get("reax_1_conditional_latency"),
-        }
+    # True 225-pair-cluster bootstrap (2,000 draws, seed 2027) for Jev 1.14 @ 900 ms
+    pair_ids = raw["pair"]
+    uniq_pairs = sorted(set(pair_ids))
+    pair_to_rows = {pid: [i for i, p in enumerate(pair_ids) if p == pid] for pid in uniq_pairs}
+    n_pairs = len(uniq_pairs)
+    rng_b = np.random.default_rng(2027)
+    n_boot_db = 2000
+    all_ids = sorted(models)
+    jev_key = "jev"
+    jev_keys, jev_x_str, _ = models[jev_key]
+    jev_y = np.array([1 if jev_keys[i] == gold[i] else 0 for i in range(n)], dtype=int)
+    jev_x = np.array([int(ch) for ch in jev_x_str], dtype=int)
+    comp_ids = [k for k in all_ids if k != jev_key]
+    comp_agree = np.array(
+        [[1 if jev_keys[i] == models[k][0][i] else 0 for i in range(n)] for k in comp_ids],
+        dtype=int,
+    )
+    comp_lat = np.array([models[k][2] for k in comp_ids], dtype=float)
+
+    def _jev_gap_on_rows(row_idx: np.ndarray, cond: bool) -> float:
+        m_n = len(row_idx)
+        y_s = jev_y[row_idx]
+        x_s = jev_x[row_idx]
+        cnt = [int(np.sum(x_s == 0)), int(np.sum(x_s == 1))]
+        c0 = int(np.sum(y_s[x_s == 0]))
+        c1 = int(np.sum(y_s[x_s == 1]))
+        e0, e1 = min(c0, cnt[0] - c0), min(c1, cnt[1] - c1)
+        all_pts: list[tuple[float, float, str]] = [(0.0, 0.0, "stop")]
+        single_hulls = []
+        menu_b = []
+        for idx_c in range(len(comp_ids)):
+            ag = comp_agree[idx_c, row_idx]
+            lt = comp_lat[idx_c, row_idx]
+            # Partner binary error risk R_j for verifying incumbent correctness
+            a0_m = ag == 0
+            a1_m = ag == 1
+            n0_a, n1_a = int(np.sum(a0_m)), int(np.sum(a1_m))
+            k0_a = int(np.sum(y_s[a0_m])) if n0_a else 0
+            k1_a = int(np.sum(y_s[a1_m])) if n1_a else 0
+            R_j = min(k0_a, n0_a - k0_a) + min(k1_a, n1_a - k1_a)
+            w0 = float(np.sum(lt[x_s == 0])) / m_n
+            w1 = float(np.sum(lt[x_s == 1])) / m_n
+            mean_c = w0 + w1
+            menu_b.append((R_j, w0, w1, mean_c))
+            a_c, b_c = (w0, w1) if cond else (cnt[0] / m_n * mean_c, cnt[1] / m_n * mean_c)
+            pts = [
+                (a_c, float(e0 - R_j), "0"),
+                (b_c, float(e1 - R_j), "1"),
+                (a_c + b_c, float(e0 + e1 - R_j), "all"),
+            ]
+            single_hulls.append(_upper_concave_hull([(0.0, 0.0, "stop")] + pts))
+            all_pts.extend(pts)
+        if cond:
+            for i1, (R1, w01, _, _) in enumerate(menu_b):
+                for i2, (R2, _, w12, _) in enumerate(menu_b):
+                    if i1 != i2:
+                        all_pts.append((w01 + w12, float(e0 + e1 - R1 - R2), "mix"))
+        h = _upper_concave_hull(all_pts)
+        best_s = max(_eval_hull(sh, 900.0) for sh in single_hulls)
+        return (_eval_hull(h, 900.0) - best_s) * 100.0 / m_n
+
+    boot_fixed = np.empty(n_boot_db, dtype=float)
+    boot_cond = np.empty(n_boot_db, dtype=float)
+    for b_i in range(n_boot_db):
+        sampled_pairs = rng_b.integers(0, n_pairs, size=n_pairs)
+        r_idx = np.array([row for pi in sampled_pairs for row in pair_to_rows[uniq_pairs[pi]]], dtype=int)
+        boot_fixed[b_i] = _jev_gap_on_rows(r_idx, cond=False)
+        boot_cond[b_i] = _jev_gap_on_rows(r_idx, cond=True)
 
     return {
         "n_items": n,
+        "n_pairs": n_pairs,
         "n_models_total": len(models),
         "n_valid_incumbents": len(all_res),
         "budgets_ms": budgets,
@@ -305,7 +365,15 @@ def _run_decidebench_latency() -> dict[str, Any]:
         "without_opus_summary": _summarize(no_opus_res),
         "reax_1_nominal_100ms_actual_conditional_ms": round(reax_actual_ms, 3),
         "reax_1_low_conf_count": reax["counts"][0],
-        "bootstrap_highlights": boot_summary,
+        "jev_1_14_900ms_pair_cluster_bootstrap": {
+            "n_boot": n_boot_db,
+            "n_pair_clusters": n_pairs,
+            "point_gap_pp": all_res[jev_key]["conditional_state_price"]["gaps_pp"]["900"],
+            "fixed_price_ci95_pp": [round(float(x), 3) for x in np.percentile(boot_fixed, [2.5, 97.5])],
+            "fixed_price_n_positive": int(np.sum(boot_fixed > 1e-6)),
+            "conditional_price_ci95_pp": [round(float(x), 3) for x in np.percentile(boot_cond, [2.5, 97.5])],
+            "conditional_price_n_positive": int(np.sum(boot_cond > 1e-6)),
+        },
     }
 
 

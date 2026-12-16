@@ -243,3 +243,47 @@ def test_theorem4_linial_nisan_bounds_and_corollary1_adaptive_collapse() -> None
         g_adapt = adaptive_cascade_collapse_common_price(r_x, p_x, R_list, c)
         g_t1, _ = minimax_leaderboard_guarantee_constant_price(r_x, p_x, R_list, [c] * J)
         assert abs(g_adapt - g_t1) < 1e-12
+
+
+def test_primal_budgeted_lp_tiny_price_scaling():
+    """Regression test for tiny-price LP scaling (r=0.5, R=0.2, d=1e-14, B=5e-15)."""
+    from openadapt_evals.prism.second_opinion import (
+        minimax_budgeted_frontier_dual,
+        minimax_budgeted_frontier_lp,
+    )
+
+    val_dual = minimax_budgeted_frontier_dual([0.5], [1.0], [0.2], [1e-14], 5e-15)
+    val_lp, q_mat = minimax_budgeted_frontier_lp([0.5], [1.0], [0.2], [1e-14], 5e-15)
+    assert abs(val_dual - 0.15) < 1e-12
+    assert abs(val_lp - 0.15) < 1e-12
+    assert abs(float(q_mat[0, 0]) - 0.5) < 1e-9
+
+
+def test_aligned_table_solver_and_2beps_regret_tightness():
+    """Verify Leaderboard 2.0 aligned-table solver: safe abstention, conditional costs,
+    and tight 2*B*eps regret witness (Theorem 4 Part 3)."""
+    from openadapt_evals.prism.second_opinion import solve_aligned_table_policy
+
+    # 1. Safe abstention on negative cells + heterogeneous conditional costs
+    w = [0.5, 0.5]
+    D = [[-0.05, 0.10], [0.20, -0.02]]
+    C = [[1.0, 2.0], [1.0, 1.0]]
+    gain, spend, q = solve_aligned_table_policy(w, D, budget=1.0, c_hj=C)
+    assert q[0, 0] < 1e-9 and q[1, 1] < 1e-9  # never calls negative-gain cells
+    assert abs(spend - 1.0) < 1e-9
+    # Cell 1 (D=0.20, C=1.0) has higher gain/cost (0.20) than Cell 0 j=1 (0.10/2.0=0.05):
+    # spend 0.5 on cell 1 (gain 0.10), remaining 0.5 on cell 0 j=1 (q=0.5, gain 0.025)
+    assert abs(gain - 0.125) < 1e-9
+
+    # 2. Tight 2*B*eps regret witness: 1 cell, 2 partners, strictly |D_hat - D_true| <= eps
+    eps = 0.03
+    delta = 1e-5
+    B = 0.25
+    D_true = [[2.0 * (eps - delta), 0.0]]
+    D_hat = [[eps - 2.0 * delta, eps]]
+    assert np.max(np.abs(np.array(D_hat) - np.array(D_true))) <= eps + 1e-12
+    opt_true, _, _ = solve_aligned_table_policy([1.0], D_true, budget=B)
+    _, _, q_hat = solve_aligned_table_policy([1.0], D_hat, budget=B)
+    val_hat_under_true = float(q_hat[0, 0] * D_true[0][0] + q_hat[0, 1] * D_true[0][1])
+    regret = opt_true - val_hat_under_true
+    assert abs(regret - 2.0 * B * (eps - delta)) < 1e-9
