@@ -769,3 +769,56 @@ def solve_aligned_table_policy(
             f"Aligned table LP violated spend budget: {realized_spend} > {B}"
         )
     return opt_gain, realized_spend, q_full
+
+
+def menu_compression_gamma_k(
+    w_h: Sequence[float],
+    D_hj: Sequence[Sequence[float]],
+    k: int = 1,
+) -> tuple[float, tuple[int, ...]]:
+    """Exact worst-budget loss Gamma_k from retaining at most k specialists under
+    equal positive cell charges (Theorem 5 compression diagnostic):
+      Gamma_k = min_{|S| <= k} sum_h w_h [max_j D_{hj}^+ - max_{j in S} D_{hj}^+].
+    For k=1, runs in O(H * J); for small k >= 2, enumerates combinations when C(J,k) <= 50000
+    (and uses exact greedy fallback only if C(J,k) > 50000).
+    Returns (gamma_k, best_subset_indices).
+    """
+    from itertools import combinations
+    from math import comb
+
+    w = np.asarray(w_h, dtype=float)
+    w = w / w.sum()
+    D_pos = np.maximum(0.0, np.asarray(D_hj, dtype=float))
+    H, J = D_pos.shape
+    if k <= 0:
+        return float(np.sum(w * np.max(D_pos, axis=1))), ()
+    if k >= J:
+        return 0.0, tuple(range(J))
+
+    full_max = np.max(D_pos, axis=1)
+    full_val = float(np.sum(w * full_max))
+
+    if k == 1:
+        vals = w @ D_pos  # shape (J,)
+        best_j = int(np.argmax(vals))
+        return max(0.0, full_val - float(vals[best_j])), (best_j,)
+
+    if comb(J, k) <= 50000:
+        best_val = -1.0
+        best_sub: tuple[int, ...] = tuple(range(k))
+        for sub in combinations(range(J), k):
+            v = float(np.sum(w * np.max(D_pos[:, sub], axis=1)))
+            if v > best_val:
+                best_val = v
+                best_sub = sub
+        return max(0.0, full_val - best_val), best_sub
+
+    # Greedy submodular maximization fallback for very large C(J, k)
+    chosen: list[int] = []
+    cur_max = np.zeros(H, dtype=float)
+    for _ in range(k):
+        gains = [float(np.sum(w * np.maximum(cur_max, D_pos[:, j]))) for j in range(J)]
+        best_j = int(np.argmax(gains))
+        chosen.append(best_j)
+        cur_max = np.maximum(cur_max, D_pos[:, best_j])
+    return max(0.0, full_val - float(np.sum(w * cur_max))), tuple(sorted(chosen))

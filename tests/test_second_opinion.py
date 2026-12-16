@@ -321,3 +321,33 @@ def test_aligned_table_solver_and_2beps_regret_tightness():
     val_hat_under_true = float(q_hat[0, 0] * D_true[0][0] + q_hat[0, 1] * D_true[0][1])
     regret = opt_true - val_hat_under_true
     assert abs(regret - 2.0 * B * (eps - delta)) < 1e-9
+
+
+def test_menu_compression_gamma_k():
+    """Verify exact Gamma_k compression diagnostic against explicit multi-budget LP sweep."""
+    from openadapt_evals.prism.second_opinion import (
+        menu_compression_gamma_k,
+        solve_aligned_table_policy,
+    )
+
+    # Non-additive 2x2 reversal: D = [[0.24, 0.0], [0.0, 0.24]], equal weights
+    w = [0.5, 0.5]
+    D = [[0.24, 0.0], [0.0, 0.24]]
+    g1, sub1 = menu_compression_gamma_k(w, D, k=1)
+    g2, sub2 = menu_compression_gamma_k(w, D, k=2)
+    assert abs(g1 - 0.12) < 1e-12 and len(sub1) == 1
+    assert abs(g2 - 0.0) < 1e-12 and sub2 == (0, 1)
+
+    # Cross-check against explicit budget sweep sup_B [F_J(B) - F_S(B)]
+    for B in (0.2, 0.5, 1.0):
+        f_full, _, _ = solve_aligned_table_policy(w, D, budget=B)
+        f_sub, _, _ = solve_aligned_table_policy(w, D, budget=B, submenu=list(sub1))
+        assert f_full - f_sub <= g1 + 1e-12
+    f_full1, _, _ = solve_aligned_table_policy(w, D, budget=1.0)
+    f_sub1, _, _ = solve_aligned_table_policy(w, D, budget=1.0, submenu=list(sub1))
+    assert abs((f_full1 - f_sub1) - g1) < 1e-12
+
+    # Adding a dominant specialist (0.30, 0.30) collapses Gamma_1 to 0!
+    D_exp = [[0.24, 0.0, 0.30], [0.0, 0.24, 0.30]]
+    g1_exp, sub1_exp = menu_compression_gamma_k(w, D_exp, k=1)
+    assert abs(g1_exp - 0.0) < 1e-12 and sub1_exp == (2,)
