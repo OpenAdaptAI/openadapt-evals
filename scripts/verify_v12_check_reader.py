@@ -14,6 +14,7 @@ import numpy as np
 from verify_v12_nine_count_reader import route
 from fractions import Fraction
 import json
+import sys
 from pathlib import Path
 
 DATA_DIR = Path(os.environ.get("CIFAR10_DATA_DIR", "scratch/v9_cifar10_data"))
@@ -135,3 +136,5 @@ for f in range(5):
     for name in ("accuracy_full", "accuracy_reader"):
         summary[name] = float(np.mean(summary[name]))
     print(json.dumps(summary), flush=True)
+    if summary["train_mismatch"] or summary["test_mismatch"] or summary["uncertified"]:
+        sys.exit(1)
