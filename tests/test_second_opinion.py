@@ -405,3 +405,11 @@ def test_adaptive_price_ratio_bound_and_identifiability_scaling() -> None:
     # when caller omits the constant-ones column from A (e.g. A=[[1], [0]]).
     bar_c, lo_c, hi_c, z_c = identifiability_certificate_interval([[1.0], [0.0]], [1.0, 1.0], delta=0.5)
     assert abs(bar_c - 1.0) < 1e-15 and abs(lo_c - 1.0) < 1e-12 and abs(hi_c - 1.0) < 1e-12 and abs(float(np.sum(z_c))) < 1e-12
+
+    # Tiny-scale objective (1e-12) & nonfinite input rejection
+    bar_t, lo_t, hi_t, _ = identifiability_certificate_interval([[1.0], [1.0]], [1e-12, -1e-12], delta=0.5)
+    assert abs(bar_t) < 1e-24 and abs(lo_t - (-5e-13)) < 1e-20 and abs(hi_t - 5e-13) < 1e-20
+    with pytest.raises(ValueError):
+        identifiability_certificate_interval([[1.0, float("nan")], [1.0, 0.0]], [1.0, -1.0], delta=0.5)
+    with pytest.raises(ValueError):
+        identifiability_certificate_interval([[1.0], [1.0]], [float("inf"), 0.0], delta=0.5)

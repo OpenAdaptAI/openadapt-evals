@@ -11,14 +11,17 @@ for key in (
 ):
     os.environ[key] = "1"
 import numpy as np
-from reader import route
+from verify_v12_nine_count_reader import route
 from fractions import Fraction
 import json
+from pathlib import Path
+
+DATA_DIR = Path(os.environ.get("CIFAR10_DATA_DIR", "scratch/v9_cifar10_data"))
 
 
 def read(pool, name):
     a = np.load(
-        "scratch/v9_cifar10_data/cifar10_" + pool + "__" + name + ".npy",
+        DATA_DIR / f"cifar10_{pool}__{name}.npy",
         mmap_mode="r",
         allow_pickle=False,
     )

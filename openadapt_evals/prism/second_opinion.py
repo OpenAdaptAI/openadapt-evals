@@ -965,11 +965,20 @@ def identifiability_certificate_interval(
     n = len(v_vec)
     if A_mat.ndim != 2 or A_mat.shape[0] != n:
         raise ValueError(f"A must have shape (n, m) with n={n}, got {A_mat.shape}")
+    if not np.all(np.isfinite(A_mat)):
+        raise ValueError("A must contain only finite values")
+    if not np.all(np.isfinite(v_vec)):
+        raise ValueError("v must contain only finite values")
     if not (0.0 <= delta <= 1.0) or not np.isfinite(delta):
         raise ValueError(f"delta must be finite in [0, 1], got {delta}")
     bar_v = float(np.mean(v_vec))
     if delta == 0.0 or n == 0:
         return bar_v, bar_v, bar_v, np.zeros(n, dtype=float)
+
+    v_scale = float(np.max(np.abs(v_vec)))
+    if v_scale == 0.0:
+        return bar_v, bar_v, bar_v, np.zeros(n, dtype=float)
+    v_norm = v_vec / v_scale
 
     # Always enforce probability normalization (1^T z = 0) so w^+ = (1 + delta z)/n sums to 1
     # even if the caller did not include an explicit constant-ones column in A.
@@ -982,7 +991,7 @@ def identifiability_certificate_interval(
     A_norm = A_with_ones[:, nz] / col_norms[nz]
 
     res = linprog(
-        c=-v_vec,
+        c=-v_norm,
         A_eq=A_norm.T,
         b_eq=np.zeros(A_norm.shape[1], dtype=float),
         bounds=(-1.0, 1.0),
