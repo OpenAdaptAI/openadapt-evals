@@ -841,12 +841,17 @@ def menu_compression_gamma_k(
             ) from exc
 
         # Variables: z_0..z_{J-1} (binary), x_{h,j} (continuous in [0,1]) for h in [H], j in [J]
-        # Maximize sum_{h,j} w_h * D_pos[h,j] * x_{h,j}
-        # s.t. sum_j z_j <= k, sum_j x_{h,j} <= 1, x_{h,j} - z_j <= 0
+        # Maximize sum_{h,j} (w_h * D_pos[h,j] / scale) * x_{h,j}
+        # Normalize objective coefficients so tiny-scale gains (e.g. 1e-6) do not fall below
+        # HiGHS feasibility/optimality tolerances.
+        weighted = w[:, None] * D_pos
+        obj_scale = float(np.max(weighted))
+        if obj_scale <= 0.0:
+            return 0.0, tuple(range(k))
         n_x = H * J
         n_vars = J + n_x
         c = np.zeros(n_vars, dtype=float)
-        c[J:] = -(w[:, None] * D_pos).ravel()
+        c[J:] = -(weighted / obj_scale).ravel()
 
         rows: list[int] = []
         cols: list[int] = []
@@ -921,3 +926,56 @@ def menu_compression_gamma_k(
         chosen_set.add(best_j)
         cur_max = np.maximum(cur_max, D_pos[:, best_j])
     return max(0.0, full_val - float(np.sum(w * cur_max))), tuple(sorted(chosen_list))
+
+
+def adaptive_price_ratio_bound(rho: float, kappa: float) -> float:
+    """Sharp universal upper bound on G_seq(B) - G_1(B) for arbitrary-depth adaptive
+    querying under heterogeneous positive prices with within-state price ratio
+    kappa = max_x [max_j d_j(x) / min_j d_j(x)] >= 1 and max binary Bayes risk
+    rho = ab / (a + b) > 0:
+        G_seq(B) - G_1(B) <= (rho / 4) * (1 - 1 / kappa).
+    """
+    if rho < 0.0:
+        raise ValueError(f"rho must be nonnegative, got {rho}")
+    if kappa < 1.0 - 1e-12:
+        raise ValueError(f"kappa must be >= 1, got {kappa}")
+    k = max(1.0, float(kappa))
+    return 0.25 * float(rho) * (1.0 - 1.0 / k)
+
+
+def identifiability_certificate_interval(
+    A: Sequence[Sequence[float]],
+    v: Sequence[float],
+    delta: float = 0.5,
+) -> tuple[float, float, float, np.ndarray]:
+    """Exact identifiability interval for policy contrast v under [1-delta, 1+delta]
+    reweightings preserving all reported summary columns A (A^T z = 0, ||z||_inf <= 1):
+        [bar_v - radius, bar_v + radius],  where radius = (delta / n) * max_{A^T z = 0, |z|<=1} v^T z.
+    Returns (bar_v, lo, hi, z_opt).
+    """
+    from scipy.optimize import linprog
+
+    A_mat = np.asarray(A, dtype=float)
+    v_vec = np.asarray(v, dtype=float).reshape(-1)
+    n = len(v_vec)
+    if A_mat.ndim != 2 or A_mat.shape[0] != n:
+        raise ValueError(f"A must have shape (n, m) with n={n}, got {A_mat.shape}")
+    if not (0.0 <= delta <= 1.0):
+        raise ValueError(f"delta must be in [0, 1], got {delta}")
+    bar_v = float(np.mean(v_vec))
+    if delta == 0.0 or n == 0:
+        return bar_v, bar_v, bar_v, np.zeros(n, dtype=float)
+
+    res = linprog(
+        c=-v_vec,
+        A_eq=A_mat.T,
+        b_eq=np.zeros(A_mat.shape[1], dtype=float),
+        bounds=(-1.0, 1.0),
+        method="highs",
+    )
+    if not res.success or res.x is None:
+        raise RuntimeError(f"Identifiability LP failed: {res.message}")
+    z_opt = np.asarray(res.x, dtype=float)
+    radius = (float(delta) / n) * float(v_vec @ z_opt)
+    radius = max(0.0, radius)
+    return bar_v, bar_v - radius, bar_v + radius, z_opt

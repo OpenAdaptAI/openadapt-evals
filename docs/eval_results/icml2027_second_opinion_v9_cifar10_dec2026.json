@@ -30,22 +30,27 @@
     "gamma_1_median_pp": 4.5875,
     "gamma_1_n_positive": 400,
     "gamma_1_total_fits": 400,
+    "heldout_true_gamma_1_mean_pp": 4.7813,
     "quotas": {
       "20pct": {
         "mean_acc_pct": {
           "incumbent": 57.5289,
           "task_risk": 62.3003,
           "class_cond": 62.951,
+          "overlap_ctrl": 63.1003,
           "full_aligned": 63.2536,
           "same_calls_top1": 62.3104,
+          "same_calls_overlap": 63.1178,
           "hindsight_single": 63.4155
         },
         "mean_calls_pct": {
           "incumbent": 0.0,
           "task_risk": 20.0,
           "class_cond": 20.0,
+          "overlap_ctrl": 20.0,
           "full_aligned": 20.0,
           "same_calls_top1": 20.0,
+          "same_calls_overlap": 20.0,
           "hindsight_single": 20.0
         },
         "full_minus_task_risk": {
@@ -60,6 +65,20 @@
           "ci95_pp": [
             0.218,
             0.388
+          ]
+        },
+        "full_minus_overlap_ctrl": {
+          "mean_pp": 0.1533,
+          "ci95_pp": [
+            0.083,
+            0.222
+          ]
+        },
+        "full_minus_same_calls_overlap": {
+          "mean_pp": 0.1359,
+          "ci95_pp": [
+            0.081,
+            0.19
           ]
         },
         "full_minus_hindsight_single": {
@@ -82,16 +101,20 @@
           "incumbent": 57.5289,
           "task_risk": 67.4473,
           "class_cond": 68.8773,
+          "overlap_ctrl": 69.4311,
           "full_aligned": 69.8021,
           "same_calls_top1": 67.3952,
+          "same_calls_overlap": 69.4218,
           "hindsight_single": 68.8923
         },
         "mean_calls_pct": {
           "incumbent": 0.0,
           "task_risk": 49.5766,
           "class_cond": 50.0,
+          "overlap_ctrl": 50.0,
           "full_aligned": 50.0,
           "same_calls_top1": 50.0,
+          "same_calls_overlap": 50.0,
           "hindsight_single": 49.7015
         },
         "full_minus_task_risk": {
@@ -106,6 +129,20 @@
           "ci95_pp": [
             0.745,
             1.116
+          ]
+        },
+        "full_minus_overlap_ctrl": {
+          "mean_pp": 0.371,
+          "ci95_pp": [
+            0.238,
+            0.508
+          ]
+        },
+        "full_minus_same_calls_overlap": {
+          "mean_pp": 0.3803,
+          "ci95_pp": [
+            0.249,
+            0.518
           ]
         },
         "full_minus_hindsight_single": {
@@ -128,16 +165,20 @@
           "incumbent": 57.5289,
           "task_risk": 70.29,
           "class_cond": 73.2707,
+          "overlap_ctrl": 74.2194,
           "full_aligned": 75.1157,
           "same_calls_top1": 69.2886,
+          "same_calls_overlap": 74.2205,
           "hindsight_single": 71.497
         },
         "mean_calls_pct": {
           "incumbent": 0.0,
           "task_risk": 73.6811,
           "class_cond": 97.4393,
+          "overlap_ctrl": 99.9206,
           "full_aligned": 98.5736,
           "same_calls_top1": 98.5736,
+          "same_calls_overlap": 98.5736,
           "hindsight_single": 76.2424
         },
         "full_minus_task_risk": {
@@ -152,6 +193,20 @@
           "ci95_pp": [
             1.556,
             2.13
+          ]
+        },
+        "full_minus_overlap_ctrl": {
+          "mean_pp": 0.8964,
+          "ci95_pp": [
+            0.661,
+            1.129
+          ]
+        },
+        "full_minus_same_calls_overlap": {
+          "mean_pp": 0.8952,
+          "ci95_pp": [
+            0.663,
+            1.129
           ]
         },
         "full_minus_hindsight_single": {
@@ -173,6 +228,7 @@
     "wins_50pct": {
       "full_vs_task_risk": 80,
       "full_vs_class_cond": 74,
+      "full_vs_overlap_ctrl": 68,
       "full_vs_hindsight_single": 70
     },
     "integrated_curve_exact": {
@@ -188,6 +244,13 @@
         "ci95_pp": [
           0.796,
           1.129
+        ]
+      },
+      "full_minus_overlap_ctrl": {
+        "mean_pp": 0.4471,
+        "ci95_pp": [
+          0.319,
+          0.578
         ]
       },
       "full_minus_hindsight_single": {
@@ -225,22 +288,27 @@
     "gamma_1_median_pp": 0.0,
     "gamma_1_n_positive": 13,
     "gamma_1_total_fits": 400,
+    "heldout_true_gamma_1_mean_pp": 0.0065,
     "quotas": {
       "20pct": {
         "mean_acc_pct": {
           "incumbent": 57.5289,
           "task_risk": 67.586,
           "class_cond": 67.6089,
+          "overlap_ctrl": 67.6181,
           "full_aligned": 67.6139,
           "same_calls_top1": 67.6139,
+          "same_calls_overlap": 67.6139,
           "hindsight_single": 67.7462
         },
         "mean_calls_pct": {
           "incumbent": 0.0,
           "task_risk": 20.0,
           "class_cond": 20.0,
+          "overlap_ctrl": 20.0,
           "full_aligned": 20.0,
           "same_calls_top1": 20.0,
+          "same_calls_overlap": 20.0,
           "hindsight_single": 20.0
         },
         "full_minus_task_risk": {
@@ -255,6 +323,20 @@
           "ci95_pp": [
             -0.023,
             0.037
+          ]
+        },
+        "full_minus_overlap_ctrl": {
+          "mean_pp": -0.0042,
+          "ci95_pp": [
+            -0.027,
+            0.023
+          ]
+        },
+        "full_minus_same_calls_overlap": {
+          "mean_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
           ]
         },
         "full_minus_hindsight_single": {
@@ -277,16 +359,20 @@
           "incumbent": 57.5289,
           "task_risk": 80.01,
           "class_cond": 80.0519,
+          "overlap_ctrl": 80.0369,
           "full_aligned": 80.0316,
           "same_calls_top1": 80.0316,
+          "same_calls_overlap": 80.0316,
           "hindsight_single": 80.2365
         },
         "mean_calls_pct": {
           "incumbent": 0.0,
           "task_risk": 50.0,
           "class_cond": 50.0,
+          "overlap_ctrl": 50.0,
           "full_aligned": 50.0,
           "same_calls_top1": 50.0,
+          "same_calls_overlap": 50.0,
           "hindsight_single": 50.0
         },
         "full_minus_task_risk": {
@@ -301,6 +387,20 @@
           "ci95_pp": [
             -0.049,
             0.006
+          ]
+        },
+        "full_minus_overlap_ctrl": {
+          "mean_pp": -0.0053,
+          "ci95_pp": [
+            -0.025,
+            0.014
+          ]
+        },
+        "full_minus_same_calls_overlap": {
+          "mean_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
           ]
         },
         "full_minus_hindsight_single": {
@@ -323,16 +423,20 @@
           "incumbent": 57.5289,
           "task_risk": 91.7352,
           "class_cond": 91.7591,
+          "overlap_ctrl": 91.8445,
           "full_aligned": 91.8455,
           "same_calls_top1": 91.8496,
+          "same_calls_overlap": 91.8455,
           "hindsight_single": 91.8544
         },
         "mean_calls_pct": {
           "incumbent": 0.0,
           "task_risk": 96.0805,
           "class_cond": 98.4898,
+          "overlap_ctrl": 99.9782,
           "full_aligned": 99.8796,
           "same_calls_top1": 99.8796,
+          "same_calls_overlap": 99.8796,
           "hindsight_single": 99.1248
         },
         "full_minus_task_risk": {
@@ -347,6 +451,20 @@
           "ci95_pp": [
             0.073,
             0.1
+          ]
+        },
+        "full_minus_overlap_ctrl": {
+          "mean_pp": 0.001,
+          "ci95_pp": [
+            -0.001,
+            0.003
+          ]
+        },
+        "full_minus_same_calls_overlap": {
+          "mean_pp": 0.0,
+          "ci95_pp": [
+            -0.002,
+            0.002
           ]
         },
         "full_minus_hindsight_single": {
@@ -368,6 +486,7 @@
     "wins_50pct": {
       "full_vs_task_risk": 28,
       "full_vs_class_cond": 17,
+      "full_vs_overlap_ctrl": 19,
       "full_vs_hindsight_single": 0
     },
     "integrated_curve_exact": {
@@ -383,6 +502,13 @@
         "ci95_pp": [
           -0.006,
           0.02
+        ]
+      },
+      "full_minus_overlap_ctrl": {
+        "mean_pp": -0.0037,
+        "ci95_pp": [
+          -0.014,
+          0.007
         ]
       },
       "full_minus_hindsight_single": {
@@ -402,9 +528,11 @@
         "partner_cap_rank": 16,
         "n_extra_strong": 0,
         "train_gamma1_pp": 1.0303,
+        "heldout_true_gamma1_pp": 1.2315,
         "heldout_100pct_full_minus_hindsight_single_pp": 0.675,
         "heldout_50pct_full_minus_task_risk_pp": 3.1197,
         "heldout_50pct_full_minus_class_cond_pp": 0.8804,
+        "heldout_50pct_full_minus_overlap_ctrl_pp": 0.3176,
         "heldout_integ_full_minus_task_risk_pp": 2.6871
       },
       {
@@ -412,9 +540,11 @@
         "partner_cap_rank": 24,
         "n_extra_strong": 0,
         "train_gamma1_pp": 1.815,
+        "heldout_true_gamma1_pp": 2.0461,
         "heldout_100pct_full_minus_hindsight_single_pp": 1.3417,
         "heldout_50pct_full_minus_task_risk_pp": 3.9773,
         "heldout_50pct_full_minus_class_cond_pp": 0.3932,
+        "heldout_50pct_full_minus_overlap_ctrl_pp": 0.1465,
         "heldout_integ_full_minus_task_risk_pp": 3.4603
       },
       {
@@ -422,9 +552,11 @@
         "partner_cap_rank": 32,
         "n_extra_strong": 0,
         "train_gamma1_pp": 3.7136,
+        "heldout_true_gamma1_pp": 3.9034,
         "heldout_100pct_full_minus_hindsight_single_pp": 3.3244,
         "heldout_50pct_full_minus_task_risk_pp": 5.9689,
         "heldout_50pct_full_minus_class_cond_pp": 0.624,
+        "heldout_50pct_full_minus_overlap_ctrl_pp": 0.4495,
         "heldout_integ_full_minus_task_risk_pp": 5.4234
       },
       {
@@ -432,9 +564,11 @@
         "partner_cap_rank": 40,
         "n_extra_strong": 0,
         "train_gamma1_pp": 4.056,
+        "heldout_true_gamma1_pp": 4.2865,
         "heldout_100pct_full_minus_hindsight_single_pp": 3.4315,
         "heldout_50pct_full_minus_task_risk_pp": 4.5147,
         "heldout_50pct_full_minus_class_cond_pp": 0.6202,
+        "heldout_50pct_full_minus_overlap_ctrl_pp": 0.4003,
         "heldout_integ_full_minus_task_risk_pp": 4.0921
       },
       {
@@ -442,9 +576,11 @@
         "partner_cap_rank": 48,
         "n_extra_strong": 0,
         "train_gamma1_pp": 4.4271,
+        "heldout_true_gamma1_pp": 4.7706,
         "heldout_100pct_full_minus_hindsight_single_pp": 3.4547,
         "heldout_50pct_full_minus_task_risk_pp": 3.8882,
         "heldout_50pct_full_minus_class_cond_pp": 0.8577,
+        "heldout_50pct_full_minus_overlap_ctrl_pp": 0.408,
         "heldout_integ_full_minus_task_risk_pp": 3.6052
       },
       {
@@ -452,9 +588,11 @@
         "partner_cap_rank": 56,
         "n_extra_strong": 0,
         "train_gamma1_pp": 4.4936,
+        "heldout_true_gamma1_pp": 4.7335,
         "heldout_100pct_full_minus_hindsight_single_pp": 3.1666,
         "heldout_50pct_full_minus_task_risk_pp": 4.5932,
         "heldout_50pct_full_minus_class_cond_pp": 1.1579,
+        "heldout_50pct_full_minus_overlap_ctrl_pp": 0.4702,
         "heldout_integ_full_minus_task_risk_pp": 4.2479
       },
       {
@@ -462,9 +600,11 @@
         "partner_cap_rank": 64,
         "n_extra_strong": 0,
         "train_gamma1_pp": 4.6751,
+        "heldout_true_gamma1_pp": 5.0166,
         "heldout_100pct_full_minus_hindsight_single_pp": 3.4352,
         "heldout_50pct_full_minus_task_risk_pp": 3.7248,
         "heldout_50pct_full_minus_class_cond_pp": 0.909,
+        "heldout_50pct_full_minus_overlap_ctrl_pp": 0.249,
         "heldout_integ_full_minus_task_risk_pp": 3.5994
       },
       {
@@ -472,9 +612,11 @@
         "partner_cap_rank": 72,
         "n_extra_strong": 0,
         "train_gamma1_pp": 4.6303,
+        "heldout_true_gamma1_pp": 4.9701,
         "heldout_100pct_full_minus_hindsight_single_pp": 3.3561,
         "heldout_50pct_full_minus_task_risk_pp": 4.274,
         "heldout_50pct_full_minus_class_cond_pp": 1.1262,
+        "heldout_50pct_full_minus_overlap_ctrl_pp": 0.3744,
         "heldout_integ_full_minus_task_risk_pp": 3.9033
       },
       {
@@ -482,9 +624,11 @@
         "partner_cap_rank": 76,
         "n_extra_strong": 0,
         "train_gamma1_pp": 4.4418,
+        "heldout_true_gamma1_pp": 4.9384,
         "heldout_100pct_full_minus_hindsight_single_pp": 3.4689,
         "heldout_50pct_full_minus_task_risk_pp": 3.9172,
         "heldout_50pct_full_minus_class_cond_pp": 0.9844,
+        "heldout_50pct_full_minus_overlap_ctrl_pp": 0.3048,
         "heldout_integ_full_minus_task_risk_pp": 3.6692
       },
       {
@@ -492,9 +636,11 @@
         "partner_cap_rank": null,
         "n_extra_strong": 0,
         "train_gamma1_pp": 4.2746,
+        "heldout_true_gamma1_pp": 4.7813,
         "heldout_100pct_full_minus_hindsight_single_pp": 3.6187,
         "heldout_50pct_full_minus_task_risk_pp": 2.3548,
         "heldout_50pct_full_minus_class_cond_pp": 0.9249,
+        "heldout_50pct_full_minus_overlap_ctrl_pp": 0.371,
         "heldout_integ_full_minus_task_risk_pp": 2.4538
       },
       {
@@ -502,9 +648,11 @@
         "partner_cap_rank": null,
         "n_extra_strong": 1,
         "train_gamma1_pp": 0.0006,
+        "heldout_true_gamma1_pp": 0.0065,
         "heldout_100pct_full_minus_hindsight_single_pp": -0.0089,
         "heldout_50pct_full_minus_task_risk_pp": 0.0216,
         "heldout_50pct_full_minus_class_cond_pp": -0.0203,
+        "heldout_50pct_full_minus_overlap_ctrl_pp": -0.0053,
         "heldout_integ_full_minus_task_risk_pp": 0.0238
       },
       {
@@ -512,13 +660,22 @@
         "partner_cap_rank": null,
         "n_extra_strong": 5,
         "train_gamma1_pp": 0.2305,
+        "heldout_true_gamma1_pp": 0.6038,
         "heldout_100pct_full_minus_hindsight_single_pp": -0.3176,
         "heldout_50pct_full_minus_task_risk_pp": -0.0601,
         "heldout_50pct_full_minus_class_cond_pp": 0.0455,
+        "heldout_50pct_full_minus_overlap_ctrl_pp": -0.0402,
         "heldout_integ_full_minus_task_risk_pp": -0.0646
       }
     ],
-    "gamma1_vs_heldout_singleton_loss_100pct": {
+    "gamma1_vs_heldout_true_gamma1": {
+      "pearson_r": 0.9981,
+      "r_squared": 0.9961,
+      "spearman_rho": 0.951,
+      "slope": 1.0401,
+      "intercept": 0.1655
+    },
+    "gamma1_vs_heldout_full_minus_hindsight_single_100pct": {
       "pearson_r": 0.9853,
       "r_squared": 0.9708,
       "spearman_rho": 0.6853,
@@ -538,6 +695,13 @@
       "spearman_rho": 0.8252,
       "slope": 0.1763,
       "intercept": 0.1534
+    },
+    "gamma1_vs_heldout_full_minus_overlap_ctrl_50pct": {
+      "pearson_r": 0.8152,
+      "r_squared": 0.6645,
+      "spearman_rho": 0.4615,
+      "slope": 0.0757,
+      "intercept": 0.0487
     }
   },
   "hand_verifiable_reversal": {

@@ -372,3 +372,7 @@ def test_menu_compression_gamma_k():
     assert g_greedy > 0.03 and len(set(sub_greedy)) == 3
     g_exact, sub_exact = menu_compression_gamma_k(w7, D7, k=3, exact=True)
     assert abs(g_exact - 0.0) < 1e-12 and sub_exact == (1, 2, 3)
+
+    # Tiny-scale (1e-6) regression test for MILP objective normalization
+    g_tiny, sub_tiny = menu_compression_gamma_k(w7, D7 * 1e-6, k=3, exact=True)
+    assert abs(g_tiny - 0.0) < 1e-18 and sub_tiny == (1, 2, 3)

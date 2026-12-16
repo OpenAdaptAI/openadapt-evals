@@ -1,0 +1,132 @@
+{
+  "meta": {
+    "script": "run_icml2027_second_opinion_v11_moonshots.py",
+    "xroute_integer_upper_certificate_pp": 0.337439,
+    "xroute_integer_fraction": "275688443383/81700233204480"
+  },
+  "moonshot1_cifar10_identifiability_original_79": {
+    "regime": "original_79_partners",
+    "n_incumbents": 80,
+    "n_train_rows": 8000,
+    "mean_center_gap_pp": 1.0555,
+    "mean_radius_at_delta_050_pp": 3.1655,
+    "median_radius_at_delta_050_pp": 3.0929,
+    "strict_reversals": {
+      "delta_010": 10,
+      "delta_025": 69,
+      "delta_050": 80,
+      "delta_100": 80
+    },
+    "zero_radius_incumbents": 0,
+    "regret_lb_at_delta_050_pp": {
+      "mean": 1.055,
+      "median": 1.0665,
+      "max": 1.6787,
+      "n_positive": 80
+    },
+    "min_delta_for_reversal_among_reversible": {
+      "count": 80,
+      "median": 0.1646,
+      "p25": 0.1248,
+      "p75": 0.2078
+    },
+    "incumbent_27_witness": {
+      "center_gap_pp": 1.259,
+      "delta_050_lo_pp": -0.8888,
+      "delta_050_hi_pp": 3.4068,
+      "regret_lb_050_pp": 0.4444,
+      "zero_radius_sanity_check_pp": 0.0
+    }
+  },
+  "moonshot1_cifar10_identifiability_expanded_plus1": {
+    "regime": "expanded_plus_1_strong",
+    "n_incumbents": 80,
+    "n_train_rows": 8000,
+    "mean_center_gap_pp": 10.3455,
+    "mean_radius_at_delta_050_pp": 2.5838,
+    "median_radius_at_delta_050_pp": 2.6171,
+    "strict_reversals": {
+      "delta_010": 0,
+      "delta_025": 0,
+      "delta_050": 0,
+      "delta_100": 0
+    },
+    "zero_radius_incumbents": 0,
+    "regret_lb_at_delta_050_pp": {
+      "mean": 0.0,
+      "median": 0.0,
+      "max": 0.0,
+      "n_positive": 0
+    },
+    "min_delta_for_reversal_among_reversible": {
+      "count": 0,
+      "median": null,
+      "p25": null,
+      "p75": null
+    },
+    "incumbent_27_witness": {
+      "center_gap_pp": 11.1526,
+      "delta_050_lo_pp": 9.376,
+      "delta_050_hi_pp": 12.9292,
+      "regret_lb_050_pp": 0.0,
+      "zero_radius_sanity_check_pp": 0.0
+    }
+  },
+  "moonshot4_emocontext_replication": {
+    "n_total": 5509,
+    "n_train": 3305,
+    "n_test": 2204,
+    "n_models": 8,
+    "n_classes": 4,
+    "sha256": {
+      "emotion_detection__oracle.npy": "c0cacd2cb2fb775aacf8228b691b6931a1225ff5f1a27b94195681e5f5c6ba64",
+      "emotion_detection__predictions.npy": "8dd22a86d494ebf8b5b1d97c2f46f5c0105330293d5eec6994b1434f03be8b6f"
+    },
+    "gamma_1_mean_pp": 0.1664,
+    "mean_acc_50pct": {
+      "incumbent": 89.7516,
+      "task_risk": 91.5268,
+      "class_cond": 90.811,
+      "overlap_ctrl": 91.1132,
+      "full_aligned": 91.147,
+      "same_calls_overlap": 91.1243
+    },
+    "full_minus_task_risk_50pct": {
+      "mean_pp": -0.3798,
+      "ci95_pp": [
+        -0.738,
+        -0.034
+      ]
+    },
+    "full_minus_class_cond_50pct": {
+      "mean_pp": 0.3359,
+      "ci95_pp": [
+        0.006,
+        0.637
+      ]
+    },
+    "full_minus_overlap_ctrl_50pct": {
+      "mean_pp": 0.0337,
+      "ci95_pp": [
+        -0.127,
+        0.189
+      ]
+    },
+    "full_minus_same_calls_overlap_50pct": {
+      "mean_pp": 0.0227,
+      "ci95_pp": [
+        -0.113,
+        0.147
+      ]
+    },
+    "exact_integrated_full_minus_overlap": {
+      "mean_pp": 0.03,
+      "ci95_pp": [
+        -0.119,
+        0.174
+      ]
+    },
+    "wins_50pct_vs_overlap": 3,
+    "wins_50pct_vs_task_risk": 2
+  }
+}

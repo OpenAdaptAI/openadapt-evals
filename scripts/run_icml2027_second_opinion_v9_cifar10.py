@@ -63,8 +63,10 @@ def _load_dataset(data_dir: Path, prefix: str) -> tuple[np.ndarray, np.ndarray, 
         raise FileNotFoundError(f"Expected {pred_p} in {data_dir}")
     y_raw = np.load(oracle_p)
     P_raw = np.load(pred_p)
-    assert not np.isnan(y_raw).any(), f"NaN found in {oracle_p}"
-    assert not np.isnan(P_raw).any(), f"NaN found in {pred_p}"
+    assert np.all(np.isfinite(y_raw)), f"Non-finite values found in {oracle_p}"
+    assert np.all(np.isfinite(P_raw)), f"Non-finite values found in {pred_p}"
+    assert np.all(y_raw == np.floor(y_raw)), f"Non-integer oracle labels found in {oracle_p}"
+    assert np.all(P_raw == np.floor(P_raw)), f"Non-integer predictions found in {pred_p}"
     y = y_raw.astype(int).reshape(-1)
     P = P_raw.astype(int)
     if P.shape[0] != len(y) and P.shape[1] == len(y):
@@ -143,12 +145,25 @@ def _eval_regime(
     C_extra = (P_extra_pool == y[:, None]).astype(float) if P_extra_pool is not None else None
 
     budgets = [0.20, 0.50, 1.00]
-    methods = ("incumbent", "task_risk", "class_cond", "full_aligned", "same_calls_top1", "hindsight_single")
+    methods = (
+        "incumbent",
+        "task_risk",
+        "class_cond",
+        "overlap_ctrl",
+        "full_aligned",
+        "same_calls_top1",
+        "same_calls_overlap",
+        "hindsight_single",
+    )
     acc_by_q = {m: np.zeros((len(budgets), N), dtype=float) for m in methods}
     calls_by_q = {m: np.zeros((len(budgets), M), dtype=float) for m in methods}
     inc_acc_50 = {m: np.zeros(M, dtype=float) for m in methods}
-    integ_acc = {m: np.zeros(N, dtype=float) for m in ("task_risk", "class_cond", "full_aligned", "hindsight_single")}
+    integ_acc = {
+        m: np.zeros(N, dtype=float)
+        for m in ("task_risk", "class_cond", "overlap_ctrl", "full_aligned", "hindsight_single")
+    }
     gamma1_list: list[float] = []
+    gamma1_te_list: list[float] = []
     fold_extra_indices: list[list[int]] = []
 
     for f in range(n_folds):
@@ -215,6 +230,33 @@ def _eval_regime(
                         conf_hy[h, y_cls] = np.mean(y_tr[hm] == y_cls)
             D_ci = (conf_hy @ rec_jy) - p0_h[:, None]
 
+            # 2b. Stronger class-and-correctness overlap control:
+            # D_overlap[h, j] = sum_{y,c} P(y,c|h) P(C_j=1 | Y=y, C_0=c) - p0_h
+            # Captures all information in a full item-by-model correctness matrix + confusion matrix,
+            # discarding only *which wrong class* the incumbent emitted.
+            D_ov = np.zeros((10, J), dtype=float)
+            p_j_yc = np.zeros((10, 2, J), dtype=float)
+            for y_cls in range(10):
+                for c_val in (0, 1):
+                    mask_yc = (y_tr == y_cls) & (c0_tr == c_val)
+                    if np.any(mask_yc):
+                        p_j_yc[y_cls, c_val] = C_p_tr[mask_yc].mean(axis=0)
+                    else:
+                        p_j_yc[y_cls, c_val] = rec_jy[y_cls]
+            for h in range(10):
+                hm = h_tr == h
+                if np.any(hm):
+                    acc_h = np.zeros(J, dtype=float)
+                    for y_cls in range(10):
+                        # If y == h, c0 == 1; if y != h, c0 == 0
+                        c_val = 1 if y_cls == h else 0
+                        w_yh = conf_hy[h, y_cls]
+                        if w_yh > 0.0:
+                            acc_h += w_yh * p_j_yc[y_cls, c_val]
+                    D_ov[h] = acc_h - p0_h[h]
+                else:
+                    D_ov[h] = p_j_glob - p0_h[h]
+
             # 3. Full aligned table: D_full[h, j] = E[c_j - c_0 | h]
             D_full = np.zeros((10, J), dtype=float)
             for h in range(10):
@@ -232,17 +274,21 @@ def _eval_regime(
             score_risk = D_tr_risk[np.arange(10), best_j_risk]
             best_j_ci = np.argmax(D_ci, axis=1)
             score_ci = D_ci[np.arange(10), best_j_ci]
+            best_j_ov = np.argmax(D_ov, axis=1)
+            score_ov = D_ov[np.arange(10), best_j_ov]
             best_j_full = np.argmax(D_full, axis=1)
             score_full = D_full[np.arange(10), best_j_full]
 
             # Observable held-out cell frequencies (NO test labels used!)
             w_te = np.array([np.mean(h_te == h) for h in range(10)], dtype=float)
-            # True test gains strictly for the hindsight single-partner upper bound
+            # True test gains strictly for the hindsight single-partner upper bound & true held-out Gamma_1
             D_te_true = np.zeros((10, J), dtype=float)
             for h in range(10):
                 hm = h_te == h
                 if np.any(hm):
                     D_te_true[h] = (C_p_te[hm] - c0_te[hm, None]).mean(axis=0)
+            g1_te, _ = menu_compression_gamma_k(w_te, D_te_true, k=1, exact=True)
+            gamma1_te_list.append(g1_te * 100.0)
 
             def _eval_policy_on_te(q_h: np.ndarray, chosen_j_h: np.ndarray) -> np.ndarray:
                 q_img = q_h[h_te]
@@ -254,13 +300,16 @@ def _eval_regime(
             for qi, b_val in enumerate(budgets):
                 q_r = _budgeted_allocation(w_te, score_risk, b_val, allow_stopping=True)
                 q_c = _budgeted_allocation(w_te, score_ci, b_val, allow_stopping=True)
+                q_ov = _budgeted_allocation(w_te, score_ov, b_val, allow_stopping=True)
                 q_f = _budgeted_allocation(w_te, score_full, b_val, allow_stopping=True)
 
                 v_inc = c0_te
                 v_r = _eval_policy_on_te(q_r, best_j_risk)
                 v_c = _eval_policy_on_te(q_c, best_j_ci)
+                v_ov = _eval_policy_on_te(q_ov, best_j_ov)
                 v_f = _eval_policy_on_te(q_f, best_j_full)
                 v_same = _eval_policy_on_te(q_f, np.full(10, top1_j, dtype=int))
+                v_same_ov = _eval_policy_on_te(q_f, best_j_ov)
 
                 # Hindsight best single partner at stopping-enabled budget b_val on test
                 best_hs_val = -1e9
@@ -279,8 +328,10 @@ def _eval_regime(
                     ("incumbent", v_inc, 0.0),
                     ("task_risk", v_r, float(np.sum(w_te * q_r))),
                     ("class_cond", v_c, float(np.sum(w_te * q_c))),
+                    ("overlap_ctrl", v_ov, float(np.sum(w_te * q_ov))),
                     ("full_aligned", v_f, float(np.sum(w_te * q_f))),
                     ("same_calls_top1", v_same, float(np.sum(w_te * q_f))),
+                    ("same_calls_overlap", v_same_ov, float(np.sum(w_te * q_f))),
                     ("hindsight_single", best_hs_vec, best_hs_calls),
                 ]:
                     acc_by_q[m_name][qi, te_idx] += vec / M
@@ -291,9 +342,11 @@ def _eval_regime(
             # Exact analytical integral over B in [0, 1] (stopping-enabled, zero grid error!)
             q_int_r = _exact_integrated_q(w_te, score_risk, allow_stopping=True)
             q_int_c = _exact_integrated_q(w_te, score_ci, allow_stopping=True)
+            q_int_ov = _exact_integrated_q(w_te, score_ov, allow_stopping=True)
             q_int_f = _exact_integrated_q(w_te, score_full, allow_stopping=True)
             integ_acc["task_risk"][te_idx] += _eval_policy_on_te(q_int_r, best_j_risk) / M
             integ_acc["class_cond"][te_idx] += _eval_policy_on_te(q_int_c, best_j_ci) / M
+            integ_acc["overlap_ctrl"][te_idx] += _eval_policy_on_te(q_int_ov, best_j_ov) / M
             integ_acc["full_aligned"][te_idx] += _eval_policy_on_te(q_int_f, best_j_full) / M
 
             # Exact analytical integral of hindsight single partner (best single j in hindsight per integral)
@@ -328,6 +381,10 @@ def _eval_regime(
             "mean_calls_pct": {m: round(float(calls_by_q[m][qi].mean() * 100.0), 4) for m in methods},
             "full_minus_task_risk": _ci_diff(acc_by_q["full_aligned"][qi], acc_by_q["task_risk"][qi]),
             "full_minus_class_cond": _ci_diff(acc_by_q["full_aligned"][qi], acc_by_q["class_cond"][qi]),
+            "full_minus_overlap_ctrl": _ci_diff(acc_by_q["full_aligned"][qi], acc_by_q["overlap_ctrl"][qi]),
+            "full_minus_same_calls_overlap": _ci_diff(
+                acc_by_q["full_aligned"][qi], acc_by_q["same_calls_overlap"][qi]
+            ),
             "full_minus_hindsight_single": _ci_diff(
                 acc_by_q["full_aligned"][qi], acc_by_q["hindsight_single"][qi]
             ),
@@ -346,10 +403,12 @@ def _eval_regime(
         "gamma_1_median_pp": round(float(np.median(gamma1_list)), 4),
         "gamma_1_n_positive": int(np.sum(np.array(gamma1_list) > 1e-6)),
         "gamma_1_total_fits": len(gamma1_list),
+        "heldout_true_gamma_1_mean_pp": round(float(np.mean(gamma1_te_list)), 4),
         "quotas": quota_out,
         "wins_50pct": {
             "full_vs_task_risk": int(np.sum(inc_acc_50["full_aligned"] > inc_acc_50["task_risk"] + 1e-12)),
             "full_vs_class_cond": int(np.sum(inc_acc_50["full_aligned"] > inc_acc_50["class_cond"] + 1e-12)),
+            "full_vs_overlap_ctrl": int(np.sum(inc_acc_50["full_aligned"] > inc_acc_50["overlap_ctrl"] + 1e-12)),
             "full_vs_hindsight_single": int(
                 np.sum(inc_acc_50["full_aligned"] > inc_acc_50["hindsight_single"] + 1e-12)
             ),
@@ -357,6 +416,7 @@ def _eval_regime(
         "integrated_curve_exact": {
             "full_minus_task_risk": _ci_diff(integ_acc["full_aligned"], integ_acc["task_risk"]),
             "full_minus_class_cond": _ci_diff(integ_acc["full_aligned"], integ_acc["class_cond"]),
+            "full_minus_overlap_ctrl": _ci_diff(integ_acc["full_aligned"], integ_acc["overlap_ctrl"]),
             "full_minus_hindsight_single": _ci_diff(integ_acc["full_aligned"], integ_acc["hindsight_single"]),
         },
     }
@@ -423,11 +483,13 @@ def _run_multimenu_sweep(y: np.ndarray, P4070: np.ndarray, P5592: np.ndarray) ->
                 "partner_cap_rank": cap,
                 "n_extra_strong": n_ext,
                 "train_gamma1_pp": r["gamma_1_mean_pp"],
+                "heldout_true_gamma1_pp": r["heldout_true_gamma_1_mean_pp"],
                 "heldout_100pct_full_minus_hindsight_single_pp": r["quotas"]["100pct"][
                     "full_minus_hindsight_single"
                 ]["mean_pp"],
                 "heldout_50pct_full_minus_task_risk_pp": r["quotas"]["50pct"]["full_minus_task_risk"]["mean_pp"],
                 "heldout_50pct_full_minus_class_cond_pp": r["quotas"]["50pct"]["full_minus_class_cond"]["mean_pp"],
+                "heldout_50pct_full_minus_overlap_ctrl_pp": r["quotas"]["50pct"]["full_minus_overlap_ctrl"]["mean_pp"],
                 "heldout_integ_full_minus_task_risk_pp": r["integrated_curve_exact"]["full_minus_task_risk"][
                     "mean_pp"
                 ],
@@ -435,9 +497,11 @@ def _run_multimenu_sweep(y: np.ndarray, P4070: np.ndarray, P5592: np.ndarray) ->
         )
 
     g_arr = np.array([row["train_gamma1_pp"] for row in rows], dtype=float)
+    gte_arr = np.array([row["heldout_true_gamma1_pp"] for row in rows], dtype=float)
     s_arr = np.array([row["heldout_100pct_full_minus_hindsight_single_pp"] for row in rows], dtype=float)
     t_arr = np.array([row["heldout_50pct_full_minus_task_risk_pp"] for row in rows], dtype=float)
     c_arr = np.array([row["heldout_50pct_full_minus_class_cond_pp"] for row in rows], dtype=float)
+    ov_arr = np.array([row["heldout_50pct_full_minus_overlap_ctrl_pp"] for row in rows], dtype=float)
 
     def _corr_stats(x: np.ndarray, y_v: np.ndarray) -> dict[str, float]:
         r_p = float(np.corrcoef(x, y_v)[0, 1])
@@ -457,9 +521,11 @@ def _run_multimenu_sweep(y: np.ndarray, P4070: np.ndarray, P5592: np.ndarray) ->
     return {
         "n_menus": len(rows),
         "menus": rows,
-        "gamma1_vs_heldout_singleton_loss_100pct": _corr_stats(g_arr, s_arr),
+        "gamma1_vs_heldout_true_gamma1": _corr_stats(g_arr, gte_arr),
+        "gamma1_vs_heldout_full_minus_hindsight_single_100pct": _corr_stats(g_arr, s_arr),
         "gamma1_vs_heldout_full_minus_task_risk_50pct": _corr_stats(g_arr, t_arr),
         "gamma1_vs_heldout_full_minus_class_cond_50pct": _corr_stats(g_arr, c_arr),
+        "gamma1_vs_heldout_full_minus_overlap_ctrl_50pct": _corr_stats(g_arr, ov_arr),
     }
 
 
@@ -478,13 +544,15 @@ def _write_table_and_fig(
         f"Incumbent alone (0\\% calls) & {q50_o['mean_acc_pct']['incumbent']:.2f}\\% & {q50_e['mean_acc_pct']['incumbent']:.2f}\\% \\\\",
         f"Task means + cell risk (50\\% cap; calls {q50_o['mean_calls_pct']['task_risk']:.1f}\\% / {q50_e['mean_calls_pct']['task_risk']:.1f}\\%) & {q50_o['mean_acc_pct']['task_risk']:.2f}\\% & {q50_e['mean_acc_pct']['task_risk']:.2f}\\% \\\\",
         f"Class-conditional marginal (50\\% cap; calls {q50_o['mean_calls_pct']['class_cond']:.1f}\\% / {q50_e['mean_calls_pct']['class_cond']:.1f}\\%) & {q50_o['mean_acc_pct']['class_cond']:.2f}\\% & {q50_e['mean_acc_pct']['class_cond']:.2f}\\% \\\\",
+        f"Class-\\&-correctness overlap control (50\\% cap; calls {q50_o['mean_calls_pct']['overlap_ctrl']:.1f}\\% / {q50_e['mean_calls_pct']['overlap_ctrl']:.1f}\\%) & {q50_o['mean_acc_pct']['overlap_ctrl']:.2f}\\% & {q50_e['mean_acc_pct']['overlap_ctrl']:.2f}\\% \\\\",
         f"\\textbf{{Full aligned Leaderboard 2.0}} (calls {q50_o['mean_calls_pct']['full_aligned']:.1f}\\% / {q50_e['mean_calls_pct']['full_aligned']:.1f}\\%) & \\textbf{{{q50_o['mean_acc_pct']['full_aligned']:.2f}\\%}} & \\textbf{{{q50_e['mean_acc_pct']['full_aligned']:.2f}\\%}} \\\\",
         "\\midrule",
         f"Full $-$ Task means + cell risk (50\\% cap) & \\textbf{{{_fmt(q50_o['full_minus_task_risk'])}}} ({res_orig['wins_50pct']['full_vs_task_risk']}/80) & {_fmt(q50_e['full_minus_task_risk'])} ({res_exp['wins_50pct']['full_vs_task_risk']}/80) \\\\",
         f"Full $-$ Class-conditional control (50\\% cap) & \\textbf{{{_fmt(q50_o['full_minus_class_cond'])}}} ({res_orig['wins_50pct']['full_vs_class_cond']}/80) & {_fmt(q50_e['full_minus_class_cond'])} ({res_exp['wins_50pct']['full_vs_class_cond']}/80) \\\\",
+        f"Full $-$ Class-\\&-correctness overlap (50\\% cap) & \\textbf{{{_fmt(q50_o['full_minus_overlap_ctrl'])}}} ({res_orig['wins_50pct']['full_vs_overlap_ctrl']}/80) & {_fmt(q50_e['full_minus_overlap_ctrl'])} ({res_exp['wins_50pct']['full_vs_overlap_ctrl']}/80) \\\\",
         f"Full $-$ Hindsight single-partner (50\\% cap) & \\textbf{{{_fmt(q50_o['full_minus_hindsight_single'])}}} & {_fmt(q50_e['full_minus_hindsight_single'])} \\\\",
         f"Full $-$ Same-calls standalone top-1 (50\\% cap) & \\textbf{{{_fmt(q50_o['full_minus_same_calls_top1'])}}} & {_fmt(q50_e['full_minus_same_calls_top1'])} \\\\",
-        f"Exact analytical integral $[0, 100\\%]$ vs.\\ task risk & \\textbf{{{_fmt(res_orig['integrated_curve_exact']['full_minus_task_risk'])}}} & {_fmt(res_exp['integrated_curve_exact']['full_minus_task_risk'])} \\\\",
+        f"Exact analytical integral $[0, 100\\%]$ vs.\\ task risk / overlap & \\textbf{{{res_orig['integrated_curve_exact']['full_minus_task_risk']['mean_pp']:+.2f} / {res_orig['integrated_curve_exact']['full_minus_overlap_ctrl']['mean_pp']:+.2f}}} & {res_exp['integrated_curve_exact']['full_minus_task_risk']['mean_pp']:+.2f} / {res_exp['integrated_curve_exact']['full_minus_overlap_ctrl']['mean_pp']:+.2f} \\\\",
         f"Compression diagnostic $\\Gamma_1$ (train mean; positive fits) & \\textbf{{{res_orig['gamma_1_mean_pp']:.2f}\\,pp}} ({res_orig['gamma_1_n_positive']}/400) & {res_exp['gamma_1_mean_pp']:.4f}\\,pp ({res_exp['gamma_1_n_positive']}/400) \\\\",
     ]
     (paper_dir / "tab6_v9_cifar10_auto.tex").write_text("\n".join(lines) + "\n")
@@ -547,8 +615,8 @@ def _write_table_and_fig(
     ax0.grid(axis="y", linestyle=":", alpha=0.4)
 
     # Panel (b)
-    comp_lbls = ["Same-calls\ntop-1", "Task means\n+ cell risk", "Class-cond.\nmarginal", "Hindsight\nsingle"]
-    comp_keys = ["full_minus_same_calls_top1", "full_minus_task_risk", "full_minus_class_cond", "full_minus_hindsight_single"]
+    comp_lbls = ["Task means\n+ cell risk", "Class-cond.\nmarginal", "Hindsight\nsingle", "Error-overlap\ncontrol"]
+    comp_keys = ["full_minus_task_risk", "full_minus_class_cond", "full_minus_hindsight_single", "full_minus_overlap_ctrl"]
     pts = [q50_o[k]["mean_pp"] for k in comp_keys]
     lo = [q50_o[k]["mean_pp"] - q50_o[k]["ci95_pp"][0] for k in comp_keys]
     hi = [q50_o[k]["ci95_pp"][1] - q50_o[k]["mean_pp"] for k in comp_keys]
@@ -564,19 +632,19 @@ def _write_table_and_fig(
         ax1.text(xi, p + h_e + 0.07, f"{p:+.2f}", ha="center", va="bottom", fontsize=7.4, fontweight="bold")
     ax1.grid(axis="y", linestyle=":", alpha=0.4)
 
-    # Panel (c): 12-menu predictive sweep
+    # Panel (c): 12-menu predictive sweep (true nonnegative held-out Gamma_1 + overlap gap)
     g_vals = np.array([row["train_gamma1_pp"] for row in sweep["menus"]])
-    s_vals = np.array([row["heldout_100pct_full_minus_hindsight_single_pp"] for row in sweep["menus"]])
-    c_vals = np.array([row["heldout_50pct_full_minus_class_cond_pp"] for row in sweep["menus"]])
-    st_s = sweep["gamma1_vs_heldout_singleton_loss_100pct"]
-    ax2.scatter(g_vals, s_vals, color=TEAL, s=34, zorder=4, label=f"vs. Hindsight single (r={st_s['pearson_r']:.2f})")
-    ax2.scatter(g_vals, c_vals, color=ORANGE, marker="s", s=26, zorder=4, label="vs. Class-cond. (50%)")
+    gte_vals = np.array([row["heldout_true_gamma1_pp"] for row in sweep["menus"]])
+    ov_vals = np.array([row["heldout_50pct_full_minus_overlap_ctrl_pp"] for row in sweep["menus"]])
+    st_g = sweep["gamma1_vs_heldout_true_gamma1"]
+    ax2.scatter(g_vals, gte_vals, color=TEAL, s=34, zorder=4, label=f"Held-out $\\Gamma_1$ (r={st_g['pearson_r']:.2f})")
+    ax2.scatter(g_vals, ov_vals, color=ORANGE, marker="s", s=26, zorder=4, label="vs. Overlap ctrl (50%)")
     xs_line = np.linspace(0.0, float(g_vals.max()) * 1.04, 50)
-    ax2.plot(xs_line, st_s["slope"] * xs_line + st_s["intercept"], color=TEAL, linestyle="--", linewidth=1.1, alpha=0.8)
+    ax2.plot(xs_line, st_g["slope"] * xs_line + st_g["intercept"], color=TEAL, linestyle="--", linewidth=1.1, alpha=0.8)
     ax2.axhline(0.0, color=INK, linewidth=0.7)
     ax2.set_xlabel("Train compression diagnostic $\\Gamma_1$ (pp)")
-    ax2.set_ylabel("Held-out advantage (pp)")
-    ax2.set_title("(c) 12-menu predictive sweep (CIFAR-10)", fontsize=8.4, fontweight="bold", loc="left", pad=6)
+    ax2.set_ylabel("Held-out $\\Gamma_1$ / overlap gain (pp)")
+    ax2.set_title("(c) 12-menu sweep (CIFAR-10)", fontsize=8.4, fontweight="bold", loc="left", pad=6)
     ax2.legend(frameon=False, fontsize=7.0, loc="upper left")
     ax2.grid(linestyle=":", alpha=0.4)
 
@@ -631,8 +699,12 @@ def main() -> None:
     print("Original 50% Full - HindsightSingle:", res_orig["quotas"]["50pct"]["full_minus_hindsight_single"])
     print("Original Exact Integrated vs TaskRisk:", res_orig["integrated_curve_exact"]["full_minus_task_risk"])
     print("Expanded 50% Full - TaskRisk:", res_exp["quotas"]["50pct"]["full_minus_task_risk"], "Gamma_1:", res_exp["gamma_1_mean_pp"], "pos:", res_exp["gamma_1_n_positive"])
-    print("12-Menu Sweep Gamma_1 vs Heldout Singleton Loss:", sweep["gamma1_vs_heldout_singleton_loss_100pct"])
-    print("12-Menu Sweep Gamma_1 vs Heldout ClassCond 50%:", sweep["gamma1_vs_heldout_full_minus_class_cond_50pct"])
+    print("Original 50% Full - OverlapCtrl:", res_orig["quotas"]["50pct"]["full_minus_overlap_ctrl"], "wins:", res_orig["wins_50pct"]["full_vs_overlap_ctrl"])
+    print("Original 50% Full - SameCallsOverlap:", res_orig["quotas"]["50pct"]["full_minus_same_calls_overlap"])
+    print("Original Exact Integrated vs OverlapCtrl:", res_orig["integrated_curve_exact"]["full_minus_overlap_ctrl"])
+    print("12-Menu Sweep Gamma_1 vs True Heldout Gamma_1:", sweep["gamma1_vs_heldout_true_gamma1"])
+    print("12-Menu Sweep Gamma_1 vs Heldout Full-HindsightSingle:", sweep["gamma1_vs_heldout_full_minus_hindsight_single_100pct"])
+    print("12-Menu Sweep Gamma_1 vs Heldout OverlapCtrl 50%:", sweep["gamma1_vs_heldout_full_minus_overlap_ctrl_50pct"])
 
 
 if __name__ == "__main__":
