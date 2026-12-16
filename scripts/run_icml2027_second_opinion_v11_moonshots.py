@@ -134,7 +134,10 @@ def _cifar_identifiability_sweep(
     unit_radii_pp: list[float] = []  # radius at delta = 1.0 (so radius(delta) = delta * unit_radius)
     regret_lb_050_pp: list[float] = []
     min_delta_rev: list[float | None] = []
+    max_eq_resid = 0.0
+    n_lps_solved = 0
     zero_radius_check_max = 0.0
+    zero_radius_check_ran = False
 
     for inc in range(M):
         other = [j for j in range(M) if j != inc]
@@ -196,21 +199,40 @@ def _cifar_identifiability_sweep(
                 bounds=(-1.0, 1.0),
                 method="highs",
             )
-            if res.success and res.fun is not None:
-                total_opt += max(0.0, float(-res.fun))
+            if not res.success or res.fun is None or res.x is None:
+                raise RuntimeError(f"LP failed for inc={inc}, y_cls={y_cls}, expanded={expanded}: {res.message}")
+            n_lps_solved += 1
+            eq_resid = float(np.max(np.abs(A_eq @ res.x)))
+            if eq_resid > 1e-7:
+                raise RuntimeError(f"Equality residual too large ({eq_resid}) for inc={inc}, y_cls={y_cls}")
+            max_eq_resid = max(max_eq_resid, eq_resid)
+            total_opt += max(0.0, float(-res.fun))
 
-            # Sanity check on inc == 27: adding aligned cell-action gain columns for best/second forces radius = 0
-            if inc == 27 and not expanded:
-                # Include v_y itself (a linear combination of aligned cell-partner indicators)
-                A_full = csc_matrix(np.vstack([A_eq.toarray(), v_y[None, :]]))
-                res_chk = linprog(
-                    c=-v_y,
-                    A_eq=A_full,
-                    b_eq=np.zeros(A_full.shape[0], dtype=float),
-                    bounds=(-1.0, 1.0),
-                    method="highs",
-                )
-                if res_chk.success and res_chk.fun is not None:
+            # Non-circular zero-radius sanity check on inc == 27 (BOTH regimes!):
+            # Build independent aligned cell-by-partner indicator columns 1{h_i == h} * Cp[i, j]
+            # for the active cell-partner pairs (best_j[h], second_j[h]) without passing v_y directly.
+            if inc == 27:
+                zero_radius_check_ran = True
+                aligned_rows = []
+                for h in range(10):
+                    if h == y_cls or q_h[h] <= 0.0:
+                        continue
+                    hm = (h_sub == h).astype(float)
+                    if not np.any(hm):
+                        continue
+                    for j_act in (int(best_j[h]), int(second_j[h])):
+                        aligned_rows.append(hm * Cp[idx, j_act].astype(float))
+                if aligned_rows:
+                    A_full = csc_matrix(np.vstack([A_eq.toarray(), np.vstack(aligned_rows)]))
+                    res_chk = linprog(
+                        c=-v_y,
+                        A_eq=A_full,
+                        b_eq=np.zeros(A_full.shape[0], dtype=float),
+                        bounds=(-1.0, 1.0),
+                        method="highs",
+                    )
+                    if not res_chk.success or res_chk.fun is None:
+                        raise RuntimeError(f"Zero-radius check LP failed: {res_chk.message}")
                     zero_radius_check_max = max(zero_radius_check_max, abs(float(res_chk.fun)) / n * 100.0)
 
         unit_rad_pp = (total_opt / n) * 100.0
@@ -237,6 +259,8 @@ def _cifar_identifiability_sweep(
         "regime": "expanded_plus_1_strong" if expanded else "original_79_partners",
         "n_incumbents": M,
         "n_train_rows": n,
+        "n_lps_solved": n_lps_solved,
+        "max_equality_residual": max_eq_resid,
         "mean_center_gap_pp": round(float(gaps_arr.mean()), 4),
         "mean_radius_at_delta_050_pp": round(float((0.50 * urad_arr).mean()), 4),
         "median_radius_at_delta_050_pp": round(float(np.median(0.50 * urad_arr)), 4),
@@ -264,8 +288,11 @@ def _cifar_identifiability_sweep(
             "delta_050_lo_pp": round(float(gaps_pp[27] - 0.50 * unit_radii_pp[27]), 4),
             "delta_050_hi_pp": round(float(gaps_pp[27] + 0.50 * unit_radii_pp[27]), 4),
             "regret_lb_050_pp": round(float(regret_lb_050_pp[27]), 4),
+            "zero_radius_sanity_check_ran": zero_radius_check_ran,
             "zero_radius_sanity_check_pp": round(float(zero_radius_check_max), 12),
         },
+        "per_incumbent_center_gap_pp": [round(float(x), 6) for x in gaps_pp],
+        "per_incumbent_unit_radius_pp": [round(float(x), 6) for x in unit_radii_pp],
     }
 
 

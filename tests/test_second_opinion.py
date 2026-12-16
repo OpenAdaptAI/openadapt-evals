@@ -376,3 +376,27 @@ def test_menu_compression_gamma_k():
     # Tiny-scale (1e-6) regression test for MILP objective normalization
     g_tiny, sub_tiny = menu_compression_gamma_k(w7, D7 * 1e-6, k=3, exact=True)
     assert abs(g_tiny - 0.0) < 1e-18 and sub_tiny == (1, 2, 3)
+
+
+def test_adaptive_price_ratio_bound_and_identifiability_scaling() -> None:
+    """Regression tests for Theorem 12 price-ratio bound (including NaN rejection) and
+    Proposition 3 identifiability_certificate_interval (including tiny-scale s=1e-12 columns)."""
+    import pytest
+    from openadapt_evals.prism.second_opinion import (
+        adaptive_price_ratio_bound,
+        identifiability_certificate_interval,
+    )
+
+    assert abs(adaptive_price_ratio_bound(0.5, 1.0) - 0.0) < 1e-15
+    assert abs(adaptive_price_ratio_bound(0.5, 2.0) - 0.0625) < 1e-15
+    assert abs(adaptive_price_ratio_bound(0.5, float("inf")) - 0.125) < 1e-15
+    with pytest.raises(ValueError):
+        adaptive_price_ratio_bound(0.5, float("nan"))
+    with pytest.raises(ValueError):
+        adaptive_price_ratio_bound(float("nan"), 2.0)
+
+    # Astra's s=1e-12 scaling counterexample: A = [[1, s], [1, -s]], v = [1, -1] => z = [0, 0]
+    for s in (1.0, 1e-12):
+        A = [[1.0, s], [1.0, -s]]
+        bar_v, lo, hi, z = identifiability_certificate_interval(A, [1.0, -1.0], delta=0.5)
+        assert abs(bar_v) < 1e-15 and abs(lo) < 1e-12 and abs(hi) < 1e-12 and np.max(np.abs(z)) < 1e-12

@@ -675,6 +675,13 @@
       "slope": 1.0401,
       "intercept": 0.1655
     },
+    "gamma1_vs_heldout_true_gamma1_orig_only_10": {
+      "pearson_r": 0.9973,
+      "r_squared": 0.9945,
+      "spearman_rho": 0.9152,
+      "slope": 1.0469,
+      "intercept": 0.1358
+    },
     "gamma1_vs_heldout_full_minus_hindsight_single_100pct": {
       "pearson_r": 0.9853,
       "r_squared": 0.9708,
@@ -702,6 +709,13 @@
       "spearman_rho": 0.4615,
       "slope": 0.0757,
       "intercept": 0.0487
+    },
+    "gamma1_vs_heldout_full_minus_overlap_ctrl_50pct_orig_only_10": {
+      "pearson_r": 0.4727,
+      "r_squared": 0.2234,
+      "spearman_rho": 0.0788,
+      "slope": 0.0362,
+      "intercept": 0.213
     }
   },
   "hand_verifiable_reversal": {

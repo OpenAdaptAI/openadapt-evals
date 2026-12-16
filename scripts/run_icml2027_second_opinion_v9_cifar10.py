@@ -522,10 +522,12 @@ def _run_multimenu_sweep(y: np.ndarray, P4070: np.ndarray, P5592: np.ndarray) ->
         "n_menus": len(rows),
         "menus": rows,
         "gamma1_vs_heldout_true_gamma1": _corr_stats(g_arr, gte_arr),
+        "gamma1_vs_heldout_true_gamma1_orig_only_10": _corr_stats(g_arr[:10], gte_arr[:10]),
         "gamma1_vs_heldout_full_minus_hindsight_single_100pct": _corr_stats(g_arr, s_arr),
         "gamma1_vs_heldout_full_minus_task_risk_50pct": _corr_stats(g_arr, t_arr),
         "gamma1_vs_heldout_full_minus_class_cond_50pct": _corr_stats(g_arr, c_arr),
         "gamma1_vs_heldout_full_minus_overlap_ctrl_50pct": _corr_stats(g_arr, ov_arr),
+        "gamma1_vs_heldout_full_minus_overlap_ctrl_50pct_orig_only_10": _corr_stats(g_arr[:10], ov_arr[:10]),
     }
 
 
@@ -637,7 +639,7 @@ def _write_table_and_fig(
     gte_vals = np.array([row["heldout_true_gamma1_pp"] for row in sweep["menus"]])
     ov_vals = np.array([row["heldout_50pct_full_minus_overlap_ctrl_pp"] for row in sweep["menus"]])
     st_g = sweep["gamma1_vs_heldout_true_gamma1"]
-    ax2.scatter(g_vals, gte_vals, color=TEAL, s=34, zorder=4, label=f"Held-out $\\Gamma_1$ (r={st_g['pearson_r']:.2f})")
+    ax2.scatter(g_vals, gte_vals, color=TEAL, s=34, zorder=4, label=f"Held-out $\\Gamma_1$ (r={st_g['pearson_r']:.3f})")
     ax2.scatter(g_vals, ov_vals, color=ORANGE, marker="s", s=26, zorder=4, label="vs. Overlap ctrl (50%)")
     xs_line = np.linspace(0.0, float(g_vals.max()) * 1.04, 50)
     ax2.plot(xs_line, st_g["slope"] * xs_line + st_g["intercept"], color=TEAL, linestyle="--", linewidth=1.1, alpha=0.8)

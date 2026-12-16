@@ -935,12 +935,16 @@ def adaptive_price_ratio_bound(rho: float, kappa: float) -> float:
     rho = ab / (a + b) > 0:
         G_seq(B) - G_1(B) <= (rho / 4) * (1 - 1 / kappa).
     """
-    if rho < 0.0:
-        raise ValueError(f"rho must be nonnegative, got {rho}")
-    if kappa < 1.0 - 1e-12:
-        raise ValueError(f"kappa must be >= 1, got {kappa}")
-    k = max(1.0, float(kappa))
-    return 0.25 * float(rho) * (1.0 - 1.0 / k)
+    rho_f = float(rho)
+    kappa_f = float(kappa)
+    if not np.isfinite(rho_f) or rho_f < 0.0:
+        raise ValueError(f"rho must be finite and nonnegative, got {rho}")
+    if np.isnan(kappa_f) or kappa_f < 1.0 - 1e-12:
+        raise ValueError(f"kappa must be >= 1 (or +inf), got {kappa}")
+    if np.isinf(kappa_f):
+        return 0.25 * rho_f
+    k = max(1.0, kappa_f)
+    return 0.25 * rho_f * (1.0 - 1.0 / k)
 
 
 def identifiability_certificate_interval(
@@ -951,6 +955,7 @@ def identifiability_certificate_interval(
     """Exact identifiability interval for policy contrast v under [1-delta, 1+delta]
     reweightings preserving all reported summary columns A (A^T z = 0, ||z||_inf <= 1):
         [bar_v - radius, bar_v + radius],  where radius = (delta / n) * max_{A^T z = 0, |z|<=1} v^T z.
+    Normalizes nonzero columns of A before solving and verifies equality residuals.
     Returns (bar_v, lo, hi, z_opt).
     """
     from scipy.optimize import linprog
@@ -960,22 +965,35 @@ def identifiability_certificate_interval(
     n = len(v_vec)
     if A_mat.ndim != 2 or A_mat.shape[0] != n:
         raise ValueError(f"A must have shape (n, m) with n={n}, got {A_mat.shape}")
-    if not (0.0 <= delta <= 1.0):
-        raise ValueError(f"delta must be in [0, 1], got {delta}")
+    if not (0.0 <= delta <= 1.0) or not np.isfinite(delta):
+        raise ValueError(f"delta must be finite in [0, 1], got {delta}")
     bar_v = float(np.mean(v_vec))
     if delta == 0.0 or n == 0:
         return bar_v, bar_v, bar_v, np.zeros(n, dtype=float)
 
+    # Normalize each nonzero column of A by its infinity norm so tiny-scale columns (e.g. 1e-12)
+    # cannot slip below HiGHS primal feasibility tolerances.
+    col_norms = np.max(np.abs(A_mat), axis=0)
+    nz = col_norms > 0.0
+    if not np.any(nz):
+        z_opt = np.where(v_vec >= 0.0, 1.0, -1.0)
+        radius = (float(delta) / n) * float(v_vec @ z_opt)
+        return bar_v, bar_v - radius, bar_v + radius, z_opt
+    A_norm = A_mat[:, nz] / col_norms[nz]
+
     res = linprog(
         c=-v_vec,
-        A_eq=A_mat.T,
-        b_eq=np.zeros(A_mat.shape[1], dtype=float),
+        A_eq=A_norm.T,
+        b_eq=np.zeros(A_norm.shape[1], dtype=float),
         bounds=(-1.0, 1.0),
         method="highs",
     )
     if not res.success or res.x is None:
         raise RuntimeError(f"Identifiability LP failed: {res.message}")
     z_opt = np.asarray(res.x, dtype=float)
+    max_resid = float(np.max(np.abs(A_norm.T @ z_opt)))
+    if max_resid > 1e-7:
+        raise RuntimeError(f"Identifiability LP violated normalized equality constraints: max_resid={max_resid}")
     radius = (float(delta) / n) * float(v_vec @ z_opt)
     radius = max(0.0, radius)
     return bar_v, bar_v - radius, bar_v + radius, z_opt
