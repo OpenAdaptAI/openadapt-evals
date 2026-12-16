@@ -971,15 +971,15 @@ def identifiability_certificate_interval(
     if delta == 0.0 or n == 0:
         return bar_v, bar_v, bar_v, np.zeros(n, dtype=float)
 
+    # Always enforce probability normalization (1^T z = 0) so w^+ = (1 + delta z)/n sums to 1
+    # even if the caller did not include an explicit constant-ones column in A.
+    A_with_ones = np.column_stack([np.ones(n, dtype=float), A_mat])
+
     # Normalize each nonzero column of A by its infinity norm so tiny-scale columns (e.g. 1e-12)
     # cannot slip below HiGHS primal feasibility tolerances.
-    col_norms = np.max(np.abs(A_mat), axis=0)
+    col_norms = np.max(np.abs(A_with_ones), axis=0)
     nz = col_norms > 0.0
-    if not np.any(nz):
-        z_opt = np.where(v_vec >= 0.0, 1.0, -1.0)
-        radius = (float(delta) / n) * float(v_vec @ z_opt)
-        return bar_v, bar_v - radius, bar_v + radius, z_opt
-    A_norm = A_mat[:, nz] / col_norms[nz]
+    A_norm = A_with_ones[:, nz] / col_norms[nz]
 
     res = linprog(
         c=-v_vec,

@@ -400,3 +400,8 @@ def test_adaptive_price_ratio_bound_and_identifiability_scaling() -> None:
         A = [[1.0, s], [1.0, -s]]
         bar_v, lo, hi, z = identifiability_certificate_interval(A, [1.0, -1.0], delta=0.5)
         assert abs(bar_v) < 1e-15 and abs(lo) < 1e-12 and abs(hi) < 1e-12 and np.max(np.abs(z)) < 1e-12
+
+    # Probability normalization safeguard: constant payoff v=[1, 1] must have zero radius even
+    # when caller omits the constant-ones column from A (e.g. A=[[1], [0]]).
+    bar_c, lo_c, hi_c, z_c = identifiability_certificate_interval([[1.0], [0.0]], [1.0, 1.0], delta=0.5)
+    assert abs(bar_c - 1.0) < 1e-15 and abs(lo_c - 1.0) < 1e-12 and abs(hi_c - 1.0) < 1e-12 and abs(float(np.sum(z_c))) < 1e-12
