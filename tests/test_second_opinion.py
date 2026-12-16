@@ -351,3 +351,24 @@ def test_menu_compression_gamma_k():
     D_exp = [[0.24, 0.0, 0.30], [0.0, 0.24, 0.30]]
     g1_exp, sub1_exp = menu_compression_gamma_k(w, D_exp, k=1)
     assert abs(g1_exp - 0.0) < 1e-12 and sub1_exp == (2,)
+
+    # Edge cases: J=0, k=0, and all-zero deduplicated greedy fallback
+    g_empty, sub_empty = menu_compression_gamma_k([1.0], np.zeros((1, 0)), k=0)
+    assert g_empty == 0.0 and sub_empty == ()
+    g_zero, sub_zero = menu_compression_gamma_k([0.5, 0.5], np.zeros((2, 5)), k=3, exact=False)
+    assert g_zero == 0.0 and len(set(sub_zero)) == 3
+
+    # Exact MILP vs greedy counterexample (H=7, J=79, k=3 -> comb(79,3) = 79,079 > 50,000):
+    # Partner 0 covers cells {0,1,2,3} with 0.25 (total 4/7 * 0.25), while partners {1,2,3}
+    # partition all 7 cells ({0,1,4}, {2,5}, {3,6}) with 0.25 -> exact Gamma_3 = 0.0,
+    # whereas greedy picks partner 0 first and cannot cover all 7 cells in 3 picks!
+    w7 = np.ones(7) / 7.0
+    D7 = np.zeros((7, 79))
+    D7[[0, 1, 2, 3], 0] = 0.25
+    D7[[0, 1, 4], 1] = 0.25
+    D7[[2, 5], 2] = 0.25
+    D7[[3, 6], 3] = 0.25
+    g_greedy, sub_greedy = menu_compression_gamma_k(w7, D7, k=3, exact=False)
+    assert g_greedy > 0.03 and len(set(sub_greedy)) == 3
+    g_exact, sub_exact = menu_compression_gamma_k(w7, D7, k=3, exact=True)
+    assert abs(g_exact - 0.0) < 1e-12 and sub_exact == (1, 2, 3)

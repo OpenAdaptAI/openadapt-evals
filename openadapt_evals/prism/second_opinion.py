@@ -775,35 +775,52 @@ def menu_compression_gamma_k(
     w_h: Sequence[float],
     D_hj: Sequence[Sequence[float]],
     k: int = 1,
+    *,
+    exact: bool = True,
 ) -> tuple[float, tuple[int, ...]]:
-    """Exact worst-budget loss Gamma_k from retaining at most k specialists under
-    equal positive cell charges (Theorem 5 compression diagnostic):
+    """Worst-budget loss Gamma_k from retaining at most k specialists under
+    equal positive cell charges (Corollary 2 / Theorem 5 compression diagnostic):
       Gamma_k = min_{|S| <= k} sum_h w_h [max_j D_{hj}^+ - max_{j in S} D_{hj}^+].
-    For k=1, runs in O(H * J); for small k >= 2, enumerates combinations when C(J,k) <= 50000
-    (and uses exact greedy fallback only if C(J,k) > 50000).
+
+    Exactness guarantees:
+    - k <= 0, k >= J, H == 0, or J == 0: O(H * J) exact.
+    - k == 1: O(H * J) exact.
+    - comb(J, k) <= 50,000: exact brute-force enumeration.
+    - comb(J, k) > 50,000 and exact=True: solves the exact facility-location MILP
+      via scipy.optimize.milp (HiGHS). Raises RuntimeError if scipy.optimize.milp
+      is unavailable or fails to find an optimal solution.
+    - exact=False: returns a deduplicated greedy submodular upper bound on Gamma_k.
     Returns (gamma_k, best_subset_indices).
     """
     from itertools import combinations
     from math import comb
 
     w = np.asarray(w_h, dtype=float)
-    w = w / w.sum()
     D_pos = np.maximum(0.0, np.asarray(D_hj, dtype=float))
+    if D_pos.ndim != 2:
+        raise ValueError(f"D_hj must be 2D (H, J), got shape {D_pos.shape}")
     H, J = D_pos.shape
-    if k <= 0:
-        return float(np.sum(w * np.max(D_pos, axis=1))), ()
-    if k >= J:
-        return 0.0, tuple(range(J))
+    if H == 0 or J == 0:
+        return 0.0, ()
+    w_sum = float(w.sum())
+    if w_sum <= 0.0:
+        raise ValueError("w_h must have strictly positive sum")
+    w = w / w_sum
 
     full_max = np.max(D_pos, axis=1)
     full_val = float(np.sum(w * full_max))
+
+    if k <= 0:
+        return max(0.0, full_val), ()
+    if k >= J:
+        return 0.0, tuple(range(J))
 
     if k == 1:
         vals = w @ D_pos  # shape (J,)
         best_j = int(np.argmax(vals))
         return max(0.0, full_val - float(vals[best_j])), (best_j,)
 
-    if comb(J, k) <= 50000:
+    if exact and comb(J, k) <= 50000:
         best_val = -1.0
         best_sub: tuple[int, ...] = tuple(range(k))
         for sub in combinations(range(J), k):
@@ -813,12 +830,94 @@ def menu_compression_gamma_k(
                 best_sub = sub
         return max(0.0, full_val - best_val), best_sub
 
-    # Greedy submodular maximization fallback for very large C(J, k)
-    chosen: list[int] = []
+    if exact:
+        try:
+            from scipy.optimize import Bounds, LinearConstraint, milp
+            from scipy.sparse import csc_matrix
+        except ImportError as exc:
+            raise RuntimeError(
+                f"Exact Gamma_k with comb({J}, {k}) > 50000 requires scipy.optimize.milp "
+                "(pass exact=False for a greedy upper bound)."
+            ) from exc
+
+        # Variables: z_0..z_{J-1} (binary), x_{h,j} (continuous in [0,1]) for h in [H], j in [J]
+        # Maximize sum_{h,j} w_h * D_pos[h,j] * x_{h,j}
+        # s.t. sum_j z_j <= k, sum_j x_{h,j} <= 1, x_{h,j} - z_j <= 0
+        n_x = H * J
+        n_vars = J + n_x
+        c = np.zeros(n_vars, dtype=float)
+        c[J:] = -(w[:, None] * D_pos).ravel()
+
+        rows: list[int] = []
+        cols: list[int] = []
+        data: list[float] = []
+        ub_list: list[float] = []
+        row_idx = 0
+
+        # sum_j z_j <= k
+        for j in range(J):
+            rows.append(row_idx)
+            cols.append(j)
+            data.append(1.0)
+        ub_list.append(float(k))
+        row_idx += 1
+
+        # sum_j x_{h,j} <= 1 for each h
+        for h in range(H):
+            base = J + h * J
+            for j in range(J):
+                rows.append(row_idx)
+                cols.append(base + j)
+                data.append(1.0)
+            ub_list.append(1.0)
+            row_idx += 1
+
+        # x_{h,j} - z_j <= 0 for each (h, j)
+        for h in range(H):
+            base = J + h * J
+            for j in range(J):
+                rows.extend((row_idx, row_idx))
+                cols.extend((base + j, j))
+                data.extend((1.0, -1.0))
+                ub_list.append(0.0)
+                row_idx += 1
+
+        A = csc_matrix((data, (rows, cols)), shape=(row_idx, n_vars))
+        integrality = np.zeros(n_vars, dtype=int)
+        integrality[:J] = 1
+        res = milp(
+            c=c,
+            integrality=integrality,
+            bounds=Bounds(np.zeros(n_vars), np.ones(n_vars)),
+            constraints=LinearConstraint(A, -np.inf, np.array(ub_list)),
+        )
+        if not res.success or res.x is None:
+            raise RuntimeError(f"Exact MILP for Gamma_k failed: {res.message}")
+        chosen = tuple(sorted(j for j in range(J) if res.x[j] > 0.5))
+        if len(chosen) < k:
+            for j in range(J):
+                if j not in chosen:
+                    chosen = tuple(sorted(chosen + (j,)))
+                    if len(chosen) == k:
+                        break
+        opt_val = float(np.sum(w * np.max(D_pos[:, chosen], axis=1))) if chosen else 0.0
+        return max(0.0, full_val - opt_val), chosen
+
+    # Deduplicated greedy submodular maximization upper bound (exact=False)
+    chosen_list: list[int] = []
+    chosen_set: set[int] = set()
     cur_max = np.zeros(H, dtype=float)
     for _ in range(k):
-        gains = [float(np.sum(w * np.maximum(cur_max, D_pos[:, j]))) for j in range(J)]
-        best_j = int(np.argmax(gains))
-        chosen.append(best_j)
+        best_j = -1
+        best_gain = -1.0
+        for j in range(J):
+            if j in chosen_set:
+                continue
+            val = float(np.sum(w * np.maximum(cur_max, D_pos[:, j])))
+            if val > best_gain:
+                best_gain = val
+                best_j = j
+        chosen_list.append(best_j)
+        chosen_set.add(best_j)
         cur_max = np.maximum(cur_max, D_pos[:, best_j])
-    return max(0.0, full_val - float(np.sum(w * cur_max))), tuple(sorted(chosen))
+    return max(0.0, full_val - float(np.sum(w * cur_max))), tuple(sorted(chosen_list))
