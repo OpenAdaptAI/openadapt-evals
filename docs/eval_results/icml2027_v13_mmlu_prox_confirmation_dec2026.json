@@ -1,0 +1,144 @@
+{
+  "meta": {
+    "dataset": "gililior/mmlu-prox-eval-predictions",
+    "protocol": "Prespecified before inspecting outcomes: GPT-OSS-20B -> GPT-OSS-120B, en vs sw, 50% exact quota, first 7 alphabetical subjects train / last 7 test."
+  },
+  "primary_gpt_oss_20b_to_120b": {
+    "incumbent": "openai__gpt-oss-20b",
+    "specialist": "openai__gpt-oss-120b",
+    "languages": [
+      "en",
+      "sw"
+    ],
+    "n_train_questions": 5548,
+    "n_test_questions": 6211,
+    "train_stats_pct": {
+      "inc_en": 10.63,
+      "spec_en": 28.71,
+      "inc_sw": 10.18,
+      "spec_sw": 31.81,
+      "gain_en": 18.08,
+      "gain_sw": 21.63,
+      "c_inc": 0.45,
+      "c_spec": -3.1,
+      "contrast_bit_prioritizes": "sw",
+      "incumbent_risk_prioritizes": "sw"
+    },
+    "heldout_50pct_acc_pct": {
+      "incumbent_alone": 8.9921,
+      "uniform_50pct": 19.6506,
+      "incumbent_risk": 18.9341,
+      "en_first": 20.3671,
+      "sw_first": 18.9341,
+      "contrast_bit_policy": 18.9341
+    },
+    "heldout_comparisons": {
+      "bit_minus_uniform": {
+        "mean_pp": -0.7165,
+        "ci95_pp": [
+          -1.131,
+          -0.33
+        ]
+      },
+      "bit_minus_incumbent_risk": {
+        "mean_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "en_first_minus_sw_first": {
+        "mean_pp": 1.4329,
+        "ci95_pp": [
+          0.66,
+          2.262
+        ]
+      }
+    },
+    "per_heldout_subject": {
+      "history": {
+        "n_questions": 381,
+        "inc_en_pct": 6.82,
+        "spec_en_pct": 23.36,
+        "inc_sw_pct": 5.51,
+        "spec_sw_pct": 19.16,
+        "bit_minus_uniform_pp": -0.722,
+        "bit_minus_risk_pp": 0.0
+      },
+      "law": {
+        "n_questions": 959,
+        "inc_en_pct": 2.09,
+        "spec_en_pct": 33.99,
+        "inc_sw_pct": 2.09,
+        "spec_sw_pct": 4.07,
+        "bit_minus_uniform_pp": -7.482,
+        "bit_minus_risk_pp": 0.0
+      },
+      "math": {
+        "n_questions": 1351,
+        "inc_en_pct": 3.55,
+        "spec_en_pct": 28.94,
+        "inc_sw_pct": 11.4,
+        "spec_sw_pct": 47.89,
+        "bit_minus_uniform_pp": 2.776,
+        "bit_minus_risk_pp": 0.0
+      },
+      "other": {
+        "n_questions": 924,
+        "inc_en_pct": 19.16,
+        "spec_en_pct": 29.87,
+        "inc_sw_pct": 14.61,
+        "spec_sw_pct": 27.38,
+        "bit_minus_uniform_pp": 0.514,
+        "bit_minus_risk_pp": 0.0
+      },
+      "philosophy": {
+        "n_questions": 499,
+        "inc_en_pct": 15.03,
+        "spec_en_pct": 22.04,
+        "inc_sw_pct": 2.61,
+        "spec_sw_pct": 18.84,
+        "bit_minus_uniform_pp": 2.305,
+        "bit_minus_risk_pp": 0.0
+      },
+      "physics": {
+        "n_questions": 1299,
+        "inc_en_pct": 8.39,
+        "spec_en_pct": 33.95,
+        "inc_sw_pct": 8.08,
+        "spec_sw_pct": 36.64,
+        "bit_minus_uniform_pp": 0.751,
+        "bit_minus_risk_pp": 0.0
+      },
+      "psychology": {
+        "n_questions": 798,
+        "inc_en_pct": 15.54,
+        "spec_en_pct": 44.99,
+        "inc_sw_pct": 11.28,
+        "spec_sw_pct": 23.93,
+        "bit_minus_uniform_pp": -4.198,
+        "bit_minus_risk_pp": 0.0
+      }
+    }
+  },
+  "secondary_25_models_84bit_permutation": {
+    "n_models": 25,
+    "min_bits_ceil_log2_M_fact": 84,
+    "n_ordered_pairs": 600,
+    "all_600_ordered_pairs": {
+      "mean_bit_minus_uniform_pp": 2.6475,
+      "median_bit_minus_uniform_pp": 2.4573,
+      "wins_vs_uniform": 554,
+      "mean_bit_minus_risk_pp": 2.2635,
+      "median_bit_minus_risk_pp": 0.0,
+      "wins_vs_risk": 254
+    },
+    "stronger_specialist_300_pairs": {
+      "n_pairs": 300,
+      "mean_bit_minus_uniform_pp": 2.6475,
+      "wins_vs_uniform": 277,
+      "mean_bit_minus_risk_pp": 2.8758,
+      "wins_vs_risk": 135
+    }
+  }
+}

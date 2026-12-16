@@ -413,3 +413,42 @@ def test_adaptive_price_ratio_bound_and_identifiability_scaling() -> None:
         identifiability_certificate_interval([[1.0, float("nan")], [1.0, 0.0]], [1.0, -1.0], delta=0.5)
     with pytest.raises(ValueError):
         identifiability_certificate_interval([[1.0], [1.0]], [float("inf"), 0.0], delta=0.5)
+
+
+def test_two_group_lehmer_codec_and_assignment_regret() -> None:
+    """Verify Theorem 2 Lehmer-code bijection (M=28 -> 98 bits, M=25 -> 84 bits) and
+    exact LiveCodeBench August Hard 3/13 = 23.08 pp assignment minimax regret."""
+    import sys
+    from pathlib import Path
+
+    scripts_dir = str(Path(__file__).resolve().parents[1] / "scripts")
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    from leaderboard_audit import (
+        decode_contrast_permutation,
+        decode_two_group_allocation,
+        encode_contrast_permutation,
+        exact_assignment_minimax_regret,
+    )
+
+    # Exact bit counts: M=28 -> 98 bits, M=25 -> 84 bits
+    rng = np.random.default_rng(2027)
+    for M, expected_bits in [(28, 98), (25, 84)]:
+        c = rng.uniform(-1.0, 1.0, size=M).tolist()
+        code, n_bits, _ = encode_contrast_permutation(c)
+        assert n_bits == expected_bits
+        ranks = decode_contrast_permutation(code, M)
+        for i in range(M):
+            for j in range(M):
+                if i == j:
+                    continue
+                x_a, x_b = decode_two_group_allocation(ranks, i, j, 13, 13, 13.0)
+                assert abs((x_a + x_b) - 13.0) < 1e-12
+                if c[j] > c[i]:
+                    assert x_a == 13.0
+                elif c[j] < c[i]:
+                    assert x_a == 0.0
+
+    # Exact LiveCodeBench August Hard witness: 3/13 = 23.0769 pp
+    lcb = exact_assignment_minimax_regret([1] * 14 + [0] * 12, n_a=13, n_b=13, quota=13)
+    assert lcb["status"] == "Insufficient" and lcb["regret_fraction"] == "3/13"

@@ -1,0 +1,738 @@
+{
+  "after_august": {
+    "by_date": {
+      "clusters": 45,
+      "oracle_difficulty": [
+        2.2704,
+        0.2931,
+        4.2477
+      ],
+      "overlap": [
+        4.9847,
+        1.8682,
+        8.1013
+      ],
+      "platform": [
+        5.2934,
+        2.3109,
+        8.2759
+      ],
+      "risk": [
+        4.9847,
+        1.8682,
+        8.1013
+      ],
+      "simple": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "table": [
+        4.9847,
+        1.8682,
+        8.1013
+      ]
+    },
+    "by_week": {
+      "clusters": 32,
+      "oracle_difficulty": [
+        2.2704,
+        0.4891,
+        4.0516
+      ],
+      "overlap": [
+        4.9847,
+        2.1662,
+        7.8032
+      ],
+      "platform": [
+        5.2934,
+        2.6336,
+        7.9532
+      ],
+      "risk": [
+        4.9847,
+        2.1662,
+        7.8032
+      ],
+      "simple": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "table": [
+        4.9847,
+        2.1662,
+        7.8032
+      ]
+    },
+    "expected_calls": {
+      "overlap": {
+        "A": 110.0,
+        "B": 67.0,
+        "easy": 0.0,
+        "medium": 24.0
+      },
+      "platform": {
+        "A": 110.0,
+        "B": 67.0,
+        "easy": 0.0,
+        "medium": 24.0
+      },
+      "repair": {
+        "A": 110.0,
+        "B": 0.0,
+        "easy": 0.0,
+        "medium": 91.0
+      },
+      "risk": {
+        "A": 110.0,
+        "B": 67.0,
+        "easy": 0.0,
+        "medium": 24.0
+      },
+      "simple": {
+        "A": 110.0,
+        "B": 0.0,
+        "easy": 0.0,
+        "medium": 91.0
+      },
+      "table": {
+        "A": 110.0,
+        "B": 67.0,
+        "easy": 0.0,
+        "medium": 24.0
+      }
+    },
+    "n_fit": 653,
+    "n_test": 402,
+    "pass_at_1": {
+      "oracle_difficulty": 61.3623,
+      "overlap": 58.6479,
+      "platform": 58.3392,
+      "repair": 63.6326,
+      "risk": 58.6479,
+      "simple": 63.6326,
+      "table": 58.6479
+    }
+  },
+  "calendar_2025": {
+    "by_date": {
+      "clusters": 21,
+      "oracle_difficulty": [
+        1.3138,
+        -2.1456,
+        4.7731
+      ],
+      "overlap": [
+        7.2088,
+        1.298,
+        13.1196
+      ],
+      "platform": [
+        6.8718,
+        0.5621,
+        13.1815
+      ],
+      "risk": [
+        7.2088,
+        1.298,
+        13.1196
+      ],
+      "simple": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "table": [
+        7.2088,
+        1.298,
+        13.1196
+      ]
+    },
+    "by_week": {
+      "clusters": 14,
+      "oracle_difficulty": [
+        1.3138,
+        -1.7268,
+        4.3543
+      ],
+      "overlap": [
+        7.2088,
+        2.0424,
+        12.3752
+      ],
+      "platform": [
+        6.8718,
+        1.3984,
+        12.3452
+      ],
+      "risk": [
+        7.2088,
+        2.0424,
+        12.3752
+      ],
+      "simple": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "table": [
+        7.2088,
+        2.0424,
+        12.3752
+      ]
+    },
+    "expected_calls": {
+      "overlap": {
+        "A": 49.0,
+        "B": 33.0,
+        "easy": 0.0,
+        "medium": 9.0
+      },
+      "platform": {
+        "A": 49.0,
+        "B": 33.0,
+        "easy": 0.0,
+        "medium": 9.0
+      },
+      "repair": {
+        "A": 49.0,
+        "B": 0.0,
+        "easy": 0.0,
+        "medium": 42.0
+      },
+      "risk": {
+        "A": 49.0,
+        "B": 33.0,
+        "easy": 0.0,
+        "medium": 9.0
+      },
+      "simple": {
+        "A": 49.0,
+        "B": 0.0,
+        "easy": 0.0,
+        "medium": 42.0
+      },
+      "table": {
+        "A": 49.0,
+        "B": 33.0,
+        "easy": 0.0,
+        "medium": 9.0
+      }
+    },
+    "n_fit": 873,
+    "n_test": 182,
+    "pass_at_1": {
+      "oracle_difficulty": 59.5444,
+      "overlap": 53.6494,
+      "platform": 53.9864,
+      "repair": 60.8581,
+      "risk": 53.6494,
+      "simple": 60.8581,
+      "table": 53.6494
+    }
+  },
+  "certificate": {
+    "dashboard": {
+      "calls_A": "13/2",
+      "max_A_minus_B": "12/13",
+      "min_A_minus_B": "-12/13",
+      "regret": "3/13"
+    },
+    "date_intervals_including_equal_endpoints": 325,
+    "plus_platform": {
+      "calls_A": "65/8",
+      "max_A_minus_B": "10/13",
+      "min_A_minus_B": "-6/13",
+      "regret": "15/104"
+    },
+    "source_ids_assigned_to_A_slots": {
+      "1": [
+        "3527",
+        "arc181_b",
+        "arc181_c",
+        "arc181_d",
+        "abc366_g",
+        "arc182_d",
+        "arc182_e",
+        "abc367_g",
+        "abc368_g",
+        "arc183_b",
+        "arc183_c",
+        "arc183_d",
+        "abc365_e"
+      ],
+      "13": [
+        "abc365_e",
+        "3532",
+        "abc366_e",
+        "abc366_f",
+        "3535",
+        "arc182_a",
+        "arc182_c",
+        "abc367_e",
+        "abc367_f",
+        "3550",
+        "3552",
+        "abc368_d",
+        "abc368_e"
+      ]
+    }
+  },
+  "codec": {
+    "bits": 98,
+    "checks": 20412,
+    "code": "129239851728996344179891512",
+    "direction": "A",
+    "models": [
+      "Claude-3-Haiku",
+      "Claude-3.5-Sonnet-20241022",
+      "Claude-Opus-4",
+      "Claude-Opus-4 (Thinking)",
+      "Claude-Sonnet-4",
+      "Claude-Sonnet-4 (Thinking)",
+      "DeepSeek-R1-0528",
+      "DeepSeek-V3",
+      "EXAONE-4.0-32B",
+      "GPT-4-Turbo-2024-04-09",
+      "GPT-4O-2024-08-06",
+      "GPT-4O-mini-2024-07-18",
+      "Gemini-2.5-Flash-04-17",
+      "Gemini-2.5-Flash-05-20",
+      "Gemini-2.5-Pro-05-06",
+      "Gemini-2.5-Pro-06-05",
+      "Grok-3-Mini (High)",
+      "O3 (High)",
+      "O3-Mini-2025-01-31 (High)",
+      "O3-Mini-2025-01-31 (Low)",
+      "O3-Mini-2025-01-31 (Med)",
+      "O4-Mini (High)",
+      "O4-Mini (Low)",
+      "O4-Mini (Medium)",
+      "OpenCodeReasoning-Nemotron-1.1-32B",
+      "OpenReasoning-Nemotron-32B",
+      "Qwen3-235B-A22B",
+      "XBai-o4-medium"
+    ]
+  },
+  "group_totals": {
+    "after_august": {
+      "A": [
+        110,
+        6.5,
+        86.0
+      ],
+      "B": [
+        67,
+        1.4,
+        29.0
+      ],
+      "easy": [
+        98,
+        81.0,
+        97.0
+      ],
+      "medium": [
+        127,
+        22.7,
+        113.0
+      ]
+    },
+    "august_hard": {
+      "A": [
+        13,
+        0.0,
+        12.0
+      ],
+      "B": [
+        13,
+        0.0,
+        2.0
+      ]
+    },
+    "later_hard": {
+      "A": [
+        110,
+        6.5,
+        86.0
+      ],
+      "B": [
+        67,
+        1.4,
+        29.0
+      ]
+    },
+    "through_august": {
+      "A": [
+        160,
+        7.3,
+        132.0
+      ],
+      "B": [
+        13,
+        0.0,
+        2.0
+      ],
+      "easy": [
+        224,
+        182.1,
+        220.0
+      ],
+      "medium": [
+        256,
+        73.7,
+        242.0
+      ]
+    }
+  },
+  "hard": {
+    "by_date": {
+      "clusters": 45,
+      "oracle_difficulty": [
+        5.8821,
+        2.6319,
+        9.1324
+      ],
+      "overlap": [
+        5.8821,
+        2.6319,
+        9.1324
+      ],
+      "platform": [
+        1.6966,
+        -1.7673,
+        5.1605
+      ],
+      "risk": [
+        5.8821,
+        2.6319,
+        9.1324
+      ],
+      "simple": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "table": [
+        5.8821,
+        2.6319,
+        9.1324
+      ]
+    },
+    "by_week": {
+      "clusters": 32,
+      "oracle_difficulty": [
+        5.8821,
+        3.1722,
+        8.5921
+      ],
+      "overlap": [
+        5.8821,
+        3.1722,
+        8.5921
+      ],
+      "platform": [
+        1.6966,
+        -1.6631,
+        5.0562
+      ],
+      "risk": [
+        5.8821,
+        3.1722,
+        8.5921
+      ],
+      "simple": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "table": [
+        5.8821,
+        3.1722,
+        8.5921
+      ]
+    },
+    "expected_calls": {
+      "overlap": {
+        "A": 55.0,
+        "B": 33.5
+      },
+      "platform": {
+        "A": 66.76336,
+        "B": 21.73664
+      },
+      "repair": {
+        "A": 88.5,
+        "B": 0.0
+      },
+      "risk": {
+        "A": 55.0,
+        "B": 33.5
+      },
+      "simple": {
+        "A": 88.5,
+        "B": 0.0
+      },
+      "table": {
+        "A": 55.0,
+        "B": 33.5
+      }
+    },
+    "n_fit": 26,
+    "n_test": 177,
+    "pass_at_1": {
+      "oracle_difficulty": 34.7175,
+      "overlap": 34.7175,
+      "platform": 38.903,
+      "repair": 40.5996,
+      "risk": 34.7175,
+      "simple": 40.5996,
+      "table": 34.7175
+    }
+  },
+  "inclusive_slider": {
+    "assignment_regret": {
+      "fit": {
+        "R": "58308719/13526760000",
+        "masses": {
+          "A": 165,
+          "B": 14,
+          "easy": 228,
+          "medium": 260
+        },
+        "pp": 0.431062
+      },
+      "later_mix_only": {
+        "R": "91627987/2622880000",
+        "masses": {
+          "A": 105,
+          "B": 66,
+          "easy": 94,
+          "medium": 123
+        },
+        "pp": 3.493411
+      }
+    },
+    "by_date": {
+      "clusters": 44,
+      "oracle_difficulty": [
+        2.1627,
+        0.1336,
+        4.1917
+      ],
+      "overlap": [
+        5.2175,
+        2.0027,
+        8.4323
+      ],
+      "platform": [
+        5.5873,
+        2.5584,
+        8.6162
+      ],
+      "risk": [
+        5.2175,
+        2.0027,
+        8.4323
+      ],
+      "simple": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "table": [
+        5.2175,
+        2.0027,
+        8.4323
+      ]
+    },
+    "by_week": {
+      "clusters": 31,
+      "oracle_difficulty": [
+        2.1627,
+        0.3292,
+        3.9961
+      ],
+      "overlap": [
+        5.2175,
+        2.3284,
+        8.1066
+      ],
+      "platform": [
+        5.5873,
+        2.9088,
+        8.2659
+      ],
+      "risk": [
+        5.2175,
+        2.3284,
+        8.1066
+      ],
+      "simple": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "table": [
+        5.2175,
+        2.3284,
+        8.1066
+      ]
+    },
+    "coarse_priority": [
+      "hard",
+      "medium",
+      "easy"
+    ],
+    "expected_calls": {
+      "overlap": {
+        "A": 105.0,
+        "B": 66.0,
+        "easy": 0.0,
+        "medium": 23.0
+      },
+      "platform": {
+        "A": 105.0,
+        "B": 66.0,
+        "easy": 0.0,
+        "medium": 23.0
+      },
+      "repair": {
+        "A": 105.0,
+        "B": 0.0,
+        "easy": 0.0,
+        "medium": 89.0
+      },
+      "risk": {
+        "A": 105.0,
+        "B": 66.0,
+        "easy": 0.0,
+        "medium": 23.0
+      },
+      "simple": {
+        "A": 105.0,
+        "B": 0.0,
+        "easy": 0.0,
+        "medium": 89.0
+      },
+      "table": {
+        "A": 105.0,
+        "B": 66.0,
+        "easy": 0.0,
+        "medium": 23.0
+      }
+    },
+    "n_fit": 667,
+    "n_test": 388,
+    "pass_at_1": {
+      "oracle_difficulty": 61.2828,
+      "overlap": 58.2279,
+      "platform": 57.8581,
+      "repair": 63.4454,
+      "risk": 58.2279,
+      "simple": 63.4454,
+      "table": 58.2279
+    },
+    "printed": {
+      "easy": [
+        80.8,
+        98.2
+      ],
+      "hard": [
+        4.1,
+        78.2
+      ],
+      "medium": [
+        28.7,
+        94.6
+      ]
+    },
+    "priority": [
+      "A",
+      "medium",
+      "B",
+      "easy"
+    ],
+    "signed_sum_in_hundredths_pp": 30000,
+    "train_counts": {
+      "A": 165,
+      "B": 14,
+      "easy": 228,
+      "medium": 260
+    }
+  },
+  "pair_panel": {
+    "by_date": {
+      "clusters": 45,
+      "codec_vs_uniform": [
+        2.924,
+        1.6766,
+        4.1715
+      ],
+      "repair_vs_mean": [
+        0.214,
+        0.001,
+        0.427
+      ],
+      "repair_vs_uniform": [
+        2.8802,
+        1.6389,
+        4.1215
+      ]
+    },
+    "by_week": {
+      "clusters": 32,
+      "codec_vs_uniform": [
+        2.924,
+        1.9355,
+        3.9125
+      ],
+      "repair_vs_mean": [
+        0.214,
+        -0.0076,
+        0.4357
+      ],
+      "repair_vs_uniform": [
+        2.8802,
+        1.8953,
+        3.8651
+      ]
+    },
+    "summary": {
+      "codec_break_ties": {
+        "mean": 2.92405,
+        "win_tie_loss": [
+          298,
+          0,
+          80
+        ]
+      },
+      "mean_order": {
+        "mean": 2.66618,
+        "win_tie_loss": [
+          284,
+          16,
+          78
+        ]
+      },
+      "oracle": {
+        "mean": 3.40052,
+        "win_tie_loss": [
+          378,
+          0,
+          0
+        ]
+      },
+      "repair_share_ties": {
+        "mean": 2.8802,
+        "win_tie_loss": [
+          285,
+          20,
+          73
+        ]
+      }
+    }
+  },
+  "sha256": "17f9a1d69e3f6290fc8b967a4dd13fbb46e34dd05716fdee793780a1cfadd0c1"
+}
