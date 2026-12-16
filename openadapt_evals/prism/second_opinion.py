@@ -257,8 +257,8 @@ def minimax_budgeted_frontier_lp(
             unit_cost = p[m] * d[j]
             if unit_cost > 0.0:
                 ub = min(1.0, B / unit_cost)
-                # Zero out astronomically infeasible entries to keep matrix well-conditioned
-                if unit_cost > 1e12 * B:
+                # Only zero out astronomically infeasible entries where even max precision vanishes
+                if unit_cost > 1e14 * B:
                     ub = 0.0
                     A_ub[M + n_q, j * M + m] = 0.0
                 else:
@@ -732,7 +732,7 @@ def solve_aligned_table_policy(
             unit_cost = w[h] * C[h, j]
             if unit_cost > 0.0:
                 ub = min(1.0, B / unit_cost)
-                if unit_cost > 1e12 * B:
+                if unit_cost > 1e14 * B:
                     ub = 0.0
                     A_ub[H, col] = 0.0
                 else:
