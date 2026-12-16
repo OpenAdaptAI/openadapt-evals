@@ -246,17 +246,35 @@ def test_theorem4_linial_nisan_bounds_and_corollary1_adaptive_collapse() -> None
 
 
 def test_primal_budgeted_lp_tiny_price_scaling():
-    """Regression test for tiny-price LP scaling (r=0.5, R=0.2, d=1e-14, B=5e-15)."""
+    """Regression test for tiny-price AND mixed-scale LP scaling."""
     from openadapt_evals.prism.second_opinion import (
         minimax_budgeted_frontier_dual,
         minimax_budgeted_frontier_lp,
+        solve_aligned_table_policy,
     )
 
+    # 1. Single tiny-price partner
     val_dual = minimax_budgeted_frontier_dual([0.5], [1.0], [0.2], [1e-14], 5e-15)
     val_lp, q_mat = minimax_budgeted_frontier_lp([0.5], [1.0], [0.2], [1e-14], 5e-15)
     assert abs(val_dual - 0.15) < 1e-12
     assert abs(val_lp - 0.15) < 1e-12
     assert abs(float(q_mat[0, 0]) - 0.5) < 1e-9
+
+    # 2. Mixed-scale partners: d = (1e-14, 1.0), R = (0.2, 0.5), B = 5e-15
+    val_dual_m = minimax_budgeted_frontier_dual([0.5], [1.0], [0.2, 0.5], [1e-14, 1.0], 5e-15)
+    val_lp_m, q_mat_m = minimax_budgeted_frontier_lp([0.5], [1.0], [0.2, 0.5], [1e-14, 1.0], 5e-15)
+    assert abs(val_dual_m - 0.15) < 1e-12
+    assert abs(val_lp_m - 0.15) < 1e-12
+    assert abs(float(q_mat_m[0, 0]) - 0.5) < 1e-9
+    assert float(q_mat_m[1, 0]) <= 1e-12
+
+    # 3. Aligned-table solver with mixed-scale conditional costs
+    gain_a, spend_a, q_a = solve_aligned_table_policy(
+        [1.0], [[0.30, 0.0]], budget=5e-15, c_hj=[[1e-14, 1.0]]
+    )
+    assert abs(gain_a - 0.15) < 1e-12
+    assert spend_a <= 5e-15 * (1.0 + 1e-6)
+    assert abs(float(q_a[0, 0]) - 0.5) < 1e-9
 
 
 def test_aligned_table_solver_and_2beps_regret_tightness():

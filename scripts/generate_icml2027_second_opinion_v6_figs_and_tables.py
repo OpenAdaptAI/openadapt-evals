@@ -276,7 +276,7 @@ def _make_fig3(rb_xr: dict) -> None:
     plt.close(fig)
 
 
-def _write_tables(swe_dec: dict, rb_xr: dict) -> None:
+def _write_tables(swe_dec: dict, rb_xr: dict, rel_cv: dict) -> None:
     # Table 1: SWE-bench Verified 6-pair conditional cost overshoot + descriptive equal-count/spend contrasts with CIs
     lines1 = []
     for p in swe_dec["swebench_verified"]["pairs"]:
@@ -323,19 +323,42 @@ def _write_tables(swe_dec: dict, rb_xr: dict) -> None:
     (PAPER_DIR / "tab2_v6_reporting_ablation_auto.tex").write_text("\n".join(lines2) + "\n")
 
     # Table 3: Theorem 4 exact rational Linial-Nisan constants C_{27,k}
+    from fractions import Fraction
     cjk_map = {r["k"]: r for r in rb_xr["theorem4_cjk_J27"]}
     lines3 = []
     for k in (1, 2, 3, 4, 5, 6, 9, 10, 27):
         r = cjk_map[k]
+        num, den = (int(x) for x in EXACT_FRACS_J27[k].split("/"))
+        frac_c = Fraction(num, den)
+        add_pp = float(Fraction(5, 1) * (1 - Fraction(1, 1) / frac_c))  # R=25pp * B=0.20 * (1 - 1/C)
         n_curves = sum(
             int(round(np.prod([(27 - i) / (i + 1) for i in range(s)])))
             for s in range(1, min(k, 4) + 1)
         )
         curves_str = f"{n_curves:,}" if k <= 3 else (f"20,853" if k == 4 else (f"$>10^5$" if k < 27 else "$2^{27}-1$"))
         lines3.append(
-            f"{k} & {curves_str} & ${EXACT_FRACS_J27[k]}$ & {r['C_J_k']:.4f}$\\times$ & {r['additive_20pct_pp']:.3f}\\,pp \\\\"
+            f"{k} & {curves_str} & ${EXACT_FRACS_J27[k]}$ & {float(frac_c):.4f}$\\times$ & {add_pp:.3f}\\,pp \\\\"
         )
     (PAPER_DIR / "tab3_v6_cjk_auto.tex").write_text("\n".join(lines3) + "\n")
+
+    # Table 4: DecideBench v2 strictly release-only 5-fold pair-cluster CV (real held-out task accuracy!)
+    lines4 = []
+    for lbl, key in [("With Opus", "decidebench_release_only_cv"), ("No Opus", "decidebench_release_only_cv_no_opus")]:
+        for r in rel_cv[key]["budgets"]:
+            d_sp = r["aligned_minus_best_single_partner"]
+            d_cb = r["aligned_minus_context_blind_mix"]
+            lines4.append(
+                f"{lbl} & {int(r['budget_ms'])}\\,ms & "
+                f"{r['standalone_top1_acc_pct']:.2f}\\% & "
+                f"{r['best_single_partner_acc_pct']:.2f}\\% & "
+                f"{r['context_blind_mix_acc_pct']:.2f}\\% & "
+                f"\\textbf{{{r['aligned_table_acc_pct']:.2f}\\%}} ({r['aligned_table_lat_ms']:.1f}\\,ms) & "
+                f"{d_sp['mean_pp']:+.2f} {_fmt_ci(d_sp['ci95_pp'])} & "
+                f"{d_cb['mean_pp']:+.2f} {_fmt_ci(d_cb['ci95_pp'])} \\\\"
+            )
+        if key == "decidebench_release_only_cv":
+            lines4.append("\\midrule")
+    (PAPER_DIR / "tab4_v7_release_only_auto.tex").write_text("\n".join(lines4) + "\n")
 
 
 def main() -> None:
@@ -345,11 +368,14 @@ def main() -> None:
     rb_xr = json.loads(
         (RESULTS_DIR / "icml2027_second_opinion_v6_rb_xroute_dec2026.json").read_text()
     )
+    rel_cv = json.loads(
+        (RESULTS_DIR / "icml2027_second_opinion_v7_release_only_cv_dec2026.json").read_text()
+    )
     _make_fig1(swe_dec, rb_xr)
     _make_fig2(swe_dec, rb_xr)
     _make_fig3(rb_xr)
-    _write_tables(swe_dec, rb_xr)
-    print("Generated all 3 v6.1 figures and 3 auto-generated v6.1 tables cleanly.")
+    _write_tables(swe_dec, rb_xr, rel_cv)
+    print("Generated all 3 v7 figures and 4 auto-generated v7 tables cleanly.")
 
 
 if __name__ == "__main__":

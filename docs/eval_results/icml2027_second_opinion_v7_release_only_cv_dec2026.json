@@ -1,0 +1,574 @@
+{
+  "meta": {
+    "script": "run_icml2027_second_opinion_v7_release_only_cv.py",
+    "description": "ICML 2027 v7 strictly release-only 5-fold CV evaluation via solve_aligned_table_policy on SWE-bench Verified and DecideBench v2 (with & without Opus)"
+  },
+  "swebench_release_only_cv": {
+    "incumbent": "GPT-5 mini",
+    "incumbent_acc_pct": 56.2,
+    "partners": [
+      "DeepSeek V3.2",
+      "GPT-5.2"
+    ],
+    "n_folds": 5,
+    "n_cells": 5,
+    "budgets": [
+      {
+        "target_budget_usd": 20.0,
+        "mean_cost_plan": {
+          "acc_pct": 57.221,
+          "gain_over_inc_pp": 1.021,
+          "realized_spend_usd": 21.05,
+          "budget_overshoot_pct": 5.25,
+          "budget_overshoot_ci95": [
+            -19.21,
+            31.5
+          ]
+        },
+        "cond_cost_table_plan": {
+          "acc_pct": 56.853,
+          "gain_over_inc_pp": 0.653,
+          "realized_spend_usd": 20.85,
+          "budget_overshoot_pct": 4.26,
+          "budget_overshoot_ci95": [
+            -15.73,
+            26.65
+          ]
+        },
+        "single_partner_cond_plan": {
+          "acc_pct": 56.895,
+          "gain_over_inc_pp": 0.695,
+          "realized_spend_usd": 20.75,
+          "budget_overshoot_pct": 3.76,
+          "budget_overshoot_ci95": [
+            -16.4,
+            26.39
+          ]
+        },
+        "uniform_plan": {
+          "acc_pct": 57.604,
+          "gain_over_inc_pp": 1.404,
+          "realized_spend_usd": 20.02,
+          "budget_overshoot_pct": 0.08,
+          "budget_overshoot_ci95": [
+            -6.88,
+            7.24
+          ]
+        },
+        "overshoot_reduction_pp": 0.98,
+        "overshoot_reduction_ci95": [
+          -27.24,
+          28.78
+        ],
+        "cond_minus_unif_acc_pp": -0.751,
+        "cond_minus_unif_acc_ci95": [
+          -1.475,
+          0.026
+        ]
+      },
+      {
+        "target_budget_usd": 35.0,
+        "mean_cost_plan": {
+          "acc_pct": 57.987,
+          "gain_over_inc_pp": 1.787,
+          "realized_spend_usd": 36.84,
+          "budget_overshoot_pct": 5.25,
+          "budget_overshoot_ci95": [
+            -20.11,
+            32.98
+          ]
+        },
+        "cond_cost_table_plan": {
+          "acc_pct": 57.639,
+          "gain_over_inc_pp": 1.439,
+          "realized_spend_usd": 36.36,
+          "budget_overshoot_pct": 3.9,
+          "budget_overshoot_ci95": [
+            -13.17,
+            21.83
+          ]
+        },
+        "single_partner_cond_plan": {
+          "acc_pct": 57.96,
+          "gain_over_inc_pp": 1.76,
+          "realized_spend_usd": 35.82,
+          "budget_overshoot_pct": 2.34,
+          "budget_overshoot_ci95": [
+            -14.37,
+            19.74
+          ]
+        },
+        "uniform_plan": {
+          "acc_pct": 58.657,
+          "gain_over_inc_pp": 2.457,
+          "realized_spend_usd": 35.03,
+          "budget_overshoot_pct": 0.08,
+          "budget_overshoot_ci95": [
+            -6.89,
+            7.32
+          ]
+        },
+        "overshoot_reduction_pp": 1.35,
+        "overshoot_reduction_ci95": [
+          -22.43,
+          26.89
+        ],
+        "cond_minus_unif_acc_pp": -1.018,
+        "cond_minus_unif_acc_ci95": [
+          -2.092,
+          0.068
+        ]
+      },
+      {
+        "target_budget_usd": 50.0,
+        "mean_cost_plan": {
+          "acc_pct": 58.87,
+          "gain_over_inc_pp": 2.67,
+          "realized_spend_usd": 53.66,
+          "budget_overshoot_pct": 7.32,
+          "budget_overshoot_ci95": [
+            -16.89,
+            33.29
+          ]
+        },
+        "cond_cost_table_plan": {
+          "acc_pct": 58.624,
+          "gain_over_inc_pp": 2.424,
+          "realized_spend_usd": 52.01,
+          "budget_overshoot_pct": 4.02,
+          "budget_overshoot_ci95": [
+            -13.55,
+            22.47
+          ]
+        },
+        "single_partner_cond_plan": {
+          "acc_pct": 58.945,
+          "gain_over_inc_pp": 2.745,
+          "realized_spend_usd": 50.97,
+          "budget_overshoot_pct": 1.93,
+          "budget_overshoot_ci95": [
+            -17.05,
+            21.89
+          ]
+        },
+        "uniform_plan": {
+          "acc_pct": 59.71,
+          "gain_over_inc_pp": 3.51,
+          "realized_spend_usd": 50.04,
+          "budget_overshoot_pct": 0.08,
+          "budget_overshoot_ci95": [
+            -7.03,
+            7.54
+          ]
+        },
+        "overshoot_reduction_pp": 3.3,
+        "overshoot_reduction_ci95": [
+          -19.27,
+          27.01
+        ],
+        "cond_minus_unif_acc_pp": -1.085,
+        "cond_minus_unif_acc_ci95": [
+          -2.5,
+          0.31
+        ]
+      },
+      {
+        "target_budget_usd": 70.0,
+        "mean_cost_plan": {
+          "acc_pct": 61.713,
+          "gain_over_inc_pp": 5.513,
+          "realized_spend_usd": 86.18,
+          "budget_overshoot_pct": 23.12,
+          "budget_overshoot_ci95": [
+            4.18,
+            43.6
+          ]
+        },
+        "cond_cost_table_plan": {
+          "acc_pct": 59.649,
+          "gain_over_inc_pp": 3.449,
+          "realized_spend_usd": 72.57,
+          "budget_overshoot_pct": 3.67,
+          "budget_overshoot_ci95": [
+            -12.13,
+            20.69
+          ]
+        },
+        "single_partner_cond_plan": {
+          "acc_pct": 59.912,
+          "gain_over_inc_pp": 3.712,
+          "realized_spend_usd": 71.08,
+          "budget_overshoot_pct": 1.54,
+          "budget_overshoot_ci95": [
+            -14.61,
+            19.13
+          ]
+        },
+        "uniform_plan": {
+          "acc_pct": 61.113,
+          "gain_over_inc_pp": 4.913,
+          "realized_spend_usd": 70.06,
+          "budget_overshoot_pct": 0.08,
+          "budget_overshoot_ci95": [
+            -6.81,
+            7.41
+          ]
+        },
+        "overshoot_reduction_pp": 19.45,
+        "overshoot_reduction_ci95": [
+          1.41,
+          38.2
+        ],
+        "cond_minus_unif_acc_pp": -1.464,
+        "cond_minus_unif_acc_ci95": [
+          -3.249,
+          0.294
+        ]
+      }
+    ]
+  },
+  "decidebench_release_only_cv": {
+    "n_items": 450,
+    "n_pairs": 225,
+    "n_incumbents": 35,
+    "n_folds": 5,
+    "budgets": [
+      {
+        "budget_ms": 100.0,
+        "incumbent_acc_pct": 73.321,
+        "standalone_top1_acc_pct": 75.777,
+        "standalone_top1_lat_ms": 101.91,
+        "best_single_partner_acc_pct": 86.749,
+        "best_single_partner_lat_ms": 97.68,
+        "aligned_table_acc_pct": 86.769,
+        "aligned_table_lat_ms": 100.16,
+        "mean_lat_plan_acc_pct": 86.823,
+        "mean_lat_plan_lat_ms": 103.31,
+        "context_blind_mix_acc_pct": 86.139,
+        "context_blind_mix_lat_ms": 100.04,
+        "aligned_minus_standalone_top1": {
+          "mean_pp": 10.992,
+          "ci95_pp": [
+            9.831,
+            12.231
+          ],
+          "n_boot_positive": 2000
+        },
+        "aligned_minus_best_single_partner": {
+          "mean_pp": 0.02,
+          "ci95_pp": [
+            -0.081,
+            0.12
+          ],
+          "n_boot_positive": 1281
+        },
+        "aligned_minus_context_blind_mix": {
+          "mean_pp": 0.63,
+          "ci95_pp": [
+            0.427,
+            0.836
+          ],
+          "n_boot_positive": 2000
+        },
+        "wins_vs_standalone_top1": 30,
+        "wins_vs_best_single_partner": 8,
+        "n_incumbents": 35
+      },
+      {
+        "budget_ms": 200.0,
+        "incumbent_acc_pct": 73.321,
+        "standalone_top1_acc_pct": 77.757,
+        "standalone_top1_lat_ms": 201.82,
+        "best_single_partner_acc_pct": 92.833,
+        "best_single_partner_lat_ms": 164.67,
+        "aligned_table_acc_pct": 93.495,
+        "aligned_table_lat_ms": 202.34,
+        "mean_lat_plan_acc_pct": 93.637,
+        "mean_lat_plan_lat_ms": 211.44,
+        "context_blind_mix_acc_pct": 93.525,
+        "context_blind_mix_lat_ms": 200.09,
+        "aligned_minus_standalone_top1": {
+          "mean_pp": 15.738,
+          "ci95_pp": [
+            14.189,
+            17.369
+          ],
+          "n_boot_positive": 2000
+        },
+        "aligned_minus_best_single_partner": {
+          "mean_pp": 0.662,
+          "ci95_pp": [
+            0.268,
+            1.091
+          ],
+          "n_boot_positive": 2000
+        },
+        "aligned_minus_context_blind_mix": {
+          "mean_pp": -0.03,
+          "ci95_pp": [
+            -0.229,
+            0.17
+          ],
+          "n_boot_positive": 760
+        },
+        "wins_vs_standalone_top1": 31,
+        "wins_vs_best_single_partner": 29,
+        "n_incumbents": 35
+      },
+      {
+        "budget_ms": 500.0,
+        "incumbent_acc_pct": 73.321,
+        "standalone_top1_acc_pct": 82.588,
+        "standalone_top1_lat_ms": 500.26,
+        "best_single_partner_acc_pct": 94.458,
+        "best_single_partner_lat_ms": 298.09,
+        "aligned_table_acc_pct": 95.55,
+        "aligned_table_lat_ms": 500.04,
+        "mean_lat_plan_acc_pct": 95.724,
+        "mean_lat_plan_lat_ms": 534.04,
+        "context_blind_mix_acc_pct": 95.282,
+        "context_blind_mix_lat_ms": 500.54,
+        "aligned_minus_standalone_top1": {
+          "mean_pp": 12.961,
+          "ci95_pp": [
+            11.68,
+            14.265
+          ],
+          "n_boot_positive": 2000
+        },
+        "aligned_minus_best_single_partner": {
+          "mean_pp": 1.092,
+          "ci95_pp": [
+            0.614,
+            1.637
+          ],
+          "n_boot_positive": 2000
+        },
+        "aligned_minus_context_blind_mix": {
+          "mean_pp": 0.268,
+          "ci95_pp": [
+            -0.022,
+            0.607
+          ],
+          "n_boot_positive": 1921
+        },
+        "wins_vs_standalone_top1": 33,
+        "wins_vs_best_single_partner": 30,
+        "n_incumbents": 35
+      },
+      {
+        "budget_ms": 900.0,
+        "incumbent_acc_pct": 73.321,
+        "standalone_top1_acc_pct": 88.708,
+        "standalone_top1_lat_ms": 900.31,
+        "best_single_partner_acc_pct": 94.719,
+        "best_single_partner_lat_ms": 450.14,
+        "aligned_table_acc_pct": 96.965,
+        "aligned_table_lat_ms": 899.88,
+        "mean_lat_plan_acc_pct": 97.061,
+        "mean_lat_plan_lat_ms": 923.69,
+        "context_blind_mix_acc_pct": 96.748,
+        "context_blind_mix_lat_ms": 901.12,
+        "aligned_minus_standalone_top1": {
+          "mean_pp": 8.257,
+          "ci95_pp": [
+            7.434,
+            9.086
+          ],
+          "n_boot_positive": 2000
+        },
+        "aligned_minus_best_single_partner": {
+          "mean_pp": 2.246,
+          "ci95_pp": [
+            1.495,
+            3.066
+          ],
+          "n_boot_positive": 2000
+        },
+        "aligned_minus_context_blind_mix": {
+          "mean_pp": 0.217,
+          "ci95_pp": [
+            0.031,
+            0.43
+          ],
+          "n_boot_positive": 1981
+        },
+        "wins_vs_standalone_top1": 32,
+        "wins_vs_best_single_partner": 32,
+        "n_incumbents": 35
+      }
+    ]
+  },
+  "decidebench_release_only_cv_no_opus": {
+    "n_items": 450,
+    "n_pairs": 225,
+    "n_incumbents": 35,
+    "n_folds": 5,
+    "budgets": [
+      {
+        "budget_ms": 100.0,
+        "incumbent_acc_pct": 73.321,
+        "standalone_top1_acc_pct": 82.213,
+        "standalone_top1_lat_ms": 97.15,
+        "best_single_partner_acc_pct": 86.677,
+        "best_single_partner_lat_ms": 94.75,
+        "aligned_table_acc_pct": 86.714,
+        "aligned_table_lat_ms": 97.39,
+        "mean_lat_plan_acc_pct": 86.698,
+        "mean_lat_plan_lat_ms": 97.2,
+        "context_blind_mix_acc_pct": 86.148,
+        "context_blind_mix_lat_ms": 97.09,
+        "aligned_minus_standalone_top1": {
+          "mean_pp": 4.501,
+          "ci95_pp": [
+            3.565,
+            5.494
+          ],
+          "n_boot_positive": 2000
+        },
+        "aligned_minus_best_single_partner": {
+          "mean_pp": 0.037,
+          "ci95_pp": [
+            -0.071,
+            0.141
+          ],
+          "n_boot_positive": 1496
+        },
+        "aligned_minus_context_blind_mix": {
+          "mean_pp": 0.566,
+          "ci95_pp": [
+            0.36,
+            0.772
+          ],
+          "n_boot_positive": 2000
+        },
+        "wins_vs_standalone_top1": 31,
+        "wins_vs_best_single_partner": 8,
+        "n_incumbents": 35
+      },
+      {
+        "budget_ms": 200.0,
+        "incumbent_acc_pct": 73.321,
+        "standalone_top1_acc_pct": 89.685,
+        "standalone_top1_lat_ms": 194.26,
+        "best_single_partner_acc_pct": 92.843,
+        "best_single_partner_lat_ms": 160.49,
+        "aligned_table_acc_pct": 93.487,
+        "aligned_table_lat_ms": 193.74,
+        "mean_lat_plan_acc_pct": 93.492,
+        "mean_lat_plan_lat_ms": 193.59,
+        "context_blind_mix_acc_pct": 93.542,
+        "context_blind_mix_lat_ms": 194.19,
+        "aligned_minus_standalone_top1": {
+          "mean_pp": 3.802,
+          "ci95_pp": [
+            2.952,
+            4.664
+          ],
+          "n_boot_positive": 2000
+        },
+        "aligned_minus_best_single_partner": {
+          "mean_pp": 0.644,
+          "ci95_pp": [
+            0.187,
+            1.136
+          ],
+          "n_boot_positive": 1996
+        },
+        "aligned_minus_context_blind_mix": {
+          "mean_pp": -0.055,
+          "ci95_pp": [
+            -0.184,
+            0.066
+          ],
+          "n_boot_positive": 366
+        },
+        "wins_vs_standalone_top1": 31,
+        "wins_vs_best_single_partner": 29,
+        "n_incumbents": 35
+      },
+      {
+        "budget_ms": 500.0,
+        "incumbent_acc_pct": 73.321,
+        "standalone_top1_acc_pct": 94.356,
+        "standalone_top1_lat_ms": 256.82,
+        "best_single_partner_acc_pct": 94.356,
+        "best_single_partner_lat_ms": 256.82,
+        "aligned_table_acc_pct": 94.157,
+        "aligned_table_lat_ms": 271.65,
+        "mean_lat_plan_acc_pct": 94.157,
+        "mean_lat_plan_lat_ms": 272.61,
+        "context_blind_mix_acc_pct": 94.444,
+        "context_blind_mix_lat_ms": 257.49,
+        "aligned_minus_standalone_top1": {
+          "mean_pp": -0.199,
+          "ci95_pp": [
+            -0.38,
+            -0.035
+          ],
+          "n_boot_positive": 16
+        },
+        "aligned_minus_best_single_partner": {
+          "mean_pp": -0.199,
+          "ci95_pp": [
+            -0.38,
+            -0.035
+          ],
+          "n_boot_positive": 16
+        },
+        "aligned_minus_context_blind_mix": {
+          "mean_pp": -0.288,
+          "ci95_pp": [
+            -0.501,
+            -0.104
+          ],
+          "n_boot_positive": 1
+        },
+        "wins_vs_standalone_top1": 8,
+        "wins_vs_best_single_partner": 8,
+        "n_incumbents": 35
+      },
+      {
+        "budget_ms": 900.0,
+        "incumbent_acc_pct": 73.321,
+        "standalone_top1_acc_pct": 94.356,
+        "standalone_top1_lat_ms": 256.82,
+        "best_single_partner_acc_pct": 94.356,
+        "best_single_partner_lat_ms": 256.82,
+        "aligned_table_acc_pct": 94.171,
+        "aligned_table_lat_ms": 272.25,
+        "mean_lat_plan_acc_pct": 94.171,
+        "mean_lat_plan_lat_ms": 271.82,
+        "context_blind_mix_acc_pct": 94.444,
+        "context_blind_mix_lat_ms": 257.49,
+        "aligned_minus_standalone_top1": {
+          "mean_pp": -0.184,
+          "ci95_pp": [
+            -0.375,
+            -0.013
+          ],
+          "n_boot_positive": 34
+        },
+        "aligned_minus_best_single_partner": {
+          "mean_pp": -0.184,
+          "ci95_pp": [
+            -0.375,
+            -0.013
+          ],
+          "n_boot_positive": 34
+        },
+        "aligned_minus_context_blind_mix": {
+          "mean_pp": -0.273,
+          "ci95_pp": [
+            -0.495,
+            -0.076
+          ],
+          "n_boot_positive": 5
+        },
+        "wins_vs_standalone_top1": 8,
+        "wins_vs_best_single_partner": 8,
+        "n_incumbents": 35
+      }
+    ]
+  }
+}

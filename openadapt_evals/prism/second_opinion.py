@@ -242,23 +242,43 @@ def minimax_budgeted_frontier_lp(
         for j in range(J):
             A_ub[m, j * M + m] = 1.0
         b_ub[m] = 1.0
-    spend_scale = max(float(np.max(d)) if d.size else 0.0, float(budget), 1e-300)
+    B = float(budget)
+    if B <= 0.0:
+        return 0.0, np.zeros((J, M), dtype=float)
+    # Normalize the spend constraint by B (not max(d)) so mixed-scale prices
+    # (e.g., d = [1e-14, 1.0] at B = 5e-15) never lose precision in HiGHS.
+    # Also tighten variable upper bounds to min(1.0, B / (p[m] * d[j])).
+    bounds: list[tuple[float, float]] = []
     for j in range(J):
         for m in range(M):
             row = M + j * M + m
             A_ub[row, j * M + m] = 1.0
             A_ub[row, n_q + j] = -1.0
-            A_ub[M + n_q, j * M + m] = (p[m] * d[j]) / spend_scale
-    b_ub[M + n_q] = float(budget) / spend_scale
+            unit_cost = p[m] * d[j]
+            if unit_cost > 0.0:
+                ub = min(1.0, B / unit_cost)
+                # Zero out astronomically infeasible entries to keep matrix well-conditioned
+                if unit_cost > 1e12 * B:
+                    ub = 0.0
+                    A_ub[M + n_q, j * M + m] = 0.0
+                else:
+                    A_ub[M + n_q, j * M + m] = unit_cost / B
+            else:
+                ub = 1.0
+                A_ub[M + n_q, j * M + m] = 0.0
+            bounds.append((0.0, ub))
+    for _ in range(J):
+        bounds.append((0.0, 1.0))
+    b_ub[M + n_q] = 1.0
 
-    res = linprog(c_obj, A_ub=A_ub, b_ub=b_ub, bounds=(0.0, 1.0), method="highs")
+    res = linprog(c_obj, A_ub=A_ub, b_ub=b_ub, bounds=bounds, method="highs")
     if not res.success:
         raise RuntimeError(f"Budgeted minimax LP failed: {res.message}")
     q_mat = res.x[:n_q].reshape(J, M)
     realized_spend = float(np.sum(q_mat * (d[:, None] * p[None, :])))
-    if realized_spend > float(budget) + 1e-7 * spend_scale:
+    if realized_spend > B * (1.0 + 1e-6) + 1e-300:
         raise RuntimeError(
-            f"Budgeted minimax LP violated spend budget: {realized_spend} > {budget}"
+            f"Budgeted minimax LP violated spend budget: {realized_spend} > {B}"
         )
     return max(0.0, float(-res.fun)), q_mat
 
@@ -695,12 +715,13 @@ def solve_aligned_table_policy(
     if not active or budget <= 0.0:
         return 0.0, 0.0, np.zeros((H, J), dtype=float)
 
+    B = float(budget)
     n_a = len(active)
     n_vars = H * n_a
     c_obj = np.zeros(n_vars, dtype=float)
     A_ub = np.zeros((H + 1, n_vars), dtype=float)
     b_ub = np.zeros(H + 1, dtype=float)
-    spend_scale = max(float(np.max(C[:, active])), float(budget), 1e-300)
+    bounds: list[tuple[float, float]] = []
 
     for h in range(H):
         b_ub[h] = 1.0
@@ -708,10 +729,21 @@ def solve_aligned_table_policy(
             col = h * n_a + idx_a
             c_obj[col] = -w[h] * D[h, j]
             A_ub[h, col] = 1.0
-            A_ub[H, col] = (w[h] * C[h, j]) / spend_scale
-    b_ub[H] = float(budget) / spend_scale
+            unit_cost = w[h] * C[h, j]
+            if unit_cost > 0.0:
+                ub = min(1.0, B / unit_cost)
+                if unit_cost > 1e12 * B:
+                    ub = 0.0
+                    A_ub[H, col] = 0.0
+                else:
+                    A_ub[H, col] = unit_cost / B
+            else:
+                ub = 1.0
+                A_ub[H, col] = 0.0
+            bounds.append((0.0, ub))
+    b_ub[H] = 1.0
 
-    res = linprog(c_obj, A_ub=A_ub, b_ub=b_ub, bounds=(0.0, 1.0), method="highs")
+    res = linprog(c_obj, A_ub=A_ub, b_ub=b_ub, bounds=bounds, method="highs")
     if not res.success:
         raise RuntimeError(f"Aligned table LP failed: {res.message}")
 
@@ -722,4 +754,8 @@ def solve_aligned_table_policy(
 
     opt_gain = float(np.sum(w[:, None] * q_full * D))
     realized_spend = float(np.sum(w[:, None] * q_full * C))
+    if realized_spend > B * (1.0 + 1e-6) + 1e-300:
+        raise RuntimeError(
+            f"Aligned table LP violated spend budget: {realized_spend} > {B}"
+        )
     return opt_gain, realized_spend, q_full
