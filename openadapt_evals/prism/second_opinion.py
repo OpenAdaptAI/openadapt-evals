@@ -712,10 +712,20 @@ def solve_aligned_table_policy(
     if C.shape != (H, J):
         raise ValueError(f"c_hj shape {C.shape} must match D_hj shape {(H, J)}")
     active = list(range(J)) if submenu is None else [int(j) for j in submenu]
-    if not active or budget <= 0.0:
-        return 0.0, 0.0, np.zeros((H, J), dtype=float)
-
     B = float(budget)
+    if not active or B < 0.0:
+        return 0.0, 0.0, np.zeros((H, J), dtype=float)
+    if B == 0.0:
+        # At zero budget, free actions (c_{hj} == 0) with positive gain are still feasible!
+        q_full = np.zeros((H, J), dtype=float)
+        for h in range(H):
+            free_pos = [(D[h, j], j) for j in active if C[h, j] == 0.0 and D[h, j] > 0.0]
+            if free_pos:
+                _, best_j = max(free_pos)
+                q_full[h, best_j] = 1.0
+        opt_gain = float(np.sum(w[:, None] * q_full * D))
+        return opt_gain, 0.0, q_full
+
     n_a = len(active)
     n_vars = H * n_a
     c_obj = np.zeros(n_vars, dtype=float)

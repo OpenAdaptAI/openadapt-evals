@@ -284,6 +284,14 @@ def test_primal_budgeted_lp_tiny_price_scaling():
     assert abs(spend_b - 5e-13) < 1e-20
     assert abs(float(q_b[0, 0]) - 5e-13) < 1e-20
 
+    # 5. Zero budget with a free positive-gain action (c=0, D=0.25) must attain 0.25!
+    gain_z, spend_z, q_z = solve_aligned_table_policy(
+        [1.0], [[0.25, 0.40]], budget=0.0, c_hj=[[0.0, 1.0]]
+    )
+    assert abs(gain_z - 0.25) < 1e-12
+    assert spend_z == 0.0
+    assert abs(float(q_z[0, 0]) - 1.0) < 1e-12 and float(q_z[0, 1]) == 0.0
+
 
 def test_aligned_table_solver_and_2beps_regret_tightness():
     """Verify Leaderboard 2.0 aligned-table solver: safe abstention, conditional costs,
