@@ -577,7 +577,16 @@ def test_theorem3_bits_vs_regret_and_exact_chambers() -> None:
     from itertools import permutations
     from scipy.optimize import linprog
 
-    # 1. Theorem 3 balanced-histogram bounds at M=57
+    # 1. Theorem 3 balanced-histogram bounds at M=57 AND exact plotted staircase coordinates in make_v14_hero_figure
+    import sys
+    from pathlib import Path
+
+    scripts_dir = str(Path(__file__).resolve().parents[1] / "scripts")
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    from make_v14_hero_figure import exact_staircase_series
+
+    xs_fig, lbs_fig, ubs_fig = exact_staircase_series(57, eps_max_pp=21.0)
     exact_57 = (math.factorial(57) - 1).bit_length()
     assert exact_57 == 255
     for eps, exp_lb, exp_ub in [
@@ -593,6 +602,15 @@ def test_theorem3_bits_vs_regret_and_exact_chambers() -> None:
         lb = (math.factorial(57) // denom - 1).bit_length()
         ub = min(exact_57, math.ceil(57 * math.log2(B)))
         assert lb == exp_lb and ub == exp_ub
+        # Verify the exact plotted staircase curve matches at eps_pp = eps * 100
+        eps_pp = eps * 100.0
+        # Find the right-most interval [x_left, x_right] containing eps_pp (right-closed at B=ceil(50/eps_pp))
+        matched = [
+            (lbs_fig[k], ubs_fig[k])
+            for k in range(1, len(xs_fig) - 1, 2)
+            if xs_fig[k] - 1e-12 <= eps_pp <= xs_fig[k + 1] + 1e-12 and lbs_fig[k] == lbs_fig[k + 1]
+        ]
+        assert (exp_lb, exp_ub) in matched, f"Plotted staircase missed ({exp_lb}, {exp_ub}) at {eps_pp} pp: {matched}"
 
     # 2. Verify midpoint-hedging B_eps-bin decoder achieves regret <= eps on boundary contrasts & fractional quotas
     for eps in (0.01, 0.05, 0.20):

@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Generate Figure 1 for ICML 2027 v14.1 (Best Paper Edition):
-  (a) Geometry of decision cones (M=3, H=2 braid arrangement): all 6 cones labeled,
-      clean non-overlapping Supported & Insufficient blobs, print-scale fonts.
-  (b) True staircase Theorem 3 bounds (balanced-histogram LB vs midpoint-hedging UB, M=57):
-      0.5 pp -> 255-255 bits (zero savings!), 1 pp -> 248-255 bits (at most 7 bits saved!).
-  (c) LiveCodeBench August Hard exact 23.08 pp witness (12/13 vs 2/13) & +5.22 pp repair.
+"""Generate Figure 1 for ICML 2027 v14.2 (Best Paper Shortlist Edition):
+  (a) Contrast chambers (M=3, H=2 braid arrangement): all 6 cones clearly labeled at
+      print-readable font size, annotations well clear of hyperplane boundaries.
+  (b) Exact analytic-breakpoint staircase for Theorem 3 (M=57, balanced-histogram LB vs
+      midpoint-hedging UB): discontinuities placed at exact eps_pp = 50 / B for integer B,
+      hitting exact values at 0.5 pp (255-255), 1 pp (248-255), 5 pp (168-190),
+      10 pp (122-133), and 20 pp (85-91).
+  (c) LiveCodeBench end-of-Sept-1 UTC chronological replay (194 calls, +5.22 pp;
+      exact midnight cutoff +5.06 pp) resolving the 23.08 pp August Hard gap.
 """
 from __future__ import annotations
 
@@ -32,11 +35,8 @@ FIG_DIR = PAPER_DIR / "figures"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 
-def thm3_balanced_bounds(M: int, eps: float) -> tuple[int, int]:
+def thm3_balanced_bounds_for_B(M: int, B: int) -> tuple[int, int]:
     exact = (math.factorial(M) - 1).bit_length()
-    if eps <= 0.0:
-        return exact, exact
-    B = math.ceil(1.0 / (2.0 * eps))
     if B <= 1:
         return 0, 0
     q, r = divmod(M, B)
@@ -47,12 +47,40 @@ def thm3_balanced_bounds(M: int, eps: float) -> tuple[int, int]:
     return lb, ub
 
 
+def exact_staircase_series(M: int, eps_max_pp: float = 21.0) -> tuple[list[float], list[int], list[int]]:
+    """Construct exact right-continuous / left-closed staircase polygon coordinates at
+    analytic breakpoints eps_pp = 50 / B, since B_eps = ceil(50 / eps_pp) is constant = B
+    on the interval (50/B, 50/(B-1)] ... wait: B = ceil(50/eps_pp) <=> B-1 < 50/eps_pp <= B
+    <=> 50/B <= eps_pp < 50/(B-1)! Thus the step is CONSTANT = f(B) on [50/B, 50/(B-1))."""
+    xs: list[float] = []
+    lbs: list[int] = []
+    ubs: list[int] = []
+    # Highest B needed so 50/B <= 0.25 pp is B = 200; lowest B for eps_max_pp=21 is B = ceil(50/21)=3
+    B_max = 200
+    B_min = max(2, math.ceil(50.0 / eps_max_pp))
+    # Start from 0.0 pp at exact bound
+    exact = (math.factorial(M) - 1).bit_length()
+    xs.append(0.0)
+    lbs.append(exact)
+    ubs.append(exact)
+    for B in range(B_max, B_min - 1, -1):
+        x_left = 50.0 / B
+        x_right = min(eps_max_pp, 50.0 / (B - 1))
+        if x_left >= eps_max_pp:
+            continue
+        lb, ub = thm3_balanced_bounds_for_B(M, B)
+        xs.extend([x_left, x_right])
+        lbs.extend([lb, lb])
+        ubs.extend([ub, ub])
+    return xs, lbs, ubs
+
+
 def main() -> None:
     INK, SOFT, TEAL, ORANGE, SLATE = "#172935", "#4a616e", "#10677a", "#c4410e", "#607d8b"
     plt.rcParams.update(
         {
             "font.family": "DejaVu Sans",
-            "font.size": 9.2,
+            "font.size": 10.5,
             "axes.labelcolor": INK,
             "text.color": INK,
             "axes.edgecolor": "#cbd5dc",
@@ -64,108 +92,106 @@ def main() -> None:
         }
     )
 
-    fig, (ax0, ax1, ax2) = plt.subplots(1, 3, figsize=(12.4, 3.65))
-    fig.subplots_adjust(left=0.055, right=0.988, top=0.84, bottom=0.19, wspace=0.32)
+    fig, (ax0, ax1, ax2) = plt.subplots(1, 3, figsize=(12.6, 3.85))
+    fig.subplots_adjust(left=0.058, right=0.988, top=0.85, bottom=0.19, wspace=0.32)
 
-    # Panel (a): M=3, H=2 braid arrangement — all 6 cones cleanly labeled, zero overlap
+    # Panel (a): M=3, H=2 braid arrangement — print-readable fonts, annotations clear of lines
     lim = 1.0
     theta_edges = [0, np.pi / 4, np.pi / 2, np.pi, 5 * np.pi / 4, 3 * np.pi / 2, 2 * np.pi]
     wedge_cols = ["#eaf4f6", "#f5f8fa", "#eaf4f6", "#f5f8fa", "#eaf4f6", "#f5f8fa"]
     for idx in range(6):
         t1, t2 = theta_edges[idx], theta_edges[idx + 1]
         ts = np.linspace(t1, t2, 20)
-        xs = np.concatenate([[0], 1.6 * np.cos(ts)])
-        ys = np.concatenate([[0], 1.6 * np.sin(ts)])
-        ax0.fill(xs, ys, color=wedge_cols[idx], zorder=0)
-    ax0.axvline(0, color=INK, lw=1.3, zorder=2)
-    ax0.axhline(0, color=INK, lw=1.3, zorder=2)
-    ax0.plot([-lim, lim], [-lim, lim], color=INK, lw=1.3, zorder=2)
+        ax0.fill(np.concatenate([[0], 1.6 * np.cos(ts)]), np.concatenate([[0], 1.6 * np.sin(ts)]), color=wedge_cols[idx], zorder=0)
+    ax0.axvline(0, color=INK, lw=1.4, zorder=2)
+    ax0.axhline(0, color=INK, lw=1.4, zorder=2)
+    ax0.plot([-lim, lim], [-lim, lim], color=INK, lw=1.4, zorder=2)
 
-    supp = patches.Ellipse((0.64, 0.22), 0.28, 0.14, angle=14, facecolor=TEAL, alpha=0.30, edgecolor=TEAL, lw=1.8, zorder=4)
+    supp = patches.Ellipse((0.68, 0.28), 0.28, 0.14, angle=14, facecolor=TEAL, alpha=0.32, edgecolor=TEAL, lw=2.0, zorder=4)
     ax0.add_patch(supp)
-    ax0.plot(0.64, 0.22, "o", color=TEAL, ms=4.0, zorder=5)
+    ax0.plot(0.68, 0.28, "o", color=TEAL, ms=4.2, zorder=5)
+    ax0.text(0.56, 0.08, "Supported", fontsize=9.5, fontweight="bold", color=TEAL, ha="center", zorder=6)
+
+    insuff = patches.Ellipse((-0.44, -0.44), 0.34, 0.17, angle=-40, facecolor=ORANGE, alpha=0.30, edgecolor=ORANGE, lw=2.0, zorder=4)
+    ax0.add_patch(insuff)
+    ax0.plot(-0.44, -0.44, "o", color=ORANGE, ms=4.2, zorder=5)
     ax0.annotate(
-        "Supported",
-        xy=(0.64, 0.29),
-        xytext=(0.56, 0.56),
-        fontsize=8.2,
+        "Insufficient",
+        xy=(-0.48, -0.35),
+        xytext=(-0.56, 0.20),
+        fontsize=9.5,
         fontweight="bold",
-        color=TEAL,
+        color=ORANGE,
         ha="center",
-        arrowprops=dict(arrowstyle="->", color=TEAL, lw=1.1),
+        arrowprops=dict(arrowstyle="->", color=ORANGE, lw=1.3),
+        zorder=6,
     )
 
-    insuff = patches.Ellipse((-0.44, -0.42), 0.34, 0.18, angle=-35, facecolor=ORANGE, alpha=0.28, edgecolor=ORANGE, lw=1.8, zorder=4)
-    ax0.add_patch(insuff)
-    ax0.plot(-0.44, -0.42, "o", color=ORANGE, ms=4.0, zorder=5)
-    ax0.text(-0.50, -0.84, "Insufficient\n(crosses $c_1{=}c_2$)", fontsize=8.0, fontweight="bold", color=ORANGE, ha="center")
-
-    # Label all 6 cones cleanly
-    ax0.text(0.30, 0.84, "$c_2{>}c_1{>}c_3$", fontsize=7.6, color=SOFT, ha="center")
-    ax0.text(-0.54, 0.54, "$c_2{>}c_3{>}c_1$", fontsize=7.6, color=SOFT, ha="center")
-    ax0.text(0.54, -0.52, "$c_1{>}c_3{>}c_2$", fontsize=7.6, color=SOFT, ha="center")
-    ax0.text(0.84, 0.05, "$c_1{>}c_2{>}c_3$", fontsize=7.0, color=SOFT, ha="center")
-    ax0.text(-0.82, -0.10, "$c_3{>}c_2{>}c_1$", fontsize=7.0, color=SOFT, ha="center")
-    ax0.text(-0.18, -0.92, "$c_3{>}c_1{>}c_2$", fontsize=7.0, color=SOFT, ha="center")
+    # All 6 chambers cleanly labeled, well clear of lines & blobs
+    ax0.text(0.32, 0.80, "$c_2{>}c_1{>}c_3$", fontsize=8.8, color=SOFT, ha="center")
+    ax0.text(-0.54, 0.66, "$c_2{>}c_3{>}c_1$", fontsize=8.8, color=SOFT, ha="center")
+    ax0.text(0.54, -0.52, "$c_1{>}c_3{>}c_2$", fontsize=8.8, color=SOFT, ha="center")
+    ax0.text(0.70, 0.49, "$c_1{>}c_2{>}c_3$", fontsize=8.0, color=SOFT, ha="center")
+    ax0.text(-0.74, -0.14, "$c_3{>}c_2{>}c_1$", fontsize=8.0, color=SOFT, ha="center")
+    ax0.text(-0.26, -0.84, "$c_3{>}c_1{>}c_2$", fontsize=8.0, color=SOFT, ha="center")
     ax0.set_xlim(-lim, lim)
     ax0.set_ylim(-lim, lim)
     ax0.set_xticks([-0.5, 0, 0.5])
     ax0.set_yticks([-0.5, 0, 0.5])
     ax0.set_xlabel("Contrast diff. $c_1 - c_3$")
     ax0.set_ylabel("Contrast diff. $c_2 - c_3$")
-    ax0.set_title("(a) Contrast chambers (M=3, H=2)", fontsize=9.2, fontweight="bold", loc="left", pad=7)
+    ax0.set_title("(a) Contrast chambers (M=3, H=2)", fontsize=10.2, fontweight="bold", loc="left", pad=7)
 
-    # Panel (b): True staircase Theorem 3 bounds (balanced-histogram LB vs UB, M=57)
-    eps_dense = np.linspace(0.001, 0.22, 600)
-    lbs, ubs = zip(*(thm3_balanced_bounds(57, float(e)) for e in eps_dense))
-    eps_pp = eps_dense * 100.0
-    ax1.fill_between(eps_pp, lbs, ubs, step="post", color=TEAL, alpha=0.18, label="Thm 3 band ($M{=}57$)")
-    ax1.step(eps_pp, ubs, where="post", color=TEAL, lw=2.0, label="Upper bound")
-    ax1.step(eps_pp, lbs, where="post", color=ORANGE, lw=2.0, ls="--", label="Balanced-hist. LB")
+    # Panel (b): Exact analytic-breakpoint staircase for Theorem 3 (M=57)
+    xs, lbs, ubs = exact_staircase_series(57, eps_max_pp=21.0)
+    ax1.fill_between(xs, lbs, ubs, color=TEAL, alpha=0.18, label="Thm 3 band ($M{=}57$)")
+    ax1.plot(xs, ubs, color=TEAL, lw=2.1, label="Upper bound")
+    ax1.plot(xs, lbs, color=ORANGE, lw=2.1, ls="--", label="Balanced-hist. LB")
+    ax1.plot([1.0], [248], "o", color=ORANGE, ms=4.5, zorder=6)
     ax1.annotate(
-        "1 pp regret:\n248–255 bits\n(≤ 7 bits saved)",
+        "1 pp: 248–255 bits\n(≤ 7 bits saved)",
         xy=(1.0, 248),
         xytext=(5.8, 224),
-        fontsize=8.0,
+        fontsize=8.8,
         fontweight="bold",
         color=ORANGE,
-        arrowprops=dict(arrowstyle="->", color=ORANGE, lw=1.2),
+        arrowprops=dict(arrowstyle="->", color=ORANGE, lw=1.3),
     )
     ax1.set_xlim(0.0, 21.0)
-    ax1.set_ylim(70, 272)
-    ax1.set_xlabel("Tolerated per-example regret $\\varepsilon$ (pp)")
+    ax1.set_ylim(75, 272)
+    ax1.set_xlabel("Tolerated regret $\\varepsilon$ (pp)")
     ax1.set_ylabel("Required report length (bits)")
-    ax1.set_title("(b) Exact bits are sharp (Thm 3)", fontsize=9.2, fontweight="bold", loc="left", pad=7)
-    ax1.legend(frameon=False, fontsize=7.8, loc="lower left")
+    ax1.set_title("(b) Exact bits are sharp (Thm 3)", fontsize=10.2, fontweight="bold", loc="left", pad=7)
+    ax1.legend(frameon=False, fontsize=8.6, loc="lower left")
     ax1.grid(linestyle=":", alpha=0.4)
 
-    # Panel (c): LiveCodeBench two-leaderboard witness & +5.22 pp exploratory repair
+    # Panel (c): LiveCodeBench end-of-Sept-1 UTC chronological replay (194 calls, exploratory)
     lbls = ["Platform ×\ndifficulty", "Published /\noverlap", "Hindsight\n3-diff", "Compact\n(+1 count)"]
     vals = [57.86, 58.23, 61.28, 63.45]
     cols = [SLATE, ORANGE, "#8fa3b0", TEAL]
     x2 = np.arange(len(lbls))
     bars = ax2.bar(x2, vals, width=0.56, color=cols)
-    ax2.set_ylim(54.5, 67.0)
-    ax2.set_xticks(x2, lbls, fontsize=8.0)
+    ax2.set_ylim(54.5, 67.2)
+    ax2.set_xticks(x2, lbls, fontsize=8.8)
     ax2.set_ylabel("Held-out Pass@1 at 194 calls (%)")
-    ax2.set_title("(c) LiveCodeBench: 23.08 pp gap", fontsize=9.2, fontweight="bold", loc="left", pad=7)
+    ax2.set_title("(c) LiveCodeBench: 23.08 pp gap", fontsize=10.2, fontweight="bold", loc="left", pad=7)
     for b, v in zip(bars, vals):
-        ax2.text(b.get_x() + b.get_width() / 2, v + 0.25, f"{v:.2f}%", ha="center", va="bottom", fontsize=8.0, fontweight="bold")
+        ax2.text(b.get_x() + b.get_width() / 2, v + 0.25, f"{v:.2f}%", ha="center", va="bottom", fontsize=8.8, fontweight="bold")
     ax2.annotate(
         "+5.22 pp\n[+2.00, +8.43]",
         xy=(3, 63.45),
-        xytext=(1.15, 64.5),
-        fontsize=8.0,
+        xytext=(1.05, 64.4),
+        fontsize=8.8,
         fontweight="bold",
         color=TEAL,
-        arrowprops=dict(arrowstyle="->", color=TEAL, lw=1.2),
+        arrowprops=dict(arrowstyle="->", color=TEAL, lw=1.3),
     )
     ax2.grid(axis="y", linestyle=":", alpha=0.4)
 
     for ext in ("pdf", "png"):
         fig.savefig(FIG_DIR / f"fig1_v14_cones_bits_audit.{ext}", dpi=220)
     plt.close(fig)
-    print("Wrote v14.1 fig1_v14_cones_bits_audit.pdf/png")
+    print("Wrote v14.2 fig1_v14_cones_bits_audit.pdf/png")
 
 
 if __name__ == "__main__":
