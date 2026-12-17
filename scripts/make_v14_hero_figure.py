@@ -131,7 +131,7 @@ def main() -> None:
     ax0.text(0.32, 0.80, "$c_2{>}c_1{>}c_3$", fontsize=8.8, color=SOFT, ha="center")
     ax0.text(-0.54, 0.66, "$c_2{>}c_3{>}c_1$", fontsize=8.8, color=SOFT, ha="center")
     ax0.text(0.54, -0.52, "$c_1{>}c_3{>}c_2$", fontsize=8.8, color=SOFT, ha="center")
-    ax0.text(0.70, 0.49, "$c_1{>}c_2{>}c_3$", fontsize=8.0, color=SOFT, ha="center")
+    ax0.text(0.96, 0.48, "$c_1{>}c_2{>}c_3$", fontsize=8.0, color=SOFT, ha="right")
     ax0.text(-0.74, -0.14, "$c_3{>}c_2{>}c_1$", fontsize=8.0, color=SOFT, ha="center")
     ax0.text(-0.26, -0.84, "$c_3{>}c_1{>}c_2$", fontsize=8.0, color=SOFT, ha="center")
     ax0.set_xlim(-lim, lim)
