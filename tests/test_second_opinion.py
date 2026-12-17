@@ -571,24 +571,81 @@ def test_two_group_lehmer_codec_and_assignment_regret() -> None:
         assert out_u["assignment_audit"]["regret_fraction"] == out_p["assignment_audit"]["regret_fraction"]
 
 
-def test_theorem3_bits_vs_regret_and_ecosystem_audit() -> None:
-    """Verify Theorem 3 bits-vs-regret bounds (M=57) and 20-leaderboard ecosystem audit counts."""
-    import json
-    from pathlib import Path
+def test_theorem3_bits_vs_regret_and_exact_chambers() -> None:
+    """Verify Theorem 3 balanced-histogram bounds (M=57), midpoint-hedging decoder regret <= eps
+    (including boundary contrasts and fractional quotas), and exact chamber count r(A_{3,3}) = 102."""
+    from itertools import permutations
+    from scipy.optimize import linprog
 
-    repo_root = Path(__file__).resolve().parents[1]
+    # 1. Theorem 3 balanced-histogram bounds at M=57
     exact_57 = (math.factorial(57) - 1).bit_length()
     assert exact_57 == 255
-    for eps, exp_lb, exp_ub in [(0.01, 220, 255), (0.05, 155, 190), (0.10, 114, 133), (0.20, 80, 91)]:
+    for eps, exp_lb, exp_ub in [
+        (0.005, 255, 255),
+        (0.01, 248, 255),
+        (0.05, 168, 190),
+        (0.10, 122, 133),
+        (0.20, 85, 91),
+    ]:
         B = math.ceil(1.0 / (2.0 * eps))
-        lb = math.ceil(57 * math.log2(B) - math.log2(math.comb(57 + B - 1, 57)))
+        q, r = divmod(57, B)
+        denom = (math.factorial(q) ** (B - r)) * (math.factorial(q + 1) ** r)
+        lb = (math.factorial(57) // denom - 1).bit_length()
         ub = min(exact_57, math.ceil(57 * math.log2(B)))
         assert lb == exp_lb and ub == exp_ub
 
-    audit = json.loads((repo_root / "docs/eval_results/icml2027_v14_leaderboard_ecosystem_audit_dec2026.json").read_text())
-    lbs = audit["leaderboards"]
-    assert len(lbs) == 20
-    assert sum(1 for r in lbs if r["main_page_verdict"] == "Insufficient") == 9
-    assert sum(1 for r in lbs if r["main_page_verdict"] == "Supported") == 11
-    assert sum(1 for r in lbs if r["full_release_verdict"] == "Insufficient / Closed") == 5
-    assert sum(1 for r in lbs if r["full_release_verdict"] == "Supported") == 15
+    # 2. Verify midpoint-hedging B_eps-bin decoder achieves regret <= eps on boundary contrasts & fractional quotas
+    for eps in (0.01, 0.05, 0.20):
+        B = math.ceil(1.0 / (2.0 * eps))
+        w = 2.0 / B
+        contrasts = [-1.0, -1.0 + w, -1.0 + w + 1e-12, 0.0, 1.0 - w, 1.0]
+
+        def bin_idx(c: float) -> int:
+            if c <= -1.0 + w:
+                return 0
+            return min(B - 1, math.ceil((c + 1.0) / w) - 1)
+
+        bins = [bin_idx(c) for c in contrasts]
+        for n_a, n_b, q in [(13, 13, 13.0), (7, 19, 13.5), (10, 10, 10.0)]:
+            x_lo, x_hi = max(0.0, q - n_b), min(float(n_a), q)
+            for i, ci in enumerate(contrasts):
+                for j, cj in enumerate(contrasts):
+                    if i == j:
+                        continue
+                    x_a = x_hi if bins[j] > bins[i] else (x_lo if bins[j] < bins[i] else 0.5 * (x_lo + x_hi))
+                    x_opt = x_hi if cj > ci else x_lo
+                    regret = ((x_opt - x_a) * (cj - ci)) / (n_a + n_b)
+                    assert regret <= eps + 1e-12
+
+    # 3. Direct LP enumeration verifying exact chamber count r(A_{3,3}) = 102 (7 bits)
+    # Fix M=3, H=3: 3 unordered pairs (0,1), (0,2), (1,2), each ordering {0,1,2} (6^3 = 216 candidates).
+    s3 = list(permutations(range(3)))
+    realizable = 0
+    # Variables: 9 entries x_{m,h} in R^9 (double-centered via x_{2,h}=0, x_{m,2}=0 -> 4 free vars!)
+    # Free vars: z = [x_{0,0}, x_{0,1}, x_{1,0}, x_{1,1}]
+    def coeff(m1: int, m2: int, h1: int, h2: int) -> list[float]:
+        # (x_{m2,h1} - x_{m1,h1}) - (x_{m2,h2} - x_{m1,h2})
+        v = [0.0, 0.0, 0.0, 0.0]
+        idx_map = {(0, 0): 0, (0, 1): 1, (1, 0): 2, (1, 1): 3}
+        for (m, h), sgn in [((m2, h1), 1.0), ((m1, h1), -1.0), ((m2, h2), -1.0), ((m1, h2), 1.0)]:
+            if (m, h) in idx_map:
+                v[idx_map[(m, h)]] += sgn
+        return v
+
+    for p01 in s3:
+        for p02 in s3:
+            for p12 in s3:
+                A_ub = []
+                b_ub = []
+                for (m1, m2), perm in [((0, 1), p01), ((0, 2), p02), ((1, 2), p12)]:
+                    # perm[0] > perm[1] > perm[2] in gain Delta_{m1,m2,h}
+                    for a_pos in range(2):
+                        h_hi, h_lo = perm[a_pos], perm[a_pos + 1]
+                        c_vec = coeff(m1, m2, h_hi, h_lo)
+                        # Require c_vec . z >= 1  <=>  -c_vec . z <= -1
+                        A_ub.append([-x for x in c_vec])
+                        b_ub.append(-1.0)
+                res = linprog([0.0, 0.0, 0.0, 0.0], A_ub=A_ub, b_ub=b_ub, bounds=(None, None), method="highs")
+                if res.success:
+                    realizable += 1
+    assert realizable == 102 and (realizable - 1).bit_length() == 7
