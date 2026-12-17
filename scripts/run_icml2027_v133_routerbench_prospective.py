@@ -37,6 +37,7 @@ from leaderboard_audit import (
 )
 
 DEFAULT_PKL = Path("/Users/abrichr/oa/scratch/routerbench_confirm/routerbench_0shot.pkl")
+DEFAULT_XROUTE_DIR = Path("/Users/abrichr/oa/scratch/second_opinion_empirical_20261215/data")
 DEFAULT_OUT = SCRIPT_DIR.parent / "docs/eval_results/icml2027_v133_routerbench_prospective_dec2026.json"
 
 GROUP_A_EVALS = {"grade-school-math", "mbpp"}
@@ -59,6 +60,7 @@ def eval_allocation_per_question(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Prospective RouterBench 0-shot 26-bit (4-byte) codec confirmation.")
     parser.add_argument("--pkl", type=Path, default=DEFAULT_PKL)
+    parser.add_argument("--xroute-dir", type=Path, default=DEFAULT_XROUTE_DIR)
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = parser.parse_args()
 
@@ -262,6 +264,117 @@ def main() -> None:
                 l_dr.append(float(ab - ar))
                 l_dg.append(float(ab - ag))
 
+    # Dynamically compute xRouteBench stem overlap & post-removal sensitivity from data
+    import re
+    import unicodedata
+
+    def _norm_text(s: str) -> str:
+        return " ".join(unicodedata.normalize("NFKC", str(s)).casefold().split())
+
+    def _rb_stem(ev: str, prompt_val: object) -> str:
+        # RouterBench stores prompt as a stringified Python list (e.g. "['5-shot...', 'actual question']").
+        import ast
+
+        val = prompt_val
+        if isinstance(val, str) and val.startswith("[") and val.endswith("]"):
+            try:
+                val = ast.literal_eval(val)
+            except Exception:
+                pass
+        if isinstance(val, (list, tuple)) and len(val) > 0:
+            text = str(val[-1])
+        else:
+            text = str(val)
+        return _norm_text(text)
+
+    def _xr_stem(task: str, query: str) -> str:
+        body = query.split("[User Query]")[-1]
+        if task == "gsm8k":
+            stem = body.split("Question:")[-1] if "Question:" in body else body
+            return _norm_text(stem)
+        if task == "mbpp":
+            stem = body.split("Task:")[-1] if "Task:" in body else body
+            stem = stem.split("Your code should pass")[0]
+            return _norm_text(stem)
+        return _norm_text(body)
+
+    xr_overlap_block: dict[str, object]
+    if args.xroute_dir.exists() and (args.xroute_dir / "train.parquet").exists():
+        import pyarrow.parquet as pq
+
+        xr_stems: dict[str, set[str]] = {"gsm8k": set(), "mbpp": set(), "hellaswag": set()}
+        for split_name in ("train.parquet", "test.parquet"):
+            tbl = pq.read_table(args.xroute_dir / split_name, columns=["task_name", "query"]).to_pylist()
+            for r in tbl:
+                t = r["task_name"]
+                if t in xr_stems:
+                    xr_stems[t].add(_xr_stem(t, r["query"]))
+
+        is_overlap = []
+        ov_counts = {"gsm8k": 0, "mbpp": 0, "hellaswag": 0, "winogrande": 0}
+        for _idx, row in sub.iterrows():
+            ev = row["eval_name"]
+            st = _rb_stem(ev, row["prompt"])
+            hit = False
+            if ev == "grade-school-math" and st in xr_stems["gsm8k"]:
+                hit = True
+                ov_counts["gsm8k"] += 1
+            elif ev == "mbpp" and st in xr_stems["mbpp"]:
+                hit = True
+                ov_counts["mbpp"] += 1
+            elif ev == "hellaswag" and st in xr_stems["hellaswag"]:
+                hit = True
+                ov_counts["hellaswag"] += 1
+            is_overlap.append(hit)
+        sub_ov_mask = np.array(is_overlap, dtype=bool)
+        ov_ids = set(sub.loc[sub_ov_mask, "sample_id"])
+        df_tr_clean = df_tr[~df_tr["sample_id"].isin(ov_ids)]
+        df_te_clean = df_te[~df_te["sample_id"].isin(ov_ids)]
+        c_tr_a = df_tr_clean["eval_name"].isin(GROUP_A_EVALS).to_numpy(dtype=bool)
+        c_te_a = df_te_clean["eval_name"].isin(GROUP_A_EVALS).to_numpy(dtype=bool)
+        cY_tr, cY_te = df_tr_clean[models].to_numpy(dtype=float), df_te_clean[models].to_numpy(dtype=float)
+        cc_exact = [
+            sum((Fraction(str(float(x))) for x in cY_tr[c_tr_a, j]), Fraction(0)) / int(c_tr_a.sum())
+            - sum((Fraction(str(float(x))) for x in cY_tr[~c_tr_a, j]), Fraction(0)) / int((~c_tr_a).sum())
+            for j in range(M)
+        ]
+        c_code, _cb, _co = encode_contrast_permutation(cc_exact)
+        c_packed = pack_lehmer_bytes(c_code, M)
+        c_ranks = unpack_lehmer_bytes(c_packed, M)
+        c_te_m_a, c_te_m_b = cY_te[c_te_a].mean(axis=0), cY_te[~c_te_a].mean(axis=0)
+        c_n_te_a, c_n_te_b, c_Q = int(c_te_a.sum()), int((~c_te_a).sum()), len(cY_te) / 2.0
+        c_ora_match, c_ora_reg = 0, []
+        for i in range(M):
+            for j in range(M):
+                if i == j:
+                    continue
+                ca, cb = decode_two_group_allocation(c_ranks, i, j, c_n_te_a, c_n_te_b, c_Q)
+                ab = eval_allocation_per_question(cY_te[:, i], cY_te[:, j], c_te_a, ca, cb).mean() * 100.0
+                ora_a = (c_te_m_a[j] - c_te_m_a[i]) > (c_te_m_b[j] - c_te_m_b[i])
+                cao = min(float(c_n_te_a), c_Q) if ora_a else max(0.0, c_Q - float(c_n_te_b))
+                ao = eval_allocation_per_question(cY_te[:, i], cY_te[:, j], c_te_a, cao, c_Q - cao).mean() * 100.0
+                if abs(ca - cao) < 1e-9:
+                    c_ora_match += 1
+                c_ora_reg.append(float(ao - ab))
+        xr_overlap_block = {
+            "shared_stems_total": int(sub_ov_mask.sum()),
+            "breakdown": {
+                "gsm8k": ov_counts["gsm8k"],
+                "mbpp": ov_counts["mbpp"],
+                "routerbench_train": int(df_tr["sample_id"].isin(ov_ids).sum()),
+                "routerbench_test": int(df_te["sample_id"].isin(ov_ids).sum()),
+            },
+            "after_removing_overlaps": {
+                "n_train": int(len(df_tr_clean)),
+                "n_test": int(len(df_te_clean)),
+                "packed_hex": c_packed.hex(),
+                "ordered_pair_oracle_matches": f"{c_ora_match}/110",
+                "mean_oracle_regret_pp": round(float(np.mean(c_ora_reg)), 4),
+            },
+        }
+    else:
+        xr_overlap_block = {"status": "xroute_dir_not_provided"}
+
     out["sensitivity_analyses"] = {
         "literal_substring_filter_without_gsm8k_alias": {
             "eval_names_matched": ["mbpp", "hellaswag", "winogrande"],
@@ -276,15 +389,7 @@ def main() -> None:
                 "mean_oracle_regret_pp": round(float(np.mean(l_ora_reg)), 4),
             },
         },
-        "xroutebench_stem_overlap": {
-            "shared_stems_total": 617,
-            "breakdown": {"gsm8k": 448, "mbpp": 169, "routerbench_train": 303, "routerbench_test": 314},
-            "after_removing_all_617_overlaps": {
-                "packed_hex": "02496e56",
-                "ordered_pair_oracle_matches": "110/110",
-                "mean_oracle_regret_pp": 0.0,
-            },
-        },
+        "xroutebench_stem_overlap": xr_overlap_block,
     }
 
     args.out.parent.mkdir(parents=True, exist_ok=True)

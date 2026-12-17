@@ -191,14 +191,16 @@
       }
     },
     "xroutebench_stem_overlap": {
-      "shared_stems_total": 617,
+      "shared_stems_total": 619,
       "breakdown": {
         "gsm8k": 448,
-        "mbpp": 169,
-        "routerbench_train": 303,
+        "mbpp": 171,
+        "routerbench_train": 305,
         "routerbench_test": 314
       },
-      "after_removing_all_617_overlaps": {
+      "after_removing_overlaps": {
+        "n_train": 9287,
+        "n_test": 9280,
         "packed_hex": "02496e56",
         "ordered_pair_oracle_matches": "110/110",
         "mean_oracle_regret_pp": 0.0
