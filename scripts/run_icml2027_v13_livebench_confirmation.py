@@ -1,28 +1,25 @@
 #!/usr/bin/env python3
-"""Prespecified independent confirmation of Theorem 2 (H=2 exact contrast permutation)
-on official LiveBench per-question scores (livebench/model_judgment, coding vs language).
+"""LiveBench confirmation of Theorem 2 (H=2 exact contrast permutation) on official
+livebench/model_judgment (data/leaderboard-00000-of-00001.parquet).
 
-PRESPECIFIED PROTOCOL (fixed BEFORE inspecting any model scores):
-  - Dataset: livebench/model_judgment (data/leaderboard-00000-of-00001.parquet).
-  - Panel: All models with complete coverage on the shared 418-question panel (>=418 unique
-    question_ids; M=57 models), restricted to the two clean non-overlapping categories
-    A = coding (128 questions) and B = language (240 questions), total 368 paired questions.
-    Duplicate (model, question_id) rows (if any) are resolved by keeping the latest tstamp.
-  - Split: Deterministic 50/50 stratified-by-task split using sha256(question_id) ascending:
-    first half per task = train (184 questions: 64 coding, 120 language),
-    second half per task = held-out test (184 questions: 64 coding, 120 language).
-  - Report & Codec: Encode the M=57 training contrast vector c_j = s_{j,coding} - s_{j,language}
-    into the canonical ceil(log2(57!)) = 255-bit Lehmer integer via leaderboard_audit.py,
-    serialize it to an integer, and decode it back with ZERO training scores at decode time.
-  - Exact quota: 50% (Q = 92 calls on 184 held-out questions).
-  - Primary prespecified evaluation: Across all training-defined stronger-specialist ordered
-    pairs (i -> j where train_overall(j) > train_overall(i)), compare the decoded 255-bit
-    permutation policy against:
+Evaluates TWO two-group panels on the exact same M=57 complete-panel models:
+  1. 100% LiveCodeBench-DISJOINT panel: instruction_following (paraphrase, 50q) vs
+     language (connections 50q, plot_unscrambling 90q, typos 100q) -> 290 paired questions,
+     ZERO LCB_generation / LiveCodeBench overlap!
+  2. Coding vs Language panel: coding (128q, which includes 78 LCB_generation questions
+     sharing problem provenance with LiveCodeBench) vs language (240q) -> 368 paired questions.
+
+For BOTH panels:
+  - Deterministic 50/50 stratified-by-task split by sha256(question_id) ascending.
+  - Exact packed 32-byte (255-bit worst-case) binary Lehmer message via pack_lehmer_bytes /
+    unpack_lehmer_bytes (zero training scores at decode time).
+  - Exact 50% quota, comparing the decoded 255-bit permutation against FOUR baselines:
       (1) Uniform 50% allocation,
       (2) Incumbent-risk (escalate the group where incumbent i has lower training accuracy),
-      (3) Mean-score ordering (escalate the group with lower 57-model training mean accuracy).
-    Uncertainty: 2,000-draw paired question-level bootstrap 95% CIs (holding the 57-model
-    panel and decoded 255-bit permutation fixed).
+      (3) Model mean-score ordering (LiveCodeBench convention: order models by training overall mean),
+      (4) Group mean-score ordering (escalate the group with lower 57-model training mean).
+  - Quota-preserving group-stratified paired question-level bootstrap (2,000 draws, resampling
+    within group A and group B independently so exact quota Q is preserved on every draw).
 """
 
 from __future__ import annotations
@@ -30,6 +27,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sys
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
@@ -40,9 +38,10 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from leaderboard_audit import (
-    decode_contrast_permutation,
     decode_two_group_allocation,
     encode_contrast_permutation,
+    pack_lehmer_bytes,
+    unpack_lehmer_bytes,
 )
 
 PARQUET_PATH = Path("/Users/abrichr/oa/scratch/livebench_confirm/leaderboard.parquet")
@@ -56,35 +55,21 @@ def eval_allocation_per_question(
     calls_a: float,
     calls_b: float,
 ) -> np.ndarray:
-    """Expected accuracy contribution per question under exact allocation (calls_a, calls_b)."""
     n_a = float(is_a.sum())
     n_b = float((~is_a).sum())
-    p_a = calls_a / n_a
-    p_b = calls_b / n_b
-    p = np.where(is_a, p_a, p_b)
+    p = np.where(is_a, calls_a / n_a, calls_b / n_b)
     return inc_scores + p * (spec_scores - inc_scores)
 
 
-def main() -> None:
-    df = pd.read_parquet(PARQUET_PATH)
-    # 1. Select the 57 models with >= 418 unique questions and their 418 shared questions
-    m_counts = df.groupby("model")["question_id"].nunique()
-    models = sorted(m_counts[m_counts >= 418].index.tolist())
-    sub = df[df["model"].isin(models)].copy()
-    sub = sub.sort_values("tstamp").drop_duplicates(["model", "question_id"], keep="last")
-    q_cov = sub.groupby("question_id")["model"].nunique()
-    shared_q = set(q_cov[q_cov == len(models)].index)
-    sub = sub[sub["question_id"].isin(shared_q) & sub["category"].isin(["coding", "language"])].copy()
-
-    # Verify zero nulls and exact balance
+def run_panel(df_shared: pd.DataFrame, models: list[str], cat_a: str, cat_b: str, seed: int) -> dict[str, object]:
+    sub = df_shared[df_shared["category"].isin([cat_a, cat_b])].copy()
     assert sub["score"].isna().sum() == 0
     q_meta = sub[["question_id", "category", "task"]].drop_duplicates().copy()
     q_meta["hash"] = q_meta["question_id"].map(lambda q: hashlib.sha256(str(q).encode()).hexdigest())
 
-    # 2. Deterministic 50/50 stratified-by-task split
     train_qids: set[str] = set()
     test_qids: set[str] = set()
-    for task, grp in q_meta.groupby("task"):
+    for _task, grp in q_meta.groupby("task"):
         ordered = grp.sort_values("hash")["question_id"].tolist()
         mid = len(ordered) // 2
         train_qids.update(ordered[:mid])
@@ -96,80 +81,88 @@ def main() -> None:
     test_list = sorted(test_qids)
     cat_map = dict(zip(q_meta["question_id"], q_meta["category"]))
 
-    train_is_a = np.array([cat_map[q] == "coding" for q in train_list], dtype=bool)
-    test_is_a = np.array([cat_map[q] == "coding" for q in test_list], dtype=bool)
-    Y_tr = piv.loc[train_list].to_numpy(dtype=float)  # (N_tr, M)
-    Y_te = piv.loc[test_list].to_numpy(dtype=float)   # (N_te, M)
+    train_is_a = np.array([cat_map[q] == cat_a for q in train_list], dtype=bool)
+    test_is_a = np.array([cat_map[q] == cat_a for q in test_list], dtype=bool)
+    Y_tr = piv.loc[train_list].to_numpy(dtype=float)
+    Y_te = piv.loc[test_list].to_numpy(dtype=float)
     N_tr, M = Y_tr.shape
     N_te = Y_te.shape[0]
     n_te_a = int(test_is_a.sum())
     n_te_b = int((~test_is_a).sum())
-    Q_te = N_te / 2.0  # 50% exact quota
+    Q_te = N_te / 2.0
 
-    # 3. Training statistics & canonical 255-bit Lehmer codec (end-to-end encode -> int -> decode)
+    # Exact Fraction contrasts for canonical tie-preserving Lehmer encoding
     tr_a = Y_tr[train_is_a].mean(axis=0)
     tr_b = Y_tr[~train_is_a].mean(axis=0)
     tr_all = Y_tr.mean(axis=0)
-    contrasts = (tr_a - tr_b).tolist()
-    code_int, n_bits, order = encode_contrast_permutation(contrasts)
-    # Serialize to string and parse back to prove zero-score decode
-    code_str = str(code_int)
-    decoded_ranks = decode_contrast_permutation(int(code_str), M)
-    # Mean-score baseline: prioritize the group with lower 57-model training mean accuracy
-    mean_order_prioritizes_a = bool(tr_a.mean() < tr_b.mean())
+    contrasts_exact = [
+        sum((Fraction(str(float(x))) for x in Y_tr[train_is_a, j]), Fraction(0)) / int(train_is_a.sum())
+        - sum((Fraction(str(float(x))) for x in Y_tr[~train_is_a, j]), Fraction(0)) / int((~train_is_a).sum())
+        for j in range(M)
+    ]
+    code_int, n_bits, _order = encode_contrast_permutation(contrasts_exact)
+    packed_bytes = pack_lehmer_bytes(code_int, M)
+    decoded_ranks = unpack_lehmer_bytes(packed_bytes, M)
 
-    # 4. Evaluate all ordered pairs and stronger-specialist pairs on held-out questions
+    # Model mean-score ordering (LiveCodeBench convention): prioritize A iff overall_mean(spec) > overall_mean(inc)
+    # Group mean-score ordering: prioritize the group with lower 57-model training mean accuracy
+    group_mean_prior_a = bool(tr_a.mean() < tr_b.mean())
+
     stronger_pairs = [(i, j) for i in range(M) for j in range(M) if i != j and tr_all[j] > tr_all[i]]
     all_pairs = [(i, j) for i in range(M) for j in range(M) if i != j]
 
-    def evaluate_pairs(pairs: list[tuple[int, int]]) -> dict[str, object]:
-        # Accumulate per-question mean deltas across pairs for paired question-level bootstrap
-        n_p = len(pairs)
-        q_diff_unif = np.zeros(N_te, dtype=float)
-        q_diff_risk = np.zeros(N_te, dtype=float)
-        q_diff_mean = np.zeros(N_te, dtype=float)
+    idx_te_a = np.where(test_is_a)[0]
+    idx_te_b = np.where(~test_is_a)[0]
 
-        pair_unif = []
-        pair_risk = []
-        pair_mean = []
+    def evaluate_pairs(pairs: list[tuple[int, int]]) -> dict[str, object]:
+        n_p = len(pairs)
+        q_diffs = {k: np.zeros(N_te, dtype=float) for k in ("uniform", "incumbent_risk", "model_mean_order", "group_mean_order")}
+        p_diffs: dict[str, list[float]] = {k: [] for k in q_diffs}
+
         for i, j in pairs:
             inc = Y_te[:, i]
             spec = Y_te[:, j]
-            # 255-bit decoded policy
             ca_bit, cb_bit = decode_two_group_allocation(decoded_ranks, i, j, n_te_a, n_te_b, Q_te)
             acc_bit = eval_allocation_per_question(inc, spec, test_is_a, ca_bit, cb_bit)
-            # Uniform 50%
+
             acc_unif = eval_allocation_per_question(inc, spec, test_is_a, 0.5 * n_te_a, 0.5 * n_te_b)
-            # Incumbent-risk: prioritize group where incumbent has lower training score
+
             inc_prior_a = tr_a[i] < tr_b[i]
             ca_risk = min(float(n_te_a), Q_te) if inc_prior_a else max(0.0, Q_te - float(n_te_b))
             acc_risk = eval_allocation_per_question(inc, spec, test_is_a, ca_risk, Q_te - ca_risk)
-            # Mean-score ordering
-            ca_mean = min(float(n_te_a), Q_te) if mean_order_prioritizes_a else max(0.0, Q_te - float(n_te_b))
-            acc_mean = eval_allocation_per_question(inc, spec, test_is_a, ca_mean, Q_te - ca_mean)
 
-            du = acc_bit - acc_unif
-            dr = acc_bit - acc_risk
-            dm = acc_bit - acc_mean
-            q_diff_unif += du / n_p
-            q_diff_risk += dr / n_p
-            q_diff_mean += dm / n_p
-            pair_unif.append(float(du.mean()) * 100.0)
-            pair_risk.append(float(dr.mean()) * 100.0)
-            pair_mean.append(float(dm.mean()) * 100.0)
+            # Model mean-score ordering (same convention as LiveCodeBench)
+            model_mean_prior_a = tr_all[j] > tr_all[i]
+            ca_mmean = min(float(n_te_a), Q_te) if model_mean_prior_a else max(0.0, Q_te - float(n_te_b))
+            acc_mmean = eval_allocation_per_question(inc, spec, test_is_a, ca_mmean, Q_te - ca_mmean)
 
-        rng = np.random.default_rng(20261217)
-        idx = rng.integers(0, N_te, size=(2000, N_te))
-        ci_unif = np.percentile(q_diff_unif[idx].mean(axis=1) * 100.0, [2.5, 97.5]).tolist()
-        ci_risk = np.percentile(q_diff_risk[idx].mean(axis=1) * 100.0, [2.5, 97.5]).tolist()
-        ci_mean = np.percentile(q_diff_mean[idx].mean(axis=1) * 100.0, [2.5, 97.5]).tolist()
+            ca_gmean = min(float(n_te_a), Q_te) if group_mean_prior_a else max(0.0, Q_te - float(n_te_b))
+            acc_gmean = eval_allocation_per_question(inc, spec, test_is_a, ca_gmean, Q_te - ca_gmean)
 
-        def stats(arr: list[float], ci: list[float]) -> dict[str, object]:
-            a = np.array(arr)
+            for name, base in [
+                ("uniform", acc_unif),
+                ("incumbent_risk", acc_risk),
+                ("model_mean_order", acc_mmean),
+                ("group_mean_order", acc_gmean),
+            ]:
+                d = acc_bit - base
+                q_diffs[name] += d / n_p
+                p_diffs[name].append(float(d.mean()) * 100.0)
+
+        # Quota-preserving group-stratified paired question-level bootstrap (2,000 draws)
+        rng = np.random.default_rng(seed)
+        boot_a = rng.choice(idx_te_a, size=(2000, n_te_a), replace=True)
+        boot_b = rng.choice(idx_te_b, size=(2000, n_te_b), replace=True)
+
+        def summarize(name: str) -> dict[str, object]:
+            a = np.array(p_diffs[name])
+            qd = q_diffs[name]
+            boot_means = (qd[boot_a].sum(axis=1) + qd[boot_b].sum(axis=1)) / N_te * 100.0
+            ci = np.percentile(boot_means, [2.5, 97.5]).tolist()
             return {
                 "mean_pp": round(float(a.mean()), 4),
                 "median_pp": round(float(np.median(a)), 4),
-                "ci95_question_bootstrap_pp": [round(ci[0], 4), round(ci[1], 4)],
+                "ci95_stratified_question_bootstrap_pp": [round(ci[0], 4), round(ci[1], 4)],
                 "wins": int((a > 1e-12).sum()),
                 "ties": int((np.abs(a) <= 1e-12).sum()),
                 "losses": int((a < -1e-12).sum()),
@@ -178,32 +171,64 @@ def main() -> None:
 
         return {
             "n_pairs": n_p,
-            "vs_uniform": stats(pair_unif, ci_unif),
-            "vs_incumbent_risk": stats(pair_risk, ci_risk),
-            "vs_mean_order": stats(pair_mean, ci_mean),
+            "vs_uniform": summarize("uniform"),
+            "vs_incumbent_risk": summarize("incumbent_risk"),
+            "vs_model_mean_order": summarize("model_mean_order"),
+            "vs_group_mean_order": summarize("group_mean_order"),
         }
 
-    out = {
-        "meta": {
-            "dataset": "livebench/model_judgment (data/leaderboard-00000-of-00001.parquet)",
-            "protocol": "Prespecified before inspecting scores: M=57 complete-panel models, coding (128q) vs language (240q), deterministic 50/50 SHA-256 task-stratified split, canonical 255-bit Lehmer codec, 50% exact quota, 2,000-draw paired question bootstrap.",
-            "n_models": M,
-            "n_train_questions": N_tr,
-            "n_test_questions": N_te,
-            "test_group_sizes": {"coding": n_te_a, "language": n_te_b},
-            "quota_calls": Q_te,
-            "optimal_report_bits": n_bits,
-            "lehmer_code": code_str,
-            "mean_order_prioritizes": "coding" if mean_order_prioritizes_a else "language",
-            "train_group_means_pct": {"coding": round(float(tr_a.mean() * 100), 2), "language": round(float(tr_b.mean() * 100), 2)},
-        },
+    return {
+        "groups": [cat_a, cat_b],
+        "tasks": sorted(q_meta["task"].unique().tolist()),
+        "n_train_questions": N_tr,
+        "n_test_questions": N_te,
+        "test_group_sizes": {cat_a: n_te_a, cat_b: n_te_b},
+        "quota_calls": Q_te,
+        "optimal_report_bits": n_bits,
+        "packed_bytes": len(packed_bytes),
+        "packed_hex": packed_bytes.hex(),
+        "lehmer_code": str(code_int),
+        "train_group_means_pct": {cat_a: round(float(tr_a.mean() * 100), 2), cat_b: round(float(tr_b.mean() * 100), 2)},
+        "group_mean_order_prioritizes": cat_a if group_mean_prior_a else cat_b,
         "primary_stronger_specialist_panel": evaluate_pairs(stronger_pairs),
         "secondary_all_ordered_pairs": evaluate_pairs(all_pairs),
     }
 
+
+def main() -> None:
+    parquet_sha256 = hashlib.sha256(PARQUET_PATH.read_bytes()).hexdigest()
+    df = pd.read_parquet(PARQUET_PATH)
+    m_counts = df.groupby("model")["question_id"].nunique()
+    models = sorted(m_counts[m_counts >= 418].index.tolist())
+    sub = df[df["model"].isin(models)].copy()
+    sub = sub.sort_values("tstamp").drop_duplicates(["model", "question_id"], keep="last")
+    q_cov = sub.groupby("question_id")["model"].nunique()
+    shared_q = set(q_cov[q_cov == len(models)].index)
+    df_shared = sub[sub["question_id"].isin(shared_q)].copy()
+
+    out = {
+        "meta": {
+            "dataset": "livebench/model_judgment (data/leaderboard-00000-of-00001.parquet)",
+            "parquet_sha256": parquet_sha256,
+            "n_models": len(models),
+            "models": models,
+            "notes": "Zero missing or nonfinite scores; 256 duplicate coding rows resolved by latest tstamp. Raw extraction logs are not included in the judgment parquet.",
+        },
+        "disjoint_if_vs_language": run_panel(df_shared, models, "instruction_following", "language", seed=20261218),
+        "coding_vs_language_with_lcb_overlap": run_panel(df_shared, models, "coding", "language", seed=20261217),
+    }
+
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps(out, indent=2) + "\n")
-    print(json.dumps(out, indent=2))
+    # Print concise summary
+    for key in ("disjoint_if_vs_language", "coding_vs_language_with_lcb_overlap"):
+        p = out[key]
+        print(f"\n=== {key} ({p['groups']}, N_tr={p['n_train_questions']}, N_te={p['n_test_questions']}, {p['packed_bytes']}B) ===")
+        for split_k in ("primary_stronger_specialist_panel", "secondary_all_ordered_pairs"):
+            print(f"  [{split_k}] (n={p[split_k]['n_pairs']})")
+            for comp in ("vs_uniform", "vs_incumbent_risk", "vs_model_mean_order", "vs_group_mean_order"):
+                c = p[split_k][comp]
+                print(f"    {comp:20s}: {c['mean_pp']:+7.4f} pp  CI={c['ci95_stratified_question_bootstrap_pp']}  W/T/L={c['wins']}/{c['ties']}/{c['losses']}  max={c['max_gain_pp']:+.2f}")
 
 
 if __name__ == "__main__":

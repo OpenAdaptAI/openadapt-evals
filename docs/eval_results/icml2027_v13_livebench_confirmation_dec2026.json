@@ -1,8 +1,211 @@
 {
   "meta": {
     "dataset": "livebench/model_judgment (data/leaderboard-00000-of-00001.parquet)",
-    "protocol": "Prespecified before inspecting scores: M=57 complete-panel models, coding (128q) vs language (240q), deterministic 50/50 SHA-256 task-stratified split, canonical 255-bit Lehmer codec, 50% exact quota, 2,000-draw paired question bootstrap.",
+    "parquet_sha256": "35ad896970151776145c96b31c5ddb3a2749ea9a1d91e6b7f1a4c4c04735182a",
     "n_models": 57,
+    "models": [
+      "amazon.nova-lite-v1:0",
+      "amazon.nova-micro-v1:0",
+      "amazon.nova-pro-v1:0",
+      "azerogpt",
+      "chatgpt-4o-latest-2025-01-29",
+      "chatgpt-4o-latest-2025-03-27",
+      "claude-3-5-haiku-20241022",
+      "claude-3-5-sonnet-20241022",
+      "claude-3-7-sonnet-20250219-base",
+      "claude-3-7-sonnet-20250219-thinking-64k",
+      "claude-3-opus-20240229",
+      "command-r-08-2024",
+      "command-r-plus-08-2024",
+      "deepseek-r1",
+      "deepseek-r1-distill-llama-70b",
+      "deepseek-r1-distill-qwen-32b",
+      "deepseek-v3",
+      "deepseek-v3-0324",
+      "dracarys2-72b-instruct",
+      "dracarys2-llama-3.1-70b-instruct",
+      "gemini-1.5-pro-002",
+      "gemini-2.0-flash-001",
+      "gemini-2.0-flash-exp",
+      "gemini-2.0-flash-lite-001",
+      "gemini-2.0-flash-lite-preview-02-05",
+      "gemini-2.0-flash-thinking-exp-01-21",
+      "gemini-2.0-flash-thinking-exp-1219",
+      "gemini-2.0-pro-exp-02-05",
+      "gemini-2.5-pro-exp-03-25",
+      "gemini-exp-1206",
+      "gemma-2-27b-it",
+      "gemma-3-27b-it",
+      "gpt-4.5-preview-2025-02-27",
+      "gpt-4o-2024-08-06",
+      "gpt-4o-2024-11-20",
+      "gpt-4o-mini-2024-07-18",
+      "grok-2-1212",
+      "grok-beta",
+      "hunyuan-turbos-20250313",
+      "learnlm-1.5-pro-experimental",
+      "llama-3.3-70b-instruct-turbo",
+      "meta-llama-3.1-405b-instruct-turbo",
+      "meta-llama-3.1-70b-instruct-turbo",
+      "meta-llama-3.1-8b-instruct-turbo",
+      "mistral-large-2411",
+      "mistral-small-2409",
+      "mistral-small-2501",
+      "mistral-small-2503",
+      "o1-2024-12-17-high",
+      "o1-mini-2024-09-12",
+      "o3-mini-2025-01-31-high",
+      "o3-mini-2025-01-31-low",
+      "o3-mini-2025-01-31-medium",
+      "qwen2.5-max",
+      "qwq-32b",
+      "qwq-32b-preview",
+      "step-2-16k-202411"
+    ],
+    "notes": "Zero missing or nonfinite scores; 256 duplicate coding rows resolved by latest tstamp. Raw extraction logs are not included in the judgment parquet."
+  },
+  "disjoint_if_vs_language": {
+    "groups": [
+      "instruction_following",
+      "language"
+    ],
+    "tasks": [
+      "connections",
+      "paraphrase",
+      "plot_unscrambling",
+      "typos"
+    ],
+    "n_train_questions": 145,
+    "n_test_questions": 145,
+    "test_group_sizes": {
+      "instruction_following": 25,
+      "language": 120
+    },
+    "quota_calls": 72.5,
+    "optimal_report_bits": 255,
+    "packed_bytes": 32,
+    "packed_hex": "0b4579201c112ceafca572cc9fe4e879a03e4d5ce47ca00564a258f9b52cc9db",
+    "lehmer_code": "5098189758867703539285404986282819791177041909537680026048348133196202559963",
+    "train_group_means_pct": {
+      "instruction_following": 69.36,
+      "language": 39.62
+    },
+    "group_mean_order_prioritizes": "language",
+    "primary_stronger_specialist_panel": {
+      "n_pairs": 1596,
+      "vs_uniform": {
+        "mean_pp": 0.7369,
+        "median_pp": 0.7507,
+        "ci95_stratified_question_bootstrap_pp": [
+          0.5336,
+          0.9373
+        ],
+        "wins": 1207,
+        "ties": 0,
+        "losses": 389,
+        "max_gain_pp": 3.7533
+      },
+      "vs_incumbent_risk": {
+        "mean_pp": 0.4054,
+        "median_pp": 0.0,
+        "ci95_stratified_question_bootstrap_pp": [
+          0.07,
+          0.7244
+        ],
+        "wins": 475,
+        "ties": 891,
+        "losses": 230,
+        "max_gain_pp": 6.5755
+      },
+      "vs_model_mean_order": {
+        "mean_pp": 1.0684,
+        "median_pp": 0.0,
+        "ci95_stratified_question_bootstrap_pp": [
+          0.7472,
+          1.4005
+        ],
+        "wins": 732,
+        "ties": 705,
+        "losses": 159,
+        "max_gain_pp": 7.5067
+      },
+      "vs_group_mean_order": {
+        "mean_pp": 0.4054,
+        "median_pp": 0.0,
+        "ci95_stratified_question_bootstrap_pp": [
+          0.07,
+          0.7244
+        ],
+        "wins": 475,
+        "ties": 891,
+        "losses": 230,
+        "max_gain_pp": 6.5755
+      }
+    },
+    "secondary_all_ordered_pairs": {
+      "n_pairs": 3192,
+      "vs_uniform": {
+        "mean_pp": 0.7369,
+        "median_pp": 0.7507,
+        "ci95_stratified_question_bootstrap_pp": [
+          0.5336,
+          0.9373
+        ],
+        "wins": 2414,
+        "ties": 0,
+        "losses": 778,
+        "max_gain_pp": 3.7533
+      },
+      "vs_incumbent_risk": {
+        "mean_pp": 0.7369,
+        "median_pp": 0.0,
+        "ci95_stratified_question_bootstrap_pp": [
+          0.5336,
+          0.9373
+        ],
+        "wins": 1207,
+        "ties": 1596,
+        "losses": 389,
+        "max_gain_pp": 7.5067
+      },
+      "vs_model_mean_order": {
+        "mean_pp": 1.0684,
+        "median_pp": 0.0,
+        "ci95_stratified_question_bootstrap_pp": [
+          0.7472,
+          1.4005
+        ],
+        "wins": 1464,
+        "ties": 1410,
+        "losses": 318,
+        "max_gain_pp": 7.5067
+      },
+      "vs_group_mean_order": {
+        "mean_pp": 0.7369,
+        "median_pp": 0.0,
+        "ci95_stratified_question_bootstrap_pp": [
+          0.5336,
+          0.9373
+        ],
+        "wins": 1207,
+        "ties": 1596,
+        "losses": 389,
+        "max_gain_pp": 7.5067
+      }
+    }
+  },
+  "coding_vs_language_with_lcb_overlap": {
+    "groups": [
+      "coding",
+      "language"
+    ],
+    "tasks": [
+      "LCB_generation",
+      "coding_completion",
+      "connections",
+      "plot_unscrambling",
+      "typos"
+    ],
     "n_train_questions": 184,
     "n_test_questions": 184,
     "test_group_sizes": {
@@ -11,89 +214,115 @@
     },
     "quota_calls": 92.0,
     "optimal_report_bits": 255,
+    "packed_bytes": 32,
+    "packed_hex": "100c40b3038bfbd1f3f282d14206ccd6fc153568cbbaa27c0c81de1c19c4c19b",
     "lehmer_code": "7258654280079773659692630977804325569767345342107576796819439113198475985307",
-    "mean_order_prioritizes": "language",
     "train_group_means_pct": {
       "coding": 48.0,
       "language": 39.62
-    }
-  },
-  "primary_stronger_specialist_panel": {
-    "n_pairs": 1596,
-    "vs_uniform": {
-      "mean_pp": 1.8126,
-      "median_pp": 1.6603,
-      "ci95_question_bootstrap_pp": [
-        1.0522,
-        2.6476
-      ],
-      "wins": 1283,
-      "ties": 0,
-      "losses": 313,
-      "max_gain_pp": 8.4749
     },
-    "vs_incumbent_risk": {
-      "mean_pp": 1.2213,
-      "median_pp": 0.0,
-      "ci95_question_bootstrap_pp": [
-        0.3931,
-        2.132
-      ],
-      "wins": 491,
-      "ties": 957,
-      "losses": 148,
-      "max_gain_pp": 16.7543
+    "group_mean_order_prioritizes": "language",
+    "primary_stronger_specialist_panel": {
+      "n_pairs": 1596,
+      "vs_uniform": {
+        "mean_pp": 1.8126,
+        "median_pp": 1.6603,
+        "ci95_stratified_question_bootstrap_pp": [
+          1.2732,
+          2.357
+        ],
+        "wins": 1283,
+        "ties": 0,
+        "losses": 313,
+        "max_gain_pp": 8.4749
+      },
+      "vs_incumbent_risk": {
+        "mean_pp": 1.2213,
+        "median_pp": 0.0,
+        "ci95_stratified_question_bootstrap_pp": [
+          0.6415,
+          1.8172
+        ],
+        "wins": 491,
+        "ties": 957,
+        "losses": 148,
+        "max_gain_pp": 16.7543
+      },
+      "vs_model_mean_order": {
+        "mean_pp": 1.1879,
+        "median_pp": 0.0,
+        "ci95_stratified_question_bootstrap_pp": [
+          0.8294,
+          1.5559
+        ],
+        "wins": 415,
+        "ties": 1083,
+        "losses": 98,
+        "max_gain_pp": 16.3698
+      },
+      "vs_group_mean_order": {
+        "mean_pp": 2.4373,
+        "median_pp": 0.9155,
+        "ci95_stratified_question_bootstrap_pp": [
+          1.4311,
+          3.4631
+        ],
+        "wins": 868,
+        "ties": 513,
+        "losses": 215,
+        "max_gain_pp": 16.9498
+      }
     },
-    "vs_mean_order": {
-      "mean_pp": 2.4373,
-      "median_pp": 0.9155,
-      "ci95_question_bootstrap_pp": [
-        0.8046,
-        4.1468
-      ],
-      "wins": 868,
-      "ties": 513,
-      "losses": 215,
-      "max_gain_pp": 16.9498
-    }
-  },
-  "secondary_all_ordered_pairs": {
-    "n_pairs": 3192,
-    "vs_uniform": {
-      "mean_pp": 1.8126,
-      "median_pp": 1.6603,
-      "ci95_question_bootstrap_pp": [
-        1.0522,
-        2.6476
-      ],
-      "wins": 2566,
-      "ties": 0,
-      "losses": 626,
-      "max_gain_pp": 8.4749
-    },
-    "vs_incumbent_risk": {
-      "mean_pp": 0.9902,
-      "median_pp": 0.0,
-      "ci95_question_bootstrap_pp": [
-        0.5652,
-        1.4469
-      ],
-      "wins": 792,
-      "ties": 2168,
-      "losses": 232,
-      "max_gain_pp": 16.7543
-    },
-    "vs_mean_order": {
-      "mean_pp": 1.8126,
-      "median_pp": 0.0,
-      "ci95_question_bootstrap_pp": [
-        1.0522,
-        2.6476
-      ],
-      "wins": 1283,
-      "ties": 1596,
-      "losses": 313,
-      "max_gain_pp": 16.9498
+    "secondary_all_ordered_pairs": {
+      "n_pairs": 3192,
+      "vs_uniform": {
+        "mean_pp": 1.8126,
+        "median_pp": 1.6603,
+        "ci95_stratified_question_bootstrap_pp": [
+          1.2732,
+          2.357
+        ],
+        "wins": 2566,
+        "ties": 0,
+        "losses": 626,
+        "max_gain_pp": 8.4749
+      },
+      "vs_incumbent_risk": {
+        "mean_pp": 0.9902,
+        "median_pp": 0.0,
+        "ci95_stratified_question_bootstrap_pp": [
+          0.6501,
+          1.3276
+        ],
+        "wins": 792,
+        "ties": 2168,
+        "losses": 232,
+        "max_gain_pp": 16.7543
+      },
+      "vs_model_mean_order": {
+        "mean_pp": 1.1879,
+        "median_pp": 0.0,
+        "ci95_stratified_question_bootstrap_pp": [
+          0.8294,
+          1.5559
+        ],
+        "wins": 830,
+        "ties": 2166,
+        "losses": 196,
+        "max_gain_pp": 16.3698
+      },
+      "vs_group_mean_order": {
+        "mean_pp": 1.8126,
+        "median_pp": 0.0,
+        "ci95_stratified_question_bootstrap_pp": [
+          1.2732,
+          2.357
+        ],
+        "wins": 1283,
+        "ties": 1596,
+        "losses": 313,
+        "max_gain_pp": 16.9498
+      }
     }
   }
 }

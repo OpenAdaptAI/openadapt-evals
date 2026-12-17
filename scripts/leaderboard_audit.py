@@ -3,18 +3,14 @@
 
 Implements:
 1. Canonical two-group optimal contrast-permutation codec (ceil(log2(M!)) bits via Lehmer
-   encoding of the rank-to-model permutation, matching verify_v13_lcb_codec.py):
-   encodes one permutation of M models by c_j = s_{j,A} - s_{j,B}, decoding the exact
-   optimal two-group allocation for every ordered model pair (i, j) and every exact quota.
-2. Exact assignment-ambiguity minimax regret (exact Fraction arithmetic) when a report
-   exposes unlinked outcome vectors without group assignments.
-3. Fixed-support LP reweighting audit (via openadapt_evals.benchmarks.second_opinion)
-   emitting three-outcome maintenance verdicts (Supported / Insufficient / Unresolved).
-
-Examples:
-  python3 scripts/leaderboard_audit.py --demo-lcb
-  python3 scripts/leaderboard_audit.py --scores scores.csv --group-col group --budget 0.50
-  python3 scripts/leaderboard_audit.py --scores scores.csv --group-col group --incumbent m0 --specialist m1 --mode reweight --delta 0.50 --tol 0.001
+   encoding of the rank-to-model permutation, matching verify_v13_lcb_codec.py bit-for-bit),
+   using exact Fraction arithmetic on CSV inputs (preserving exact ties) and packed big-endian
+   byte serialization (pack_lehmer_bytes / unpack_lehmer_bytes).
+2. Exact assignment-ambiguity minimax regret (exact Fraction arithmetic, supporting both
+   integer and fractional quotas such as 88.5 on 177 rows) when a report exposes unlinked
+   outcome vectors without group assignments.
+3. Fixed-support LP reweighting audit (via openadapt_evals.prism.second_opinion) emitting
+   three-outcome maintenance verdicts (Supported / Insufficient / Unresolved).
 """
 
 from __future__ import annotations
@@ -29,7 +25,15 @@ from pathlib import Path
 from typing import Sequence
 
 
-def encode_contrast_permutation(contrasts: Sequence[float]) -> tuple[int, int, list[int]]:
+def _to_fraction(val: int | float | str | Fraction) -> Fraction:
+    if isinstance(val, Fraction):
+        return val
+    if isinstance(val, int):
+        return Fraction(val)
+    return Fraction(str(val).strip())
+
+
+def encode_contrast_permutation(contrasts: Sequence[int | float | Fraction]) -> tuple[int, int, list[int]]:
     """Encode M model contrasts c_j = s_{j,A} - s_{j,B} into a worst-case optimal
     ceil(log2(M!))-bit canonical Lehmer code (rank-to-model permutation).
     Higher decoded rank => higher c_j (prioritize group A).
@@ -37,7 +41,6 @@ def encode_contrast_permutation(contrasts: Sequence[float]) -> tuple[int, int, l
     M = len(contrasts)
     if M <= 1:
         return 0, 0, list(range(M))
-    # Stable ascending sort by contrast; matches verify_v13_lcb_codec.encode() bit-for-bit.
     order = sorted(range(M), key=lambda j: (contrasts[j], j))
     pool = list(range(M))
     code = 0
@@ -65,14 +68,37 @@ def decode_contrast_permutation(code: int, M: int) -> list[int]:
     return ranks
 
 
+def pack_lehmer_bytes(code: int, M: int) -> bytes:
+    """Pack a canonical Lehmer code into the minimum fixed-width byte length ceil(ceil(log2(M!))/8)."""
+    if M <= 1:
+        return b""
+    if code < 0 or code >= math.factorial(M):
+        raise ValueError(f"Code {code} out of range [0, {M}! - 1]")
+    n_bits = (math.factorial(M) - 1).bit_length()
+    n_bytes = (n_bits + 7) // 8
+    return code.to_bytes(n_bytes, byteorder="big")
+
+
+def unpack_lehmer_bytes(blob: bytes, M: int) -> list[int]:
+    """Unpack a fixed-width big-endian byte message into decoded contrast ranks."""
+    if M <= 1:
+        return list(range(M))
+    n_bits = (math.factorial(M) - 1).bit_length()
+    n_bytes = (n_bits + 7) // 8
+    if len(blob) != n_bytes:
+        raise ValueError(f"Expected {n_bytes} bytes for M={M}, got {len(blob)}")
+    code = int.from_bytes(blob, byteorder="big")
+    return decode_contrast_permutation(code, M)
+
+
 def decode_two_group_allocation(
-    ranks: Sequence[int], inc: int, spec: int, n_a: int, n_b: int, quota: float
+    ranks: Sequence[int], inc: int, spec: int, n_a: int, n_b: int, quota: float | Fraction
 ) -> tuple[float, float]:
     """Given decoded contrast ranks, return exact optimal expected calls (x_A, x_B) for
     ordered pair (inc -> spec) at exact quota in [0, n_a + n_b]."""
-    if not (n_a > 0 and n_b > 0 and 0.0 <= quota <= float(n_a + n_b)):
-        raise ValueError("Invalid group sizes or quota")
     q = float(quota)
+    if not (n_a > 0 and n_b > 0 and 0.0 <= q <= float(n_a + n_b)):
+        raise ValueError("Invalid group sizes or quota")
     if ranks[spec] > ranks[inc]:
         x_a = min(float(n_a), q)
     else:
@@ -81,13 +107,18 @@ def decode_two_group_allocation(
 
 
 def exact_assignment_minimax_regret(
-    gains: Sequence[int | float | Fraction], n_a: int, n_b: int, quota: int, tol: float = 0.0
+    gains: Sequence[int | float | str | Fraction],
+    n_a: int,
+    n_b: int,
+    quota: int | float | str | Fraction,
+    tol: float = 0.0,
 ) -> dict[str, str]:
     """Exact Fraction minimax regret under unknown assignment of gain outcomes
-    into groups of sizes (n_a, n_b) at exact quota."""
-    if not (n_a > 0 and n_b > 0 and 0 <= quota <= n_a + n_b):
+    into groups of sizes (n_a, n_b) at exact quota (integer or fractional)."""
+    q = _to_fraction(quota)
+    if not (n_a > 0 and n_b > 0 and Fraction(0) <= q <= Fraction(n_a + n_b)):
         raise ValueError("Invalid group sizes or quota")
-    vals = sorted(Fraction(g) if isinstance(g, (int, Fraction)) else Fraction(str(g)) for g in gains)
+    vals = sorted(_to_fraction(g) for g in gains)
     if len(vals) != n_a + n_b:
         raise ValueError(f"Expected {n_a + n_b} gains, got {len(vals)}")
     s_min = sum(vals[:n_a], Fraction(0))
@@ -95,8 +126,8 @@ def exact_assignment_minimax_regret(
     total = sum(vals, Fraction(0))
     delta_min = s_min / n_a - (total - s_min) / n_b
     delta_max = s_max / n_a - (total - s_max) / n_b
-    x_lo = max(0, quota - n_b)
-    x_hi = min(n_a, quota)
+    x_lo = max(Fraction(0), q - n_b)
+    x_hi = min(Fraction(n_a), q)
     if x_lo == x_hi:
         return {
             "status": "Supported",
@@ -104,7 +135,7 @@ def exact_assignment_minimax_regret(
             "delta_max_pp": f"{float(delta_max) * 100:.4f}",
             "regret_fraction": "0",
             "regret_pp": "0.0000",
-            "x_star": str(x_lo),
+            "x_star": f"{x_lo.numerator}/{x_lo.denominator}" if x_lo.denominator != 1 else str(x_lo.numerator),
         }
     if delta_min >= 0:
         return {
@@ -113,7 +144,7 @@ def exact_assignment_minimax_regret(
             "delta_max_pp": f"{float(delta_max) * 100:.4f}",
             "regret_fraction": "0",
             "regret_pp": "0.0000",
-            "x_star": str(x_hi),
+            "x_star": f"{x_hi.numerator}/{x_hi.denominator}" if x_hi.denominator != 1 else str(x_hi.numerator),
         }
     if delta_max <= 0:
         return {
@@ -122,12 +153,12 @@ def exact_assignment_minimax_regret(
             "delta_max_pp": f"{float(delta_max) * 100:.4f}",
             "regret_fraction": "0",
             "regret_pp": "0.0000",
-            "x_star": str(x_lo),
+            "x_star": f"{x_lo.numerator}/{x_lo.denominator}" if x_lo.denominator != 1 else str(x_lo.numerator),
         }
     L = -delta_min
     U = delta_max
-    regret = Fraction(x_hi - x_lo, n_a + n_b) * (L * U) / (L + U)
-    x_star = Fraction(x_lo * L + x_hi * U, L + U)
+    regret = (x_hi - x_lo) / (n_a + n_b) * (L * U) / (L + U)
+    x_star = (x_lo * L + x_hi * U) / (L + U)
     status = "Supported" if float(regret) <= tol else "Insufficient"
     return {
         "status": status,
@@ -139,6 +170,32 @@ def exact_assignment_minimax_regret(
     }
 
 
+def _normalize_csv_scores(
+    rows: list[dict[str, str]], model_cols: list[str], score_scale: str = "auto"
+) -> tuple[dict[str, list[Fraction]], str]:
+    """Parse CSV model columns as exact Fractions and normalize to [0, 1] scale."""
+    raw: dict[str, list[Fraction]] = {m: [_to_fraction(r[m]) for r in rows] for m in model_cols}
+    all_vals = [v for vs in raw.values() for v in vs]
+    max_v = max(all_vals)
+    min_v = min(all_vals)
+    if min_v < 0:
+        raise ValueError(f"Negative score {min_v} not allowed")
+    if score_scale == "unit":
+        if max_v > 1:
+            raise ValueError(f"Score {max_v} exceeds 1.0 under --score-scale=unit")
+        return raw, "unit"
+    if score_scale == "percent":
+        if max_v > 100:
+            raise ValueError(f"Score {max_v} exceeds 100 under --score-scale=percent")
+        return {m: [v / 100 for v in vs] for m, vs in raw.items()}, "percent"
+    # auto
+    if max_v <= 1:
+        return raw, "unit"
+    if max_v <= 100:
+        return {m: [v / 100 for v in vs] for m, vs in raw.items()}, "percent"
+    raise ValueError(f"Score {max_v} exceeds 100; pass valid unit [0,1] or percent [0,100] scores")
+
+
 def run_reweighting_audit(
     rows: list[dict[str, str]],
     group_col: str,
@@ -147,6 +204,7 @@ def run_reweighting_audit(
     budget_frac: float,
     delta: float,
     tol: float,
+    score_scale: str = "auto",
 ) -> dict[str, object]:
     """Run fixed-support LP reweighting audit preserving overall model means and group masses."""
     try:
@@ -163,8 +221,9 @@ def run_reweighting_audit(
     if len(groups) != 2:
         return {"status": "Unresolved", "reason": f"Expected 2 groups, found {len(groups)}"}
     g_a, g_b = groups
-    inc_v = np.array([float(r[incumbent]) for r in rows], dtype=float)
-    spec_v = np.array([float(r[specialist]) for r in rows], dtype=float)
+    norm, detected_scale = _normalize_csv_scores(rows, [incumbent, specialist], score_scale=score_scale)
+    inc_v = np.array([float(v) for v in norm[incumbent]], dtype=float)
+    spec_v = np.array([float(v) for v in norm[specialist]], dtype=float)
     is_a = np.array([1.0 if r[group_col] == g_a else 0.0 for r in rows], dtype=float)
     is_b = 1.0 - is_a
     n_a, n_b = float(is_a.sum()), float(is_b.sum())
@@ -176,7 +235,7 @@ def run_reweighting_audit(
     x_hi = min(n_a, q)
     x_lo = max(0.0, q - n_b)
     if abs(x_hi - x_lo) < 1e-12:
-        return {"status": "Supported", "regret_lb_pp": 0.0, "center_margin_pp": 0.0}
+        return {"status": "Supported", "score_scale": detected_scale, "regret_lb_pp": 0.0, "center_margin_pp": 0.0}
 
     v = (x_hi - x_lo) * (gains * is_a / n_a - gains * is_b / n_b)
     if float(v.mean()) < 0.0:
@@ -196,6 +255,7 @@ def run_reweighting_audit(
         status = "Unresolved"
     return {
         "status": status,
+        "score_scale": detected_scale,
         "groups": [g_a, g_b],
         "delta": delta,
         "tol": tol,
@@ -211,7 +271,8 @@ def main() -> None:
     parser.add_argument("--demo-lcb", action="store_true", help="Run exact August Hard LiveCodeBench witness.")
     parser.add_argument("--scores", type=Path, help="CSV with group column and model accuracy/outcome columns.")
     parser.add_argument("--group-col", type=str, default="group")
-    parser.add_argument("--budget", type=float, default=0.50, help="Exact escalation quota fraction in [0, 1].")
+    parser.add_argument("--budget", type=str, default="0.50", help="Exact escalation quota fraction in [0, 1].")
+    parser.add_argument("--score-scale", choices=["auto", "unit", "percent"], default="auto")
     parser.add_argument("--mode", choices=["codec", "assignment", "reweight"], default="codec")
     parser.add_argument("--incumbent", type=str, default=None, help="Incumbent model column name.")
     parser.add_argument("--specialist", type=str, default=None, help="Specialist model column name.")
@@ -234,28 +295,37 @@ def main() -> None:
         raise SystemExit(f"Two-group audit requires exactly 2 groups, found {groups}")
     model_cols = [c for c in rows[0].keys() if c != args.group_col]
     g_a, g_b = groups
-    rows_a = [r for r in rows if r[args.group_col] == g_a]
-    rows_b = [r for r in rows if r[args.group_col] == g_b]
+    idx_a = [k for k, r in enumerate(rows) if r[args.group_col] == g_a]
+    idx_b = [k for k, r in enumerate(rows) if r[args.group_col] == g_b]
+    budget_frac = _to_fraction(args.budget)
 
     if args.mode == "reweight":
         inc = args.incumbent or model_cols[0]
         spec = args.specialist or model_cols[1]
-        out = run_reweighting_audit(rows, args.group_col, inc, spec, args.budget, args.delta, args.tol)
+        out = run_reweighting_audit(
+            rows, args.group_col, inc, spec, float(budget_frac), args.delta, args.tol, score_scale=args.score_scale
+        )
         print(json.dumps(out, indent=2))
         return
 
+    norm, detected_scale = _normalize_csv_scores(rows, model_cols, score_scale=args.score_scale)
     contrasts = [
-        sum(float(r[m]) for r in rows_a) / len(rows_a) - sum(float(r[m]) for r in rows_b) / len(rows_b)
+        sum((norm[m][k] for k in idx_a), Fraction(0)) / len(idx_a)
+        - sum((norm[m][k] for k in idx_b), Fraction(0)) / len(idx_b)
         for m in model_cols
     ]
     code, n_bits, order = encode_contrast_permutation(contrasts)
-    ranks = decode_contrast_permutation(code, len(model_cols))
+    packed = pack_lehmer_bytes(code, len(model_cols))
+    ranks = unpack_lehmer_bytes(packed, len(model_cols))
     payload: dict[str, object] = {
+        "score_scale": detected_scale,
         "groups": [g_a, g_b],
-        "group_sizes": [len(rows_a), len(rows_b)],
-        "budget_fraction": args.budget,
+        "group_sizes": [len(idx_a), len(idx_b)],
+        "budget_fraction": str(budget_frac),
         "n_models": len(model_cols),
         "optimal_report_bits": n_bits,
+        "packed_bytes": len(packed),
+        "packed_hex": packed.hex(),
         "lehmer_code": str(code),
         "models_ascending_contrast": [model_cols[j] for j in order],
     }
@@ -264,12 +334,12 @@ def main() -> None:
         spec_name = args.specialist or model_cols[1]
         inc_idx = model_cols.index(inc_name)
         spec_idx = model_cols.index(spec_name)
-        quota_int = round(args.budget * len(rows))
-        gains = [Fraction(r[spec_name]) - Fraction(r[inc_name]) for r in rows]
+        quota_exact = budget_frac * len(rows)
+        gains = [norm[spec_name][k] - norm[inc_name][k] for k in range(len(rows))]
         payload["assignment_audit"] = exact_assignment_minimax_regret(
-            gains, n_a=len(rows_a), n_b=len(rows_b), quota=quota_int, tol=args.tol
+            gains, n_a=len(idx_a), n_b=len(idx_b), quota=quota_exact, tol=args.tol
         )
-        x_a, x_b = decode_two_group_allocation(ranks, inc_idx, spec_idx, len(rows_a), len(rows_b), quota_int)
+        x_a, x_b = decode_two_group_allocation(ranks, inc_idx, spec_idx, len(idx_a), len(idx_b), quota_exact)
         payload["decoded_allocation"] = {"incumbent": inc_name, "specialist": spec_name, "calls_A": x_a, "calls_B": x_b}
     print(json.dumps(payload, indent=2))
 

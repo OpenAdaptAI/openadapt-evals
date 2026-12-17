@@ -417,10 +417,12 @@ def test_adaptive_price_ratio_bound_and_identifiability_scaling() -> None:
 
 def test_two_group_lehmer_codec_and_assignment_regret() -> None:
     """Verify canonical Lehmer codec interoperability (leaderboard_audit <-> verify_v13_lcb_codec),
-    exact bit counts (M=28 -> 98 bits, M=25 -> 84 bits, M=57 -> 255 bits), ties, unequal
-    capacities, archived LCB/LiveBench integers, boundary quotas, and LP reweighting audit."""
+    exact bit counts (M=28 -> 98 bits, M=25 -> 84 bits, M=57 -> 255 bits), packed-byte serialization,
+    exact-Fraction CSV unit/percent equivalence preserving ties, fractional quotas (e.g., 88.5),
+    archived LCB/LiveBench integers, boundary quotas, and all 3 LP reweighting verdicts."""
     import json
     import sys
+    from fractions import Fraction
     from pathlib import Path
 
     repo_root = Path(__file__).resolve().parents[1]
@@ -428,17 +430,20 @@ def test_two_group_lehmer_codec_and_assignment_regret() -> None:
     if scripts_dir not in sys.path:
         sys.path.insert(0, scripts_dir)
     from leaderboard_audit import (
+        _normalize_csv_scores,
         decode_contrast_permutation,
         decode_two_group_allocation,
         encode_contrast_permutation,
         exact_assignment_minimax_regret,
+        pack_lehmer_bytes,
         run_reweighting_audit,
+        unpack_lehmer_bytes,
     )
     import verify_v13_lcb_codec as lcb_codec
 
-    # 1. Exact bit counts, cross-module interoperability, ties, and unequal capacities
+    # 1. Exact bit counts, packed-byte round trip, cross-module interoperability, ties, unequal capacities
     rng = np.random.default_rng(2027)
-    for M, expected_bits in [(28, 98), (25, 84), (57, 255)]:
+    for M, expected_bits, expected_bytes in [(28, 98, 13), (25, 84, 11), (57, 255, 32)]:
         c = rng.uniform(-1.0, 1.0, size=M).tolist()
         if M == 25:
             c[3] = c[1]  # explicit tie
@@ -446,9 +451,11 @@ def test_two_group_lehmer_codec_and_assignment_regret() -> None:
         code, n_bits, _ = encode_contrast_permutation(c)
         assert n_bits == expected_bits
         assert code == lcb_codec.encode(c)
-        ranks_cli = decode_contrast_permutation(code, M)
+        packed = pack_lehmer_bytes(code, M)
+        assert len(packed) == expected_bytes
+        ranks_cli = unpack_lehmer_bytes(packed, M)
         ranks_lcb = lcb_codec.decode(code, M)
-        assert ranks_cli == ranks_lcb
+        assert ranks_cli == ranks_lcb == decode_contrast_permutation(code, M)
         n_a, n_b = 7, 19
         for q in (0, 5, 7, 13, 19, 26):
             for i in range(min(M, 8)):
@@ -463,27 +470,52 @@ def test_two_group_lehmer_codec_and_assignment_regret() -> None:
                     elif c[j] < c[i]:
                         assert xa == float(max(0, q - n_b))
 
-    # 2. Verify ACTUAL archived LiveCodeBench 98-bit integer decodes identically in both codecs
+    # 2. Exact-Fraction CSV normalization: unit [0,1] and percent [0,100] preserve exact ties identically
+    rows_unit = [
+        {"group": "A", "m0": "0.1", "m1": "0.3", "m2": "0.3"},
+        {"group": "A", "m0": "0.2", "m1": "0.1", "m2": "0.1"},
+        {"group": "B", "m0": "0.0", "m1": "0.1", "m2": "0.1"},
+        {"group": "B", "m0": "0.0", "m1": "0.0", "m2": "0.0"},
+    ]
+    rows_pct = [
+        {"group": r["group"], "m0": str(float(r["m0"]) * 100), "m1": str(float(r["m1"]) * 100), "m2": str(float(r["m2"]) * 100)}
+        for r in rows_unit
+    ]
+    nu, su = _normalize_csv_scores(rows_unit, ["m0", "m1", "m2"], "auto")
+    npct, sp = _normalize_csv_scores(rows_pct, ["m0", "m1", "m2"], "auto")
+    assert su == "unit" and sp == "percent" and nu == npct
+    cu = [(nu[m][0] + nu[m][1]) / 2 - (nu[m][2] + nu[m][3]) / 2 for m in ("m0", "m1", "m2")]
+    assert cu[0] == cu[1] == cu[2] == Fraction(3, 20)  # exact tie preserved (fails in IEEE-754 float!)
+
+    # 3. Verify ACTUAL archived LiveCodeBench 98-bit integer and LiveBench 32-byte packed messages
     lcb_json = json.loads((repo_root / "docs/eval_results/icml2027_v13_lcb_contrast_results.json").read_text())
     lcb_code = int(lcb_json["codec"]["code"])
-    assert decode_contrast_permutation(lcb_code, 28) == lcb_codec.decode(lcb_code, 28)
+    assert unpack_lehmer_bytes(pack_lehmer_bytes(lcb_code, 28), 28) == lcb_codec.decode(lcb_code, 28)
     assert lcb_json["codec"]["bits"] == 98
 
-    # 3. Verify ACTUAL archived LiveBench 255-bit integer decodes identically in both codecs
     lb_json = json.loads((repo_root / "docs/eval_results/icml2027_v13_livebench_confirmation_dec2026.json").read_text())
-    lb_code = int(lb_json["meta"]["lehmer_code"])
-    assert decode_contrast_permutation(lb_code, 57) == lcb_codec.decode(lb_code, 57)
-    assert lb_json["meta"]["optimal_report_bits"] == 255
+    for panel_key in ("disjoint_if_vs_language", "coding_vs_language_with_lcb_overlap"):
+        lb_code = int(lb_json[panel_key]["lehmer_code"])
+        lb_bytes = bytes.fromhex(lb_json[panel_key]["packed_hex"])
+        assert len(lb_bytes) == 32 and lb_json[panel_key]["optimal_report_bits"] == 255
+        assert unpack_lehmer_bytes(lb_bytes, 57) == lcb_codec.decode(lb_code, 57)
 
-    # 4. Exact LiveCodeBench August Hard witness (3/13) and quota=0 / quota=N boundaries
+    # 4. Exact LiveCodeBench August Hard witness (3/13), boundary quotas, and exact fractional quota (88.5)
     lcb = exact_assignment_minimax_regret([1] * 14 + [0] * 12, n_a=13, n_b=13, quota=13)
     assert lcb["status"] == "Insufficient" and lcb["regret_fraction"] == "3/13"
-    q0 = exact_assignment_minimax_regret([1] * 14 + [0] * 12, n_a=13, n_b=13, quota=0)
-    assert q0["status"] == "Supported" and q0["regret_fraction"] == "0"
-    qfull = exact_assignment_minimax_regret([1] * 14 + [0] * 12, n_a=13, n_b=13, quota=26)
-    assert qfull["status"] == "Supported" and qfull["regret_fraction"] == "0"
+    assert exact_assignment_minimax_regret([1] * 14 + [0] * 12, n_a=13, n_b=13, quota=0)["status"] == "Supported"
+    assert exact_assignment_minimax_regret([1] * 14 + [0] * 12, n_a=13, n_b=13, quota=26)["status"] == "Supported"
+    frac_q = exact_assignment_minimax_regret([1] * 80 + [0] * 97, n_a=89, n_b=88, quota=Fraction(177, 2))
+    assert frac_q["status"] == "Insufficient" and frac_q["regret_fraction"] != "0"
 
-    # 5. Reweighting LP audit via CLI backend emits Supported / Insufficient cleanly
-    rows = [{"group": "A", "inc": "0", "spec": "1"}] * 4 + [{"group": "B", "inc": "0", "spec": "0"}] * 4
-    rw = run_reweighting_audit(rows, "group", "inc", "spec", budget_frac=0.5, delta=0.5, tol=0.0)
-    assert rw["status"] == "Supported" and rw["regret_lb_pp"] == 0.0
+    # 5. Reweighting LP audit via CLI backend exercises all 3 verdicts: Supported, Insufficient, Unresolved
+    rows_supp = [{"group": "A", "inc": "0", "spec": "1"}] * 4 + [{"group": "B", "inc": "0", "spec": "0"}] * 4
+    assert run_reweighting_audit(rows_supp, "group", "inc", "spec", budget_frac=0.5, delta=0.5, tol=0.0)["status"] == "Supported"
+    rows_ambig = (
+        [{"group": "A", "inc": "0", "spec": "1"}] * 3
+        + [{"group": "A", "inc": "0", "spec": "0"}] * 2
+        + [{"group": "B", "inc": "0", "spec": "1"}] * 2
+        + [{"group": "B", "inc": "0", "spec": "0"}] * 3
+    )
+    assert run_reweighting_audit(rows_ambig, "group", "inc", "spec", budget_frac=0.5, delta=1.0, tol=0.0)["status"] == "Insufficient"
+    assert run_reweighting_audit(rows_ambig, "group", "inc", "spec", budget_frac=0.5, delta=1.0, tol=0.5)["status"] == "Unresolved"

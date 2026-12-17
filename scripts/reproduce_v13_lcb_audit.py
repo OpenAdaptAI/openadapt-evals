@@ -305,6 +305,7 @@ def panel():
             "repair_vs_uniform": mean(v["repair_share_ties"]),
             "codec_vs_uniform": mean(v["codec_break_ties"]),
             "repair_vs_mean": mean(v["repair_share_ties"]) - mean(v["mean_order"]),
+            "codec_vs_mean": mean(v["codec_break_ties"]) - mean(v["mean_order"]),
         }
 
     return {
