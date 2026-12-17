@@ -1,0 +1,99 @@
+{
+  "meta": {
+    "dataset": "livebench/model_judgment (data/leaderboard-00000-of-00001.parquet)",
+    "protocol": "Prespecified before inspecting scores: M=57 complete-panel models, coding (128q) vs language (240q), deterministic 50/50 SHA-256 task-stratified split, canonical 255-bit Lehmer codec, 50% exact quota, 2,000-draw paired question bootstrap.",
+    "n_models": 57,
+    "n_train_questions": 184,
+    "n_test_questions": 184,
+    "test_group_sizes": {
+      "coding": 64,
+      "language": 120
+    },
+    "quota_calls": 92.0,
+    "optimal_report_bits": 255,
+    "lehmer_code": "7258654280079773659692630977804325569767345342107576796819439113198475985307",
+    "mean_order_prioritizes": "language",
+    "train_group_means_pct": {
+      "coding": 48.0,
+      "language": 39.62
+    }
+  },
+  "primary_stronger_specialist_panel": {
+    "n_pairs": 1596,
+    "vs_uniform": {
+      "mean_pp": 1.8126,
+      "median_pp": 1.6603,
+      "ci95_question_bootstrap_pp": [
+        1.0522,
+        2.6476
+      ],
+      "wins": 1283,
+      "ties": 0,
+      "losses": 313,
+      "max_gain_pp": 8.4749
+    },
+    "vs_incumbent_risk": {
+      "mean_pp": 1.2213,
+      "median_pp": 0.0,
+      "ci95_question_bootstrap_pp": [
+        0.3931,
+        2.132
+      ],
+      "wins": 491,
+      "ties": 957,
+      "losses": 148,
+      "max_gain_pp": 16.7543
+    },
+    "vs_mean_order": {
+      "mean_pp": 2.4373,
+      "median_pp": 0.9155,
+      "ci95_question_bootstrap_pp": [
+        0.8046,
+        4.1468
+      ],
+      "wins": 868,
+      "ties": 513,
+      "losses": 215,
+      "max_gain_pp": 16.9498
+    }
+  },
+  "secondary_all_ordered_pairs": {
+    "n_pairs": 3192,
+    "vs_uniform": {
+      "mean_pp": 1.8126,
+      "median_pp": 1.6603,
+      "ci95_question_bootstrap_pp": [
+        1.0522,
+        2.6476
+      ],
+      "wins": 2566,
+      "ties": 0,
+      "losses": 626,
+      "max_gain_pp": 8.4749
+    },
+    "vs_incumbent_risk": {
+      "mean_pp": 0.9902,
+      "median_pp": 0.0,
+      "ci95_question_bootstrap_pp": [
+        0.5652,
+        1.4469
+      ],
+      "wins": 792,
+      "ties": 2168,
+      "losses": 232,
+      "max_gain_pp": 16.7543
+    },
+    "vs_mean_order": {
+      "mean_pp": 1.8126,
+      "median_pp": 0.0,
+      "ci95_question_bootstrap_pp": [
+        1.0522,
+        2.6476
+      ],
+      "wins": 1283,
+      "ties": 1596,
+      "losses": 313,
+      "max_gain_pp": 16.9498
+    }
+  }
+}
