@@ -569,3 +569,26 @@ def test_two_group_lehmer_codec_and_assignment_regret() -> None:
         assert out_u["lehmer_code"] == out_p["lehmer_code"]
         assert out_u["packed_hex"] == out_p["packed_hex"]
         assert out_u["assignment_audit"]["regret_fraction"] == out_p["assignment_audit"]["regret_fraction"]
+
+
+def test_theorem3_bits_vs_regret_and_ecosystem_audit() -> None:
+    """Verify Theorem 3 bits-vs-regret bounds (M=57) and 20-leaderboard ecosystem audit counts."""
+    import json
+    from pathlib import Path
+
+    repo_root = Path(__file__).resolve().parents[1]
+    exact_57 = (math.factorial(57) - 1).bit_length()
+    assert exact_57 == 255
+    for eps, exp_lb, exp_ub in [(0.01, 220, 255), (0.05, 155, 190), (0.10, 114, 133), (0.20, 80, 91)]:
+        B = math.ceil(1.0 / (2.0 * eps))
+        lb = math.ceil(57 * math.log2(B) - math.log2(math.comb(57 + B - 1, 57)))
+        ub = min(exact_57, math.ceil(57 * math.log2(B)))
+        assert lb == exp_lb and ub == exp_ub
+
+    audit = json.loads((repo_root / "docs/eval_results/icml2027_v14_leaderboard_ecosystem_audit_dec2026.json").read_text())
+    lbs = audit["leaderboards"]
+    assert len(lbs) == 20
+    assert sum(1 for r in lbs if r["main_page_verdict"] == "Insufficient") == 9
+    assert sum(1 for r in lbs if r["main_page_verdict"] == "Supported") == 11
+    assert sum(1 for r in lbs if r["full_release_verdict"] == "Insufficient / Closed") == 5
+    assert sum(1 for r in lbs if r["full_release_verdict"] == "Supported") == 15
