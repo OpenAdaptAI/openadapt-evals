@@ -88,11 +88,10 @@ def analyze_two_group_panel(
     taus_contrast = []
     taus_overall = []
     n_pairs = M * (M - 1) // 2
-    # Track pair sign agreement across splits
-    pair_pos_votes = np.zeros(n_pairs, dtype=int)
+    # Track symmetric strict split-half sign agreement (completely invariant to model order!)
+    pair_strict_agree = np.zeros(n_pairs, dtype=int)
     pair_total_votes = np.zeros(n_pairs, dtype=int)
 
-    S_all = np.concatenate([S_A, S_B], axis=1)
     p_A = n_A / (n_A + n_B)
 
     for _ in range(n_splits):
@@ -113,18 +112,20 @@ def analyze_two_group_panel(
         if not math.isnan(to):
             taus_overall.append(to)
 
-        # Track directional stability across halves
+        # Symmetric strict agreement between the two halves
         idx = 0
         for i in range(M):
             for j in range(i + 1, M):
-                if c1[j] > c1[i]:
-                    pair_pos_votes[idx] += 1
+                d1 = c1[j] - c1[i]
+                d2 = c2[j] - c2[i]
+                if (d1 > 0.0 and d2 > 0.0) or (d1 < 0.0 and d2 < 0.0):
+                    pair_strict_agree[idx] += 1
                 pair_total_votes[idx] += 1
                 idx += 1
 
-    # Fraction of pairs whose half-split sign agrees in >=95% of draws (either >=95% or <=5%)
-    frac_pos = pair_pos_votes / np.maximum(pair_total_votes, 1)
-    stable95_frac = float(np.mean((frac_pos >= 0.95) | (frac_pos <= 0.05)))
+    # Fraction of pairs whose two halves strictly agree in >=95% of splits (model-order invariant)
+    agree_frac = pair_strict_agree / np.maximum(pair_total_votes, 1)
+    stable95_frac = float(np.mean(agree_frac >= 0.95))
     tau_c_mean = float(np.mean(taus_contrast))
     tau_c_se = float(np.std(taus_contrast, ddof=1) / math.sqrt(len(taus_contrast)))
     tau_o_mean = float(np.mean(taus_overall))

@@ -31,7 +31,7 @@
       "tau_contrast_se": 0.009256589832898714,
       "tau_overall_obs": 0.8634545454545455,
       "tau_abs_error": 0.10627573780290145,
-      "stable95_pair_frac": 0.6181818181818182
+      "stable95_pair_frac": 0.5454545454545454
     },
     {
       "panel": "LiveBench (Coding vs Lang)",
@@ -46,7 +46,7 @@
       "tau_contrast_se": 0.008149610650027332,
       "tau_overall_obs": 0.8352564102564102,
       "tau_abs_error": 0.0738003515183322,
-      "stable95_pair_frac": 0.5769230769230769
+      "stable95_pair_frac": 0.48717948717948717
     },
     {
       "panel": "GSM8K vs MATH-500 (1-run)",
@@ -61,7 +61,7 @@
       "tau_contrast_se": 0.006594397158685417,
       "tau_overall_obs": 0.9503971748262415,
       "tau_abs_error": 0.061522288676381987,
-      "stable95_pair_frac": 0.6909090909090909
+      "stable95_pair_frac": 0.6545454545454545
     },
     {
       "panel": "GPQA vs MATH-500 (1-run)",
@@ -76,7 +76,7 @@
       "tau_contrast_se": 0.005541700172461539,
       "tau_overall_obs": 0.9267228439875127,
       "tau_abs_error": 0.018223781178489884,
-      "stable95_pair_frac": 0.7272727272727273
+      "stable95_pair_frac": 0.7090909090909091
     },
     {
       "panel": "SWE-bench Ver. (Django vs Rest)",
@@ -91,7 +91,7 @@
       "tau_contrast_se": 0.00419403897688455,
       "tau_overall_obs": 0.9042351109504265,
       "tau_abs_error": 0.058818231907310614,
-      "stable95_pair_frac": 0.23250414593698177
+      "stable95_pair_frac": 0.1632946379215036
     },
     {
       "panel": "LLMRouterBench SimpleQA (Len)",
@@ -106,7 +106,7 @@
       "tau_contrast_se": 0.0052021152409433185,
       "tau_overall_obs": 0.9197435897435896,
       "tau_abs_error": 0.06799876205074928,
-      "stable95_pair_frac": 0.717948717948718
+      "stable95_pair_frac": 0.6794871794871795
     },
     {
       "panel": "LLMRouterBench HLE (Len)",
@@ -121,7 +121,7 @@
       "tau_contrast_se": 0.005282093267436334,
       "tau_overall_obs": 0.8697395093679716,
       "tau_abs_error": 0.11692600818770671,
-      "stable95_pair_frac": 0.717948717948718
+      "stable95_pair_frac": 0.6666666666666666
     },
     {
       "panel": "LLMRouterBench (MMLU vs Code)",
@@ -136,7 +136,7 @@
       "tau_contrast_se": 0.006560873428628785,
       "tau_overall_obs": 0.8008173600576746,
       "tau_abs_error": 0.051621366750222886,
-      "stable95_pair_frac": 0.6153846153846154
+      "stable95_pair_frac": 0.5769230769230769
     }
   ]
 }

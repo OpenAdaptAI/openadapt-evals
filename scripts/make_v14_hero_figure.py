@@ -177,7 +177,7 @@ def main() -> None:
     s_grid = np.geomspace(0.45, 28.0, 200)
     tau_th = (2.0 / np.pi) * np.arcsin((s_grid**2) / (s_grid**2 + 1.0))
 
-    ax2.plot(s_grid, tau_th, color=TEAL, lw=2.2, label=r"Zero-param law ($R^2{=}0.88$)", zorder=3)
+    ax2.plot(s_grid, tau_th, color=TEAL, lw=2.2, label=r"Gaussian approx. ($R^2{=}0.88$)", zorder=3)
     ax2.scatter(snrs, tau_o, marker="^", s=34, facecolors="none", edgecolors="#7c8b99", lw=1.2, label=r"Overall $\tau$ (0.80–0.99)", zorder=4)
     ax2.scatter(snrs, tau_c, marker="o", s=44, color=ORANGE, edgecolors="white", lw=0.7, label=r"Contrast $\tau$ (9 bench.)", zorder=5)
 
@@ -191,7 +191,7 @@ def main() -> None:
     ax2.set_ylim(0.0, 1.08)
     ax2.set_xlabel("De-biased Contrast SNR (log)")
     ax2.set_ylabel(r"Split-half Kendall $\tau$")
-    ax2.set_title("(c) Contrast-SNR law (9 bench.)", fontsize=10.2, fontweight="bold", loc="left", pad=7)
+    ax2.set_title("(c) Contrast-SNR fit (9 panels)", fontsize=10.2, fontweight="bold", loc="left", pad=7)
     ax2.legend(frameon=True, facecolor="white", edgecolor="#d8e0e8", fontsize=7.8, loc="lower right")
     ax2.grid(linestyle=":", alpha=0.4)
 

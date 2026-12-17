@@ -44,6 +44,7 @@ def main() -> None:
         "make_v14_hero_figure.py",
         "run_icml2027_v15_one_run_two_run.py",
         "run_icml2027_v15_llmrouterbench.py",
+        "run_icml2027_v16_reproducible_bits_law.py",
         "make_v15_iconic_figure.py",
     ):
         src = REPO_ROOT / "scripts" / name
@@ -55,7 +56,7 @@ def main() -> None:
     src_test = REPO_ROOT / "tests" / "test_second_opinion.py"
     (tests / "test_second_opinion.py").write_text(sanitize(src_test.read_text()))
 
-    # Copy archived JSON results required for codec & v15 verification
+    # Copy archived JSON results required for codec, v15, and v16 figure verification
     res_dir = OUT_DIR / "docs" / "eval_results"
     res_dir.mkdir(parents=True, exist_ok=True)
     for jname in (
@@ -64,6 +65,7 @@ def main() -> None:
         "icml2027_v133_routerbench_prospective_dec2026.json",
         "icml2027_v15_llmrouterbench_dec2026.json",
         "icml2027_v15_one_run_two_run_dec2026.json",
+        "icml2027_v16_reproducible_bits_law_dec2026.json",
     ):
         jp = REPO_ROOT / "docs" / "eval_results" / jname
         if jp.exists():
@@ -71,25 +73,20 @@ def main() -> None:
 
     (OUT_DIR / "README.md").write_text(
         "# Anonymous Supplement: Cascade Audit\n\n"
-        "Run unit tests:\n\n```bash\nPYTHONPATH=. pytest tests/test_second_opinion.py -q\n```\n\n"
-        "Run CLI demo:\n\n```bash\nPYTHONPATH=. python scripts/leaderboard_audit.py --demo-lcb\n```\n"
+        "Run unit tests (with bytecode disabled):\n\n"
+        "```bash\nPYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. pytest tests/test_second_opinion.py -q\n```\n\n"
+        "Run CLI demo:\n\n"
+        "```bash\nPYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. python scripts/leaderboard_audit.py --demo-lcb\n```\n\n"
+        "To rerun the v15/v16 data drivers on public archives, set `V15_LRB_DIR`, `V15_NPZ_DIR`, or `V16_SCRATCH_DIR`.\n"
     )
 
-    # Verify zero identifying strings anywhere in OUT_DIR
-    forbidden = re.compile(r"openadapt|abrichr|prism_desktop", re.I)
-    leaks = []
-    for p in OUT_DIR.rglob("*"):
-        if p.is_file():
-            txt = p.read_text(errors="ignore")
-            if forbidden.search(txt):
-                leaks.append(str(p.relative_to(OUT_DIR)))
-    assert not leaks, f"Anonymization leaks found: {leaks}"
-
-    # Run pytest inside the standalone anonymized supplement!
+    # Run pytest AND figure verification inside the standalone anonymized supplement (with NO .pyc files!)
     env = os.environ.copy()
     env["PYTHONPATH"] = str(OUT_DIR)
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    env["V15_FIG_OUT_DIR"] = str(OUT_DIR / "figures")
     res = subprocess.run(
-        [sys.executable, "-m", "pytest", str(tests / "test_second_opinion.py"), "-q"],
+        [sys.executable, "-B", "-m", "pytest", "-p", "no:cacheprovider", str(tests / "test_second_opinion.py"), "-q"],
         cwd=str(OUT_DIR),
         env=env,
         capture_output=True,
@@ -99,7 +96,19 @@ def main() -> None:
     if res.returncode != 0:
         print(res.stderr)
         raise SystemExit(res.returncode)
-    print(f"SUCCESS: 100% clean anonymous supplement built and verified at {OUT_DIR}")
+
+    # Remove any stray __pycache__ and verify ZERO identifying strings AFTER pytest!
+    for cache_dir in list(OUT_DIR.rglob("__pycache__")):
+        shutil.rmtree(cache_dir, ignore_errors=True)
+    forbidden = re.compile(r"openadapt|abrichr|prism_desktop", re.I)
+    leaks = []
+    for p in OUT_DIR.rglob("*"):
+        if p.is_file():
+            raw = p.read_bytes()
+            if forbidden.search(raw.decode("utf-8", errors="ignore")):
+                leaks.append(str(p.relative_to(OUT_DIR)))
+    assert not leaks, f"Anonymization leaks found after pytest: {leaks}"
+    print(f"SUCCESS: 100% clean anonymous supplement built and verified (post-pytest) at {OUT_DIR}")
 
 
 if __name__ == "__main__":
