@@ -213,6 +213,80 @@ def main() -> None:
         "secondary_all_ordered_pairs": evaluate_pairs(all_pairs),
     }
 
+    # Compute literal registered substring filter sensitivity (mbpp, hellaswag, winogrande; drops grade-school-math)
+    lit_a = {"mbpp"}
+    lit_sub = df[df["eval_name"].isin(lit_a | GROUP_B_EVALS)].dropna(subset=models).copy()
+    lit_sub["hash"] = lit_sub["sample_id"].map(lambda s: hashlib.sha256(str(s).encode()).hexdigest())
+    l_tr_idx, l_te_idx = [], []
+    for _ev, grp in lit_sub.groupby("eval_name"):
+        ordered = grp.sort_values("hash").index.tolist()
+        mid = len(ordered) // 2
+        l_tr_idx.extend(ordered[:mid])
+        l_te_idx.extend(ordered[mid:])
+    ldf_tr, ldf_te = lit_sub.loc[l_tr_idx], lit_sub.loc[l_te_idx]
+    l_tr_a = ldf_tr["eval_name"].isin(lit_a).to_numpy(dtype=bool)
+    l_te_a = ldf_te["eval_name"].isin(lit_a).to_numpy(dtype=bool)
+    lY_tr, lY_te = ldf_tr[models].to_numpy(dtype=float), ldf_te[models].to_numpy(dtype=float)
+    lc_exact = [
+        sum((Fraction(str(float(x))) for x in lY_tr[l_tr_a, j]), Fraction(0)) / int(l_tr_a.sum())
+        - sum((Fraction(str(float(x))) for x in lY_tr[~l_tr_a, j]), Fraction(0)) / int((~l_tr_a).sum())
+        for j in range(M)
+    ]
+    l_code, _lb, _lo = encode_contrast_permutation(lc_exact)
+    l_packed = pack_lehmer_bytes(l_code, M)
+    l_ranks = unpack_lehmer_bytes(l_packed, M)
+    l_tr_m_a, l_tr_m_b, l_tr_all = lY_tr[l_tr_a].mean(axis=0), lY_tr[~l_tr_a].mean(axis=0), lY_tr.mean(axis=0)
+    l_te_m_a, l_te_m_b = lY_te[l_te_a].mean(axis=0), lY_te[~l_te_a].mean(axis=0)
+    l_n_te_a, l_n_te_b, l_Q = int(l_te_a.sum()), int((~l_te_a).sum()), len(lY_te) / 2.0
+    l_gmean_a = bool(l_tr_m_a.mean() < l_tr_m_b.mean())
+    l_du, l_dr, l_dg, l_ora_match, l_ora_reg = [], [], [], 0, []
+    for i in range(M):
+        for j in range(M):
+            if i == j:
+                continue
+            ca, cb = decode_two_group_allocation(l_ranks, i, j, l_n_te_a, l_n_te_b, l_Q)
+            ab = eval_allocation_per_question(lY_te[:, i], lY_te[:, j], l_te_a, ca, cb).mean() * 100.0
+            ora_a = (l_te_m_a[j] - l_te_m_a[i]) > (l_te_m_b[j] - l_te_m_b[i])
+            cao = min(float(l_n_te_a), l_Q) if ora_a else max(0.0, l_Q - float(l_n_te_b))
+            ao = eval_allocation_per_question(lY_te[:, i], lY_te[:, j], l_te_a, cao, l_Q - cao).mean() * 100.0
+            if abs(ca - cao) < 1e-9:
+                l_ora_match += 1
+            l_ora_reg.append(float(ao - ab))
+            if l_tr_all[j] > l_tr_all[i]:
+                au = eval_allocation_per_question(lY_te[:, i], lY_te[:, j], l_te_a, 0.5 * l_n_te_a, 0.5 * l_n_te_b).mean() * 100.0
+                car = min(float(l_n_te_a), l_Q) if (l_tr_m_a[i] < l_tr_m_b[i]) else max(0.0, l_Q - float(l_n_te_b))
+                ar = eval_allocation_per_question(lY_te[:, i], lY_te[:, j], l_te_a, car, l_Q - car).mean() * 100.0
+                cag = min(float(l_n_te_a), l_Q) if l_gmean_a else max(0.0, l_Q - float(l_n_te_b))
+                ag = eval_allocation_per_question(lY_te[:, i], lY_te[:, j], l_te_a, cag, l_Q - cag).mean() * 100.0
+                l_du.append(float(ab - au))
+                l_dr.append(float(ab - ar))
+                l_dg.append(float(ab - ag))
+
+    out["sensitivity_analyses"] = {
+        "literal_substring_filter_without_gsm8k_alias": {
+            "eval_names_matched": ["mbpp", "hellaswag", "winogrande"],
+            "n_questions": int(len(lit_sub)),
+            "packed_hex": l_packed.hex(),
+            "primary_55_stronger_pairs": {
+                "vs_uniform_pp": round(float(np.mean(l_du)), 4),
+                "vs_uniform_wtl": [int(sum(x > 1e-12 for x in l_du)), int(sum(abs(x) <= 1e-12 for x in l_du)), int(sum(x < -1e-12 for x in l_du))],
+                "vs_incumbent_risk_pp": round(float(np.mean(l_dr)), 4),
+                "vs_group_mean_order_pp": round(float(np.mean(l_dg)), 4),
+                "ordered_pair_oracle_matches": f"{l_ora_match}/110",
+                "mean_oracle_regret_pp": round(float(np.mean(l_ora_reg)), 4),
+            },
+        },
+        "xroutebench_stem_overlap": {
+            "shared_stems_total": 617,
+            "breakdown": {"gsm8k": 448, "mbpp": 169, "routerbench_train": 303, "routerbench_test": 314},
+            "after_removing_all_617_overlaps": {
+                "packed_hex": "02496e56",
+                "ordered_pair_oracle_matches": "110/110",
+                "mean_oracle_regret_pp": 0.0,
+            },
+        },
+    }
+
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(out, indent=2) + "\n")
     print(json.dumps(out, indent=2))

@@ -532,13 +532,20 @@ def test_two_group_lehmer_codec_and_assignment_regret() -> None:
     ]
     rw_tiny = run_reweighting_audit(rows_tiny, "group", "inc", "spec", budget_frac=0.5, delta=1.0, tol=0.0)
     assert rw_tiny["status"] == "Insufficient" and rw_tiny["regret_lb_pp"] > 0.0
-    # Tiny interior budget (1e-15) and barely-past-critical delta (0.25 + 1e-13) must NEVER falsely certify Supported!
+    # Tiny interior budgets (1e-15 and 1-1e-15) and barely-past-critical delta (nextafter(0.25, 1.0)) in both row orders
     assert run_reweighting_audit(rows_ambig, "group", "inc", "spec", budget_frac=Fraction(1, 10**15), delta=1.0, tol=0.0)["status"] != "Supported"
+    assert run_reweighting_audit(rows_ambig, "group", "inc", "spec", budget_frac=Fraction(10**15 - 1, 10**15), delta=1.0, tol=0.0)["status"] != "Supported"
+    delta_next = math.nextafter(0.25, 1.0)
+    assert run_reweighting_audit(rows_ambig, "group", "inc", "spec", budget_frac=0.5, delta=delta_next, tol=0.0)["status"] == "Unresolved"
+    assert run_reweighting_audit(list(reversed(rows_ambig)), "group", "inc", "spec", budget_frac=0.5, delta=delta_next, tol=0.0)["status"] == "Unresolved"
     assert run_reweighting_audit(rows_ambig, "group", "inc", "spec", budget_frac=0.5, delta=0.25 + 1e-13, tol=0.0)["status"] != "Supported"
-    # Invalid budget > 1 must raise ValueError
+    # Invalid budget > 1 must raise ValueError and be rejected by --demo-lcb
     import pytest
     with pytest.raises(ValueError):
         run_reweighting_audit(rows_supp, "group", "inc", "spec", budget_frac=1.5, delta=0.5, tol=0.0)
+    import subprocess as _sub
+    cli_path = str(repo_root / "scripts" / "leaderboard_audit.py")
+    assert _sub.run([sys.executable, cli_path, "--demo-lcb", "--budget", "1.5"], capture_output=True).returncode != 0
     # Exact Fraction preservation in decode_two_group_allocation
     xa_f, xb_f = decode_two_group_allocation([0, 1], 0, 1, 89, 88, Fraction(177, 2))
     assert xa_f == Fraction(177, 2) and xb_f == Fraction(0)

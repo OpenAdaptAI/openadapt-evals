@@ -273,6 +273,8 @@ def _run_secondary_25models() -> dict[str, Any]:
     # Also stronger-specialist pairs only (where spec overall train acc > inc overall train acc)
     strong_du = []
     strong_dr = []
+    strong_dm = []
+    strong_no_gpt = []
     strong_wins_u = 0
     strong_wins_r = 0
     for i in range(M):
@@ -290,8 +292,12 @@ def _run_secondary_25models() -> dict[str, Any]:
             acc_risk = acc_en if risk_en else acc_sw
             du = (acc_bit - acc_unif) * 100.0
             dr = (acc_bit - acc_risk) * 100.0
+            dm = (acc_bit - acc_en) * 100.0  # model mean ordering prioritizes EN for stronger specialist
             strong_du.append(du)
             strong_dr.append(dr)
+            strong_dm.append(dm)
+            if "gpt-oss" not in models[i] and "gpt-oss" not in models[j]:
+                strong_no_gpt.append(du)
             if du > 1e-12:
                 strong_wins_u += 1
             if dr > 1e-12:
@@ -315,6 +321,18 @@ def _run_secondary_25models() -> dict[str, Any]:
             "wins_vs_uniform": strong_wins_u,
             "mean_bit_minus_risk_pp": round(float(np.mean(strong_dr)), 4),
             "wins_vs_risk": strong_wins_r,
+            "vs_model_mean_order": {
+                "mean_pp": round(float(np.mean(strong_dm)), 4),
+                "wins": int(sum(x > 1e-12 for x in strong_dm)),
+                "ties": int(sum(abs(x) <= 1e-12 for x in strong_dm)),
+                "losses": int(sum(x < -1e-12 for x in strong_dm)),
+            },
+        },
+        "stronger_specialist_excluding_gpt_oss_253_pairs": {
+            "n_pairs": len(strong_no_gpt),
+            "mean_bit_minus_uniform_pp": round(float(np.mean(strong_no_gpt)), 4),
+            "wins_vs_uniform": int(sum(x > 1e-12 for x in strong_no_gpt)),
+            "losses_vs_uniform": int(sum(x < -1e-12 for x in strong_no_gpt)),
         },
     }
 

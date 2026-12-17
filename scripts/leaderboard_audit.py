@@ -168,12 +168,14 @@ def exact_assignment_minimax_regret(
     regret = (x_hi - x_lo) / (n_a + n_b) * (L * U) / (L + U)
     x_star = (x_lo * L + x_hi * U) / (L + U)
     status = "Supported" if float(regret) <= tol else "Insufficient"
+    regret_pct = float(regret) * 100.0
+    regret_pp_str = f"{regret_pct:.6g}" if 0.0 < regret_pct < 1e-3 else f"{regret_pct:.4f}"
     return {
         "status": status,
         "delta_min_pp": f"{float(delta_min) * 100:.4f}",
         "delta_max_pp": f"{float(delta_max) * 100:.4f}",
         "regret_fraction": f"{regret.numerator}/{regret.denominator}",
-        "regret_pp": f"{float(regret) * 100:.4f}",
+        "regret_pp": regret_pp_str,
         "x_star": f"{x_star.numerator}/{x_star.denominator}",
     }
 
@@ -263,13 +265,13 @@ def run_reweighting_audit(
     regret_lb = max(0.0, -min_val / 2.0)
     crit_delta = None if d_e <= 0.0 else margin / d_e
     scale_ref = max(abs(margin), delta * abs(d_e), 1e-300)
-    if min_val >= 1e-12 * scale_ref or (d_e == 0.0 and min_val >= 0.0):
+    if min_val >= 1e-11 * scale_ref or (d_e == 0.0 and min_val >= 0.0):
         status = "Supported"
-    elif min_val < -1e-12 * scale_ref:
+    elif min_val < -1e-11 * scale_ref:
         status = "Insufficient" if regret_lb > tol else "Unresolved"
     else:
-        # Within numerical tolerance of zero: never falsely certify Supported when min_val < 0
-        status = "Supported" if (min_val >= 0.0 and (crit_delta is None or delta <= crit_delta)) else "Unresolved"
+        # Within numerical uncertainty band around 0: never certify Supported without an exact proof
+        status = "Unresolved"
     return {
         "status": status,
         "score_scale": detected_scale,
