@@ -20,12 +20,7 @@ import numpy as np
 REPO_ROOT = Path(__file__).resolve().parent.parent
 V15_ONE_TWO_JSON = REPO_ROOT / "docs" / "eval_results" / "icml2027_v15_one_run_two_run_dec2026.json"
 V15_LRB_JSON = REPO_ROOT / "docs" / "eval_results" / "icml2027_v15_llmrouterbench_dec2026.json"
-OUT_DIR = Path(
-    os.environ.get(
-        "V15_FIG_OUT_DIR",
-        str(REPO_ROOT.parent / "openadapt-internal--prism-desktop-paper" / "papers" / "prism_desktop_2026" / "figures"),
-    )
-)
+OUT_DIR = Path(os.environ.get("V15_FIG_OUT_DIR", str(REPO_ROOT / "figures")))
 
 TEAL = "#0f6e7a"
 ORANGE = "#c84b1a"
@@ -124,12 +119,12 @@ def main() -> None:
     ax1.grid(True, which="major", color=GRID, lw=0.8)
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
-    ax1.legend(frameon=True, facecolor="white", edgecolor="#d8e0e8", fontsize=8.3, loc="upper left")
+    ax1.legend(frameon=True, facecolor="white", edgecolor="#d8e0e8", fontsize=9.2, loc="upper left")
     ax1.annotate(
-        "Crossover ~M=90\nM → log M extra bits",
-        xy=(1600, gram_ub_bits(1600, eps_fixed)),
-        xytext=(120, 72),
-        fontsize=8.4,
+        "Crossover M=82\nM → log M extra bits",
+        xy=(82, gram_ub_bits(82, eps_fixed)),
+        xytext=(150, 58),
+        fontsize=8.8,
         fontweight="bold",
         color=TEAL,
         arrowprops=dict(arrowstyle="->", color=TEAL, lw=1.2),
@@ -156,7 +151,7 @@ def main() -> None:
     ax2.grid(True, color=GRID, lw=0.8)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
-    ax2.legend(frameon=True, facecolor="white", edgecolor="#d8e0e8", fontsize=8.4, loc="upper right", bbox_to_anchor=(0.99, 0.87))
+    ax2.legend(frameon=True, facecolor="white", edgecolor="#d8e0e8", fontsize=9.2, loc="upper right", bbox_to_anchor=(0.99, 0.87))
     ax2.set_title("(c) 11-task rank (LLMRouterBench)", fontsize=10.4, fontweight="bold", loc="left", pad=8)
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)

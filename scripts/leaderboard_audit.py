@@ -430,18 +430,19 @@ def main() -> None:
         cols = [c for c in rows[0].keys() if c != args.group_col]
         inc = args.incumbent or cols[0]
         spec = args.specialist or cols[1]
-        y = [int(round(float(r[inc]))) for r in rows]
-        z = [int(round(float(r[spec]))) for r in rows]
+        y = [float(r[inc]) for r in rows]
+        z = [float(r[spec]) for r in rows]
         print(json.dumps(one_run_headroom_interval(y, z), indent=2))
         return
 
     if args.mode == "two-run":
+        # Note: question order in CSV must be fixed independently of outcomes (e.g. hashed by question ID).
         inc = args.incumbent or "inc"
         spec = args.specialist or "spec"
-        y1 = [int(round(float(r[f"{inc}_run1"]))) for r in rows]
-        y2 = [int(round(float(r[f"{inc}_run2"]))) for r in rows]
-        z1 = [int(round(float(r[f"{spec}_run1"]))) for r in rows]
-        z2 = [int(round(float(r[f"{spec}_run2"]))) for r in rows]
+        y1 = [float(r[f"{inc}_run1"]) for r in rows]
+        y2 = [float(r[f"{inc}_run2"]) for r in rows]
+        z1 = [float(r[f"{spec}_run1"]) for r in rows]
+        z2 = [float(r[f"{spec}_run2"]) for r in rows]
         print(json.dumps(two_run_iut_card(y1, y2, z1, z2, alpha=args.alpha), indent=2))
         return
 
