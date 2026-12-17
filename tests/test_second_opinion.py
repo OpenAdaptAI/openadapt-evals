@@ -697,12 +697,40 @@ def test_v15_one_run_two_run_and_gram_bounds():
     assert abs(r2["guaranteed_one_run_lb_pp"] - 50.0) < 1e-9
     assert abs(r2["reported_oracle_gap_pp"] - 50.0) < 1e-9
 
-    # 3. Two-run Bonferroni-free IUT LCB on pure deterministic opposite specialists (200 questions)
+    # 3. Two-run Bonferroni-free IUT Betting + Normal + EB on pure deterministic opposite specialists (200 questions)
     card = two_run_iut_card(y_neg * 2, y_neg * 2, z_neg * 2, z_neg * 2, alpha=0.05)
     assert abs(card["two_run_point_lb_pp"] - 50.0) < 1e-9
     assert card["two_run_iut_normal_lcb_pp"] > 44.0
     assert card["two_run_iut_emp_bernstein_lcb_pp"] > 30.0
+    assert card["status_betting"] == "Supported"
     assert card["status_normal"] == "Supported" and card["status_emp_bernstein"] == "Supported"
+
+    # 3b. End-to-end CLI check for --mode one-run and --mode two-run
+    import json as _json
+    import subprocess
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as td:
+        p1 = Path(td) / "one.csv"
+        p1.write_text("group,mA,mB\n" + "\n".join(f"g,{a},{b}" for a, b in zip(y, z)) + "\n")
+        out1 = subprocess.check_output(
+            [sys.executable, str(scripts_dir / "leaderboard_audit.py"), "--scores", str(p1), "--mode", "one-run"],
+            text=True,
+        )
+        j1 = _json.loads(out1)
+        assert j1["zero_headroom_feasible"] is True and j1["status"] == "Unresolved"
+
+        p2 = Path(td) / "two.csv"
+        rows2 = ["inc_run1,inc_run2,spec_run1,spec_run2"] + [
+            f"{a},{a},{b},{b}" for a, b in zip(y_neg * 2, z_neg * 2)
+        ]
+        p2.write_text("\n".join(rows2) + "\n")
+        out2 = subprocess.check_output(
+            [sys.executable, str(scripts_dir / "leaderboard_audit.py"), "--scores", str(p2), "--mode", "two-run"],
+            text=True,
+        )
+        j2 = _json.loads(out2)
+        assert j2["status_betting"] == "Supported" and j2["status_normal"] == "Supported"
 
     # 4. Gram upper bound at M=1000, eps=0.05 (K=99) is strictly smaller than balanced-histogram LB
     M = 1000

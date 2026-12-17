@@ -292,6 +292,9 @@ def one_run_headroom_interval(
     H in [max(0, p01 - sqrt(p11 * p00)), p01] (with a >= b)."""
     if len(y) != len(z) or len(y) == 0:
         raise ValueError("y and z must be non-empty sequences of equal length")
+    for v in (*y, *z):
+        if float(v) not in (0.0, 1.0):
+            raise ValueError(f"one-run audit requires binary {{0, 1}} outcomes, got {v}")
     n = len(y)
     a = sum(float(v) for v in y) / n
     b = sum(float(v) for v in z) / n
@@ -316,6 +319,26 @@ def one_run_headroom_interval(
     }
 
 
+def _betting_martingale_max_wealth(ws: Sequence[float]) -> float:
+    """One-sided Waudby-Smith & Ramdas (2024) predictable betting test martingale for H0: E[W] <= 0
+    on W_t in [-0.5, 1.0]."""
+    log_m = 0.0
+    max_log_m = 0.0
+    s_w = 0.05
+    s_w2 = 0.25
+    cnt = 1.0
+    for val in ws:
+        lam = max(0.0, min(1.5, (s_w / cnt) / max(0.02, s_w2 / cnt)))
+        step = 1.0 + lam * float(val)
+        log_m = -1e9 if step <= 1e-12 else log_m + math.log(step)
+        if log_m > max_log_m:
+            max_log_m = log_m
+        s_w += float(val)
+        s_w2 += float(val) * float(val)
+        cnt += 1.0
+    return float(math.exp(min(max_log_m, 700.0)))
+
+
 def two_run_iut_card(
     y1: Sequence[int | float],
     y2: Sequence[int | float],
@@ -323,11 +346,18 @@ def two_run_iut_card(
     z2: Sequence[int | float],
     alpha: float = 0.05,
 ) -> dict[str, object]:
-    """Bonferroni-free IUT finite-sample 1-alpha lower confidence bound for two-run routing headroom
-    L = (E[(p-q)^2] - |a-b|) / 2, valid without assuming within-run independence Y_r _|_ Z_r | X."""
+    """Bonferroni-free IUT finite-sample Betting, Asymptotic Normal, and Empirical Bernstein
+    two-run tests for L = (E[(p-q)^2] - |a-b|) / 2."""
+    from statistics import NormalDist
+
     n = len(y1)
     if not (n == len(y2) == len(z1) == len(z2) and n >= 2):
         raise ValueError("All four run sequences must have equal length >= 2")
+    if not (0.0 < alpha < 1.0):
+        raise ValueError(f"alpha must lie in (0, 1), got {alpha}")
+    for v in (*y1, *y2, *z1, *z2):
+        if float(v) not in (0.0, 1.0):
+            raise ValueError(f"two-run audit requires binary {{0, 1}} outcomes, got {v}")
     w_plus = []
     w_minus = []
     for a1, a2, b1, b2 in zip(y1, y2, z1, z2):
@@ -335,14 +365,13 @@ def two_run_iut_card(
         d2 = float(a2) - float(b2)
         w_plus.append(0.5 * (d1 * d2 - 0.5 * (d1 + d2)))
         w_minus.append(0.5 * (d1 * d2 + 0.5 * (d1 + d2)))
-    R = 1.5  # exact range [-0.5, 1.0]
+    R = 1.5
+    z_crit = NormalDist().inv_cdf(1.0 - alpha)
 
     def stats(ws: list[float]) -> tuple[float, float, float]:
         mean = sum(ws) / n
         var = sum((w - mean) ** 2 for w in ws) / (n - 1)
         se = math.sqrt(var / n)
-        # 1-sided normal z for alpha=0.05 (or exact inverse via erfc)
-        z_crit = 1.6448536269514722 if abs(alpha - 0.05) < 1e-12 else math.sqrt(2.0 * math.log(1.0 / alpha))
         lcb_norm = mean - z_crit * se
         lcb_eb = mean - math.sqrt(2.0 * var * math.log(2.0 / alpha) / n) - (7.0 * R * math.log(2.0 / alpha)) / (3.0 * (n - 1))
         return mean, lcb_norm, lcb_eb
@@ -352,12 +381,16 @@ def two_run_iut_card(
     est = min(m_p, m_m)
     lcb_norm = min(ln_p, ln_m)
     lcb_eb = min(eb_p, eb_m)
+    bet_min_wealth = min(_betting_martingale_max_wealth(w_plus), _betting_martingale_max_wealth(w_minus))
+    bet_rejects = bet_min_wealth >= 1.0 / alpha
     return {
         "n_questions": n,
         "alpha": alpha,
         "two_run_point_lb_pp": est * 100.0,
+        "two_run_betting_min_wealth": bet_min_wealth,
         "two_run_iut_normal_lcb_pp": lcb_norm * 100.0,
         "two_run_iut_emp_bernstein_lcb_pp": lcb_eb * 100.0,
+        "status_betting": "Supported" if bet_rejects else "Unresolved",
         "status_normal": "Supported" if lcb_norm > 0.0 else "Unresolved",
         "status_emp_bernstein": "Supported" if lcb_eb > 0.0 else "Unresolved",
     }
@@ -370,9 +403,10 @@ def main() -> None:
     parser.add_argument("--group-col", type=str, default="group")
     parser.add_argument("--budget", type=str, default="0.50", help="Exact escalation quota fraction in [0, 1].")
     parser.add_argument("--score-scale", choices=["auto", "unit", "percent"], default="auto")
-    parser.add_argument("--mode", choices=["codec", "assignment", "reweight"], default="codec")
+    parser.add_argument("--mode", choices=["codec", "assignment", "reweight", "one-run", "two-run"], default="codec")
     parser.add_argument("--incumbent", type=str, default=None, help="Incumbent model column name.")
     parser.add_argument("--specialist", type=str, default=None, help="Specialist model column name.")
+    parser.add_argument("--alpha", type=float, default=0.05, help="Significance level for two-run IUT card.")
     parser.add_argument("--delta", type=float, default=0.50, help="Reweighting radius delta in [0, 1].")
     parser.add_argument("--tol", type=float, default=0.0, help="Regret tolerance tau (in accuracy units, e.g. 0.001).")
     args = parser.parse_args()
@@ -391,6 +425,26 @@ def main() -> None:
 
     with args.scores.open() as fh:
         rows = list(csv.DictReader(fh))
+
+    if args.mode == "one-run":
+        cols = [c for c in rows[0].keys() if c != args.group_col]
+        inc = args.incumbent or cols[0]
+        spec = args.specialist or cols[1]
+        y = [int(round(float(r[inc]))) for r in rows]
+        z = [int(round(float(r[spec]))) for r in rows]
+        print(json.dumps(one_run_headroom_interval(y, z), indent=2))
+        return
+
+    if args.mode == "two-run":
+        inc = args.incumbent or "inc"
+        spec = args.specialist or "spec"
+        y1 = [int(round(float(r[f"{inc}_run1"]))) for r in rows]
+        y2 = [int(round(float(r[f"{inc}_run2"]))) for r in rows]
+        z1 = [int(round(float(r[f"{spec}_run1"]))) for r in rows]
+        z2 = [int(round(float(r[f"{spec}_run2"]))) for r in rows]
+        print(json.dumps(two_run_iut_card(y1, y2, z1, z2, alpha=args.alpha), indent=2))
+        return
+
     groups = sorted({r[args.group_col] for r in rows})
     if len(groups) != 2:
         raise SystemExit(f"Two-group audit requires exactly 2 groups, found {groups}")
