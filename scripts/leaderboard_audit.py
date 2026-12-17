@@ -403,7 +403,12 @@ def main() -> None:
     parser.add_argument("--group-col", type=str, default="group")
     parser.add_argument("--budget", type=str, default="0.50", help="Exact escalation quota fraction in [0, 1].")
     parser.add_argument("--score-scale", choices=["auto", "unit", "percent"], default="auto")
-    parser.add_argument("--mode", choices=["codec", "assignment", "reweight", "one-run", "two-run"], default="codec")
+    parser.add_argument(
+        "--mode",
+        choices=["codec", "assignment", "reweight", "one-run", "two-run"],
+        default="codec",
+        help="Audit mode. In two-run betting mode, CSV row order must be fixed independently of outcomes (e.g., hashed by question ID).",
+    )
     parser.add_argument("--incumbent", type=str, default=None, help="Incumbent model column name.")
     parser.add_argument("--specialist", type=str, default=None, help="Specialist model column name.")
     parser.add_argument("--alpha", type=float, default=0.05, help="Significance level for two-run IUT card.")

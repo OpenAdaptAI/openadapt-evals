@@ -732,7 +732,7 @@ def test_v15_one_run_two_run_and_gram_bounds():
         j2 = _json.loads(out2)
         assert j2["status_betting"] == "Supported" and j2["status_normal"] == "Supported"
 
-        # 3c. Fractional inputs must be rejected (no silent rounding to {0, 1})
+        # 3c. Fractional inputs must be rejected in BOTH one-run and two-run modes (no silent rounding)
         p_bad = Path(td) / "bad.csv"
         p_bad.write_text("group,mA,mB\ng,0.51,0.49\ng,0.49,0.51\n")
         res_bad = subprocess.run(
@@ -741,6 +741,14 @@ def test_v15_one_run_two_run_and_gram_bounds():
             text=True,
         )
         assert res_bad.returncode != 0
+        p_bad2 = Path(td) / "bad2.csv"
+        p_bad2.write_text("inc_run1,inc_run2,spec_run1,spec_run2\n0.51,0.51,0.49,0.49\n0.49,0.49,0.51,0.51\n")
+        res_bad2 = subprocess.run(
+            [sys.executable, str(scripts_dir / "leaderboard_audit.py"), "--scores", str(p_bad2), "--mode", "two-run"],
+            capture_output=True,
+            text=True,
+        )
+        assert res_bad2.returncode != 0
 
     # 4. Gram upper bound at M=1000, eps=0.05 (K=99) is strictly smaller than balanced-histogram LB
     M = 1000
