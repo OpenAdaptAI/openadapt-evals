@@ -665,6 +665,11 @@
   "pair_panel": {
     "by_date": {
       "clusters": 45,
+      "codec_vs_mean": [
+        0.2579,
+        0.0435,
+        0.4722
+      ],
       "codec_vs_uniform": [
         2.924,
         1.6766,
@@ -683,6 +688,11 @@
     },
     "by_week": {
       "clusters": 32,
+      "codec_vs_mean": [
+        0.2579,
+        0.0327,
+        0.483
+      ],
       "codec_vs_uniform": [
         2.924,
         1.9355,

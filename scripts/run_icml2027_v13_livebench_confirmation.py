@@ -24,6 +24,7 @@ For BOTH panels:
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import sys
@@ -44,8 +45,8 @@ from leaderboard_audit import (
     unpack_lehmer_bytes,
 )
 
-PARQUET_PATH = Path("/Users/abrichr/oa/scratch/livebench_confirm/leaderboard.parquet")
-OUT_JSON = SCRIPT_DIR.parent / "docs/eval_results/icml2027_v13_livebench_confirmation_dec2026.json"
+DEFAULT_PARQUET_PATH = Path("/Users/abrichr/oa/scratch/livebench_confirm/leaderboard.parquet")
+DEFAULT_OUT_JSON = SCRIPT_DIR.parent / "docs/eval_results/icml2027_v13_livebench_confirmation_dec2026.json"
 
 
 def eval_allocation_per_question(
@@ -182,6 +183,8 @@ def run_panel(df_shared: pd.DataFrame, models: list[str], cat_a: str, cat_b: str
         "tasks": sorted(q_meta["task"].unique().tolist()),
         "n_train_questions": N_tr,
         "n_test_questions": N_te,
+        "train_question_ids": train_list,
+        "test_question_ids": test_list,
         "test_group_sizes": {cat_a: n_te_a, cat_b: n_te_b},
         "quota_calls": Q_te,
         "optimal_report_bits": n_bits,
@@ -196,8 +199,13 @@ def run_panel(df_shared: pd.DataFrame, models: list[str], cat_a: str, cat_b: str
 
 
 def main() -> None:
-    parquet_sha256 = hashlib.sha256(PARQUET_PATH.read_bytes()).hexdigest()
-    df = pd.read_parquet(PARQUET_PATH)
+    parser = argparse.ArgumentParser(description="LiveBench 57-model 32-byte Lehmer codec validation.")
+    parser.add_argument("--parquet", type=Path, default=DEFAULT_PARQUET_PATH, help="Path to LiveBench leaderboard parquet.")
+    parser.add_argument("--out", type=Path, default=DEFAULT_OUT_JSON, help="Output JSON path.")
+    args = parser.parse_args()
+
+    parquet_sha256 = hashlib.sha256(args.parquet.read_bytes()).hexdigest()
+    df = pd.read_parquet(args.parquet)
     m_counts = df.groupby("model")["question_id"].nunique()
     models = sorted(m_counts[m_counts >= 418].index.tolist())
     sub = df[df["model"].isin(models)].copy()
@@ -218,8 +226,8 @@ def main() -> None:
         "coding_vs_language_with_lcb_overlap": run_panel(df_shared, models, "coding", "language", seed=20261217),
     }
 
-    OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
-    OUT_JSON.write_text(json.dumps(out, indent=2) + "\n")
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(out, indent=2) + "\n")
     # Print concise summary
     for key in ("disjoint_if_vs_language", "coding_vs_language_with_lcb_overlap"):
         p = out[key]

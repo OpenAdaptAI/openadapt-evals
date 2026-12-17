@@ -500,6 +500,12 @@ def test_two_group_lehmer_codec_and_assignment_regret() -> None:
         assert len(lb_bytes) == 32 and lb_json[panel_key]["optimal_report_bits"] == 255
         assert unpack_lehmer_bytes(lb_bytes, 57) == lcb_codec.decode(lb_code, 57)
 
+    rb_json = json.loads((repo_root / "docs/eval_results/icml2027_v133_routerbench_prospective_dec2026.json").read_text())
+    rb_code = int(rb_json["meta"]["lehmer_code"])
+    rb_bytes = bytes.fromhex(rb_json["meta"]["packed_hex"])
+    assert len(rb_bytes) == 4 and rb_json["meta"]["optimal_report_bits"] == 26
+    assert unpack_lehmer_bytes(rb_bytes, 11) == lcb_codec.decode(rb_code, 11)
+
     # 4. Exact LiveCodeBench August Hard witness (3/13), boundary quotas, and exact fractional quota (88.5)
     lcb = exact_assignment_minimax_regret([1] * 14 + [0] * 12, n_a=13, n_b=13, quota=13)
     assert lcb["status"] == "Insufficient" and lcb["regret_fraction"] == "3/13"
@@ -508,7 +514,7 @@ def test_two_group_lehmer_codec_and_assignment_regret() -> None:
     frac_q = exact_assignment_minimax_regret([1] * 80 + [0] * 97, n_a=89, n_b=88, quota=Fraction(177, 2))
     assert frac_q["status"] == "Insufficient" and frac_q["regret_fraction"] != "0"
 
-    # 5. Reweighting LP audit via CLI backend exercises all 3 verdicts: Supported, Insufficient, Unresolved
+    # 5. Reweighting LP audit via CLI backend exercises all 3 verdicts + scale invariance at 1e-12 + budget bounds
     rows_supp = [{"group": "A", "inc": "0", "spec": "1"}] * 4 + [{"group": "B", "inc": "0", "spec": "0"}] * 4
     assert run_reweighting_audit(rows_supp, "group", "inc", "spec", budget_frac=0.5, delta=0.5, tol=0.0)["status"] == "Supported"
     rows_ambig = (
@@ -519,3 +525,36 @@ def test_two_group_lehmer_codec_and_assignment_regret() -> None:
     )
     assert run_reweighting_audit(rows_ambig, "group", "inc", "spec", budget_frac=0.5, delta=1.0, tol=0.0)["status"] == "Insufficient"
     assert run_reweighting_audit(rows_ambig, "group", "inc", "spec", budget_frac=0.5, delta=1.0, tol=0.5)["status"] == "Unresolved"
+    # Scale invariance: 1e-12 rescaled ambiguous example must STILL return Insufficient at tol=0 (never Supported!)
+    rows_tiny = [
+        {"group": r["group"], "inc": "0", "spec": "1e-12" if r["spec"] == "1" else "0"}
+        for r in rows_ambig
+    ]
+    assert run_reweighting_audit(rows_tiny, "group", "inc", "spec", budget_frac=0.5, delta=1.0, tol=0.0)["status"] == "Insufficient"
+    # Invalid budget > 1 must raise ValueError
+    import pytest
+    with pytest.raises(ValueError):
+        run_reweighting_audit(rows_supp, "group", "inc", "spec", budget_frac=1.5, delta=0.5, tol=0.0)
+    # Exact Fraction preservation in decode_two_group_allocation
+    xa_f, xb_f = decode_two_group_allocation([0, 1], 0, 1, 89, 88, Fraction(177, 2))
+    assert xa_f == Fraction(177, 2) and xb_f == Fraction(0)
+
+    # 6. End-to-end CLI main() CSV regression test (unit & percent scales produce identical code & exact regret)
+    import csv as _csv
+    import subprocess
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as td:
+        p_unit = Path(td) / "u.csv"
+        p_pct = Path(td) / "p.csv"
+        for p, rows_src in [(p_unit, rows_unit), (p_pct, rows_pct)]:
+            with p.open("w", newline="") as fh:
+                w = _csv.DictWriter(fh, fieldnames=["group", "m0", "m1", "m2"])
+                w.writeheader()
+                w.writerows(rows_src)
+        cli = str(repo_root / "scripts" / "leaderboard_audit.py")
+        out_u = json.loads(subprocess.check_output([sys.executable, cli, "--scores", str(p_unit), "--incumbent", "m0", "--specialist", "m1", "--budget", "0.5"]))
+        out_p = json.loads(subprocess.check_output([sys.executable, cli, "--scores", str(p_pct), "--incumbent", "m0", "--specialist", "m1", "--budget", "0.5"]))
+        assert out_u["lehmer_code"] == out_p["lehmer_code"]
+        assert out_u["packed_hex"] == out_p["packed_hex"]
+        assert out_u["assignment_audit"]["regret_fraction"] == out_p["assignment_audit"]["regret_fraction"]

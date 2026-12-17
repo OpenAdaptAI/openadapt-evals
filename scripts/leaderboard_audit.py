@@ -92,18 +92,26 @@ def unpack_lehmer_bytes(blob: bytes, M: int) -> list[int]:
 
 
 def decode_two_group_allocation(
-    ranks: Sequence[int], inc: int, spec: int, n_a: int, n_b: int, quota: float | Fraction
-) -> tuple[float, float]:
+    ranks: Sequence[int], inc: int, spec: int, n_a: int, n_b: int, quota: int | float | Fraction
+) -> tuple[float | Fraction, float | Fraction]:
     """Given decoded contrast ranks, return exact optimal expected calls (x_A, x_B) for
-    ordered pair (inc -> spec) at exact quota in [0, n_a + n_b]."""
+    ordered pair (inc -> spec) at exact quota in [0, n_a + n_b]. Preserves Fraction if passed."""
+    if isinstance(quota, Fraction):
+        if not (n_a > 0 and n_b > 0 and Fraction(0) <= quota <= Fraction(n_a + n_b)):
+            raise ValueError("Invalid group sizes or quota")
+        if ranks[spec] > ranks[inc]:
+            x_a = min(Fraction(n_a), quota)
+        else:
+            x_a = max(Fraction(0), quota - n_b)
+        return x_a, quota - x_a
     q = float(quota)
     if not (n_a > 0 and n_b > 0 and 0.0 <= q <= float(n_a + n_b)):
         raise ValueError("Invalid group sizes or quota")
     if ranks[spec] > ranks[inc]:
-        x_a = min(float(n_a), q)
+        x_a_f = min(float(n_a), q)
     else:
-        x_a = max(0.0, q - float(n_b))
-    return x_a, q - x_a
+        x_a_f = max(0.0, q - float(n_b))
+    return x_a_f, q - x_a_f
 
 
 def exact_assignment_minimax_regret(
@@ -230,8 +238,12 @@ def run_reweighting_audit(
     if n_a <= 0 or n_b <= 0:
         return {"status": "Unresolved", "reason": "Empty group"}
 
+    if not (0.0 <= budget_frac <= 1.0):
+        raise ValueError(f"budget_frac must lie in [0, 1], got {budget_frac}")
+    if not (0.0 <= delta <= 1.0):
+        raise ValueError(f"delta must lie in [0, 1], got {delta}")
     gains = spec_v - inc_v
-    q = max(0.0, min(float(n), budget_frac * n))
+    q = budget_frac * n
     x_hi = min(n_a, q)
     x_lo = max(0.0, q - n_b)
     if abs(x_hi - x_lo) < 1e-12:
@@ -246,8 +258,9 @@ def run_reweighting_audit(
     min_val = float(min_val)
     d_e = (margin - min_val) / delta if delta > 0.0 else 0.0
     regret_lb = max(0.0, -min_val / 2.0)
-    crit_delta = None if d_e <= 1e-15 else margin / d_e
-    if min_val >= -1e-12:
+    crit_delta = None if d_e <= 0.0 else margin / d_e
+    scale_ref = max(abs(margin), delta * abs(d_e), 1e-300)
+    if min_val >= -1e-12 * scale_ref:
         status = "Supported"
     elif regret_lb > tol:
         status = "Insufficient"
@@ -298,6 +311,8 @@ def main() -> None:
     idx_a = [k for k, r in enumerate(rows) if r[args.group_col] == g_a]
     idx_b = [k for k, r in enumerate(rows) if r[args.group_col] == g_b]
     budget_frac = _to_fraction(args.budget)
+    if not (Fraction(0) <= budget_frac <= Fraction(1)):
+        raise SystemExit(f"--budget must lie in [0, 1], got {args.budget}")
 
     if args.mode == "reweight":
         inc = args.incumbent or model_cols[0]
@@ -340,7 +355,12 @@ def main() -> None:
             gains, n_a=len(idx_a), n_b=len(idx_b), quota=quota_exact, tol=args.tol
         )
         x_a, x_b = decode_two_group_allocation(ranks, inc_idx, spec_idx, len(idx_a), len(idx_b), quota_exact)
-        payload["decoded_allocation"] = {"incumbent": inc_name, "specialist": spec_name, "calls_A": x_a, "calls_B": x_b}
+        payload["decoded_allocation"] = {
+            "incumbent": inc_name,
+            "specialist": spec_name,
+            "calls_A": str(x_a) if isinstance(x_a, Fraction) else x_a,
+            "calls_B": str(x_b) if isinstance(x_b, Fraction) else x_b,
+        }
     print(json.dumps(payload, indent=2))
 
 

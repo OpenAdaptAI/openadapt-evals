@@ -1,0 +1,171 @@
+{
+  "meta": {
+    "dataset": "withmartian/routerbench (routerbench_0shot.pkl)",
+    "protocol_commit": "44a2a62698ab8b1def6b11176c2026043a767c00",
+    "protocol_doc": "docs/eval_results/icml2027_v133_prospective_routerbench_protocol.md",
+    "pkl_sha256": "ba4f77f19517610a707c374e99322d7750c30fc4ae7ff5527888595a1e65d36d",
+    "note": "GSM8K is named 'grade-school-math' in routerbench_0shot.pkl.",
+    "n_models": 11,
+    "models": [
+      "WizardLM/WizardLM-13B-V1.2",
+      "claude-instant-v1",
+      "claude-v1",
+      "claude-v2",
+      "gpt-3.5-turbo-1106",
+      "gpt-4-1106-preview",
+      "meta/code-llama-instruct-34b-chat",
+      "meta/llama-2-70b-chat",
+      "mistralai/mistral-7b-chat",
+      "mistralai/mixtral-8x7b-chat",
+      "zero-one-ai/Yi-34B-Chat"
+    ],
+    "groups": {
+      "A": [
+        "grade-school-math",
+        "mbpp"
+      ],
+      "B": [
+        "hellaswag",
+        "winogrande"
+      ]
+    },
+    "eval_counts": {
+      "grade-school-math": {
+        "train": 3725,
+        "test": 3725
+      },
+      "hellaswag": {
+        "train": 5021,
+        "test": 5021
+      },
+      "mbpp": {
+        "train": 213,
+        "test": 214
+      },
+      "winogrande": {
+        "train": 633,
+        "test": 634
+      }
+    },
+    "n_train_questions": 9592,
+    "n_test_questions": 9594,
+    "test_group_sizes": {
+      "A_math_code": 3939,
+      "B_commonsense": 5655
+    },
+    "quota_calls": 4797.0,
+    "optimal_report_bits": 26,
+    "packed_bytes": 4,
+    "packed_hex": "02496e56",
+    "lehmer_code": "38366806",
+    "train_group_means_pct": {
+      "A_math_code": 55.66,
+      "B_commonsense": 52.41
+    },
+    "group_mean_order_prioritizes": "B_commonsense",
+    "train_ids_sha256": "17f3962912b013681e236dc9fe11cd4f51cb3c5d743a7dae86746b8c8a5b4500",
+    "test_ids_sha256": "3e618d4237ab8595b75684f451d4e72720991205ea258d7acc758c616425e358"
+  },
+  "primary_stronger_specialist_panel": {
+    "n_pairs": 55,
+    "vs_uniform": {
+      "mean_pp": 3.0018,
+      "median_pp": 2.3825,
+      "ci95_stratified_question_bootstrap_pp": [
+        2.8646,
+        3.1362
+      ],
+      "wins": 55,
+      "ties": 0,
+      "losses": 0,
+      "max_gain_pp": 8.6524
+    },
+    "vs_incumbent_risk": {
+      "mean_pp": 0.351,
+      "median_pp": 0.0,
+      "ci95_stratified_question_bootstrap_pp": [
+        0.3022,
+        0.3951
+      ],
+      "wins": 7,
+      "ties": 48,
+      "losses": 0,
+      "max_gain_pp": 7.3817
+    },
+    "vs_group_mean_order": {
+      "mean_pp": 0.268,
+      "median_pp": 0.0,
+      "ci95_stratified_question_bootstrap_pp": [
+        0.2123,
+        0.3206
+      ],
+      "wins": 10,
+      "ties": 45,
+      "losses": 0,
+      "max_gain_pp": 3.4648
+    },
+    "vs_hindsight_oracle": {
+      "mean_pp": 0.0,
+      "median_pp": 0.0,
+      "ci95_stratified_question_bootstrap_pp": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 55,
+      "losses": 0,
+      "max_gain_pp": 0.0
+    }
+  },
+  "secondary_all_ordered_pairs": {
+    "n_pairs": 110,
+    "vs_uniform": {
+      "mean_pp": 3.0018,
+      "median_pp": 2.3825,
+      "ci95_stratified_question_bootstrap_pp": [
+        2.8646,
+        3.1362
+      ],
+      "wins": 110,
+      "ties": 0,
+      "losses": 0,
+      "max_gain_pp": 8.6524
+    },
+    "vs_incumbent_risk": {
+      "mean_pp": 0.9884,
+      "median_pp": 0.0,
+      "ci95_stratified_question_bootstrap_pp": [
+        0.8925,
+        1.082
+      ],
+      "wins": 31,
+      "ties": 79,
+      "losses": 0,
+      "max_gain_pp": 8.335
+    },
+    "vs_group_mean_order": {
+      "mean_pp": 3.0018,
+      "median_pp": 0.0828,
+      "ci95_stratified_question_bootstrap_pp": [
+        2.8646,
+        3.1362
+      ],
+      "wins": 55,
+      "ties": 55,
+      "losses": 0,
+      "max_gain_pp": 17.3048
+    },
+    "vs_hindsight_oracle": {
+      "mean_pp": 0.0,
+      "median_pp": 0.0,
+      "ci95_stratified_question_bootstrap_pp": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 110,
+      "losses": 0,
+      "max_gain_pp": 0.0
+    }
+  }
+}
