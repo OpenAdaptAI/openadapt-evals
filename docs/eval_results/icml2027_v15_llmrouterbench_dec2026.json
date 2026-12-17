@@ -61,6 +61,7 @@
     },
     "mean_equal_spend_delta_pp": 0.5264205557385817,
     "mean_equal_spend_bill_diff_pct": 67.92793420123857,
+    "pooled_equal_spend_bill_diff_pct": 5.403394790009242,
     "bits_map": {
       "gemini-2.5-pro": true,
       "claude-sonnet-4": true,
@@ -309,6 +310,7 @@
     "refit_cis_pp": {},
     "mean_equal_spend_delta_pp": 0.682090459792863,
     "mean_equal_spend_bill_diff_pct": 66.02477116521806,
+    "pooled_equal_spend_bill_diff_pct": 4.374477232795271,
     "bits_map": {
       "gemini-2.5-pro": true,
       "claude-sonnet-4": true,
@@ -566,6 +568,7 @@
     },
     "mean_equal_spend_delta_pp": 0.49321439665713634,
     "mean_equal_spend_bill_diff_pct": -0.2838335867836078,
+    "pooled_equal_spend_bill_diff_pct": -0.49457944716364555,
     "bits_map": {
       "gemini-2.5-pro": true,
       "claude-sonnet-4": false,
@@ -814,6 +817,7 @@
     "refit_cis_pp": {},
     "mean_equal_spend_delta_pp": 0.0427544778168173,
     "mean_equal_spend_bill_diff_pct": 0.06691461988046951,
+    "pooled_equal_spend_bill_diff_pct": 0.05191872327929836,
     "bits_map": {
       "gemini-2.5-pro": true,
       "claude-sonnet-4": true,

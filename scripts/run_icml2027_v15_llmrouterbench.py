@@ -241,6 +241,8 @@ def run_star_experiment(
     diffs = {k: np.zeros(n_te, dtype=float) for k in ("unif", "risk", "long", "short", "panel", "ridge")}
     calls_moved_fracs = []
     bill_ratios = []
+    total_spend_bill = 0.0
+    total_blind_bill = 0.0
 
     for rep in reps:
         y_rep_tr, y_rep_te = scores[rep][train_mask], scores[rep][test_mask]
@@ -302,6 +304,8 @@ def run_star_experiment(
         blind_p = 0.5 if float(np.mean(delta_tr)) > 0 else 0.0
         acc_blind_spend = acc(np.full(n_te, blind_p))
         bill_blind_spend = float(np.mean(costs[INCUMBENT][test_mask] + blind_p * c_rep_te))
+        total_spend_bill += bill_spend
+        total_blind_bill += bill_blind_spend
         if bill_blind_spend > 0:
             bill_ratios.append(bill_spend / bill_blind_spend - 1.0)
 
@@ -406,6 +410,7 @@ def run_star_experiment(
         "refit_cis_pp": refit_cis,
         "mean_equal_spend_delta_pp": float(np.mean([r["equal_spend_delta_pp"] for r in pair_results])),
         "mean_equal_spend_bill_diff_pct": 100.0 * float(np.mean(bill_ratios)) if bill_ratios else 0.0,
+        "pooled_equal_spend_bill_diff_pct": 100.0 * (total_spend_bill / total_blind_bill - 1.0) if total_blind_bill > 0 else 0.0,
         "bits_map": bits_map,
         "pairs": pair_results,
     }

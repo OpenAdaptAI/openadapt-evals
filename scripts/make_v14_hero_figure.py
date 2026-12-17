@@ -165,33 +165,40 @@ def main() -> None:
     ax1.legend(frameon=False, fontsize=8.6, loc="lower left")
     ax1.grid(linestyle=":", alpha=0.4)
 
-    # Panel (c): LiveCodeBench end-of-Sept-1 UTC chronological replay (194 calls, exploratory)
-    lbls = ["Platform ×\ndifficulty", "Published /\noverlap", "Hindsight\n3-diff", "Compact\n(+1 count)"]
-    vals = [57.86, 58.23, 61.28, 63.45]
-    cols = [SLATE, ORANGE, "#8fa3b0", TEAL]
-    x2 = np.arange(len(lbls))
-    bars = ax2.bar(x2, vals, width=0.56, color=cols)
-    ax2.set_ylim(54.5, 67.2)
-    ax2.set_xticks(x2, lbls, fontsize=8.8)
-    ax2.set_ylabel("Held-out Pass@1 at 194 calls (%)")
-    ax2.set_title("(c) LiveCodeBench: 23.08 pp gap", fontsize=10.2, fontweight="bold", loc="left", pad=7)
-    for b, v in zip(bars, vals):
-        ax2.text(b.get_x() + b.get_width() / 2, v + 0.25, f"{v:.2f}%", ha="center", va="bottom", fontsize=8.8, fontweight="bold")
-    ax2.annotate(
-        "+5.22 pp\n[+2.00, +8.43]",
-        xy=(3, 63.45),
-        xytext=(1.05, 64.4),
-        fontsize=8.8,
-        fontweight="bold",
-        color=TEAL,
-        arrowprops=dict(arrowstyle="->", color=TEAL, lw=1.3),
-    )
-    ax2.grid(axis="y", linestyle=":", alpha=0.4)
+    # Panel (c): Zero-Parameter Contrast-SNR Reproducibility Law across 9 real public benchmarks
+    import json as _json
+    v16_json = Path(__file__).resolve().parent.parent / "docs" / "eval_results" / "icml2027_v16_reproducible_bits_law_dec2026.json"
+    d_law = _json.loads(v16_json.read_text())
+    snrs = np.array([p["snr_half_debiased"] for p in d_law["panels"]], dtype=float)
+    tau_c = np.array([p["tau_contrast_obs"] for p in d_law["panels"]], dtype=float)
+    tau_o = np.array([p["tau_overall_obs"] for p in d_law["panels"]], dtype=float)
+    names = [p["panel"] for p in d_law["panels"]]
+
+    s_grid = np.geomspace(0.45, 28.0, 200)
+    tau_th = (2.0 / np.pi) * np.arcsin((s_grid**2) / (s_grid**2 + 1.0))
+
+    ax2.plot(s_grid, tau_th, color=TEAL, lw=2.2, label=r"Zero-param law ($R^2{=}0.88$)", zorder=3)
+    ax2.scatter(snrs, tau_o, marker="^", s=34, facecolors="none", edgecolors="#7c8b99", lw=1.2, label=r"Overall $\tau$ (0.80–0.99)", zorder=4)
+    ax2.scatter(snrs, tau_c, marker="o", s=44, color=ORANGE, edgecolors="white", lw=0.7, label=r"Contrast $\tau$ (9 bench.)", zorder=5)
+
+    for s, tc, nm in zip(snrs, tau_c, names):
+        if nm.startswith("SWE-bench"):
+            ax2.annotate("SWE-bench\n(τ=0.17 vs 0.90)", xy=(s, tc), xytext=(0.52, 0.36), fontsize=7.6, fontweight="bold", color=ORANGE, arrowprops=dict(arrowstyle="->", color=ORANGE, lw=1.0))
+        elif nm.startswith("RouterBench"):
+            ax2.annotate("RouterBench", xy=(s, tc), xytext=(5.5, 0.80), fontsize=7.6, fontweight="bold", color=INK, arrowprops=dict(arrowstyle="->", color=SOFT, lw=0.9))
+    ax2.set_xscale("log")
+    ax2.set_xlim(0.45, 28.0)
+    ax2.set_ylim(0.0, 1.08)
+    ax2.set_xlabel("De-biased Contrast SNR (log)")
+    ax2.set_ylabel(r"Split-half Kendall $\tau$")
+    ax2.set_title("(c) Contrast-SNR law (9 bench.)", fontsize=10.2, fontweight="bold", loc="left", pad=7)
+    ax2.legend(frameon=True, facecolor="white", edgecolor="#d8e0e8", fontsize=7.8, loc="lower right")
+    ax2.grid(linestyle=":", alpha=0.4)
 
     for ext in ("pdf", "png"):
         fig.savefig(FIG_DIR / f"fig1_v14_cones_bits_audit.{ext}", dpi=220)
     plt.close(fig)
-    print("Wrote v14.2 fig1_v14_cones_bits_audit.pdf/png")
+    print("Wrote v16 fig1_v14_cones_bits_audit.pdf/png")
 
 
 if __name__ == "__main__":

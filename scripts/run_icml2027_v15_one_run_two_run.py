@@ -140,25 +140,27 @@ def analyze_30run_npz(npz_path: Path, name: str, scorer_key: str) -> dict[str, A
     one_run_ubs = []
     true_headrooms = []
     two_run_targets = []
+    bet_pvals = []
+    bet_flags = []
     pos_bet = 0
     pos_norm = 0
     pos_eb = 0
-    viol_bet = 0
-    viol_norm = 0
-    viol_eb = 0
-    draws_total = 0
 
     for i in range(M):
         for j in range(i + 1, M):
             p, q = P_all[i], P_all[j]
             h_true = float(np.mean(np.maximum(p, q)) - max(np.mean(p), np.mean(q)))
             true_headrooms.append(h_true)
-            two_run_targets.append(0.5 * (float(np.mean((p - q) ** 2)) - abs(float(np.mean(p) - np.mean(q)))))
+            tgt = 0.5 * (float(np.mean((p - q) ** 2)) - abs(float(np.mean(p) - np.mean(q))))
+            two_run_targets.append(tgt)
 
             _, ub, _ = one_run_interval(arr[i, :, 0], arr[j, :, 0])
             one_run_ubs.append(ub)
 
             res01 = two_run_tests(arr[i, :, 0], arr[i, :, 1], arr[j, :, 0], arr[j, :, 1], order)
+            pval = min(1.0, 1.0 / max(res01["bet_min_wealth"], 1e-12))
+            bet_pvals.append(pval)
+            bet_flags.append(bool(res01["bet_rejects_zero"]))
             if res01["bet_rejects_zero"]:
                 pos_bet += 1
             if res01["lcb_norm"] > 0.0:
@@ -166,21 +168,18 @@ def analyze_30run_npz(npz_path: Path, name: str, scorer_key: str) -> dict[str, A
             if res01["lcb_eb"] > 0.0:
                 pos_eb += 1
 
-            # 50 random draws checked against DISJOINT remaining 28 runs (zero overlap!)
-            for _ in range(50):
-                k1, k2 = rng.choice(K, size=2, replace=False)
-                rem = [r for r in range(K) if r != k1 and r != k2]
-                p_disj = arr[i][:, rem].mean(axis=1)
-                q_disj = arr[j][:, rem].mean(axis=1)
-                h_disj = float(np.mean(np.maximum(p_disj, q_disj)) - max(np.mean(p_disj), np.mean(q_disj)))
-                rt = two_run_tests(arr[i, :, k1], arr[i, :, k2], arr[j, :, k1], arr[j, :, k2], order)
-                if rt["bet_rejects_zero"] and h_disj <= 1e-12:
-                    viol_bet += 1
-                if rt["lcb_norm"] > h_disj + 1e-12:
-                    viol_norm += 1
-                if rt["lcb_eb"] > h_disj + 1e-12:
-                    viol_eb += 1
-                draws_total += 1
+    # Holm-Bonferroni step-down across all 55 pairs at alpha=0.05
+    sorted_p = sorted(bet_pvals)
+    holm_pos = 0
+    for rank, pv in enumerate(sorted_p):
+        if pv <= 0.05 / (n_pairs - rank):
+            holm_pos += 1
+        else:
+            break
+
+    # Check how many pairs have 30-run target <= 0 and how many of those were rejected on runs 0,1
+    nonpos_target_pairs = sum(1 for t in two_run_targets if t <= 0.0)
+    nonpos_target_rejected = sum(1 for t, fl in zip(two_run_targets, bet_flags) if t <= 0.0 and fl)
 
     return {
         "dataset": name,
@@ -194,12 +193,11 @@ def analyze_30run_npz(npz_path: Path, name: str, scorer_key: str) -> dict[str, A
         "mean_true_30run_headroom_pp": 100.0 * float(np.mean(true_headrooms)),
         "mean_two_run_population_target_pp": 100.0 * float(np.mean(two_run_targets)),
         "two_run_betting_iut_pos_pairs": int(pos_bet),
+        "two_run_betting_iut_holm55_pos_pairs": int(holm_pos),
         "two_run_normal_iut_pos_pairs": int(pos_norm),
         "two_run_eb_iut_pos_pairs": int(pos_eb),
-        "disjoint_28run_draws": int(draws_total),
-        "disjoint_28run_betting_violations": int(viol_bet),
-        "disjoint_28run_normal_violations": int(viol_norm),
-        "disjoint_28run_eb_violations": int(viol_eb),
+        "nonpos_30run_target_pairs": int(nonpos_target_pairs),
+        "nonpos_30run_target_rejected_run01": int(nonpos_target_rejected),
         "arr": arr,
     }
 
@@ -292,9 +290,10 @@ def main() -> None:
             f"{name} ({scorer_key}): 1-run-zero={res['one_run_zero_feasible_run0']}/{res['n_pairs']} "
             f"(30-run range {res['one_run_zero_feasible_30run_min']}..{res['one_run_zero_feasible_30run_max']}) "
             f"ub={res['mean_one_run_oracle_gap_pp']:.2f}pp true={res['mean_true_30run_headroom_pp']:.2f}pp | "
-            f"2-run Betting-IUT={res['two_run_betting_iut_pos_pairs']}/{res['n_pairs']} (viol={res['disjoint_28run_betting_violations']}) "
-            f"Normal-IUT={res['two_run_normal_iut_pos_pairs']}/{res['n_pairs']} (viol={res['disjoint_28run_normal_violations']}) "
-            f"EB-IUT={res['two_run_eb_iut_pos_pairs']}/{res['n_pairs']} (viol={res['disjoint_28run_eb_violations']})"
+            f"2-run Betting-IUT={res['two_run_betting_iut_pos_pairs']}/{res['n_pairs']} "
+            f"(Holm55={res['two_run_betting_iut_holm55_pos_pairs']}/{res['n_pairs']}, "
+            f"nonpos_tgt_rej={res['nonpos_30run_target_rejected_run01']}/{res['nonpos_30run_target_pairs']}) "
+            f"Normal={res['two_run_normal_iut_pos_pairs']} EB={res['two_run_eb_iut_pos_pairs']}"
         )
 
     budget_law = eval_budget_law_paired(loaded["gsm8k"], loaded["math500"])
