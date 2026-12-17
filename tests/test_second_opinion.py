@@ -530,7 +530,11 @@ def test_two_group_lehmer_codec_and_assignment_regret() -> None:
         {"group": r["group"], "inc": "0", "spec": "1e-12" if r["spec"] == "1" else "0"}
         for r in rows_ambig
     ]
-    assert run_reweighting_audit(rows_tiny, "group", "inc", "spec", budget_frac=0.5, delta=1.0, tol=0.0)["status"] == "Insufficient"
+    rw_tiny = run_reweighting_audit(rows_tiny, "group", "inc", "spec", budget_frac=0.5, delta=1.0, tol=0.0)
+    assert rw_tiny["status"] == "Insufficient" and rw_tiny["regret_lb_pp"] > 0.0
+    # Tiny interior budget (1e-15) and barely-past-critical delta (0.25 + 1e-13) must NEVER falsely certify Supported!
+    assert run_reweighting_audit(rows_ambig, "group", "inc", "spec", budget_frac=Fraction(1, 10**15), delta=1.0, tol=0.0)["status"] != "Supported"
+    assert run_reweighting_audit(rows_ambig, "group", "inc", "spec", budget_frac=0.5, delta=0.25 + 1e-13, tol=0.0)["status"] != "Supported"
     # Invalid budget > 1 must raise ValueError
     import pytest
     with pytest.raises(ValueError):

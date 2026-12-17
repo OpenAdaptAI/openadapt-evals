@@ -167,5 +167,42 @@
       "losses": 0,
       "max_gain_pp": 0.0
     }
+  },
+  "sensitivity_analyses": {
+    "literal_substring_filter_without_gsm8k_alias": {
+      "eval_names_matched": [
+        "mbpp",
+        "hellaswag",
+        "winogrande"
+      ],
+      "n_questions": 11736,
+      "packed_hex": "025391ad",
+      "primary_55_stronger_pairs": {
+        "vs_uniform_pp": 0.3452,
+        "vs_uniform_wtl": [
+          49,
+          0,
+          6
+        ],
+        "vs_incumbent_risk_pp": 0.0729,
+        "vs_group_mean_order_pp": 0.6123,
+        "ordered_pair_oracle_matches": "98/110",
+        "mean_oracle_regret_pp": 0.0085
+      }
+    },
+    "xroutebench_stem_overlap": {
+      "shared_stems_total": 617,
+      "breakdown": {
+        "gsm8k": 448,
+        "mbpp": 169,
+        "routerbench_train": 303,
+        "routerbench_test": 314
+      },
+      "after_removing_all_617_overlaps": {
+        "packed_hex": "02496e56",
+        "ordered_pair_oracle_matches": "110/110",
+        "mean_oracle_regret_pp": 0.0
+      }
+    }
   }
 }

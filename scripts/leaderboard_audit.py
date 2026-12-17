@@ -238,44 +238,48 @@ def run_reweighting_audit(
     if n_a <= 0 or n_b <= 0:
         return {"status": "Unresolved", "reason": "Empty group"}
 
-    if not (0.0 <= budget_frac <= 1.0):
+    budget_frac_exact = _to_fraction(budget_frac) if not isinstance(budget_frac, Fraction) else budget_frac
+    if not (Fraction(0) <= budget_frac_exact <= Fraction(1)):
         raise ValueError(f"budget_frac must lie in [0, 1], got {budget_frac}")
     if not (0.0 <= delta <= 1.0):
         raise ValueError(f"delta must lie in [0, 1], got {delta}")
     gains = spec_v - inc_v
-    q = budget_frac * n
-    x_hi = min(n_a, q)
-    x_lo = max(0.0, q - n_b)
-    if abs(x_hi - x_lo) < 1e-12:
+    q_exact = budget_frac_exact * n
+    x_hi_exact = min(Fraction(int(n_a)), q_exact)
+    x_lo_exact = max(Fraction(0), q_exact - int(n_b))
+    if x_hi_exact == x_lo_exact:
         return {"status": "Supported", "score_scale": detected_scale, "regret_lb_pp": 0.0, "center_margin_pp": 0.0}
 
-    v = (x_hi - x_lo) * (gains * is_a / n_a - gains * is_b / n_b)
-    if float(v.mean()) < 0.0:
-        v = -v
+    # Scale-invariant contrast vector (multiplying by positive width x_hi - x_lo preserves common-optimum question)
+    width = float(x_hi_exact - x_lo_exact)
+    v_unit = gains * is_a / n_a - gains * is_b / n_b
+    if float(v_unit.mean()) < 0.0:
+        v_unit = -v_unit
     A = np.column_stack([np.ones(n), is_a, inc_v, spec_v])
-    margin, min_val, _max_val, _z_star = identifiability_certificate_interval(A, v, delta=delta)
-    margin = float(margin)
-    min_val = float(min_val)
+    margin_u, min_u, _max_u, _z_star = identifiability_certificate_interval(A, v_unit, delta=delta)
+    margin = float(margin_u) * width
+    min_val = float(min_u) * width
     d_e = (margin - min_val) / delta if delta > 0.0 else 0.0
     regret_lb = max(0.0, -min_val / 2.0)
     crit_delta = None if d_e <= 0.0 else margin / d_e
     scale_ref = max(abs(margin), delta * abs(d_e), 1e-300)
-    if min_val >= -1e-12 * scale_ref:
+    if min_val >= 1e-12 * scale_ref or (d_e == 0.0 and min_val >= 0.0):
         status = "Supported"
-    elif regret_lb > tol:
-        status = "Insufficient"
+    elif min_val < -1e-12 * scale_ref:
+        status = "Insufficient" if regret_lb > tol else "Unresolved"
     else:
-        status = "Unresolved"
+        # Within numerical tolerance of zero: never falsely certify Supported when min_val < 0
+        status = "Supported" if (min_val >= 0.0 and (crit_delta is None or delta <= crit_delta)) else "Unresolved"
     return {
         "status": status,
         "score_scale": detected_scale,
         "groups": [g_a, g_b],
         "delta": delta,
         "tol": tol,
-        "center_margin_pp": round(margin * 100.0, 4),
-        "min_value_pp": round(min_val * 100.0, 4),
-        "regret_lb_pp": round(regret_lb * 100.0, 4),
-        "critical_delta_star": None if crit_delta is None else round(float(crit_delta), 6),
+        "center_margin_pp": margin * 100.0,
+        "min_value_pp": min_val * 100.0,
+        "regret_lb_pp": regret_lb * 100.0,
+        "critical_delta_star": None if crit_delta is None else float(crit_delta),
     }
 
 
@@ -293,9 +297,13 @@ def main() -> None:
     parser.add_argument("--tol", type=float, default=0.0, help="Regret tolerance tau (in accuracy units, e.g. 0.001).")
     args = parser.parse_args()
 
+    budget_frac = _to_fraction(args.budget)
+    if not (Fraction(0) <= budget_frac <= Fraction(1)):
+        raise SystemExit(f"--budget must lie in [0, 1], got {args.budget}")
+
     if args.demo_lcb:
-        res = exact_assignment_minimax_regret([1] * 14 + [0] * 12, n_a=13, n_b=13, quota=13, tol=args.tol)
-        print(json.dumps({"demo": "LiveCodeBench August Hard (13+13, Q=13)", **res}, indent=2))
+        res = exact_assignment_minimax_regret([1] * 14 + [0] * 12, n_a=13, n_b=13, quota=budget_frac * 26, tol=args.tol)
+        print(json.dumps({"demo": f"LiveCodeBench August Hard (13+13, B={budget_frac})", **res}, indent=2))
         return
 
     if not args.scores:
@@ -310,15 +318,12 @@ def main() -> None:
     g_a, g_b = groups
     idx_a = [k for k, r in enumerate(rows) if r[args.group_col] == g_a]
     idx_b = [k for k, r in enumerate(rows) if r[args.group_col] == g_b]
-    budget_frac = _to_fraction(args.budget)
-    if not (Fraction(0) <= budget_frac <= Fraction(1)):
-        raise SystemExit(f"--budget must lie in [0, 1], got {args.budget}")
 
     if args.mode == "reweight":
         inc = args.incumbent or model_cols[0]
         spec = args.specialist or model_cols[1]
         out = run_reweighting_audit(
-            rows, args.group_col, inc, spec, float(budget_frac), args.delta, args.tol, score_scale=args.score_scale
+            rows, args.group_col, inc, spec, budget_frac, args.delta, args.tol, score_scale=args.score_scale
         )
         print(json.dumps(out, indent=2))
         return

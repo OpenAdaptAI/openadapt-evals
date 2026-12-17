@@ -138,7 +138,19 @@
       "mean_bit_minus_uniform_pp": 2.6475,
       "wins_vs_uniform": 277,
       "mean_bit_minus_risk_pp": 2.8758,
-      "wins_vs_risk": 135
+      "wins_vs_risk": 135,
+      "vs_model_mean_order": {
+        "mean_pp": 1.8624,
+        "wins": 127,
+        "ties": 157,
+        "losses": 16
+      }
+    },
+    "stronger_specialist_excluding_gpt_oss_253_pairs": {
+      "n_pairs": 253,
+      "mean_bit_minus_uniform_pp": 2.1607,
+      "wins_vs_uniform": 231,
+      "losses_vs_uniform": 22
     }
   }
 }
