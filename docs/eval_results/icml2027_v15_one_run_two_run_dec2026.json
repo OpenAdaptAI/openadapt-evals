@@ -1,0 +1,82 @@
+{
+  "thirty_run_archives": {
+    "gpqa_diamond": {
+      "dataset": "gpqa_diamond",
+      "shape": [
+        11,
+        198,
+        30
+      ],
+      "n_pairs": 55,
+      "one_run_zero_feasible_pairs": 54,
+      "mean_one_run_oracle_gap_pp": 16.18916437098255,
+      "mean_true_30run_headroom_pp": 13.563207835935106,
+      "two_run_iut_norm_pos_pairs": 49,
+      "two_run_iut_eb_pos_pairs": 1,
+      "two_run_iut_norm_coverage": 1.0,
+      "two_run_iut_eb_coverage": 1.0
+    },
+    "gsm8k": {
+      "dataset": "gsm8k",
+      "shape": [
+        11,
+        500,
+        30
+      ],
+      "n_pairs": 55,
+      "one_run_zero_feasible_pairs": 55,
+      "mean_one_run_oracle_gap_pp": 3.607272727272728,
+      "mean_true_30run_headroom_pp": 2.8660606060606075,
+      "two_run_iut_norm_pos_pairs": 15,
+      "two_run_iut_eb_pos_pairs": 0,
+      "two_run_iut_norm_coverage": 1.0,
+      "two_run_iut_eb_coverage": 1.0
+    },
+    "math500": {
+      "dataset": "math500",
+      "shape": [
+        11,
+        500,
+        30
+      ],
+      "n_pairs": 55,
+      "one_run_zero_feasible_pairs": 55,
+      "mean_one_run_oracle_gap_pp": 4.083636363636364,
+      "mean_true_30run_headroom_pp": 2.5836363636363635,
+      "two_run_iut_norm_pos_pairs": 6,
+      "two_run_iut_eb_pos_pairs": 0,
+      "two_run_iut_norm_coverage": 1.0,
+      "two_run_iut_eb_coverage": 1.0
+    }
+  },
+  "evaluation_budget_law": {
+    "120x1": {
+      "n_questions": 120,
+      "k_runs": 1,
+      "mean_regret_pp": 0.27727777777777773,
+      "se_regret_pp": 0.008734633706299299,
+      "mean_wrong_order_frac": 0.12751515151515153
+    },
+    "40x3": {
+      "n_questions": 40,
+      "k_runs": 3,
+      "mean_regret_pp": 0.4164050505050504,
+      "se_regret_pp": 0.02009784962376805,
+      "mean_wrong_order_frac": 0.1596969696969697
+    },
+    "20x6": {
+      "n_questions": 20,
+      "k_runs": 6,
+      "mean_regret_pp": 0.61290101010101,
+      "se_regret_pp": 0.027709094981677316,
+      "mean_wrong_order_frac": 0.1938181818181818
+    },
+    "10x12": {
+      "n_questions": 10,
+      "k_runs": 12,
+      "mean_regret_pp": 1.001871717171717,
+      "se_regret_pp": 0.05194303816472774,
+      "mean_wrong_order_frac": 0.24151515151515157
+    }
+  }
+}

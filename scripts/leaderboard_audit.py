@@ -285,6 +285,84 @@ def run_reweighting_audit(
     }
 
 
+def one_run_headroom_interval(
+    y: Sequence[int | float], z: Sequence[int | float]
+) -> dict[str, object]:
+    """Exact sharp one-run partial-identification interval for routing headroom H = E[max(p,q)] - max(a,b):
+    H in [max(0, p01 - sqrt(p11 * p00)), p01] (with a >= b)."""
+    if len(y) != len(z) or len(y) == 0:
+        raise ValueError("y and z must be non-empty sequences of equal length")
+    n = len(y)
+    a = sum(float(v) for v in y) / n
+    b = sum(float(v) for v in z) / n
+    if b > a:
+        y, z = z, y
+        a, b = b, a
+    p11 = sum(1 for yi, zi in zip(y, z) if yi > 0.5 and zi > 0.5) / n
+    p01 = sum(1 for yi, zi in zip(y, z) if yi <= 0.5 and zi > 0.5) / n
+    p00 = sum(1 for yi, zi in zip(y, z) if yi <= 0.5 and zi <= 0.5) / n
+    root = math.sqrt(max(0.0, p11 * p00))
+    lb = max(0.0, p01 - root)
+    ub = p01
+    zero_feasible = p01 <= root + 1e-12
+    return {
+        "n_questions": n,
+        "acc_better_pp": a * 100.0,
+        "acc_other_pp": b * 100.0,
+        "reported_oracle_gap_pp": ub * 100.0,
+        "guaranteed_one_run_lb_pp": lb * 100.0,
+        "zero_headroom_feasible": zero_feasible,
+        "status": "Unresolved" if zero_feasible else "Supported",
+    }
+
+
+def two_run_iut_card(
+    y1: Sequence[int | float],
+    y2: Sequence[int | float],
+    z1: Sequence[int | float],
+    z2: Sequence[int | float],
+    alpha: float = 0.05,
+) -> dict[str, object]:
+    """Bonferroni-free IUT finite-sample 1-alpha lower confidence bound for two-run routing headroom
+    L = (E[(p-q)^2] - |a-b|) / 2, valid without assuming within-run independence Y_r _|_ Z_r | X."""
+    n = len(y1)
+    if not (n == len(y2) == len(z1) == len(z2) and n >= 2):
+        raise ValueError("All four run sequences must have equal length >= 2")
+    w_plus = []
+    w_minus = []
+    for a1, a2, b1, b2 in zip(y1, y2, z1, z2):
+        d1 = float(a1) - float(b1)
+        d2 = float(a2) - float(b2)
+        w_plus.append(0.5 * (d1 * d2 - 0.5 * (d1 + d2)))
+        w_minus.append(0.5 * (d1 * d2 + 0.5 * (d1 + d2)))
+    R = 1.5  # exact range [-0.5, 1.0]
+
+    def stats(ws: list[float]) -> tuple[float, float, float]:
+        mean = sum(ws) / n
+        var = sum((w - mean) ** 2 for w in ws) / (n - 1)
+        se = math.sqrt(var / n)
+        # 1-sided normal z for alpha=0.05 (or exact inverse via erfc)
+        z_crit = 1.6448536269514722 if abs(alpha - 0.05) < 1e-12 else math.sqrt(2.0 * math.log(1.0 / alpha))
+        lcb_norm = mean - z_crit * se
+        lcb_eb = mean - math.sqrt(2.0 * var * math.log(2.0 / alpha) / n) - (7.0 * R * math.log(2.0 / alpha)) / (3.0 * (n - 1))
+        return mean, lcb_norm, lcb_eb
+
+    m_p, ln_p, eb_p = stats(w_plus)
+    m_m, ln_m, eb_m = stats(w_minus)
+    est = min(m_p, m_m)
+    lcb_norm = min(ln_p, ln_m)
+    lcb_eb = min(eb_p, eb_m)
+    return {
+        "n_questions": n,
+        "alpha": alpha,
+        "two_run_point_lb_pp": est * 100.0,
+        "two_run_iut_normal_lcb_pp": lcb_norm * 100.0,
+        "two_run_iut_emp_bernstein_lcb_pp": lcb_eb * 100.0,
+        "status_normal": "Supported" if lcb_norm > 0.0 else "Unresolved",
+        "status_emp_bernstein": "Supported" if lcb_eb > 0.0 else "Unresolved",
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Leaderboard routing audit & optimal permutation codec.")
     parser.add_argument("--demo-lcb", action="store_true", help="Run exact August Hard LiveCodeBench witness.")

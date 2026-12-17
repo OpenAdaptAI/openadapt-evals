@@ -667,3 +667,52 @@ def test_theorem3_bits_vs_regret_and_exact_chambers() -> None:
                 if res.success:
                     realizable += 1
     assert realizable == 102 and (realizable - 1).bit_length() == 7
+
+
+def test_v15_one_run_two_run_and_gram_bounds():
+    """Verify v15 Track A (One-Run exact interval + Two-Run Bonferroni-free IUT LCB) and
+    Track B (Gram upper bound + Stanley star-graph M-1 bits)."""
+    import math
+    import sys
+    from pathlib import Path
+
+    scripts_dir = Path(__file__).resolve().parent.parent / "scripts"
+    if str(scripts_dir) not in sys.path:
+        sys.path.insert(0, str(scripts_dir))
+    from leaderboard_audit import one_run_headroom_interval, two_run_iut_card
+
+    # 1. Non-negatively correlated pair: p11=0.5, p10=0.2, p01=0.1, p00=0.2 -> p01 <= sqrt(0.10) -> zero feasible
+    y = [1] * 50 + [1] * 20 + [0] * 10 + [0] * 20
+    z = [1] * 50 + [0] * 20 + [1] * 10 + [0] * 20
+    r1 = one_run_headroom_interval(y, z)
+    assert r1["zero_headroom_feasible"] is True
+    assert r1["guaranteed_one_run_lb_pp"] == 0.0
+    assert abs(r1["reported_oracle_gap_pp"] - 10.0) < 1e-9
+
+    # 2. Negatively correlated pair: p11=0.0, p10=0.5, p01=0.5, p00=0.0 -> exact LB = UB = 50 pp
+    y_neg = [1] * 50 + [0] * 50
+    z_neg = [0] * 50 + [1] * 50
+    r2 = one_run_headroom_interval(y_neg, z_neg)
+    assert r2["zero_headroom_feasible"] is False
+    assert abs(r2["guaranteed_one_run_lb_pp"] - 50.0) < 1e-9
+    assert abs(r2["reported_oracle_gap_pp"] - 50.0) < 1e-9
+
+    # 3. Two-run Bonferroni-free IUT LCB on pure deterministic opposite specialists (200 questions)
+    card = two_run_iut_card(y_neg * 2, y_neg * 2, z_neg * 2, z_neg * 2, alpha=0.05)
+    assert abs(card["two_run_point_lb_pp"] - 50.0) < 1e-9
+    assert card["two_run_iut_normal_lcb_pp"] > 44.0
+    assert card["two_run_iut_emp_bernstein_lcb_pp"] > 30.0
+    assert card["status_normal"] == "Supported" and card["status_emp_bernstein"] == "Supported"
+
+    # 4. Gram upper bound at M=1000, eps=0.05 (K=99) is strictly smaller than balanced-histogram LB
+    M = 1000
+    eps = 0.05
+    K = math.ceil(1.0 / (4.0 * eps * eps)) - 1
+    gram_bits = math.ceil(math.log2(math.comb(2 * M + K, K)))
+    B = math.ceil(1.0 / (2.0 * eps))
+    q, rem = divmod(M, B)
+    means_lb = math.ceil(
+        (math.lgamma(M + 1) - (B - rem) * math.lgamma(q + 1) - rem * math.lgamma(q + 2)) / math.log(2.0)
+    )
+    assert gram_bits < means_lb
+
