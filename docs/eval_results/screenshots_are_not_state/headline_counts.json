@@ -1,5 +1,6 @@
 {
   "_comment": [
+    "SUPERSEDED (Dec 14, 2026): These v1/v2 headline counts are archived for provenance only; see docs/eval_results/commitjit_v3/ and arXiv:2611.39728v3 for verified v3 results.",
     "Headline counts of arXiv:2611.39728, derived from the result ledgers",
     "listed in 'inputs' by scripts/build_paper_headline_counts.py.",
     "Every ratio is {k, n, pct}; pct is 100*k/n to one decimal, round-half-up.",
