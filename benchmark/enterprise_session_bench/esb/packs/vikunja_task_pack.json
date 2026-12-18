@@ -1,0 +1,81 @@
+{
+  "schema": "openadapt.esb.portal_pack/v1",
+  "induced_at_utc": "2026-11-27T14:18:34.167354+00:00",
+  "induction_method": "1_demo_post_commit_url_and_dom_observation",
+  "app": "vikunja",
+  "kind": "task",
+  "start_route": "/",
+  "observed_post_commit_path": "/",
+  "readback_route": "/",
+  "readback_url_pattern": "/",
+  "candidates_probed_during_demo": [
+    "/"
+  ],
+  "pii_scan_hits": [],
+  "pack_sha256": "b89ee7687f83421602fb8c82e3375831d652ac3f81586b1107cc852515712649",
+  "portal_pack": {
+    "pack_id": "esb_vikunja_task",
+    "portal_origin": "http://127.0.0.1",
+    "variable_fields": [
+      "tag",
+      "ref_code",
+      "title"
+    ],
+    "static_defaults": {
+      "workflow_route": "/",
+      "readback_route": "/"
+    },
+    "provenance_map": {
+      "readback_route": "1_demo_post_commit_url_and_dom_observation"
+    },
+    "readback_url_pattern": "/",
+    "stage": "AUTOPILOT",
+    "shadow_passes": 1,
+    "edge_branches": {}
+  },
+  "nav_graph": {
+    "nodes": [
+      {
+        "view_id": "/",
+        "url_pattern": "/",
+        "role_landmarks": []
+      }
+    ],
+    "edges": [
+      {
+        "src_view_id": "/",
+        "dst_view_id": "/",
+        "action_signature": {
+          "in_modal": false,
+          "tag": "button",
+          "input_type": "submit",
+          "role": "button",
+          "name": "",
+          "placeholder": "",
+          "label_tokens": [],
+          "text_tokens": [
+            "add"
+          ],
+          "ordinal": 0
+        },
+        "success_count": 1
+      },
+      {
+        "src_view_id": "/",
+        "dst_view_id": "/",
+        "action_signature": {
+          "in_modal": false,
+          "tag": "a",
+          "input_type": "",
+          "role": "link",
+          "name": "",
+          "placeholder": "",
+          "label_tokens": [],
+          "text_tokens": [],
+          "ordinal": 0
+        },
+        "success_count": 1
+      }
+    ]
+  }
+}

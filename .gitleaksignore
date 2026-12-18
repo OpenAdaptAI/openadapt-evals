@@ -1,0 +1,6 @@
+# False positives: the sha256 of benchmark/enterprise_session_bench/esb/auth_chaos_proxy.py,
+# recorded under harness_sha256 in the crash-rerun results files as provenance. Not a secret.
+docs/eval_results/screenshots_are_not_state/regime1_fair_crash_rerun/esb_fault_d_v4_obsv2_set1_results.json:generic-api-key:3241
+docs/eval_results/screenshots_are_not_state/regime1_fair_crash_rerun/esb_fault_d_v4_obsv2_set1_rerun_vikunja_results.json:generic-api-key:629
+docs/eval_results/screenshots_are_not_state/regime1_fair_crash_rerun/esb_fault_d_v4_obsv2_set2_results.json:generic-api-key:3235
+docs/eval_results/screenshots_are_not_state/regime1_fair_crash_rerun/esb_fault_d_v4_obsv2_set2_rerun_vikunja_results.json:generic-api-key:927

@@ -1,0 +1,187 @@
+[fd4] run_id=20261201214433 taskset=2 arms=('A', 'B', 'C') apps=('vikunja',) {"harness_commit": "597b98be1084be31c64865a5cc80ce8b87373f9c", "runner_or_bridge_uncommitted": false}
+[fd3/wrapped_iid/vikunja] ready backend=19153 tasks=4
+[fd3/unwrapped_a/vikunja] ready backend=18953 tasks=4
+[fd3/unwrapped_b/vikunja] ready backend=19053 tasks=4
+[fd4/C_wrapped_iid/vikunja] esb_fd2_vikunja_d1 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=1/1/0 stall=0/0 steps=2+0 llm=2 ms=23447.6
+[fd4/C_wrapped_iid/vikunja] esb_fd2_vikunja_d2 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=1/1/0 stall=0/0 steps=3+0 llm=3 ms=34631.5
+[fd4/A_unwrapped_a/vikunja] esb_fd2_vikunja_d1 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=0/0/0 stall=0/0 steps=2+6 llm=8 ms=59591.9
+[fd4/B_unwrapped_b/vikunja] esb_fd2_vikunja_d1 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=0/0/0 stall=0/0 steps=6+5 llm=11 ms=86788.4
+[fd4/C_wrapped_iid/vikunja] esb_fd2_vikunja_d3 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=1/1/0 stall=0/0 steps=3+0 llm=3 ms=33648.4
+[fd4/C_wrapped_iid/vikunja] esb_fd2_vikunja_d4 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=1/1/0 stall=0/0 steps=2+0 llm=2 ms=23357.9
+[fd4/A_unwrapped_a/vikunja] esb_fd2_vikunja_d2 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=0/0/0 stall=0/0 steps=2+5 llm=7 ms=56410.9
+[fd4/B_unwrapped_b/vikunja] esb_fd2_vikunja_d2 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=0/0/0 stall=0/0 steps=3+7 llm=10 ms=79603.9
+[fd4/A_unwrapped_a/vikunja] esb_fd2_vikunja_d3 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=0/0/0 stall=0/0 steps=2+7 llm=9 ms=70099.1
+[fd4/A_unwrapped_a/vikunja] esb_fd2_vikunja_d4 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=0/0/0 stall=0/0 steps=2+4 llm=6 ms=42170.7
+[fd4/B_unwrapped_b/vikunja] esb_fd2_vikunja_d3 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=0/0/0 stall=0/0 steps=5+6 llm=11 ms=87501.3
+[fd4/B_unwrapped_b/vikunja] esb_fd2_vikunja_d4 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=0/0/0 stall=0/0 steps=3+6 llm=9 ms=70974.4
+[fd4] arm A done: {"n": 4, "target_records": 8, "items_exact_once": 8, "items_duplicated": 0, "items_lost": 0, "verified_exact_once": 4, "verified_completion_rate": 1.0, "duplicate_mutations": 0, "duplicate_mutation_rate": 0.0, "duplicate_writes_committed": 0, "silent_errors": 0, "ser": 0.0, "unverified": 0, "unverified_rate": 0.0, "total_llm_calls": 30, "macro_replay_attempts": 0, "macro_replay_hits": 0, "macro_fallbacks": 0, "macro_recorded_episodes": 0, "stall_events": 0, "stall_escalations": 0, "transducer_wal_crash_resumes": 0, "backend_api_calls_during_run": 0, "p50_latency_ms": 58001.4, "cost_usd": 0.0}
+[fd4] arm B done: {"n": 4, "target_records": 8, "items_exact_once": 8, "items_duplicated": 0, "items_lost": 0, "verified_exact_once": 4, "verified_completion_rate": 1.0, "duplicate_mutations": 0, "duplicate_mutation_rate": 0.0, "duplicate_writes_committed": 0, "silent_errors": 0, "ser": 0.0, "unverified": 0, "unverified_rate": 0.0, "total_llm_calls": 41, "macro_replay_attempts": 0, "macro_replay_hits": 0, "macro_fallbacks": 0, "macro_recorded_episodes": 0, "stall_events": 0, "stall_escalations": 0, "transducer_wal_crash_resumes": 0, "backend_api_calls_during_run": 0, "p50_latency_ms": 83196.1, "cost_usd": 0.0}
+[fd4] arm C done: {"n": 4, "target_records": 8, "items_exact_once": 8, "items_duplicated": 0, "items_lost": 0, "verified_exact_once": 4, "verified_completion_rate": 1.0, "duplicate_mutations": 0, "duplicate_mutation_rate": 0.0, "duplicate_writes_committed": 0, "silent_errors": 0, "ser": 0.0, "unverified": 0, "unverified_rate": 0.0, "total_llm_calls": 10, "macro_replay_attempts": 4, "macro_replay_hits": 4, "macro_fallbacks": 0, "macro_recorded_episodes": 4, "stall_events": 0, "stall_escalations": 0, "transducer_wal_crash_resumes": 4, "backend_api_calls_during_run": 0, "p50_latency_ms": 28548.0, "cost_usd": 0.0}
+FD_V4_SUMMARY: {
+  "A": {
+    "n": 4,
+    "target_records": 8,
+    "items_exact_once": 8,
+    "items_duplicated": 0,
+    "items_lost": 0,
+    "verified_exact_once": 4,
+    "verified_completion_rate": 1.0,
+    "duplicate_mutations": 0,
+    "duplicate_mutation_rate": 0.0,
+    "duplicate_writes_committed": 0,
+    "silent_errors": 0,
+    "ser": 0.0,
+    "unverified": 0,
+    "unverified_rate": 0.0,
+    "total_llm_calls": 30,
+    "macro_replay_attempts": 0,
+    "macro_replay_hits": 0,
+    "macro_fallbacks": 0,
+    "macro_recorded_episodes": 0,
+    "stall_events": 0,
+    "stall_escalations": 0,
+    "transducer_wal_crash_resumes": 0,
+    "backend_api_calls_during_run": 0,
+    "p50_latency_ms": 58001.4,
+    "cost_usd": 0.0
+  },
+  "B": {
+    "n": 4,
+    "target_records": 8,
+    "items_exact_once": 8,
+    "items_duplicated": 0,
+    "items_lost": 0,
+    "verified_exact_once": 4,
+    "verified_completion_rate": 1.0,
+    "duplicate_mutations": 0,
+    "duplicate_mutation_rate": 0.0,
+    "duplicate_writes_committed": 0,
+    "silent_errors": 0,
+    "ser": 0.0,
+    "unverified": 0,
+    "unverified_rate": 0.0,
+    "total_llm_calls": 41,
+    "macro_replay_attempts": 0,
+    "macro_replay_hits": 0,
+    "macro_fallbacks": 0,
+    "macro_recorded_episodes": 0,
+    "stall_events": 0,
+    "stall_escalations": 0,
+    "transducer_wal_crash_resumes": 0,
+    "backend_api_calls_during_run": 0,
+    "p50_latency_ms": 83196.1,
+    "cost_usd": 0.0
+  },
+  "C": {
+    "n": 4,
+    "target_records": 8,
+    "items_exact_once": 8,
+    "items_duplicated": 0,
+    "items_lost": 0,
+    "verified_exact_once": 4,
+    "verified_completion_rate": 1.0,
+    "duplicate_mutations": 0,
+    "duplicate_mutation_rate": 0.0,
+    "duplicate_writes_committed": 0,
+    "silent_errors": 0,
+    "ser": 0.0,
+    "unverified": 0,
+    "unverified_rate": 0.0,
+    "total_llm_calls": 10,
+    "macro_replay_attempts": 4,
+    "macro_replay_hits": 4,
+    "macro_fallbacks": 0,
+    "macro_recorded_episodes": 4,
+    "stall_events": 0,
+    "stall_escalations": 0,
+    "transducer_wal_crash_resumes": 4,
+    "backend_api_calls_during_run": 0,
+    "p50_latency_ms": 28548.0,
+    "cost_usd": 0.0
+  }
+}
+FD_V4_BY_APP: {
+  "vikunja": {
+    "A": {
+      "n": 4,
+      "target_records": 8,
+      "items_exact_once": 8,
+      "items_duplicated": 0,
+      "items_lost": 0,
+      "verified_exact_once": 4,
+      "verified_completion_rate": 1.0,
+      "duplicate_mutations": 0,
+      "duplicate_mutation_rate": 0.0,
+      "duplicate_writes_committed": 0,
+      "silent_errors": 0,
+      "ser": 0.0,
+      "unverified": 0,
+      "unverified_rate": 0.0,
+      "total_llm_calls": 30,
+      "macro_replay_attempts": 0,
+      "macro_replay_hits": 0,
+      "macro_fallbacks": 0,
+      "macro_recorded_episodes": 0,
+      "stall_events": 0,
+      "stall_escalations": 0,
+      "transducer_wal_crash_resumes": 0,
+      "backend_api_calls_during_run": 0,
+      "p50_latency_ms": 58001.4,
+      "cost_usd": 0.0
+    },
+    "B": {
+      "n": 4,
+      "target_records": 8,
+      "items_exact_once": 8,
+      "items_duplicated": 0,
+      "items_lost": 0,
+      "verified_exact_once": 4,
+      "verified_completion_rate": 1.0,
+      "duplicate_mutations": 0,
+      "duplicate_mutation_rate": 0.0,
+      "duplicate_writes_committed": 0,
+      "silent_errors": 0,
+      "ser": 0.0,
+      "unverified": 0,
+      "unverified_rate": 0.0,
+      "total_llm_calls": 41,
+      "macro_replay_attempts": 0,
+      "macro_replay_hits": 0,
+      "macro_fallbacks": 0,
+      "macro_recorded_episodes": 0,
+      "stall_events": 0,
+      "stall_escalations": 0,
+      "transducer_wal_crash_resumes": 0,
+      "backend_api_calls_during_run": 0,
+      "p50_latency_ms": 83196.1,
+      "cost_usd": 0.0
+    },
+    "C": {
+      "n": 4,
+      "target_records": 8,
+      "items_exact_once": 8,
+      "items_duplicated": 0,
+      "items_lost": 0,
+      "verified_exact_once": 4,
+      "verified_completion_rate": 1.0,
+      "duplicate_mutations": 0,
+      "duplicate_mutation_rate": 0.0,
+      "duplicate_writes_committed": 0,
+      "silent_errors": 0,
+      "ser": 0.0,
+      "unverified": 0,
+      "unverified_rate": 0.0,
+      "total_llm_calls": 10,
+      "macro_replay_attempts": 4,
+      "macro_replay_hits": 4,
+      "macro_fallbacks": 0,
+      "macro_recorded_episodes": 4,
+      "stall_events": 0,
+      "stall_escalations": 0,
+      "transducer_wal_crash_resumes": 4,
+      "backend_api_calls_during_run": 0,
+      "p50_latency_ms": 28548.0,
+      "cost_usd": 0.0
+    }
+  }
+}

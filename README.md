@@ -417,6 +417,12 @@ This package is the evaluation code for [*Screenshots Are Not State: Transaction
 Verification and Compilation for GUI Agents*](https://arxiv.org/abs/2611.39728)
 (arXiv:2611.39728).
 
+The harness and raw run files for its EnterpriseSessionBench crash rerun
+(Regime I) and its concurrent-worker and dropped-response runs (Regime III)
+are in
+[benchmark/enterprise_session_bench](https://github.com/OpenAdaptAI/openadapt-evals/blob/main/benchmark/enterprise_session_bench/README.md),
+with a table that maps each paper number to its file.
+
 ## Known limitations
 
 - The published results cover one synthetic web workflow on one macOS host. No

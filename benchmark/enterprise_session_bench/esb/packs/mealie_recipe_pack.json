@@ -1,0 +1,92 @@
+{
+  "schema": "openadapt.esb.portal_pack/v1",
+  "induced_at_utc": "2026-11-27T14:13:59.862444+00:00",
+  "induction_method": "1_demo_post_commit_url_and_dom_observation",
+  "app": "mealie",
+  "kind": "recipe",
+  "start_route": "/g/home/r/create/new",
+  "observed_post_commit_path": "/g/home/r/esb-demo-mealie-recipe-onboarding-demo-recipe",
+  "readback_route": "/g/home",
+  "readback_url_pattern": "/{id}/home",
+  "candidates_probed_during_demo": [
+    "/g/home/r",
+    "/g/home"
+  ],
+  "pii_scan_hits": [],
+  "pack_sha256": "f9f66729e478b235049ff6fd9f3e48727a161147f479557a56e8d353997287ce",
+  "portal_pack": {
+    "pack_id": "esb_mealie_recipe",
+    "portal_origin": "http://127.0.0.1",
+    "variable_fields": [
+      "tag",
+      "ref_code",
+      "title"
+    ],
+    "static_defaults": {
+      "workflow_route": "/g/home/r/create/new",
+      "readback_route": "/g/home"
+    },
+    "provenance_map": {
+      "readback_route": "1_demo_post_commit_url_and_dom_observation"
+    },
+    "readback_url_pattern": "/{id}/home",
+    "stage": "AUTOPILOT",
+    "shadow_passes": 1,
+    "edge_branches": {}
+  },
+  "nav_graph": {
+    "nodes": [
+      {
+        "view_id": "/{id}/home",
+        "url_pattern": "/{id}/home",
+        "role_landmarks": []
+      },
+      {
+        "view_id": "/{id}/home/{id}/create/new",
+        "url_pattern": "/{id}/home/{id}/create/new",
+        "role_landmarks": []
+      },
+      {
+        "view_id": "/{id}/home/{id}/{id}",
+        "url_pattern": "/{id}/home/{id}/{id}",
+        "role_landmarks": []
+      }
+    ],
+    "edges": [
+      {
+        "src_view_id": "/{id}/home/{id}/create/new",
+        "dst_view_id": "/{id}/home/{id}/{id}",
+        "action_signature": {
+          "in_modal": false,
+          "tag": "button",
+          "input_type": "submit",
+          "role": "button",
+          "name": "",
+          "placeholder": "",
+          "label_tokens": [],
+          "text_tokens": [
+            "create"
+          ],
+          "ordinal": 0
+        },
+        "success_count": 1
+      },
+      {
+        "src_view_id": "/{id}/home/{id}/{id}",
+        "dst_view_id": "/{id}/home",
+        "action_signature": {
+          "in_modal": false,
+          "tag": "a",
+          "input_type": "",
+          "role": "link",
+          "name": "",
+          "placeholder": "",
+          "label_tokens": [],
+          "text_tokens": [],
+          "ordinal": 0
+        },
+        "success_count": 1
+      }
+    ]
+  }
+}

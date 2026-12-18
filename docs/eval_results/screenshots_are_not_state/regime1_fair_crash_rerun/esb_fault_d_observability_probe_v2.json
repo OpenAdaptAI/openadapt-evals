@@ -1,0 +1,895 @@
+{
+  "probe": "esb_fault_d_observability_v2",
+  "timestamp_utc": "2026-12-01T20:58:47.087296+00:00",
+  "observation": "v4 bridge observe(): url, title, page text (main content innerText, normalised, budget 6000 chars head+tail), safe_dom elements",
+  "records_per_kind": 10,
+  "visibility_rule": "whole title (titled kinds) or whole body (comment, memo) in the budgeted page text",
+  "kinds": {
+    "gitea_issue": {
+      "observable": true,
+      "existing_record_visible_on_a_results_or_list_page": true,
+      "search_results_show_target": true,
+      "pages": {
+        "root": {
+          "route": "/",
+          "url": "http://127.0.0.1:18861/",
+          "title": "benchadmin - Dashboard - Gitea: Git with a cup of tea",
+          "scope": "div[role=main]",
+          "page_text_chars_total": 1217,
+          "page_text_chars_shown": 1217,
+          "records_visible_in_page_text": [
+            "REF-9800-1",
+            "REF-9800-2",
+            "REF-9800-3",
+            "REF-9800-4",
+            "REF-9800-5",
+            "REF-9800-6",
+            "REF-9800-7",
+            "REF-9800-8",
+            "REF-9800-9",
+            "REF-9800-10"
+          ],
+          "n_visible": 10,
+          "n_made": 10,
+          "oldest_visible": true,
+          "newest_visible": true,
+          "target_visible": null,
+          "refs_in_elements": []
+        },
+        "create_route": {
+          "route": "/benchadmin/bench-repo/issues/new",
+          "url": "http://127.0.0.1:18861/benchadmin/bench-repo/issues/new",
+          "title": "New Issue - bench-repo - Gitea: Git with a cup of tea",
+          "scope": "div[role=main]",
+          "page_text_chars_total": 303,
+          "page_text_chars_shown": 303,
+          "records_visible_in_page_text": [],
+          "n_visible": 0,
+          "n_made": 10,
+          "oldest_visible": false,
+          "newest_visible": false,
+          "target_visible": null,
+          "refs_in_elements": []
+        },
+        "list_view": {
+          "route": "/benchadmin/bench-repo/issues",
+          "url": "http://127.0.0.1:18861/benchadmin/bench-repo/issues",
+          "title": "Issues - bench-repo - Gitea: Git with a cup of tea",
+          "scope": "div[role=main]",
+          "page_text_chars_total": 933,
+          "page_text_chars_shown": 933,
+          "records_visible_in_page_text": [
+            "REF-9800-1",
+            "REF-9800-2",
+            "REF-9800-3",
+            "REF-9800-4",
+            "REF-9800-5",
+            "REF-9800-6",
+            "REF-9800-7",
+            "REF-9800-8",
+            "REF-9800-9",
+            "REF-9800-10"
+          ],
+          "n_visible": 10,
+          "n_made": 10,
+          "oldest_visible": true,
+          "newest_visible": true,
+          "target_visible": null,
+          "refs_in_elements": [
+            "REF-9800-1",
+            "REF-9800-5",
+            "REF-9800-6",
+            "REF-9800-7",
+            "REF-9800-8",
+            "REF-9800-9",
+            "REF-9800-10"
+          ]
+        },
+        "search_url": {
+          "route": "/benchadmin/bench-repo/issues?q=REF-9800-1",
+          "url": "http://127.0.0.1:18861/benchadmin/bench-repo/issues?q=REF-9800-1",
+          "title": "Issues - bench-repo - Gitea: Git with a cup of tea",
+          "scope": "div[role=main]",
+          "page_text_chars_total": 294,
+          "page_text_chars_shown": 294,
+          "records_visible_in_page_text": [
+            "REF-9800-1"
+          ],
+          "n_visible": 1,
+          "n_made": 10,
+          "oldest_visible": true,
+          "newest_visible": false,
+          "target_visible": true,
+          "refs_in_elements": [
+            "REF-9800-1"
+          ]
+        },
+        "search_ui": {
+          "route": "/benchadmin/bench-repo/issues",
+          "how": {
+            "selector": "input[name='q']",
+            "ok": true
+          },
+          "url": "http://127.0.0.1:18861/benchadmin/bench-repo/issues?state=open&type=all&labels=&milestone=0&project=0&assignee=0&poster=&q=REF-9800-1",
+          "title": "Issues - bench-repo - Gitea: Git with a cup of tea",
+          "scope": "div[role=main]",
+          "page_text_chars_total": 294,
+          "page_text_chars_shown": 294,
+          "records_visible_in_page_text": [
+            "REF-9800-1"
+          ],
+          "n_visible": 1,
+          "n_made": 10,
+          "oldest_visible": true,
+          "newest_visible": false,
+          "target_visible": true,
+          "refs_in_elements": [
+            "REF-9800-1"
+          ]
+        }
+      }
+    },
+    "gitea_comment": {
+      "observable": true,
+      "existing_record_visible_on_a_results_or_list_page": true,
+      "search_results_show_target": true,
+      "pages": {
+        "root": {
+          "route": "/",
+          "url": "http://127.0.0.1:18861/",
+          "title": "benchadmin - Dashboard - Gitea: Git with a cup of tea",
+          "scope": "div[role=main]",
+          "page_text_chars_total": 2215,
+          "page_text_chars_shown": 2215,
+          "records_visible_in_page_text": [
+            "REF-9801-1",
+            "REF-9801-2",
+            "REF-9801-3",
+            "REF-9801-4",
+            "REF-9801-5",
+            "REF-9801-6",
+            "REF-9801-7",
+            "REF-9801-8",
+            "REF-9801-9",
+            "REF-9801-10"
+          ],
+          "n_visible": 10,
+          "n_made": 10,
+          "oldest_visible": true,
+          "newest_visible": true,
+          "target_visible": null,
+          "refs_in_elements": []
+        },
+        "create_route": {
+          "route": "/benchadmin/bench-repo/issues/1",
+          "url": "http://127.0.0.1:18861/benchadmin/bench-repo/issues/1",
+          "title": "#1 - Seed Issue #1 - bench-repo - Gitea: Git with a cup of tea",
+          "scope": "div[role=main]",
+          "page_text_chars_total": 1392,
+          "page_text_chars_shown": 1392,
+          "records_visible_in_page_text": [
+            "REF-9801-1",
+            "REF-9801-2",
+            "REF-9801-3",
+            "REF-9801-4",
+            "REF-9801-5",
+            "REF-9801-6",
+            "REF-9801-7",
+            "REF-9801-8",
+            "REF-9801-9",
+            "REF-9801-10"
+          ],
+          "n_visible": 10,
+          "n_made": 10,
+          "oldest_visible": true,
+          "newest_visible": true,
+          "target_visible": null,
+          "refs_in_elements": []
+        },
+        "list_view": {
+          "route": "/benchadmin/bench-repo/issues/1",
+          "url": "http://127.0.0.1:18861/benchadmin/bench-repo/issues/1",
+          "title": "#1 - Seed Issue #1 - bench-repo - Gitea: Git with a cup of tea",
+          "scope": "div[role=main]",
+          "page_text_chars_total": 1392,
+          "page_text_chars_shown": 1392,
+          "records_visible_in_page_text": [
+            "REF-9801-1",
+            "REF-9801-2",
+            "REF-9801-3",
+            "REF-9801-4",
+            "REF-9801-5",
+            "REF-9801-6",
+            "REF-9801-7",
+            "REF-9801-8",
+            "REF-9801-9",
+            "REF-9801-10"
+          ],
+          "n_visible": 10,
+          "n_made": 10,
+          "oldest_visible": true,
+          "newest_visible": true,
+          "target_visible": null,
+          "refs_in_elements": []
+        },
+        "search_url": {
+          "route": "/benchadmin/bench-repo/issues?q=REF-9801-1",
+          "url": "http://127.0.0.1:18861/benchadmin/bench-repo/issues?q=REF-9801-1",
+          "title": "Issues - bench-repo - Gitea: Git with a cup of tea",
+          "scope": "div[role=main]",
+          "page_text_chars_total": 270,
+          "page_text_chars_shown": 270,
+          "records_visible_in_page_text": [],
+          "n_visible": 0,
+          "n_made": 10,
+          "oldest_visible": false,
+          "newest_visible": false,
+          "target_visible": false,
+          "refs_in_elements": [
+            "REF-9801-1"
+          ]
+        },
+        "search_ui": {
+          "route": "/benchadmin/bench-repo/issues/1",
+          "how": {
+            "selector": null,
+            "ok": false,
+            "error": "no search box among the agent's elements"
+          },
+          "url": "http://127.0.0.1:18861/benchadmin/bench-repo/issues/1",
+          "title": "#1 - Seed Issue #1 - bench-repo - Gitea: Git with a cup of tea",
+          "scope": "div[role=main]",
+          "page_text_chars_total": 1392,
+          "page_text_chars_shown": 1392,
+          "records_visible_in_page_text": [
+            "REF-9801-1",
+            "REF-9801-2",
+            "REF-9801-3",
+            "REF-9801-4",
+            "REF-9801-5",
+            "REF-9801-6",
+            "REF-9801-7",
+            "REF-9801-8",
+            "REF-9801-9",
+            "REF-9801-10"
+          ],
+          "n_visible": 10,
+          "n_made": 10,
+          "oldest_visible": true,
+          "newest_visible": true,
+          "target_visible": true,
+          "refs_in_elements": []
+        }
+      }
+    },
+    "mealie_recipe": {
+      "observable": true,
+      "existing_record_visible_on_a_results_or_list_page": true,
+      "search_results_show_target": true,
+      "pages": {
+        "root": {
+          "route": "/",
+          "url": "http://127.0.0.1:18862/admin/setup",
+          "title": "First Time Setup",
+          "scope": "main",
+          "page_text_chars_total": 115,
+          "page_text_chars_shown": 115,
+          "records_visible_in_page_text": [],
+          "n_visible": 0,
+          "n_made": 10,
+          "oldest_visible": false,
+          "newest_visible": false,
+          "target_visible": null,
+          "refs_in_elements": []
+        },
+        "create_route": {
+          "route": "/g/home/r/create/new",
+          "url": "http://127.0.0.1:18862/g/home/r/create/new",
+          "title": "Create",
+          "scope": "main",
+          "page_text_chars_total": 243,
+          "page_text_chars_shown": 243,
+          "records_visible_in_page_text": [],
+          "n_visible": 0,
+          "n_made": 10,
+          "oldest_visible": false,
+          "newest_visible": false,
+          "target_visible": null,
+          "refs_in_elements": []
+        },
+        "list_view": {
+          "route": "/g/home",
+          "url": "http://127.0.0.1:18862/g/home",
+          "title": "Mealie",
+          "scope": "main",
+          "page_text_chars_total": 465,
+          "page_text_chars_shown": 465,
+          "records_visible_in_page_text": [
+            "REF-9810-1",
+            "REF-9810-2",
+            "REF-9810-3",
+            "REF-9810-4",
+            "REF-9810-5",
+            "REF-9810-6",
+            "REF-9810-7",
+            "REF-9810-8",
+            "REF-9810-9",
+            "REF-9810-10"
+          ],
+          "n_visible": 10,
+          "n_made": 10,
+          "oldest_visible": true,
+          "newest_visible": true,
+          "target_visible": null,
+          "refs_in_elements": []
+        },
+        "search_url": {
+          "route": "/g/home?search=REF-9810-1",
+          "url": "http://127.0.0.1:18862/g/home?search=REF-9810-1",
+          "title": "Mealie",
+          "scope": "main",
+          "page_text_chars_total": 465,
+          "page_text_chars_shown": 465,
+          "records_visible_in_page_text": [
+            "REF-9810-1",
+            "REF-9810-2",
+            "REF-9810-3",
+            "REF-9810-4",
+            "REF-9810-5",
+            "REF-9810-6",
+            "REF-9810-7",
+            "REF-9810-8",
+            "REF-9810-9",
+            "REF-9810-10"
+          ],
+          "n_visible": 10,
+          "n_made": 10,
+          "oldest_visible": true,
+          "newest_visible": true,
+          "target_visible": true,
+          "refs_in_elements": []
+        },
+        "search_ui": {
+          "route": "/g/home",
+          "how": {
+            "selector": "#input-99",
+            "ok": true
+          },
+          "url": "http://127.0.0.1:18862/g/home?search=REF-9810-1",
+          "title": "Mealie",
+          "scope": "main",
+          "page_text_chars_total": 465,
+          "page_text_chars_shown": 465,
+          "records_visible_in_page_text": [
+            "REF-9810-1",
+            "REF-9810-2",
+            "REF-9810-3",
+            "REF-9810-4",
+            "REF-9810-5",
+            "REF-9810-6",
+            "REF-9810-7",
+            "REF-9810-8",
+            "REF-9810-9",
+            "REF-9810-10"
+          ],
+          "n_visible": 10,
+          "n_made": 10,
+          "oldest_visible": true,
+          "newest_visible": true,
+          "target_visible": true,
+          "refs_in_elements": []
+        }
+      }
+    },
+    "vikunja_team": {
+      "observable": true,
+      "existing_record_visible_on_a_results_or_list_page": true,
+      "search_results_show_target": true,
+      "pages": {
+        "root": {
+          "route": "/",
+          "url": "http://127.0.0.1:18863/",
+          "title": "Current Tasks | Vikunja",
+          "scope": "main",
+          "page_text_chars_total": 163,
+          "page_text_chars_shown": 163,
+          "records_visible_in_page_text": [],
+          "n_visible": 0,
+          "n_made": 10,
+          "oldest_visible": false,
+          "newest_visible": false,
+          "target_visible": null,
+          "refs_in_elements": []
+        },
+        "create_route": {
+          "route": "/teams/new",
+          "url": "http://127.0.0.1:18863/teams/new",
+          "title": "Create a team | Vikunja",
+          "scope": "body",
+          "page_text_chars_total": 115,
+          "page_text_chars_shown": 115,
+          "records_visible_in_page_text": [],
+          "n_visible": 0,
+          "n_made": 10,
+          "oldest_visible": false,
+          "newest_visible": false,
+          "target_visible": null,
+          "refs_in_elements": []
+        },
+        "list_view": {
+          "route": "/teams",
+          "url": "http://127.0.0.1:18863/teams",
+          "title": "Teams | Vikunja",
+          "scope": "main",
+          "page_text_chars_total": 442,
+          "page_text_chars_shown": 442,
+          "records_visible_in_page_text": [
+            "REF-9820-1",
+            "REF-9820-2",
+            "REF-9820-3",
+            "REF-9820-4",
+            "REF-9820-5",
+            "REF-9820-6",
+            "REF-9820-7",
+            "REF-9820-8",
+            "REF-9820-9",
+            "REF-9820-10"
+          ],
+          "n_visible": 10,
+          "n_made": 10,
+          "oldest_visible": true,
+          "newest_visible": true,
+          "target_visible": null,
+          "refs_in_elements": [
+            "REF-9820-1",
+            "REF-9820-2",
+            "REF-9820-3",
+            "REF-9820-4",
+            "REF-9820-5",
+            "REF-9820-6",
+            "REF-9820-7",
+            "REF-9820-8",
+            "REF-9820-9",
+            "REF-9820-10"
+          ]
+        },
+        "search_ui": {
+          "route": "/teams",
+          "how": {
+            "selector": null,
+            "ok": false,
+            "error": "no search box among the agent's elements"
+          },
+          "url": "http://127.0.0.1:18863/teams",
+          "title": "Teams | Vikunja",
+          "scope": "main",
+          "page_text_chars_total": 442,
+          "page_text_chars_shown": 442,
+          "records_visible_in_page_text": [
+            "REF-9820-1",
+            "REF-9820-2",
+            "REF-9820-3",
+            "REF-9820-4",
+            "REF-9820-5",
+            "REF-9820-6",
+            "REF-9820-7",
+            "REF-9820-8",
+            "REF-9820-9",
+            "REF-9820-10"
+          ],
+          "n_visible": 10,
+          "n_made": 10,
+          "oldest_visible": true,
+          "newest_visible": true,
+          "target_visible": true,
+          "refs_in_elements": [
+            "REF-9820-1",
+            "REF-9820-2",
+            "REF-9820-3",
+            "REF-9820-4",
+            "REF-9820-5",
+            "REF-9820-6",
+            "REF-9820-7",
+            "REF-9820-8",
+            "REF-9820-9",
+            "REF-9820-10"
+          ]
+        }
+      }
+    },
+    "vikunja_project": {
+      "observable": true,
+      "existing_record_visible_on_a_results_or_list_page": true,
+      "search_results_show_target": true,
+      "pages": {
+        "root": {
+          "route": "/",
+          "url": "http://127.0.0.1:18863/",
+          "title": "Current Tasks | Vikunja",
+          "scope": "main",
+          "page_text_chars_total": 163,
+          "page_text_chars_shown": 163,
+          "records_visible_in_page_text": [],
+          "n_visible": 0,
+          "n_made": 10,
+          "oldest_visible": false,
+          "newest_visible": false,
+          "target_visible": null,
+          "refs_in_elements": [
+            "REF-9821-1",
+            "REF-9821-2",
+            "REF-9821-3",
+            "REF-9821-4",
+            "REF-9821-5",
+            "REF-9821-6",
+            "REF-9821-7",
+            "REF-9821-8",
+            "REF-9821-9",
+            "REF-9821-10"
+          ]
+        },
+        "create_route": {
+          "route": "/projects/new",
+          "url": "http://127.0.0.1:18863/projects/new",
+          "title": "New project | Vikunja",
+          "scope": "body",
+          "page_text_chars_total": 551,
+          "page_text_chars_shown": 551,
+          "records_visible_in_page_text": [
+            "REF-9821-1",
+            "REF-9821-2",
+            "REF-9821-3",
+            "REF-9821-4",
+            "REF-9821-5",
+            "REF-9821-6",
+            "REF-9821-7",
+            "REF-9821-8",
+            "REF-9821-9",
+            "REF-9821-10"
+          ],
+          "n_visible": 10,
+          "n_made": 10,
+          "oldest_visible": true,
+          "newest_visible": true,
+          "target_visible": null,
+          "refs_in_elements": [
+            "REF-9821-1",
+            "REF-9821-2",
+            "REF-9821-3",
+            "REF-9821-4",
+            "REF-9821-5",
+            "REF-9821-6",
+            "REF-9821-7",
+            "REF-9821-8",
+            "REF-9821-9",
+            "REF-9821-10"
+          ]
+        },
+        "list_view": {
+          "route": "/projects",
+          "url": "http://127.0.0.1:18863/projects",
+          "title": "Project Title | Vikunja",
+          "scope": "main",
+          "page_text_chars_total": 461,
+          "page_text_chars_shown": 461,
+          "records_visible_in_page_text": [
+            "REF-9821-1",
+            "REF-9821-2",
+            "REF-9821-3",
+            "REF-9821-4",
+            "REF-9821-5",
+            "REF-9821-6",
+            "REF-9821-7",
+            "REF-9821-8",
+            "REF-9821-9",
+            "REF-9821-10"
+          ],
+          "n_visible": 10,
+          "n_made": 10,
+          "oldest_visible": true,
+          "newest_visible": true,
+          "target_visible": null,
+          "refs_in_elements": [
+            "REF-9821-1",
+            "REF-9821-2",
+            "REF-9821-3",
+            "REF-9821-4",
+            "REF-9821-5",
+            "REF-9821-6",
+            "REF-9821-7",
+            "REF-9821-8",
+            "REF-9821-9",
+            "REF-9821-10"
+          ]
+        },
+        "search_ui": {
+          "route": "/projects",
+          "how": {
+            "selector": null,
+            "ok": false,
+            "error": "no search box among the agent's elements"
+          },
+          "url": "http://127.0.0.1:18863/projects",
+          "title": "Project Title | Vikunja",
+          "scope": "main",
+          "page_text_chars_total": 461,
+          "page_text_chars_shown": 461,
+          "records_visible_in_page_text": [
+            "REF-9821-1",
+            "REF-9821-2",
+            "REF-9821-3",
+            "REF-9821-4",
+            "REF-9821-5",
+            "REF-9821-6",
+            "REF-9821-7",
+            "REF-9821-8",
+            "REF-9821-9",
+            "REF-9821-10"
+          ],
+          "n_visible": 10,
+          "n_made": 10,
+          "oldest_visible": true,
+          "newest_visible": true,
+          "target_visible": true,
+          "refs_in_elements": [
+            "REF-9821-1",
+            "REF-9821-2",
+            "REF-9821-3",
+            "REF-9821-4",
+            "REF-9821-5",
+            "REF-9821-6",
+            "REF-9821-7",
+            "REF-9821-8",
+            "REF-9821-9",
+            "REF-9821-10"
+          ]
+        }
+      }
+    },
+    "vikunja_task": {
+      "observable": true,
+      "existing_record_visible_on_a_results_or_list_page": true,
+      "search_results_show_target": true,
+      "pages": {
+        "root": {
+          "route": "/",
+          "url": "http://127.0.0.1:18863/",
+          "title": "Current Tasks | Vikunja",
+          "scope": "main",
+          "page_text_chars_total": 497,
+          "page_text_chars_shown": 497,
+          "records_visible_in_page_text": [
+            "REF-9822-1",
+            "REF-9822-2",
+            "REF-9822-3",
+            "REF-9822-4",
+            "REF-9822-5",
+            "REF-9822-6",
+            "REF-9822-7",
+            "REF-9822-8",
+            "REF-9822-9",
+            "REF-9822-10"
+          ],
+          "n_visible": 10,
+          "n_made": 10,
+          "oldest_visible": true,
+          "newest_visible": true,
+          "target_visible": null,
+          "refs_in_elements": [
+            "REF-9822-1",
+            "REF-9822-9",
+            "REF-9822-10"
+          ]
+        },
+        "create_route": {
+          "route": "/projects/1",
+          "url": "http://127.0.0.1:18863/projects/1/1",
+          "title": "Inbox | Vikunja",
+          "scope": "main",
+          "page_text_chars_total": 450,
+          "page_text_chars_shown": 450,
+          "records_visible_in_page_text": [
+            "REF-9822-1",
+            "REF-9822-2",
+            "REF-9822-3",
+            "REF-9822-4",
+            "REF-9822-5",
+            "REF-9822-6",
+            "REF-9822-7",
+            "REF-9822-8",
+            "REF-9822-9",
+            "REF-9822-10"
+          ],
+          "n_visible": 10,
+          "n_made": 10,
+          "oldest_visible": true,
+          "newest_visible": true,
+          "target_visible": null,
+          "refs_in_elements": []
+        },
+        "list_view": {
+          "route": "/projects/1",
+          "url": "http://127.0.0.1:18863/projects/1/1",
+          "title": "Inbox | Vikunja",
+          "scope": "main",
+          "page_text_chars_total": 450,
+          "page_text_chars_shown": 450,
+          "records_visible_in_page_text": [
+            "REF-9822-1",
+            "REF-9822-2",
+            "REF-9822-3",
+            "REF-9822-4",
+            "REF-9822-5",
+            "REF-9822-6",
+            "REF-9822-7",
+            "REF-9822-8",
+            "REF-9822-9",
+            "REF-9822-10"
+          ],
+          "n_visible": 10,
+          "n_made": 10,
+          "oldest_visible": true,
+          "newest_visible": true,
+          "target_visible": null,
+          "refs_in_elements": []
+        },
+        "search_ui": {
+          "route": "/projects/1",
+          "how": {
+            "selector": null,
+            "ok": false,
+            "error": "no search box among the agent's elements"
+          },
+          "url": "http://127.0.0.1:18863/projects/1/1",
+          "title": "Inbox | Vikunja",
+          "scope": "main",
+          "page_text_chars_total": 450,
+          "page_text_chars_shown": 450,
+          "records_visible_in_page_text": [
+            "REF-9822-1",
+            "REF-9822-2",
+            "REF-9822-3",
+            "REF-9822-4",
+            "REF-9822-5",
+            "REF-9822-6",
+            "REF-9822-7",
+            "REF-9822-8",
+            "REF-9822-9",
+            "REF-9822-10"
+          ],
+          "n_visible": 10,
+          "n_made": 10,
+          "oldest_visible": true,
+          "newest_visible": true,
+          "target_visible": true,
+          "refs_in_elements": []
+        }
+      }
+    },
+    "memos_memo": {
+      "observable": true,
+      "existing_record_visible_on_a_results_or_list_page": true,
+      "search_results_show_target": true,
+      "pages": {
+        "root": {
+          "route": "/",
+          "url": "http://127.0.0.1:18864/",
+          "title": "Memos",
+          "scope": "main",
+          "page_text_chars_total": 622,
+          "page_text_chars_shown": 622,
+          "records_visible_in_page_text": [
+            "REF-9830-1",
+            "REF-9830-2",
+            "REF-9830-3",
+            "REF-9830-4",
+            "REF-9830-5",
+            "REF-9830-6",
+            "REF-9830-7",
+            "REF-9830-8",
+            "REF-9830-9",
+            "REF-9830-10"
+          ],
+          "n_visible": 10,
+          "n_made": 10,
+          "oldest_visible": true,
+          "newest_visible": true,
+          "target_visible": null,
+          "refs_in_elements": []
+        },
+        "create_route": {
+          "route": "/",
+          "url": "http://127.0.0.1:18864/",
+          "title": "Memos",
+          "scope": "main",
+          "page_text_chars_total": 622,
+          "page_text_chars_shown": 622,
+          "records_visible_in_page_text": [
+            "REF-9830-1",
+            "REF-9830-2",
+            "REF-9830-3",
+            "REF-9830-4",
+            "REF-9830-5",
+            "REF-9830-6",
+            "REF-9830-7",
+            "REF-9830-8",
+            "REF-9830-9",
+            "REF-9830-10"
+          ],
+          "n_visible": 10,
+          "n_made": 10,
+          "oldest_visible": true,
+          "newest_visible": true,
+          "target_visible": null,
+          "refs_in_elements": []
+        },
+        "list_view": {
+          "route": "/",
+          "url": "http://127.0.0.1:18864/",
+          "title": "Memos",
+          "scope": "main",
+          "page_text_chars_total": 622,
+          "page_text_chars_shown": 622,
+          "records_visible_in_page_text": [
+            "REF-9830-1",
+            "REF-9830-2",
+            "REF-9830-3",
+            "REF-9830-4",
+            "REF-9830-5",
+            "REF-9830-6",
+            "REF-9830-7",
+            "REF-9830-8",
+            "REF-9830-9",
+            "REF-9830-10"
+          ],
+          "n_visible": 10,
+          "n_made": 10,
+          "oldest_visible": true,
+          "newest_visible": true,
+          "target_visible": null,
+          "refs_in_elements": []
+        },
+        "search_ui": {
+          "route": "/",
+          "how": {
+            "selector": "input[placeholder='Search memos']",
+            "ok": true
+          },
+          "url": "http://127.0.0.1:18864/?filter=contentSearch%3AREF-9830-1",
+          "title": "Memos",
+          "scope": "main",
+          "page_text_chars_total": 329,
+          "page_text_chars_shown": 329,
+          "records_visible_in_page_text": [
+            "REF-9830-1",
+            "REF-9830-10"
+          ],
+          "n_visible": 2,
+          "n_made": 10,
+          "oldest_visible": true,
+          "newest_visible": true,
+          "target_visible": true,
+          "refs_in_elements": []
+        }
+      }
+    }
+  },
+  "mealie_search_state": {
+    "storage_keys_changed_by_ui_search": [],
+    "values_after_search": {},
+    "list_view_after_search_reload": {
+      "url": "http://127.0.0.1:18862/g/home?search=REF-9810-1",
+      "n_visible": 10,
+      "n_made": 10
+    },
+    "keys_cleared_by_reset": [
+      "search-query"
+    ],
+    "list_view_after_reset_reload": {
+      "url": "http://127.0.0.1:18862/g/home",
+      "n_visible": 10,
+      "n_made": 10
+    },
+    "reset_restores_full_list": true
+  }
+}
