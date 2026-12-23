@@ -606,19 +606,22 @@ def evaluate():
         func_spec = evaluator_config.get("func", "exact_match")
         result_spec = evaluator_config.get("result", {})
         expected_spec = evaluator_config.get("expected", {})
+        options_spec = evaluator_config.get("options", {})
 
         # Handle list-type evaluators (multiple metrics)
         if isinstance(func_spec, list):
             results = result_spec if isinstance(result_spec, list) else [result_spec]
             expecteds = expected_spec if isinstance(expected_spec, list) else [expected_spec]
+            options = options_spec if isinstance(options_spec, list) else [options_spec]
             scores = []
 
             for i, fn in enumerate(func_spec):
                 r = results[i] if i < len(results) else {}
                 e = expecteds[i] if i < len(expecteds) else {}
+                o = options[i] if i < len(options) else {}
                 actual = _get_actual(r)
                 expected = _get_expected(e)
-                score = _run_metric(fn, actual, expected)
+                score = _run_metric(fn, actual, expected, o)
                 logger.info(f"  Metric {fn}: actual={repr(actual)[:200]}, expected={repr(expected)[:200]}, score={score}")
                 scores.append(score)
 
@@ -627,7 +630,7 @@ def evaluate():
         else:
             actual = _get_actual(result_spec)
             expected = _get_expected(expected_spec)
-            final_score = _run_metric(func_spec, actual, expected)
+            final_score = _run_metric(func_spec, actual, expected, options_spec)
             logger.info(f"  Metric {func_spec}: actual={repr(actual)[:200]}, expected={repr(expected)[:200]}, score={final_score}")
 
         success = float(final_score) >= 1.0
@@ -727,14 +730,14 @@ def _get_expected(expected_spec):
     return expected_spec.get("expected")
 
 
-def _run_metric(func_name, actual, expected):
+def _run_metric(func_name, actual, expected, options=None):
     """Run a metric function."""
     metric_func = getattr(metric_module, func_name, None)
     if metric_func is None:
         logger.error(f"Metric not found: {func_name}")
         return 0.0
     try:
-        score = metric_func(actual, expected)
+        score = metric_func(actual, expected, **(options or {}))
         return float(score)
     except Exception as e:
         logger.error(f"Metric {func_name} failed: {e}")
