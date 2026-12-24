@@ -617,8 +617,8 @@ def evaluate():
                 r = results[i] if i < len(results) else {}
                 e = expecteds[i] if i < len(expecteds) else {}
                 actual = _get_actual(r)
-                expected = _get_expected(e)
-                score = _run_metric(fn, actual, expected)
+                expected = _get_expected(e) if e else None
+                score = _run_metric(fn, actual, expected, has_expected=bool(e))
                 logger.info(f"  Metric {fn}: actual={repr(actual)[:200]}, expected={repr(expected)[:200]}, score={score}")
                 scores.append(score)
 
@@ -626,8 +626,10 @@ def evaluate():
             final_score = min(scores) if conj != "or" else max(scores)
         else:
             actual = _get_actual(result_spec)
-            expected = _get_expected(expected_spec)
-            final_score = _run_metric(func_spec, actual, expected)
+            expected = _get_expected(expected_spec) if expected_spec else None
+            final_score = _run_metric(
+                func_spec, actual, expected, has_expected=bool(expected_spec)
+            )
             logger.info(f"  Metric {func_spec}: actual={repr(actual)[:200]}, expected={repr(expected)[:200]}, score={final_score}")
 
         success = float(final_score) >= 1.0
@@ -727,14 +729,21 @@ def _get_expected(expected_spec):
     return expected_spec.get("expected")
 
 
-def _run_metric(func_name, actual, expected):
-    """Run a metric function."""
+def _run_metric(func_name, actual, expected, has_expected=True):
+    """Run a metric function.
+
+    When the task declares no expected value, the metric gets the result
+    only, as in WAA's harness.
+    """
     metric_func = getattr(metric_module, func_name, None)
     if metric_func is None:
         logger.error(f"Metric not found: {func_name}")
         return 0.0
     try:
-        score = metric_func(actual, expected)
+        if has_expected:
+            score = metric_func(actual, expected)
+        else:
+            score = metric_func(actual)
         return float(score)
     except Exception as e:
         logger.error(f"Metric {func_name} failed: {e}")
