@@ -295,3 +295,147 @@ class TestEvaluateServerImport:
         assert resp.status_code == 200
         data = resp.get_json()
         assert data["status"] == "ok"
+
+    @pytest.fixture
+    def server(self, monkeypatch):
+        """evaluate_server with file getters that return the file's dest name."""
+        from openadapt_evals.waa_deploy import evaluate_server
+
+        def get_file(env, config):
+            return config["dest"]
+
+        monkeypatch.setattr(evaluate_server.getter_module, "get_vm_file", get_file, raising=False)
+        monkeypatch.setattr(
+            evaluate_server.getter_module, "get_cloud_file", get_file, raising=False
+        )
+        return evaluate_server
+
+    def test_evaluate_without_expected_calls_metric_with_result_only(self, server, monkeypatch):
+        """A task with no expected value gets metric(result), as in WAA's harness."""
+        received = []
+
+        def has_page_numbers_in_footers(docx_file):
+            # WAA's metric takes the result file only (metrics/docs.py line 354).
+            received.append(docx_file)
+            return 1.0
+
+        monkeypatch.setattr(
+            server.metric_module,
+            "has_page_numbers_in_footers",
+            has_page_numbers_in_footers,
+            raising=False,
+        )
+
+        # Evaluator of WAA task 0e47de2a-32e0-456c-a366-8c607ef7a9d2-WOS, without postconfig
+        # and the path key.
+        resp = server.app.test_client().post("/evaluate", json={
+            "evaluator": {
+                "func": "has_page_numbers_in_footers",
+                "result": {
+                    "type": "vm_file",
+                    "dest": "LibreOffice_Open_Source_Word_Processing.docx",
+                },
+            },
+        })
+
+        assert resp.status_code == 200
+        assert received == ["LibreOffice_Open_Source_Word_Processing.docx"]
+        assert resp.get_json()["score"] == 1.0
+        assert resp.get_json()["success"] is True
+
+    @pytest.mark.parametrize("expected", [{}, None])
+    def test_evaluate_empty_or_null_expected_counts_as_none(
+        self, server, monkeypatch, expected
+    ):
+        """An empty or null expected is the same as no expected."""
+
+        def is_first_line_centered(docx_file):
+            return 1.0
+
+        monkeypatch.setattr(
+            server.metric_module, "is_first_line_centered", is_first_line_centered, raising=False
+        )
+
+        resp = server.app.test_client().post("/evaluate", json={
+            "evaluator": {
+                "func": "is_first_line_centered",
+                "result": {"type": "vm_file", "dest": "Constitution_Template_With_Guidelines.docx"},
+                "expected": expected,
+            },
+        })
+
+        assert resp.status_code == 200
+        assert resp.get_json()["score"] == 1.0
+
+    def test_evaluate_metric_list_with_none_expected_entry(self, server, monkeypatch):
+        """In a metric list, a None expected entry means that metric gets the result only."""
+        received = {}
+
+        def metric_a(result, expected):
+            received["metric_a"] = (result, expected)
+            return 1.0
+
+        def metric_b(result):
+            received["metric_b"] = (result,)
+            return 1.0
+
+        monkeypatch.setattr(server.metric_module, "metric_a", metric_a, raising=False)
+        monkeypatch.setattr(server.metric_module, "metric_b", metric_b, raising=False)
+
+        resp = server.app.test_client().post("/evaluate", json={
+            "evaluator": {
+                "func": ["metric_a", "metric_b"],
+                "result": [{"type": "vm_file", "dest": "a"}, {"type": "vm_file", "dest": "b"}],
+                "expected": [{"value": "a"}, None],
+            },
+        })
+
+        assert resp.status_code == 200
+        assert received == {"metric_a": ("a", "a"), "metric_b": ("b",)}
+        assert resp.get_json()["score"] == 1.0
+
+    def test_evaluate_declared_expected_whose_getter_fails_still_passes_none(
+        self, server, monkeypatch
+    ):
+        """A declared expected keeps the two-argument call, even when its getter fails."""
+        received = []
+
+        def get_cloud_file(env, config):
+            raise OSError("download failed")
+
+        def compare_docx_files(file1, file2, **options):
+            received.append((file1, file2))
+            return 0.0
+
+        monkeypatch.setattr(server.getter_module, "get_cloud_file", get_cloud_file)
+        monkeypatch.setattr(
+            server.metric_module, "compare_docx_files", compare_docx_files, raising=False
+        )
+
+        resp = server.app.test_client().post("/evaluate", json={
+            "evaluator": {
+                "func": "compare_docx_files",
+                "result": {"type": "vm_file", "dest": "a.docx"},
+                "expected": {"type": "cloud_file", "dest": "a_gold.docx"},
+            },
+        })
+
+        assert resp.status_code == 200
+        assert received == [("a.docx", None)]
+
+    def test_evaluate_infeasible_task_still_scores_zero(self, server, monkeypatch):
+        """WAA's infeasible() takes no arguments; this change does not score those tasks."""
+
+        def infeasible():
+            pass
+
+        monkeypatch.setattr(server.metric_module, "infeasible", infeasible, raising=False)
+
+        # Evaluator of WAA task INF-7aeae0e2-70ee-4705-821d-1bba5d5b2ddd-WOS.
+        resp = server.app.test_client().post("/evaluate", json={
+            "evaluator": {"func": "infeasible"},
+        })
+
+        assert resp.status_code == 200
+        assert resp.get_json()["score"] == 0.0
+        assert resp.get_json()["success"] is False
