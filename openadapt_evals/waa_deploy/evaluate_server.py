@@ -598,7 +598,7 @@ def evaluate():
         return jsonify({"success": False, "score": 0.0, "reason": "No evaluator config"})
 
     try:
-        # Run postconfig (activate windows, sleep, open files)
+        # Run postconfig (activate windows, sleep, open files, run commands)
         for cmd in evaluator_config.get("postconfig", []):
             _run_postconfig_cmd(cmd)
 
@@ -647,7 +647,7 @@ def evaluate():
 
 
 def _run_postconfig_cmd(cmd):
-    """Run a postconfig command (activate window, sleep, open file)."""
+    """Run a postconfig command (activate window, sleep, open file, execute, launch)."""
     cmd_type = cmd.get("type", "")
     params = cmd.get("parameters", {})
 
@@ -671,6 +671,13 @@ def _run_postconfig_cmd(cmd):
             controller.execute_shell_command(f'start "" "{path}"')
         except Exception as e:
             logger.warning(f"open failed: {e}")
+    elif cmd_type in ("execute", "command", "launch"):
+        # WAA runs postconfig through the same setup handlers, e.g. the Ctrl+S
+        # save before a file is read.
+        try:
+            SETUP_HANDLERS[cmd_type](**params)
+        except Exception as e:
+            logger.warning(f"{cmd_type} failed: {e}")
     else:
         logger.debug(f"Unknown postconfig type: {cmd_type}")
 
