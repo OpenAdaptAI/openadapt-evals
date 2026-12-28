@@ -5,6 +5,7 @@ import types
 from unittest.mock import MagicMock, patch
 
 import pytest
+import requests
 
 # ---------------------------------------------------------------------------
 # Mock WAA-internal modules that only exist inside the Docker container.
@@ -370,6 +371,213 @@ class TestSetupEndpointErrorStatus:
             assert resp.status_code == 200
             data = resp.get_json()
             assert data["status"] == "ok"
+
+
+# ---------------------------------------------------------------------------
+# /evaluate postconfig: execute and launch steps
+# ---------------------------------------------------------------------------
+
+
+class TestEvaluatePostconfigSteps:
+    """/evaluate runs postconfig execute and launch steps before scoring, as WAA does."""
+
+    # Save step from the postconfig of WAA task d53ff5ee-3b1a-431e-b2be-30ed2673079b-WOS.
+    SAVE_COMMAND = [
+        "python",
+        "-c",
+        "import pyautogui; import time; pyautogui.hotkey('ctrl', 's'); time.sleep(0.5); ",
+    ]
+
+    @pytest.fixture
+    def server(self):
+        from openadapt_evals.waa_deploy import evaluate_server
+        return evaluate_server
+
+    @staticmethod
+    def _recorder(calls, raises=None):
+        def _fake_post(url, **kwargs):
+            calls.append((url, kwargs.get("json")))
+            if raises is not None:
+                raise raises
+            resp = MagicMock()
+            resp.status_code = 200
+            return resp
+        return _fake_post
+
+    def test_save_step_runs_before_file_is_read(self, server, monkeypatch):
+        """The Ctrl+S step must reach the VM before the getter reads the file."""
+        calls = []
+
+        def get_vm_file(env, config):
+            saved = any(url.endswith("/setup/execute") for url, _ in calls)
+            return "edited.docx" if saved else "unsaved.docx"
+
+        def get_cloud_file(env, config):
+            return "edited.docx"
+
+        def compare_docx_files(file1, file2, **options):
+            return 1.0 if file1 == file2 else 0.0
+
+        monkeypatch.setattr(server.getter_module, "get_vm_file", get_vm_file, raising=False)
+        monkeypatch.setattr(server.getter_module, "get_cloud_file", get_cloud_file, raising=False)
+        monkeypatch.setattr(
+            server.metric_module, "compare_docx_files", compare_docx_files, raising=False
+        )
+
+        # Evaluator of WAA task d53ff5ee-3b1a-431e-b2be-30ed2673079b-WOS, without the path keys.
+        evaluator = {
+            "func": "compare_docx_files",
+            "postconfig": [
+                {
+                    "type": "activate_window",
+                    "parameters": {
+                        "window_name": "presentation_instruction_2023_Feb.docx \u2014 LibreOffice Writer",
+                        "strict": True,
+                    },
+                },
+                {"type": "sleep", "parameters": {"seconds": 0.5}},
+                {"type": "execute", "parameters": {"command": self.SAVE_COMMAND}},
+            ],
+            "expected": {"type": "cloud_file", "dest": "presentation_instruction_2023_Feb_Gold.docx"},
+            "result": {"type": "vm_file", "dest": "presentation_instruction_2023_Feb.docx"},
+        }
+
+        with patch("requests.post", side_effect=self._recorder(calls)), patch("time.sleep"):
+            resp = server.app.test_client().post("/evaluate", json={"evaluator": evaluator})
+
+        assert resp.status_code == 200
+        assert resp.get_json()["score"] == 1.0
+        assert resp.get_json()["success"] is True
+        assert calls[-1] == (
+            "http://172.30.0.2:5000/setup/execute",
+            {"command": self.SAVE_COMMAND, "shell": False},
+        )
+
+    def test_execute_and_launch_steps_run_in_order(self, server, monkeypatch):
+        """A browser is killed, then relaunched, with the step's own parameters."""
+        calls = []
+        monkeypatch.setattr(
+            server.getter_module, "get_history", lambda env, config: [], raising=False
+        )
+        monkeypatch.setattr(
+            server.metric_module,
+            "check_history_deleted",
+            lambda history, rules: 1.0,
+            raising=False,
+        )
+        launch_command = [
+            "google-chrome",
+            "--remote-debugging-port=1337",
+            "--force-renderer-accessibility",
+        ]
+
+        # Evaluator of WAA task 44ee5668-ecd5-4366-a6ce-c1c9b8d4e938-wos.
+        evaluator = {
+            "postconfig": [
+                {
+                    "type": "execute",
+                    "parameters": {"command": "taskkill /IM chrome.exe /F", "shell": "true"},
+                },
+                {"type": "sleep", "parameters": {"seconds": 2}},
+                {"type": "launch", "parameters": {"command": launch_command}},
+            ],
+            "func": "check_history_deleted",
+            "result": {"type": "history", "dest": "history.sqlite"},
+            "expected": {"type": "rule", "rules": {"type": "keywords", "keywords": ["youtube"]}},
+        }
+
+        with patch("requests.post", side_effect=self._recorder(calls)), \
+             patch("time.sleep", side_effect=lambda s: calls.append(("sleep", s))):
+            resp = server.app.test_client().post("/evaluate", json={"evaluator": evaluator})
+
+        assert resp.status_code == 200
+        assert calls == [
+            (
+                "http://172.30.0.2:5000/setup/execute",
+                {"command": "taskkill /IM chrome.exe /F", "shell": "true"},
+            ),
+            ("sleep", 2),
+            ("http://172.30.0.2:5000/setup/launch", {"command": launch_command, "shell": False}),
+        ]
+
+    def test_command_alias_runs_like_execute(self, server, monkeypatch):
+        """SETUP_HANDLERS maps "command" to the execute handler; postconfig does the same."""
+        calls = []
+        monkeypatch.setattr(
+            server.getter_module, "get_vm_file", lambda env, config: "a", raising=False
+        )
+        monkeypatch.setattr(
+            server.metric_module, "exact_match", lambda result, rules: 1.0, raising=False
+        )
+
+        with patch("requests.post", side_effect=self._recorder(calls)):
+            resp = server.app.test_client().post("/evaluate", json={"evaluator": {
+                "postconfig": [{"type": "command", "parameters": {"command": self.SAVE_COMMAND}}],
+                "func": "exact_match",
+                "result": {"type": "vm_file", "dest": "a"},
+                "expected": {"type": "rule", "rules": {"expected": "a"}},
+            }})
+
+        assert resp.status_code == 200
+        assert calls == [
+            ("http://172.30.0.2:5000/setup/execute", {"command": self.SAVE_COMMAND, "shell": False}),
+        ]
+
+    @pytest.mark.parametrize(
+        ("step", "raises"),
+        [
+            ({"type": "execute", "parameters": {"command": ["python", "-c", "pass"]}},
+             requests.exceptions.ConnectionError("connection refused")),
+            ({"type": "execute"}, None),
+            ({"type": "launch", "parameters": None}, None),
+        ],
+    )
+    def test_failed_step_is_logged_and_scoring_continues(
+        self, server, monkeypatch, caplog, step, raises
+    ):
+        """A step that fails is logged as a warning and the task is still scored."""
+        calls = []
+        monkeypatch.setattr(
+            server.getter_module, "get_vm_file", lambda env, config: "a", raising=False
+        )
+        monkeypatch.setattr(
+            server.metric_module, "exact_match", lambda result, rules: 1.0, raising=False
+        )
+
+        with caplog.at_level("WARNING", logger="evaluate_server"), \
+             patch("requests.post", side_effect=self._recorder(calls, raises)), \
+             patch("time.sleep"):
+            resp = server.app.test_client().post("/evaluate", json={"evaluator": {
+                "postconfig": [step],
+                "func": "exact_match",
+                "result": {"type": "vm_file", "dest": "a"},
+                "expected": {"type": "rule", "rules": {"expected": "a"}},
+            }})
+
+        assert resp.status_code == 200
+        assert resp.get_json()["score"] == 1.0
+        assert len(calls) == (1 if raises else 0)
+        assert f"{step['type']} failed" in caplog.text
+
+    def test_other_step_types_are_still_skipped(self, server, monkeypatch):
+        """Only execute, command and launch were added; other setup types do not run here."""
+        monkeypatch.setattr(
+            server.getter_module, "get_vm_file", lambda env, config: "a", raising=False
+        )
+        monkeypatch.setattr(
+            server.metric_module, "exact_match", lambda result, rules: 1.0, raising=False
+        )
+
+        with patch("requests.post") as mock_post:
+            resp = server.app.test_client().post("/evaluate", json={"evaluator": {
+                "postconfig": [{"type": "close_all", "parameters": {}}],
+                "func": "exact_match",
+                "result": {"type": "vm_file", "dest": "a"},
+                "expected": {"type": "rule", "rules": {"expected": "a"}},
+            }})
+
+        assert resp.status_code == 200
+        mock_post.assert_not_called()
 
 
 # ---------------------------------------------------------------------------
