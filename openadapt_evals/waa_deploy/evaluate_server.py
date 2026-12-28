@@ -620,8 +620,8 @@ def evaluate():
                 e = expecteds[i] if i < len(expecteds) else {}
                 o = options[i] if i < len(options) else {}
                 actual = _get_actual(r)
-                expected = _get_expected(e)
-                score = _run_metric(fn, actual, expected, o)
+                expected = _get_expected(e) if e else None
+                score = _run_metric(fn, actual, expected, o, has_expected=bool(e))
                 logger.info(f"  Metric {fn}: actual={repr(actual)[:200]}, expected={repr(expected)[:200]}, score={score}")
                 scores.append(score)
 
@@ -629,8 +629,10 @@ def evaluate():
             final_score = min(scores) if conj != "or" else max(scores)
         else:
             actual = _get_actual(result_spec)
-            expected = _get_expected(expected_spec)
-            final_score = _run_metric(func_spec, actual, expected, options_spec)
+            expected = _get_expected(expected_spec) if expected_spec else None
+            final_score = _run_metric(
+                func_spec, actual, expected, options_spec, has_expected=bool(expected_spec)
+            )
             logger.info(f"  Metric {func_spec}: actual={repr(actual)[:200]}, expected={repr(expected)[:200]}, score={final_score}")
 
         success = float(final_score) >= 1.0
@@ -737,14 +739,17 @@ def _get_expected(expected_spec):
     return expected_spec.get("expected")
 
 
-def _run_metric(func_name, actual, expected, options=None):
-    """Run a metric function."""
+def _run_metric(func_name, actual, expected, options=None, *, has_expected=True):
+    """Omit the second argument only when the task declares no expected value."""
     metric_func = getattr(metric_module, func_name, None)
     if metric_func is None:
         logger.error(f"Metric not found: {func_name}")
         return 0.0
     try:
-        score = metric_func(actual, expected, **(options or {}))
+        if has_expected:
+            score = metric_func(actual, expected, **(options or {}))
+        else:
+            score = metric_func(actual, **(options or {}))
         return float(score)
     except Exception as e:
         logger.error(f"Metric {func_name} failed: {e}")
