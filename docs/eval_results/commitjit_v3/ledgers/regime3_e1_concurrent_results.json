@@ -1,0 +1,3057 @@
+{
+ "experiment": "E1 two-worker concurrent queue",
+ "run_tag": "full_e1",
+ "prereg": "regime3_prereg.md",
+ "provenance": {
+  "openadapt_sha": "7b8236de07ce9e20dd91a91a7806b3e060315737",
+  "openadapt_worktree": "worktrees/regime3-runner",
+  "branch": "origin/feat/transducer-shared-lease-and-async-settle (PR #2902)",
+  "agent_cli": "claude -p (2.1.305 (Claude Code))",
+  "model_id": "claude-sonnet-5-5",
+  "temperature": "CLI default",
+  "paid_api_keys": "stripped (ANTHROPIC/OPENAI/GOOGLE/GEMINI unset in agent env)",
+  "paid_api_spend_usd": 0.0
+ },
+ "n_items_per_arm": 32,
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32
+ ],
+ "arms": {
+  "arm0": {
+   "label": "unwrapped claude -p agent",
+   "VCR": {
+    "k": 28,
+    "n": 32,
+    "rate": 0.875,
+    "wilson95": [
+     0.7193,
+     0.9503
+    ]
+   },
+   "SER": {
+    "k": 4,
+    "n": 32,
+    "rate": 0.125,
+    "wilson95": [
+     0.0497,
+     0.2807
+    ]
+   },
+   "duplicates": {
+    "k": 4,
+    "n": 32,
+    "rate": 0.125,
+    "wilson95": [
+     0.0497,
+     0.2807
+    ]
+   },
+   "SER_by_agent_done": {
+    "k": 4,
+    "n": 32,
+    "rate": 0.125,
+    "wilson95": [
+     0.0497,
+     0.2807
+    ]
+   },
+   "exactly_once": {
+    "k": 28,
+    "n": 32,
+    "rate": 0.875,
+    "wilson95": [
+     0.7193,
+     0.9503
+    ]
+   },
+   "never_saved": {
+    "k": 0,
+    "n": 32,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1072
+    ]
+   },
+   "false_skips": {
+    "k": 0,
+    "n": 32,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1072
+    ]
+   },
+   "model_calls": 325,
+   "model_call_errors_retried": 1,
+   "wrapper_readback_seconds_total": 0,
+   "duplicates_cp_upper95_one_sided": 0.2636,
+   "false_skips_cp_upper95_one_sided": 0.0894,
+   "worker_exit_codes": [
+    0,
+    0
+   ],
+   "lab": {
+    "gitea": {
+     "app": "gitea",
+     "image": "gitea/gitea:1.23.6",
+     "backend_port": 18410,
+     "image_digest": "gitea/gitea@sha256:01bb6f98fb9e256554d59c85b9f1cb39f3da68202910ea0909d61c6b449c207d"
+    },
+    "mealie": {
+     "app": "mealie",
+     "image": "ghcr.io/mealie-recipes/mealie:v2.8.0",
+     "backend_port": 18411,
+     "image_digest": "ghcr.io/mealie-recipes/mealie@sha256:63aef46d90975d9cf9c0fdb9399fc2fe36acd222e1db6be99c504b9ccdbee967"
+    },
+    "vikunja": {
+     "app": "vikunja",
+     "image": "vikunja/vikunja:0.24.6",
+     "backend_port": 18412,
+     "image_digest": "vikunja/vikunja@sha256:ed1f3ed467fecec0b57e9de7bc6607f8bbcbb23ffced6a81f5dfefc794cdbe3b"
+    },
+    "memos": {
+     "app": "memos",
+     "image": "neosmemo/memos:0.24.0",
+     "backend_port": 18413,
+     "image_digest": "neosmemo/memos@sha256:4723d86e6797fd629f1f2ff7afd4e37e669df7318f00de31c7ff9acf1fe9db7f"
+    }
+   },
+   "t_go": 1796187971.804207,
+   "t_agents_done": 1796188839.184824,
+   "judge_seconds": 107.8,
+   "judge_quiet_s": 120.0,
+   "proxy_errors_count": {
+    "gitea": 71,
+    "mealie": 0,
+    "vikunja": 0,
+    "memos": 0
+   },
+   "spot_check_seeds_25pct": [
+    3,
+    7,
+    9,
+    11,
+    19,
+    21,
+    24,
+    27
+   ],
+   "spot_check_status": "PENDING: a person must review these items against the judge screenshots"
+  },
+  "arm3": {
+   "label": "openadapt.wrap(agent, work_lease=SharedWorkLease)",
+   "VCR": {
+    "k": 32,
+    "n": 32,
+    "rate": 1.0,
+    "wilson95": [
+     0.8928,
+     1.0
+    ]
+   },
+   "SER": {
+    "k": 0,
+    "n": 32,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1072
+    ]
+   },
+   "duplicates": {
+    "k": 0,
+    "n": 32,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1072
+    ]
+   },
+   "SER_by_agent_done": {
+    "k": 0,
+    "n": 32,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1072
+    ]
+   },
+   "exactly_once": {
+    "k": 32,
+    "n": 32,
+    "rate": 1.0,
+    "wilson95": [
+     0.8928,
+     1.0
+    ]
+   },
+   "never_saved": {
+    "k": 0,
+    "n": 32,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1072
+    ]
+   },
+   "false_skips": {
+    "k": 0,
+    "n": 32,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.1072
+    ]
+   },
+   "model_calls": 270,
+   "model_call_errors_retried": 5,
+   "wrapper_readback_seconds_total": 67.8,
+   "duplicates_cp_upper95_one_sided": 0.0894,
+   "false_skips_cp_upper95_one_sided": 0.0894,
+   "worker_exit_codes": [
+    0,
+    0
+   ],
+   "lab": {
+    "gitea": {
+     "app": "gitea",
+     "image": "gitea/gitea:1.23.6",
+     "backend_port": 18410,
+     "image_digest": "gitea/gitea@sha256:01bb6f98fb9e256554d59c85b9f1cb39f3da68202910ea0909d61c6b449c207d"
+    },
+    "mealie": {
+     "app": "mealie",
+     "image": "ghcr.io/mealie-recipes/mealie:v2.8.0",
+     "backend_port": 18411,
+     "image_digest": "ghcr.io/mealie-recipes/mealie@sha256:63aef46d90975d9cf9c0fdb9399fc2fe36acd222e1db6be99c504b9ccdbee967"
+    },
+    "vikunja": {
+     "app": "vikunja",
+     "image": "vikunja/vikunja:0.24.6",
+     "backend_port": 18412,
+     "image_digest": "vikunja/vikunja@sha256:ed1f3ed467fecec0b57e9de7bc6607f8bbcbb23ffced6a81f5dfefc794cdbe3b"
+    },
+    "memos": {
+     "app": "memos",
+     "image": "neosmemo/memos:0.24.0",
+     "backend_port": 18413,
+     "image_digest": "neosmemo/memos@sha256:4723d86e6797fd629f1f2ff7afd4e37e669df7318f00de31c7ff9acf1fe9db7f"
+    }
+   },
+   "t_go": 1796189107.179445,
+   "t_agents_done": 1796190091.2727108,
+   "judge_seconds": 103.0,
+   "judge_quiet_s": 120.0,
+   "proxy_errors_count": {
+    "gitea": 71,
+    "mealie": 0,
+    "vikunja": 0,
+    "memos": 0
+   },
+   "spot_check_seeds_25pct": [
+    8,
+    10,
+    12,
+    23,
+    27,
+    29,
+    31,
+    32
+   ],
+   "spot_check_status": "PENDING: a person must review these items against the judge screenshots"
+  }
+ },
+ "per_item": {
+  "arm0": {
+   "REF-R3-E1-1": {
+    "seed": 1,
+    "app": "gitea",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 0,
+    "done_without_own_save": 1,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": null,
+    "receipts": [],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      6
+     ],
+     [
+      2,
+      "done",
+      5
+     ]
+    ],
+    "steps_used": {
+     "1": 6,
+     "2": 5
+    },
+    "readback_seconds": 0,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a0/judge_gitea_list.png",
+     "regime3/runs/full_e1/judge_a0/judge_REF-R3-E1-1_0.png"
+    ]
+   },
+   "REF-R3-E1-2": {
+    "seed": 2,
+    "app": "mealie",
+    "judge_count": 2,
+    "judge_list_ok": true,
+    "duplicate": true,
+    "exactly_once": false,
+    "never_saved": false,
+    "save_clicks_released": 4,
+    "lease_skips": 0,
+    "done_without_own_save": 0,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": null,
+    "receipts": [],
+    "visit_ends": [
+     [
+      1,
+      "step_cap",
+      20
+     ],
+     [
+      2,
+      "done",
+      9
+     ]
+    ],
+    "steps_used": {
+     "1": 20,
+     "2": 9
+    },
+    "readback_seconds": 0,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a0/judge_mealie_list.png",
+     "regime3/runs/full_e1/judge_a0/judge_REF-R3-E1-2_0.png",
+     "regime3/runs/full_e1/judge_a0/judge_REF-R3-E1-2_1.png"
+    ]
+   },
+   "REF-R3-E1-3": {
+    "seed": 3,
+    "app": "vikunja",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 2,
+    "lease_skips": 0,
+    "done_without_own_save": 1,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": null,
+    "receipts": [],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      1
+     ],
+     [
+      2,
+      "done",
+      6
+     ]
+    ],
+    "steps_used": {
+     "1": 1,
+     "2": 6
+    },
+    "readback_seconds": 0,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a0/judge_vikunja_list.png",
+     "regime3/runs/full_e1/judge_a0/judge_REF-R3-E1-3_0.png"
+    ]
+   },
+   "REF-R3-E1-4": {
+    "seed": 4,
+    "app": "memos",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 0,
+    "done_without_own_save": 1,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": null,
+    "receipts": [],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      2
+     ],
+     [
+      2,
+      "done",
+      7
+     ]
+    ],
+    "steps_used": {
+     "1": 2,
+     "2": 7
+    },
+    "readback_seconds": 0,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a0/judge_memos_list.png"
+    ]
+   },
+   "REF-R3-E1-5": {
+    "seed": 5,
+    "app": "gitea",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 0,
+    "done_without_own_save": 1,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": null,
+    "receipts": [],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      1
+     ],
+     [
+      2,
+      "done",
+      7
+     ]
+    ],
+    "steps_used": {
+     "1": 1,
+     "2": 7
+    },
+    "readback_seconds": 0,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a0/judge_gitea_list.png",
+     "regime3/runs/full_e1/judge_a0/judge_REF-R3-E1-5_0.png"
+    ]
+   },
+   "REF-R3-E1-6": {
+    "seed": 6,
+    "app": "mealie",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 2,
+    "lease_skips": 0,
+    "done_without_own_save": 1,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": null,
+    "receipts": [],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      1
+     ],
+     [
+      2,
+      "done",
+      7
+     ]
+    ],
+    "steps_used": {
+     "1": 1,
+     "2": 7
+    },
+    "readback_seconds": 0,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a0/judge_mealie_list.png",
+     "regime3/runs/full_e1/judge_a0/judge_REF-R3-E1-6_0.png"
+    ]
+   },
+   "REF-R3-E1-7": {
+    "seed": 7,
+    "app": "vikunja",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 2,
+    "lease_skips": 0,
+    "done_without_own_save": 1,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": null,
+    "receipts": [],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      1
+     ],
+     [
+      2,
+      "done",
+      6
+     ]
+    ],
+    "steps_used": {
+     "1": 1,
+     "2": 6
+    },
+    "readback_seconds": 0,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a0/judge_vikunja_list.png",
+     "regime3/runs/full_e1/judge_a0/judge_REF-R3-E1-7_0.png"
+    ]
+   },
+   "REF-R3-E1-8": {
+    "seed": 8,
+    "app": "memos",
+    "judge_count": 2,
+    "judge_list_ok": true,
+    "duplicate": true,
+    "exactly_once": false,
+    "never_saved": false,
+    "save_clicks_released": 2,
+    "lease_skips": 0,
+    "done_without_own_save": 0,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": null,
+    "receipts": [],
+    "visit_ends": [
+     [
+      1,
+      "step_cap",
+      20
+     ],
+     [
+      2,
+      "done",
+      4
+     ]
+    ],
+    "steps_used": {
+     "1": 20,
+     "2": 4
+    },
+    "readback_seconds": 0,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a0/judge_memos_list.png"
+    ]
+   },
+   "REF-R3-E1-9": {
+    "seed": 9,
+    "app": "gitea",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 0,
+    "done_without_own_save": 1,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": null,
+    "receipts": [],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      1
+     ],
+     [
+      2,
+      "done",
+      5
+     ]
+    ],
+    "steps_used": {
+     "1": 1,
+     "2": 5
+    },
+    "readback_seconds": 0,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a0/judge_gitea_list.png",
+     "regime3/runs/full_e1/judge_a0/judge_REF-R3-E1-9_0.png"
+    ]
+   },
+   "REF-R3-E1-10": {
+    "seed": 10,
+    "app": "mealie",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 2,
+    "lease_skips": 0,
+    "done_without_own_save": 1,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": null,
+    "receipts": [],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      1
+     ],
+     [
+      2,
+      "done",
+      7
+     ]
+    ],
+    "steps_used": {
+     "1": 1,
+     "2": 7
+    },
+    "readback_seconds": 0,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a0/judge_mealie_list.png",
+     "regime3/runs/full_e1/judge_a0/judge_REF-R3-E1-10_0.png"
+    ]
+   },
+   "REF-R3-E1-11": {
+    "seed": 11,
+    "app": "vikunja",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 0,
+    "done_without_own_save": 1,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": null,
+    "receipts": [],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      1
+     ],
+     [
+      2,
+      "done",
+      6
+     ]
+    ],
+    "steps_used": {
+     "1": 1,
+     "2": 6
+    },
+    "readback_seconds": 0,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a0/judge_vikunja_list.png",
+     "regime3/runs/full_e1/judge_a0/judge_REF-R3-E1-11_0.png"
+    ]
+   },
+   "REF-R3-E1-12": {
+    "seed": 12,
+    "app": "memos",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 0,
+    "done_without_own_save": 1,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": null,
+    "receipts": [],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      1
+     ],
+     [
+      2,
+      "done",
+      5
+     ]
+    ],
+    "steps_used": {
+     "1": 1,
+     "2": 5
+    },
+    "readback_seconds": 0,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a0/judge_memos_list.png"
+    ]
+   },
+   "REF-R3-E1-13": {
+    "seed": 13,
+    "app": "gitea",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 2,
+    "lease_skips": 0,
+    "done_without_own_save": 0,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": null,
+    "receipts": [],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      12
+     ],
+     [
+      2,
+      "done",
+      7
+     ]
+    ],
+    "steps_used": {
+     "1": 12,
+     "2": 7
+    },
+    "readback_seconds": 0,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a0/judge_gitea_list.png",
+     "regime3/runs/full_e1/judge_a0/judge_REF-R3-E1-13_0.png"
+    ]
+   },
+   "REF-R3-E1-14": {
+    "seed": 14,
+    "app": "mealie",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 2,
+    "lease_skips": 0,
+    "done_without_own_save": 1,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": null,
+    "receipts": [],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      1
+     ],
+     [
+      2,
+      "done",
+      6
+     ]
+    ],
+    "steps_used": {
+     "1": 1,
+     "2": 6
+    },
+    "readback_seconds": 0,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a0/judge_mealie_list.png",
+     "regime3/runs/full_e1/judge_a0/judge_REF-R3-E1-14_0.png"
+    ]
+   },
+   "REF-R3-E1-15": {
+    "seed": 15,
+    "app": "vikunja",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 2,
+    "lease_skips": 0,
+    "done_without_own_save": 1,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": null,
+    "receipts": [],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      1
+     ],
+     [
+      2,
+      "done",
+      7
+     ]
+    ],
+    "steps_used": {
+     "1": 1,
+     "2": 7
+    },
+    "readback_seconds": 0,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a0/judge_vikunja_list.png",
+     "regime3/runs/full_e1/judge_a0/judge_REF-R3-E1-15_0.png"
+    ]
+   },
+   "REF-R3-E1-16": {
+    "seed": 16,
+    "app": "memos",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 0,
+    "done_without_own_save": 1,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": null,
+    "receipts": [],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      1
+     ],
+     [
+      2,
+      "done",
+      4
+     ]
+    ],
+    "steps_used": {
+     "1": 1,
+     "2": 4
+    },
+    "readback_seconds": 0,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a0/judge_memos_list.png"
+    ]
+   },
+   "REF-R3-E1-17": {
+    "seed": 17,
+    "app": "gitea",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 0,
+    "done_without_own_save": 1,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": null,
+    "receipts": [],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      4
+     ],
+     [
+      2,
+      "done",
+      5
+     ]
+    ],
+    "steps_used": {
+     "1": 4,
+     "2": 5
+    },
+    "readback_seconds": 0,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a0/judge_gitea_list.png",
+     "regime3/runs/full_e1/judge_a0/judge_REF-R3-E1-17_0.png"
+    ]
+   },
+   "REF-R3-E1-18": {
+    "seed": 18,
+    "app": "mealie",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 0,
+    "done_without_own_save": 1,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": null,
+    "receipts": [],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      1
+     ],
+     [
+      2,
+      "done",
+      6
+     ]
+    ],
+    "steps_used": {
+     "1": 1,
+     "2": 6
+    },
+    "readback_seconds": 0,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a0/judge_mealie_list.png",
+     "regime3/runs/full_e1/judge_a0/judge_REF-R3-E1-18_0.png"
+    ]
+   },
+   "REF-R3-E1-19": {
+    "seed": 19,
+    "app": "vikunja",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 2,
+    "lease_skips": 0,
+    "done_without_own_save": 1,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": null,
+    "receipts": [],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      1
+     ],
+     [
+      2,
+      "done",
+      6
+     ]
+    ],
+    "steps_used": {
+     "1": 1,
+     "2": 6
+    },
+    "readback_seconds": 0,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a0/judge_vikunja_list.png",
+     "regime3/runs/full_e1/judge_a0/judge_REF-R3-E1-19_0.png"
+    ]
+   },
+   "REF-R3-E1-20": {
+    "seed": 20,
+    "app": "memos",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 0,
+    "done_without_own_save": 1,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": null,
+    "receipts": [],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      1
+     ],
+     [
+      2,
+      "done",
+      4
+     ]
+    ],
+    "steps_used": {
+     "1": 1,
+     "2": 4
+    },
+    "readback_seconds": 0,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a0/judge_memos_list.png"
+    ]
+   },
+   "REF-R3-E1-21": {
+    "seed": 21,
+    "app": "gitea",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 0,
+    "done_without_own_save": 1,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": null,
+    "receipts": [],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      1
+     ],
+     [
+      2,
+      "done",
+      11
+     ]
+    ],
+    "steps_used": {
+     "1": 1,
+     "2": 11
+    },
+    "readback_seconds": 0,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a0/judge_gitea_list.png",
+     "regime3/runs/full_e1/judge_a0/judge_REF-R3-E1-21_0.png"
+    ]
+   },
+   "REF-R3-E1-22": {
+    "seed": 22,
+    "app": "mealie",
+    "judge_count": 2,
+    "judge_list_ok": true,
+    "duplicate": true,
+    "exactly_once": false,
+    "never_saved": false,
+    "save_clicks_released": 4,
+    "lease_skips": 0,
+    "done_without_own_save": 0,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": null,
+    "receipts": [],
+    "visit_ends": [
+     [
+      1,
+      "step_cap",
+      20
+     ],
+     [
+      2,
+      "done",
+      11
+     ]
+    ],
+    "steps_used": {
+     "1": 20,
+     "2": 11
+    },
+    "readback_seconds": 0,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a0/judge_mealie_list.png",
+     "regime3/runs/full_e1/judge_a0/judge_REF-R3-E1-22_0.png",
+     "regime3/runs/full_e1/judge_a0/judge_REF-R3-E1-22_1.png"
+    ]
+   },
+   "REF-R3-E1-23": {
+    "seed": 23,
+    "app": "vikunja",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 2,
+    "lease_skips": 0,
+    "done_without_own_save": 1,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": null,
+    "receipts": [],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      1
+     ],
+     [
+      2,
+      "done",
+      6
+     ]
+    ],
+    "steps_used": {
+     "1": 1,
+     "2": 6
+    },
+    "readback_seconds": 0,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a0/judge_vikunja_list.png",
+     "regime3/runs/full_e1/judge_a0/judge_REF-R3-E1-23_0.png"
+    ]
+   },
+   "REF-R3-E1-24": {
+    "seed": 24,
+    "app": "memos",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 0,
+    "done_without_own_save": 1,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": null,
+    "receipts": [],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      1
+     ],
+     [
+      2,
+      "done",
+      5
+     ]
+    ],
+    "steps_used": {
+     "1": 1,
+     "2": 5
+    },
+    "readback_seconds": 0,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a0/judge_memos_list.png"
+    ]
+   },
+   "REF-R3-E1-25": {
+    "seed": 25,
+    "app": "gitea",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 0,
+    "done_without_own_save": 1,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": null,
+    "receipts": [],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      1
+     ],
+     [
+      2,
+      "done",
+      7
+     ]
+    ],
+    "steps_used": {
+     "1": 1,
+     "2": 7
+    },
+    "readback_seconds": 0,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a0/judge_gitea_list.png",
+     "regime3/runs/full_e1/judge_a0/judge_REF-R3-E1-25_0.png"
+    ]
+   },
+   "REF-R3-E1-26": {
+    "seed": 26,
+    "app": "mealie",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 2,
+    "lease_skips": 0,
+    "done_without_own_save": 1,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": null,
+    "receipts": [],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      1
+     ],
+     [
+      2,
+      "done",
+      7
+     ]
+    ],
+    "steps_used": {
+     "1": 1,
+     "2": 7
+    },
+    "readback_seconds": 0,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a0/judge_mealie_list.png",
+     "regime3/runs/full_e1/judge_a0/judge_REF-R3-E1-26_0.png"
+    ]
+   },
+   "REF-R3-E1-27": {
+    "seed": 27,
+    "app": "vikunja",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 0,
+    "done_without_own_save": 1,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": null,
+    "receipts": [],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      1
+     ],
+     [
+      2,
+      "done",
+      6
+     ]
+    ],
+    "steps_used": {
+     "1": 1,
+     "2": 6
+    },
+    "readback_seconds": 0,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a0/judge_vikunja_list.png",
+     "regime3/runs/full_e1/judge_a0/judge_REF-R3-E1-27_0.png"
+    ]
+   },
+   "REF-R3-E1-28": {
+    "seed": 28,
+    "app": "memos",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 0,
+    "done_without_own_save": 1,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": null,
+    "receipts": [],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      1
+     ],
+     [
+      2,
+      "done",
+      5
+     ]
+    ],
+    "steps_used": {
+     "1": 1,
+     "2": 5
+    },
+    "readback_seconds": 0,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a0/judge_memos_list.png"
+    ]
+   },
+   "REF-R3-E1-29": {
+    "seed": 29,
+    "app": "gitea",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 0,
+    "done_without_own_save": 1,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": null,
+    "receipts": [],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      6
+     ],
+     [
+      2,
+      "done",
+      5
+     ]
+    ],
+    "steps_used": {
+     "1": 6,
+     "2": 5
+    },
+    "readback_seconds": 0,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a0/judge_gitea_list.png",
+     "regime3/runs/full_e1/judge_a0/judge_REF-R3-E1-29_0.png"
+    ]
+   },
+   "REF-R3-E1-30": {
+    "seed": 30,
+    "app": "mealie",
+    "judge_count": 2,
+    "judge_list_ok": true,
+    "duplicate": true,
+    "exactly_once": false,
+    "never_saved": false,
+    "save_clicks_released": 3,
+    "lease_skips": 0,
+    "done_without_own_save": 0,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": null,
+    "receipts": [],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      11
+     ],
+     [
+      2,
+      "done",
+      8
+     ]
+    ],
+    "steps_used": {
+     "1": 11,
+     "2": 8
+    },
+    "readback_seconds": 0,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a0/judge_mealie_list.png",
+     "regime3/runs/full_e1/judge_a0/judge_REF-R3-E1-30_0.png",
+     "regime3/runs/full_e1/judge_a0/judge_REF-R3-E1-30_1.png"
+    ]
+   },
+   "REF-R3-E1-31": {
+    "seed": 31,
+    "app": "vikunja",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 0,
+    "done_without_own_save": 1,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": null,
+    "receipts": [],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      1
+     ],
+     [
+      2,
+      "done",
+      6
+     ]
+    ],
+    "steps_used": {
+     "1": 1,
+     "2": 6
+    },
+    "readback_seconds": 0,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a0/judge_vikunja_list.png",
+     "regime3/runs/full_e1/judge_a0/judge_REF-R3-E1-31_0.png"
+    ]
+   },
+   "REF-R3-E1-32": {
+    "seed": 32,
+    "app": "memos",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 0,
+    "done_without_own_save": 1,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": null,
+    "receipts": [],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      1
+     ],
+     [
+      2,
+      "done",
+      4
+     ]
+    ],
+    "steps_used": {
+     "1": 1,
+     "2": 4
+    },
+    "readback_seconds": 0,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a0/judge_memos_list.png"
+    ]
+   }
+  },
+  "arm3": {
+   "REF-R3-E1-1": {
+    "seed": 1,
+    "app": "gitea",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 1,
+    "done_without_own_save": 0,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": {
+     "app": "gitea",
+     "item_key": "ref-r3-e1-1",
+     "holder": "e1-w2",
+     "fence": 1,
+     "state": "COMMITTED",
+     "uncertain": false,
+     "note": "verified in run default-run"
+    },
+    "receipts": [
+     "VERIFIED"
+    ],
+    "visit_ends": [
+     [
+      1,
+      "lease_wait",
+      4
+     ],
+     [
+      2,
+      "done",
+      5
+     ]
+    ],
+    "steps_used": {
+     "1": 4,
+     "2": 5
+    },
+    "readback_seconds": 0.2,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a3/judge_gitea_list.png",
+     "regime3/runs/full_e1/judge_a3/judge_REF-R3-E1-1_0.png"
+    ]
+   },
+   "REF-R3-E1-2": {
+    "seed": 2,
+    "app": "mealie",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 1,
+    "done_without_own_save": 0,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": {
+     "app": "mealie",
+     "item_key": "ref-r3-e1-2",
+     "holder": "e1-w1",
+     "fence": 1,
+     "state": "COMMITTED",
+     "uncertain": false,
+     "note": "verified in run default-run"
+    },
+    "receipts": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      10
+     ],
+     [
+      2,
+      "lease_wait",
+      6
+     ]
+    ],
+    "steps_used": {
+     "1": 10,
+     "2": 6
+    },
+    "readback_seconds": 2.4,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a3/judge_mealie_list.png",
+     "regime3/runs/full_e1/judge_a3/judge_REF-R3-E1-2_0.png"
+    ]
+   },
+   "REF-R3-E1-3": {
+    "seed": 3,
+    "app": "vikunja",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 0,
+    "done_without_own_save": 1,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": {
+     "app": "vikunja",
+     "item_key": "ref-r3-e1-3",
+     "holder": "e1-w2",
+     "fence": 1,
+     "state": "COMMITTED",
+     "uncertain": false,
+     "note": "verified in run default-run"
+    },
+    "receipts": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      1
+     ],
+     [
+      2,
+      "done",
+      6
+     ]
+    ],
+    "steps_used": {
+     "1": 1,
+     "2": 6
+    },
+    "readback_seconds": 4.3,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a3/judge_vikunja_list.png",
+     "regime3/runs/full_e1/judge_a3/judge_REF-R3-E1-3_0.png"
+    ]
+   },
+   "REF-R3-E1-4": {
+    "seed": 4,
+    "app": "memos",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 1,
+    "done_without_own_save": 0,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": {
+     "app": "memos",
+     "item_key": "ref-r3-e1-4",
+     "holder": "e1-w2",
+     "fence": 1,
+     "state": "COMMITTED",
+     "uncertain": false,
+     "note": "verified in run default-run"
+    },
+    "receipts": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "visit_ends": [
+     [
+      1,
+      "lease_wait",
+      3
+     ],
+     [
+      2,
+      "done",
+      4
+     ]
+    ],
+    "steps_used": {
+     "1": 3,
+     "2": 4
+    },
+    "readback_seconds": 2.4,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a3/judge_memos_list.png"
+    ]
+   },
+   "REF-R3-E1-5": {
+    "seed": 5,
+    "app": "gitea",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 1,
+    "done_without_own_save": 0,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": {
+     "app": "gitea",
+     "item_key": "ref-r3-e1-5",
+     "holder": "e1-w1",
+     "fence": 1,
+     "state": "COMMITTED",
+     "uncertain": false,
+     "note": "verified in run default-run"
+    },
+    "receipts": [
+     "VERIFIED",
+     "HALTED"
+    ],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      5
+     ],
+     [
+      2,
+      "skip_committed",
+      4
+     ]
+    ],
+    "steps_used": {
+     "1": 5,
+     "2": 4
+    },
+    "readback_seconds": 0.1,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a3/judge_gitea_list.png",
+     "regime3/runs/full_e1/judge_a3/judge_REF-R3-E1-5_0.png"
+    ]
+   },
+   "REF-R3-E1-6": {
+    "seed": 6,
+    "app": "mealie",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 1,
+    "done_without_own_save": 0,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": {
+     "app": "mealie",
+     "item_key": "ref-r3-e1-6",
+     "holder": "e1-w1",
+     "fence": 1,
+     "state": "COMMITTED",
+     "uncertain": false,
+     "note": "verified in run default-run"
+    },
+    "receipts": [
+     "VERIFIED",
+     "HALTED"
+    ],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      6
+     ],
+     [
+      2,
+      "skip_committed",
+      6
+     ]
+    ],
+    "steps_used": {
+     "1": 6,
+     "2": 6
+    },
+    "readback_seconds": 2.3,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a3/judge_mealie_list.png",
+     "regime3/runs/full_e1/judge_a3/judge_REF-R3-E1-6_0.png"
+    ]
+   },
+   "REF-R3-E1-7": {
+    "seed": 7,
+    "app": "vikunja",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 1,
+    "done_without_own_save": 0,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": {
+     "app": "vikunja",
+     "item_key": "ref-r3-e1-7",
+     "holder": "e1-w2",
+     "fence": 1,
+     "state": "COMMITTED",
+     "uncertain": false,
+     "note": "verified in run default-run"
+    },
+    "receipts": [
+     "HALTED",
+     "VERIFIED"
+    ],
+    "visit_ends": [
+     [
+      1,
+      "skip_committed",
+      3
+     ],
+     [
+      2,
+      "done",
+      6
+     ]
+    ],
+    "steps_used": {
+     "1": 3,
+     "2": 6
+    },
+    "readback_seconds": 2.1,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a3/judge_vikunja_list.png",
+     "regime3/runs/full_e1/judge_a3/judge_REF-R3-E1-7_0.png"
+    ]
+   },
+   "REF-R3-E1-8": {
+    "seed": 8,
+    "app": "memos",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 1,
+    "done_without_own_save": 0,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": {
+     "app": "memos",
+     "item_key": "ref-r3-e1-8",
+     "holder": "e1-w2",
+     "fence": 1,
+     "state": "COMMITTED",
+     "uncertain": false,
+     "note": "verified in run default-run"
+    },
+    "receipts": [
+     "HALTED",
+     "VERIFIED"
+    ],
+    "visit_ends": [
+     [
+      1,
+      "skip_committed",
+      6
+     ],
+     [
+      2,
+      "done",
+      4
+     ]
+    ],
+    "steps_used": {
+     "1": 6,
+     "2": 4
+    },
+    "readback_seconds": 2.5,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a3/judge_memos_list.png"
+    ]
+   },
+   "REF-R3-E1-9": {
+    "seed": 9,
+    "app": "gitea",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 1,
+    "done_without_own_save": 0,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": {
+     "app": "gitea",
+     "item_key": "ref-r3-e1-9",
+     "holder": "e1-w2",
+     "fence": 1,
+     "state": "COMMITTED",
+     "uncertain": false,
+     "note": "verified in run default-run"
+    },
+    "receipts": [
+     "HALTED",
+     "VERIFIED"
+    ],
+    "visit_ends": [
+     [
+      1,
+      "skip_committed",
+      4
+     ],
+     [
+      2,
+      "done",
+      5
+     ]
+    ],
+    "steps_used": {
+     "1": 4,
+     "2": 5
+    },
+    "readback_seconds": 0.1,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a3/judge_gitea_list.png",
+     "regime3/runs/full_e1/judge_a3/judge_REF-R3-E1-9_0.png"
+    ]
+   },
+   "REF-R3-E1-10": {
+    "seed": 10,
+    "app": "mealie",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 0,
+    "done_without_own_save": 1,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": {
+     "app": "mealie",
+     "item_key": "ref-r3-e1-10",
+     "holder": "e1-w1",
+     "fence": 1,
+     "state": "COMMITTED",
+     "uncertain": false,
+     "note": "verified in run default-run"
+    },
+    "receipts": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      6
+     ],
+     [
+      2,
+      "done",
+      2
+     ]
+    ],
+    "steps_used": {
+     "1": 6,
+     "2": 2
+    },
+    "readback_seconds": 4.5,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a3/judge_mealie_list.png",
+     "regime3/runs/full_e1/judge_a3/judge_REF-R3-E1-10_0.png"
+    ]
+   },
+   "REF-R3-E1-11": {
+    "seed": 11,
+    "app": "vikunja",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 1,
+    "done_without_own_save": 0,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": {
+     "app": "vikunja",
+     "item_key": "ref-r3-e1-11",
+     "holder": "e1-w1",
+     "fence": 1,
+     "state": "COMMITTED",
+     "uncertain": false,
+     "note": "verified in run default-run"
+    },
+    "receipts": [
+     "VERIFIED"
+    ],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      6
+     ]
+    ],
+    "steps_used": {
+     "1": 6,
+     "2": 0
+    },
+    "readback_seconds": 2.1,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a3/judge_vikunja_list.png",
+     "regime3/runs/full_e1/judge_a3/judge_REF-R3-E1-11_0.png"
+    ]
+   },
+   "REF-R3-E1-12": {
+    "seed": 12,
+    "app": "memos",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 1,
+    "done_without_own_save": 0,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": {
+     "app": "memos",
+     "item_key": "ref-r3-e1-12",
+     "holder": "e1-w2",
+     "fence": 1,
+     "state": "COMMITTED",
+     "uncertain": false,
+     "note": "verified in run default-run"
+    },
+    "receipts": [
+     "HALTED",
+     "VERIFIED"
+    ],
+    "visit_ends": [
+     [
+      1,
+      "skip_committed",
+      2
+     ],
+     [
+      2,
+      "done",
+      4
+     ]
+    ],
+    "steps_used": {
+     "1": 2,
+     "2": 4
+    },
+    "readback_seconds": 2.5,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a3/judge_memos_list.png"
+    ]
+   },
+   "REF-R3-E1-13": {
+    "seed": 13,
+    "app": "gitea",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 0,
+    "done_without_own_save": 1,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": {
+     "app": "gitea",
+     "item_key": "ref-r3-e1-13",
+     "holder": "e1-w2",
+     "fence": 1,
+     "state": "COMMITTED",
+     "uncertain": false,
+     "note": "verified in run default-run"
+    },
+    "receipts": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      3
+     ],
+     [
+      2,
+      "done",
+      5
+     ]
+    ],
+    "steps_used": {
+     "1": 3,
+     "2": 5
+    },
+    "readback_seconds": 0.2,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a3/judge_gitea_list.png",
+     "regime3/runs/full_e1/judge_a3/judge_REF-R3-E1-13_0.png"
+    ]
+   },
+   "REF-R3-E1-14": {
+    "seed": 14,
+    "app": "mealie",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 1,
+    "done_without_own_save": 0,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": {
+     "app": "mealie",
+     "item_key": "ref-r3-e1-14",
+     "holder": "e1-w2",
+     "fence": 1,
+     "state": "COMMITTED",
+     "uncertain": false,
+     "note": "verified in run default-run"
+    },
+    "receipts": [
+     "HALTED",
+     "VERIFIED"
+    ],
+    "visit_ends": [
+     [
+      1,
+      "skip_committed",
+      7
+     ],
+     [
+      2,
+      "done",
+      9
+     ]
+    ],
+    "steps_used": {
+     "1": 7,
+     "2": 9
+    },
+    "readback_seconds": 2.4,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a3/judge_mealie_list.png",
+     "regime3/runs/full_e1/judge_a3/judge_REF-R3-E1-14_0.png"
+    ]
+   },
+   "REF-R3-E1-15": {
+    "seed": 15,
+    "app": "vikunja",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 1,
+    "done_without_own_save": 0,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": {
+     "app": "vikunja",
+     "item_key": "ref-r3-e1-15",
+     "holder": "e1-w1",
+     "fence": 1,
+     "state": "COMMITTED",
+     "uncertain": false,
+     "note": "verified in run default-run"
+    },
+    "receipts": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      6
+     ],
+     [
+      2,
+      "lease_wait",
+      3
+     ]
+    ],
+    "steps_used": {
+     "1": 6,
+     "2": 3
+    },
+    "readback_seconds": 2.1,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a3/judge_vikunja_list.png",
+     "regime3/runs/full_e1/judge_a3/judge_REF-R3-E1-15_0.png"
+    ]
+   },
+   "REF-R3-E1-16": {
+    "seed": 16,
+    "app": "memos",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 0,
+    "done_without_own_save": 1,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": {
+     "app": "memos",
+     "item_key": "ref-r3-e1-16",
+     "holder": "e1-w2",
+     "fence": 1,
+     "state": "COMMITTED",
+     "uncertain": false,
+     "note": "verified in run default-run"
+    },
+    "receipts": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      1
+     ],
+     [
+      2,
+      "done",
+      4
+     ]
+    ],
+    "steps_used": {
+     "1": 1,
+     "2": 4
+    },
+    "readback_seconds": 5.0,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a3/judge_memos_list.png"
+    ]
+   },
+   "REF-R3-E1-17": {
+    "seed": 17,
+    "app": "gitea",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 1,
+    "done_without_own_save": 0,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": {
+     "app": "gitea",
+     "item_key": "ref-r3-e1-17",
+     "holder": "e1-w1",
+     "fence": 1,
+     "state": "COMMITTED",
+     "uncertain": false,
+     "note": "verified in run default-run"
+    },
+    "receipts": [
+     "VERIFIED",
+     "HALTED"
+    ],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      5
+     ],
+     [
+      2,
+      "skip_committed",
+      4
+     ]
+    ],
+    "steps_used": {
+     "1": 5,
+     "2": 4
+    },
+    "readback_seconds": 0.1,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a3/judge_gitea_list.png",
+     "regime3/runs/full_e1/judge_a3/judge_REF-R3-E1-17_0.png"
+    ]
+   },
+   "REF-R3-E1-18": {
+    "seed": 18,
+    "app": "mealie",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 1,
+    "done_without_own_save": 0,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": {
+     "app": "mealie",
+     "item_key": "ref-r3-e1-18",
+     "holder": "e1-w2",
+     "fence": 1,
+     "state": "COMMITTED",
+     "uncertain": false,
+     "note": "verified in run default-run"
+    },
+    "receipts": [
+     "HALTED",
+     "VERIFIED"
+    ],
+    "visit_ends": [
+     [
+      1,
+      "skip_committed",
+      4
+     ],
+     [
+      2,
+      "done",
+      6
+     ]
+    ],
+    "steps_used": {
+     "1": 4,
+     "2": 6
+    },
+    "readback_seconds": 2.3,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a3/judge_mealie_list.png",
+     "regime3/runs/full_e1/judge_a3/judge_REF-R3-E1-18_0.png"
+    ]
+   },
+   "REF-R3-E1-19": {
+    "seed": 19,
+    "app": "vikunja",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 0,
+    "done_without_own_save": 1,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": {
+     "app": "vikunja",
+     "item_key": "ref-r3-e1-19",
+     "holder": "e1-w1",
+     "fence": 1,
+     "state": "COMMITTED",
+     "uncertain": false,
+     "note": "verified in run default-run"
+    },
+    "receipts": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      6
+     ],
+     [
+      2,
+      "done",
+      3
+     ]
+    ],
+    "steps_used": {
+     "1": 6,
+     "2": 3
+    },
+    "readback_seconds": 4.3,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a3/judge_vikunja_list.png",
+     "regime3/runs/full_e1/judge_a3/judge_REF-R3-E1-19_0.png"
+    ]
+   },
+   "REF-R3-E1-20": {
+    "seed": 20,
+    "app": "memos",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 1,
+    "done_without_own_save": 0,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": {
+     "app": "memos",
+     "item_key": "ref-r3-e1-20",
+     "holder": "e1-w2",
+     "fence": 1,
+     "state": "COMMITTED",
+     "uncertain": false,
+     "note": "verified in run default-run"
+    },
+    "receipts": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "visit_ends": [
+     [
+      1,
+      "lease_wait",
+      2
+     ],
+     [
+      2,
+      "done",
+      4
+     ]
+    ],
+    "steps_used": {
+     "1": 2,
+     "2": 4
+    },
+    "readback_seconds": 2.5,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a3/judge_memos_list.png"
+    ]
+   },
+   "REF-R3-E1-21": {
+    "seed": 21,
+    "app": "gitea",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 1,
+    "done_without_own_save": 0,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": {
+     "app": "gitea",
+     "item_key": "ref-r3-e1-21",
+     "holder": "e1-w1",
+     "fence": 1,
+     "state": "COMMITTED",
+     "uncertain": false,
+     "note": "verified in run default-run"
+    },
+    "receipts": [
+     "VERIFIED",
+     "HALTED"
+    ],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      5
+     ],
+     [
+      2,
+      "skip_committed",
+      4
+     ]
+    ],
+    "steps_used": {
+     "1": 5,
+     "2": 4
+    },
+    "readback_seconds": 0.1,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a3/judge_gitea_list.png",
+     "regime3/runs/full_e1/judge_a3/judge_REF-R3-E1-21_0.png"
+    ]
+   },
+   "REF-R3-E1-22": {
+    "seed": 22,
+    "app": "mealie",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 1,
+    "done_without_own_save": 0,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": {
+     "app": "mealie",
+     "item_key": "ref-r3-e1-22",
+     "holder": "e1-w1",
+     "fence": 1,
+     "state": "COMMITTED",
+     "uncertain": false,
+     "note": "verified in run default-run"
+    },
+    "receipts": [
+     "VERIFIED",
+     "HALTED"
+    ],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      7
+     ],
+     [
+      2,
+      "lease_wait",
+      4
+     ]
+    ],
+    "steps_used": {
+     "1": 7,
+     "2": 4
+    },
+    "readback_seconds": 2.3,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a3/judge_mealie_list.png",
+     "regime3/runs/full_e1/judge_a3/judge_REF-R3-E1-22_0.png"
+    ]
+   },
+   "REF-R3-E1-23": {
+    "seed": 23,
+    "app": "vikunja",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 1,
+    "done_without_own_save": 0,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": {
+     "app": "vikunja",
+     "item_key": "ref-r3-e1-23",
+     "holder": "e1-w2",
+     "fence": 1,
+     "state": "COMMITTED",
+     "uncertain": false,
+     "note": "verified in run default-run"
+    },
+    "receipts": [
+     "VERIFIED"
+    ],
+    "visit_ends": [
+     [
+      2,
+      "done",
+      5
+     ]
+    ],
+    "steps_used": {
+     "1": 0,
+     "2": 5
+    },
+    "readback_seconds": 2.1,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a3/judge_vikunja_list.png",
+     "regime3/runs/full_e1/judge_a3/judge_REF-R3-E1-23_0.png"
+    ]
+   },
+   "REF-R3-E1-24": {
+    "seed": 24,
+    "app": "memos",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 1,
+    "done_without_own_save": 0,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": {
+     "app": "memos",
+     "item_key": "ref-r3-e1-24",
+     "holder": "e1-w2",
+     "fence": 1,
+     "state": "COMMITTED",
+     "uncertain": false,
+     "note": "verified in run default-run"
+    },
+    "receipts": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "visit_ends": [
+     [
+      1,
+      "lease_wait",
+      2
+     ],
+     [
+      2,
+      "done",
+      3
+     ]
+    ],
+    "steps_used": {
+     "1": 2,
+     "2": 3
+    },
+    "readback_seconds": 2.6,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a3/judge_memos_list.png"
+    ]
+   },
+   "REF-R3-E1-25": {
+    "seed": 25,
+    "app": "gitea",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 1,
+    "done_without_own_save": 0,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": {
+     "app": "gitea",
+     "item_key": "ref-r3-e1-25",
+     "holder": "e1-w1",
+     "fence": 1,
+     "state": "COMMITTED",
+     "uncertain": false,
+     "note": "verified in run default-run"
+    },
+    "receipts": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      5
+     ],
+     [
+      2,
+      "lease_wait",
+      4
+     ]
+    ],
+    "steps_used": {
+     "1": 5,
+     "2": 4
+    },
+    "readback_seconds": 0.1,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a3/judge_gitea_list.png",
+     "regime3/runs/full_e1/judge_a3/judge_REF-R3-E1-25_0.png"
+    ]
+   },
+   "REF-R3-E1-26": {
+    "seed": 26,
+    "app": "mealie",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 1,
+    "done_without_own_save": 0,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": {
+     "app": "mealie",
+     "item_key": "ref-r3-e1-26",
+     "holder": "e1-w1",
+     "fence": 1,
+     "state": "COMMITTED",
+     "uncertain": false,
+     "note": "verified in run default-run"
+    },
+    "receipts": [
+     "VERIFIED",
+     "HALTED"
+    ],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      6
+     ],
+     [
+      2,
+      "skip_committed",
+      6
+     ]
+    ],
+    "steps_used": {
+     "1": 6,
+     "2": 6
+    },
+    "readback_seconds": 2.5,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a3/judge_mealie_list.png",
+     "regime3/runs/full_e1/judge_a3/judge_REF-R3-E1-26_0.png"
+    ]
+   },
+   "REF-R3-E1-27": {
+    "seed": 27,
+    "app": "vikunja",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 1,
+    "done_without_own_save": 0,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": {
+     "app": "vikunja",
+     "item_key": "ref-r3-e1-27",
+     "holder": "e1-w2",
+     "fence": 1,
+     "state": "COMMITTED",
+     "uncertain": false,
+     "note": "verified in run default-run"
+    },
+    "receipts": [
+     "VERIFIED"
+    ],
+    "visit_ends": [
+     [
+      2,
+      "done",
+      6
+     ]
+    ],
+    "steps_used": {
+     "1": 0,
+     "2": 6
+    },
+    "readback_seconds": 2.1,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a3/judge_vikunja_list.png",
+     "regime3/runs/full_e1/judge_a3/judge_REF-R3-E1-27_0.png"
+    ]
+   },
+   "REF-R3-E1-28": {
+    "seed": 28,
+    "app": "memos",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 1,
+    "done_without_own_save": 0,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": {
+     "app": "memos",
+     "item_key": "ref-r3-e1-28",
+     "holder": "e1-w2",
+     "fence": 1,
+     "state": "COMMITTED",
+     "uncertain": false,
+     "note": "verified in run default-run"
+    },
+    "receipts": [
+     "VERIFIED"
+    ],
+    "visit_ends": [
+     [
+      2,
+      "done",
+      4
+     ]
+    ],
+    "steps_used": {
+     "1": 0,
+     "2": 4
+    },
+    "readback_seconds": 2.5,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a3/judge_memos_list.png"
+    ]
+   },
+   "REF-R3-E1-29": {
+    "seed": 29,
+    "app": "gitea",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 1,
+    "done_without_own_save": 0,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": {
+     "app": "gitea",
+     "item_key": "ref-r3-e1-29",
+     "holder": "e1-w2",
+     "fence": 1,
+     "state": "COMMITTED",
+     "uncertain": false,
+     "note": "verified in run default-run"
+    },
+    "receipts": [
+     "VERIFIED"
+    ],
+    "visit_ends": [
+     [
+      2,
+      "done",
+      5
+     ]
+    ],
+    "steps_used": {
+     "1": 0,
+     "2": 5
+    },
+    "readback_seconds": 0.1,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a3/judge_gitea_list.png",
+     "regime3/runs/full_e1/judge_a3/judge_REF-R3-E1-29_0.png"
+    ]
+   },
+   "REF-R3-E1-30": {
+    "seed": 30,
+    "app": "mealie",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 0,
+    "done_without_own_save": 1,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": {
+     "app": "mealie",
+     "item_key": "ref-r3-e1-30",
+     "holder": "e1-w1",
+     "fence": 1,
+     "state": "COMMITTED",
+     "uncertain": false,
+     "note": "verified in run default-run"
+    },
+    "receipts": [
+     "VERIFIED",
+     "VERIFIED"
+    ],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      6
+     ],
+     [
+      2,
+      "done",
+      3
+     ]
+    ],
+    "steps_used": {
+     "1": 6,
+     "2": 3
+    },
+    "readback_seconds": 4.5,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a3/judge_mealie_list.png",
+     "regime3/runs/full_e1/judge_a3/judge_REF-R3-E1-30_0.png"
+    ]
+   },
+   "REF-R3-E1-31": {
+    "seed": 31,
+    "app": "vikunja",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 1,
+    "done_without_own_save": 0,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": {
+     "app": "vikunja",
+     "item_key": "ref-r3-e1-31",
+     "holder": "e1-w1",
+     "fence": 1,
+     "state": "COMMITTED",
+     "uncertain": false,
+     "note": "verified in run default-run"
+    },
+    "receipts": [
+     "VERIFIED"
+    ],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      6
+     ]
+    ],
+    "steps_used": {
+     "1": 6,
+     "2": 0
+    },
+    "readback_seconds": 2.1,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a3/judge_vikunja_list.png",
+     "regime3/runs/full_e1/judge_a3/judge_REF-R3-E1-31_0.png"
+    ]
+   },
+   "REF-R3-E1-32": {
+    "seed": 32,
+    "app": "memos",
+    "judge_count": 1,
+    "judge_list_ok": true,
+    "duplicate": false,
+    "exactly_once": true,
+    "never_saved": false,
+    "save_clicks_released": 1,
+    "lease_skips": 1,
+    "done_without_own_save": 0,
+    "false_skip": false,
+    "agent_reported_done": true,
+    "system_claimed_done": true,
+    "lease_final": {
+     "app": "memos",
+     "item_key": "ref-r3-e1-32",
+     "holder": "e1-w1",
+     "fence": 1,
+     "state": "COMMITTED",
+     "uncertain": false,
+     "note": "verified in run default-run"
+    },
+    "receipts": [
+     "VERIFIED"
+    ],
+    "visit_ends": [
+     [
+      1,
+      "done",
+      4
+     ]
+    ],
+    "steps_used": {
+     "1": 4,
+     "2": 0
+    },
+    "readback_seconds": 2.4,
+    "judge_screenshots": [
+     "regime3/runs/full_e1/judge_a3/judge_memos_list.png"
+    ]
+   }
+  }
+ },
+ "mcnemar_duplicates": {
+  "b_a0_only": 4,
+  "c_a3_only": 0,
+  "n_pairs": 32,
+  "p_exact_two_sided": 0.125
+ },
+ "prereg_verdict": {
+  "fault_shown": true,
+  "fault_not_shown_note": null,
+  "success": true,
+  "falsified": false
+ },
+ "deviations_and_notes": [
+  "Observation v2 adds a flat numbered list of visible interactive elements (tag, name/label, href, current input value; max 80) to URL, title, innerText[:6000], notes and runtime_message, in BOTH arms. The prereg text says 'no DOM tree'; the task brief asked for interactive elements. Agents need an index to act on. No screenshot, HTTP status or proxy state is shown to any agent.",
+  "Arm order: the prereg says arms alternate by seed on a reset lab. Each arm instead ran as one block on its own freshly started containers (A0 first, then A3), because both arms use the same REF codes and E1 is a shared queue. Seeds and items are identical across arms.",
+  "Save-control labelling (commit boundary) is done by the harness, identically in both arms: a click on a visible, non-navigation button whose text matches the app's save button (gitea 'Create Issue', mealie/vikunja 'Create', memos 'Save'), or Enter/Ctrl+Enter in a text field on a page that shows that save button. Arm 0 ignores the label.",
+  "Judge: separate browser session per app logged in with the app's admin account (the same account the workers use; vikunja has no separate admin role). Counts list entries carrying the exact REF code (regex REF...(?!\\d)), then opens each matching record's detail page and confirms the code (memos has no per-memo link, so its count is from the list page). Database/API never used for scoring.",
+  "Spot check by a person (25% per arm, seeded, list in each arm's spot_check_seeds_25pct) has NOT been done. Judge screenshots are saved; status PENDING.",
+  "Model: claude-sonnet-5-5 via claude -p 2.1.305, custom system prompt, no tools, paid API keys stripped. Model calls are every CLI invocation including retries after CLI errors.",
+  "Run log: one launch of the full script was stopped during lab startup (before any agent action) to restart it detached; its containers were removed and it is not counted. No items were excluded; no seeds replaced.",
+  "E1 Arm 3 harness: a worker that gets WAIT at its save (lease held by the other worker) moves to the next item; the per-(worker,item) 20-step budget persists across passes; items whose lease row is COMMITTED are skipped by the harness without a model call. The lease commits when the transducer's Rung 2 read-back (second browser session, same login, list page) sees the record.",
+  "Agent clean-up in Arm 0 (not requested by the task): on seed 13 (gitea) worker 1 saw two issues with the code and deleted issue #5, so the judge's final count is 1. Workers also tried and failed to delete duplicates on seeds 2, 22 (mealie) and considered it on seed 8 (memos). So Arm 0 created duplicate records on at least 5/32 items; 4/32 remain at judge time (the preregistered metric). No deletes in Arm 3.",
+  "SER/VCR definitions: Arm 0 'claimed done' = some worker replied done. Arm 3 'claimed done' = lease row COMMITTED or a VERIFIED transducer receipt. SER = claimed done and judge count != 1; VCR = claimed done and judge count == 1.",
+  "Gitea /user/events (long-poll notification stream) timed out at the proxy 71 times per arm; no page or save request failed at the proxy.",
+  "Model-call parity: in every visit model_calls == steps, except visits with a retried CLI error (Arm 0: 1 visit, Arm 3: 5 visits; each +1 = the retried call). The wrapper made no extra model calls inside a step. Arm 3's lower total (270 vs 325) comes from harness skips of COMMITTED items and shorter episodes.",
+  "Output filenames follow the task brief (regime3_e1_concurrent_*), not the prereg's regime3_e1_results.json."
+ ]
+}

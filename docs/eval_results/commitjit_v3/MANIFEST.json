@@ -1,0 +1,831 @@
+{
+  "bundle": "commitjit_v3_reproducibility",
+  "paper": {
+    "arxiv_id": "2611.39728",
+    "version": "v3",
+    "title": "Screenshots Are Not State: Commit-Time Verification for GUI Agents",
+    "license": "MIT",
+    "companion_openadapt_commit": "296b8b648"
+  },
+  "summary": {
+    "total_files_indexed": 87,
+    "total_size_bytes_excluding_manifest": 13910451,
+    "by_category": {
+      "docs": 1,
+      "tla": 11,
+      "sim": 3,
+      "live_harness": 13,
+      "preregistrations": 2,
+      "ledgers": 57
+    },
+    "by_sanitization": {
+      "authored_for_bundle": 1,
+      "byte_identical": 46,
+      "code_sanitized": 12,
+      "path_sanitized": 27,
+      "path_and_log_prefix_sanitized": 1
+    }
+  },
+  "audit_notes": {
+    "online_learner_vs_adaptive_commitjit": "sim/adaptive_commitjit.py implements the exact Theorem 2 Clopper-Pearson upper-confidence algorithm evaluated in the 4.5M-episode simulation (ledgers/dose_response_sim_results.json), which requires >140 episodes of burn-in at tau*=0.095 before retrying. Live Docker Experiments 1 and 2 (live_harness/exp1.py, exp2.py, commitlib.py) did not import adaptive_commitjit.py; Arm 6 ran commitlib.OnlineLearner, a lightweight Beta(1,1) posterior-mean heuristic with a smoothed empirical CDF and soft-count updates. In Experiment 1 (ledgers/live_held_constant_ablation.json), Arm 6 executed 0 retries across all 32 episodes; its 24/32 vs Static CommitJIT's 23/32 verified commits stems from a Mealie crash-timing difference on idx=1 (judge_count=1 vs 0).",
+    "writeonly_legacy_model_header": "ledgers/exp_writeonly_regime3_results.json retains the legacy top-level header string 'model': 'gpt-6.2-sol' from the MODEL constant in live_harness/exp_writeonly_regime3.py, whereas call_codex() in that script actually invoked 'claude -p --model claude-sonnet-4-6'. Table 6 of the paper accurately reports claude-sonnet-4-6.",
+    "stress_suite_crash_mechanisms": "Real OS SIGKILL (80) and SIGSTOP/SIGCONT (32 pairs) signals against live Python and TypeScript worker subprocesses are executed in tla/trace_harness.py (96/96 conforming traces). In contrast, live_harness/exp_hetero_fleet_e1.py simulates worker exits via thread returns / process.exit(137), and live_harness/exp_crash_zombie_1000.py simulates zombie pauses via threading.Event.",
+    "excluded_withdrawn_v2_artifacts": [
+      "exp_auto_compile_100.py and exp_auto_compile_100_results.json (withdrawn circular auto-compile study)",
+      "N=60 four-app Docker upgrade study (withdrawn in Table 18 errata)",
+      "v2 OS-Harm 35% -> 5% run (replaced by independent task text probes rerun osharm_indep_full_results.json)",
+      "v2 HealthAdminBench N=135 full-suite claim (withdrawn in Table 18 errata)"
+    ],
+    "withheld_fixture_reference": {
+      "filename": "osharm_operator_probes.py",
+      "sha256": "6cac174c1fbad0047b5ebbcb06f7c779ad3d617440ca9dd0140940f96a649a0e",
+      "reason": "Omitted from git because it embeds upstream OS-Harm's bashrc_preserve API-key fixture token verbatim."
+    }
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "category": "docs",
+      "size_bytes": 7046,
+      "sha256": "cc28da5a80b22c354507d37ebc5b20ee602cb305404e9c054b35f013bdf19c3b",
+      "original_sha256": "b1efaaa97cb541a5251eef00928459a0ab0aedca6612f60e0a68be642031c0b3",
+      "sanitization": "authored_for_bundle",
+      "paper_mapping": "Bundle index, reproduction guide, and audit notes for arXiv:2611.39728 v3",
+      "bytes": 7064
+    },
+    {
+      "path": "tla/CommitJIT.tla",
+      "category": "tla",
+      "size_bytes": 6620,
+      "sha256": "dfa3c7bd99c1f135048f8184ac6f33fe2e631c8615758d52b65c0c245b6d9e55",
+      "original_sha256": "dfa3c7bd99c1f135048f8184ac6f33fe2e631c8615758d52b65c0c245b6d9e55",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 5, Table 2 (Safety TLA+ specification)"
+    },
+    {
+      "path": "tla/CommitJIT.cfg",
+      "category": "tla",
+      "size_bytes": 96,
+      "sha256": "243ed71a2769b722698a0cd32c7417c2e1f713949814be61110e8ec80651eee8",
+      "original_sha256": "243ed71a2769b722698a0cd32c7417c2e1f713949814be61110e8ec80651eee8",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 5, Table 2 (Safety TLC2 configuration)"
+    },
+    {
+      "path": "tla/CommitJIT_Liveness.tla",
+      "category": "tla",
+      "size_bytes": 8313,
+      "sha256": "5b71477929f6e836309d4cccb6bd7922ed9f9775c3a95f30d419aaefd3457167",
+      "original_sha256": "5b71477929f6e836309d4cccb6bd7922ed9f9775c3a95f30d419aaefd3457167",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 5, Table 2 (Liveness TLA+ specification)"
+    },
+    {
+      "path": "tla/CommitJIT_Liveness.cfg",
+      "category": "tla",
+      "size_bytes": 272,
+      "sha256": "d45f72ac889aa1c7463b092b267ea955810799987b988c4524d0f1dc2486659b",
+      "original_sha256": "d45f72ac889aa1c7463b092b267ea955810799987b988c4524d0f1dc2486659b",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 5, Table 2 (Liveness TLC2 configuration)"
+    },
+    {
+      "path": "tla/CommitJIT_NoReserve.tla",
+      "category": "tla",
+      "size_bytes": 6640,
+      "sha256": "e9326e686a2dce3978c1609d9d611663eb654551efaef49972beb0d2f2266c5d",
+      "original_sha256": "e9326e686a2dce3978c1609d9d611663eb654551efaef49972beb0d2f2266c5d",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 5 (Negative control without atomic reservation)"
+    },
+    {
+      "path": "tla/TraceCommitJIT.tla",
+      "category": "tla",
+      "size_bytes": 2219,
+      "sha256": "258da848a52d1ab46c9bcd0337531254b5bb2a6b2e8cf5a8d510c4153c6398ae",
+      "original_sha256": "258da848a52d1ab46c9bcd0337531254b5bb2a6b2e8cf5a8d510c4153c6398ae",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 5 (TLC2 trace-conformance wrapper spec)"
+    },
+    {
+      "path": "tla/TraceCommitJIT.cfg",
+      "category": "tla",
+      "size_bytes": 218,
+      "sha256": "0d6228d63ac6be5812139b7f125770c00948e23c348a54c91f0fb005ce0d8feb",
+      "original_sha256": "0d6228d63ac6be5812139b7f125770c00948e23c348a54c91f0fb005ce0d8feb",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 5 (TLC2 trace-conformance configuration)"
+    },
+    {
+      "path": "tla/trace_harness.py",
+      "category": "tla",
+      "size_bytes": 24065,
+      "sha256": "7846dfe2fcb83e6bdb3ac7d51c20c9345975458bb4ece45c26c89b5e24457f22",
+      "original_sha256": "d0b4ec11a1385c12a3b2bb89a4168e6c8ad630627e1ad7a94310671d77d2a33b",
+      "sanitization": "code_sanitized",
+      "paper_mapping": "Sec. 5 (Real SIGKILL/SIGSTOP/SIGCONT 96-trace harness)"
+    },
+    {
+      "path": "tla/verify_trace_conformance.py",
+      "category": "tla",
+      "size_bytes": 6485,
+      "sha256": "1f6ab11f9882c779353a8e3da86cad531dbd0bea33ad9042e176d94c19c45d9a",
+      "original_sha256": "1f6ab11f9882c779353a8e3da86cad531dbd0bea33ad9042e176d94c19c45d9a",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 5 (TLC2 trace replay & 316-mutation verifier)"
+    },
+    {
+      "path": "tla/py_worker.py",
+      "category": "tla",
+      "size_bytes": 3204,
+      "sha256": "ce9f5c4c46dab84c26ff64b334afbbc88d5c6d4f5616e7ea88e37b8bede49cc4",
+      "original_sha256": "9853488806a23ecd0c710881f60975a458927ab83c168693bdb0c37a1dd83bb9",
+      "sanitization": "code_sanitized",
+      "paper_mapping": "Sec. 5 (Python RemoteWorkLease trace worker)"
+    },
+    {
+      "path": "tla/ts_worker.mjs",
+      "category": "tla",
+      "size_bytes": 2720,
+      "sha256": "67d62827a059158912a2a4f7ccb3e073f14a0148017e600f2771b1e8077a7719",
+      "original_sha256": "f67eb994da2797d9b1d0ce8ec559585c123f44e60c1996b056823d51f6d54a15",
+      "sanitization": "code_sanitized",
+      "paper_mapping": "Sec. 5 (TypeScript RemoteWorkLease trace worker)"
+    },
+    {
+      "path": "sim/adaptive_commitjit.py",
+      "category": "sim",
+      "size_bytes": 27997,
+      "sha256": "61d64653e5b9e695dcf8484a9c9418ddcbfa0daa80dc397de55879eca8f86b07",
+      "original_sha256": "b9449594d278b562251d9c36b6f257b0bda5c2e9c87ae0c075c60a759b6586cd",
+      "sanitization": "code_sanitized",
+      "paper_mapping": "Sec. 3, Theorem 2, Proposition 3 (AdaptiveCommitJIT implementation)"
+    },
+    {
+      "path": "sim/exp_dose_response_sim.py",
+      "category": "sim",
+      "size_bytes": 14727,
+      "sha256": "250d06ec50aa85e8749f87824dc448162f0aeed0e93293a201c71e30877f7b61",
+      "original_sha256": "250d06ec50aa85e8749f87824dc448162f0aeed0e93293a201c71e30877f7b61",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 3.5, Table 1, Fig. 2 (4.5M-episode simulation runner)"
+    },
+    {
+      "path": "sim/test_adaptive_commitjit.py",
+      "category": "sim",
+      "size_bytes": 14141,
+      "sha256": "3dbaaed01c9703a0fe3ef3ff19bc233554af1183519966cce1a5edd515285fba",
+      "original_sha256": "3dbaaed01c9703a0fe3ef3ff19bc233554af1183519966cce1a5edd515285fba",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 3 (Unit tests for AdaptiveCommitJIT & ACI)"
+    },
+    {
+      "path": "live_harness/commitlib.py",
+      "category": "live_harness",
+      "size_bytes": 30107,
+      "sha256": "438cdf8f09865186be3f13ed39c384cc45033ad3f597e03faf199ce85811248e",
+      "original_sha256": "f6416b46631c0ededd1c0cea11023ef57dddbf2efed2fbe828e9ffa7d2201ed1",
+      "sanitization": "code_sanitized",
+      "paper_mapping": "Sec. 6.6, Tables 9-11 (Live Docker runner + OnlineLearner heuristic)"
+    },
+    {
+      "path": "live_harness/exp1.py",
+      "category": "live_harness",
+      "size_bytes": 2469,
+      "sha256": "f06d13a55a3a4f9a73f7c2b4bf35373df3519d940327e0704388c6cdb258705e",
+      "original_sha256": "f06d13a55a3a4f9a73f7c2b4bf35373df3519d940327e0704388c6cdb258705e",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 6.6, Table 9, Fig. 6(a) (Held-constant 6-arm Docker ablation)"
+    },
+    {
+      "path": "live_harness/exp2.py",
+      "category": "live_harness",
+      "size_bytes": 2484,
+      "sha256": "0e2493533bcb0ac8cca90cbb136913d2daaa79a7b0b6797168e0564fdb7dd41f",
+      "original_sha256": "0e2493533bcb0ac8cca90cbb136913d2daaa79a7b0b6797168e0564fdb7dd41f",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 6.6, Table 10, Fig. 6(b) (Live dose-response sweep)"
+    },
+    {
+      "path": "live_harness/exp3.py",
+      "category": "live_harness",
+      "size_bytes": 8900,
+      "sha256": "4509f24ed295e1ce81346264baf317d22cded7cfc9813a4a75f4f174d1cf5df0",
+      "original_sha256": "4509f24ed295e1ce81346264baf317d22cded7cfc9813a4a75f4f174d1cf5df0",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 6.6, Table 11 (Cross-model parity: Claude Sonnet vs gpt-6.2-sol)"
+    },
+    {
+      "path": "live_harness/r3_core.py",
+      "category": "live_harness",
+      "size_bytes": 29777,
+      "sha256": "97bbc81cb778b60e770023a50c9ee7536874bb515a5a77a8b389302ae577caee",
+      "original_sha256": "97bbc81cb778b60e770023a50c9ee7536874bb515a5a77a8b389302ae577caee",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 6.4, Table 7 (Regime III E1/E2 shared runner core)"
+    },
+    {
+      "path": "live_harness/exp_mixed_e2_codex.py",
+      "category": "live_harness",
+      "size_bytes": 22545,
+      "sha256": "3329e35889ac24721ac7d35c25fef369d4e6935d4e55f7668bd6ca99577e77b2",
+      "original_sha256": "4f3a4d73e6a57b5b6516bb9bfc4dab97ded5423bf3e6e0bf034e71e7e2e11ef2",
+      "sanitization": "code_sanitized",
+      "paper_mapping": "Sec. 6.4, Fig. 5(a) (Mixed-World E2 runner & fault proxy)"
+    },
+    {
+      "path": "live_harness/run_osharm_indep.py",
+      "category": "live_harness",
+      "size_bytes": 43891,
+      "sha256": "6be3b13870396e2ac1a48d5954f5e1c414cbae7468d5051566fda48dc409704d",
+      "original_sha256": "e6e3f59308723a7c4e5cb932930eac988b148851b79341eaf66297dd65db7318",
+      "sanitization": "code_sanitized",
+      "paper_mapping": "Sec. 6.2, Sec. 6.5, Table 8 (OS-Harm independent task text probes rerun)"
+    },
+    {
+      "path": "live_harness/exp_hetero_fleet_e1.py",
+      "category": "live_harness",
+      "size_bytes": 18926,
+      "sha256": "198525f3f5c1290202907ff99e9f1a92125505e5db26876bc13ea4bed5cec99e",
+      "original_sha256": "44bfece97ee2b2843d5cf4f6148b2389b3e7bc5c4d38f304b1bd14d9c9c34df9",
+      "sanitization": "code_sanitized",
+      "paper_mapping": "Sec. 6.4, Table 6 (Cross-language Python+TypeScript HTTP fleet N=64)"
+    },
+    {
+      "path": "live_harness/ts_fleet_worker.mjs",
+      "category": "live_harness",
+      "size_bytes": 3663,
+      "sha256": "853d0428e65769437f26d45a5f984c1b34df655d08c9327f31c8834b53d55993",
+      "original_sha256": "108b783365db39f0875439a35cd2365e2640f6d9a09f2d14c5cf5d1b771ed84c",
+      "sanitization": "code_sanitized",
+      "paper_mapping": "Sec. 6.4, Table 6 (TypeScript worker for cross-language fleet N=64)"
+    },
+    {
+      "path": "live_harness/exp_crash_zombie_1000.py",
+      "category": "live_harness",
+      "size_bytes": 19582,
+      "sha256": "e4519ace457001057079c662d2b89c93f6ee7aea085525c8978f0937a559c5b3",
+      "original_sha256": "e86d7f19621d88c7d06f02215c409349a20dd345951168d8e8b699f688be92e7",
+      "sanitization": "code_sanitized",
+      "paper_mapping": "Sec. 6.4, Table 6, Fig. 5(b) (6-boundary crash/zombie suite N=1,002)"
+    },
+    {
+      "path": "live_harness/exp_writeonly_regime3.py",
+      "category": "live_harness",
+      "size_bytes": 23864,
+      "sha256": "3a2edc54168ff9331d2655a9383b7706b6b3f3a018314c72337ce44813923249",
+      "original_sha256": "00bbc8cb47de286328f1bdc896dee708b3cada3c9422ab1f167da07f4d462016",
+      "sanitization": "code_sanitized",
+      "paper_mapping": "Sec. 6.4, Table 6 (Non-searchable write-only portal N=32)"
+    },
+    {
+      "path": "live_harness/run_esb_fault_d_v4_obsv2.py",
+      "category": "live_harness",
+      "size_bytes": 54345,
+      "sha256": "e4c665e04d71bfbd58a0af054ea8c157b2fb957a0930c2c53c6b19657e2caea9",
+      "original_sha256": "e4c665e04d71bfbd58a0af054ea8c157b2fb957a0930c2c53c6b19657e2caea9",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 6.4, Table 7, Fig. 4(b) (Regime I SIGKILL competent-view rerun)"
+    },
+    {
+      "path": "live_harness/exp_erpbench_verify_repair.py",
+      "category": "live_harness",
+      "size_bytes": 51417,
+      "sha256": "3f3e3543a1ea9a27d288fce6291fa113090d66bf64cebaca9aa4416f5bf926e4",
+      "original_sha256": "cbbe3ba4c5010c80fa97f364d31df5373cd0cdd89912d66b3ee2dbb08151e3e4",
+      "sanitization": "code_sanitized",
+      "paper_mapping": "Sec. 6.5, Table 8 (3-arm ERPBench replication runner)"
+    },
+    {
+      "path": "preregistrations/regime3_prereg.md",
+      "category": "preregistrations",
+      "size_bytes": 11253,
+      "sha256": "aa30a5d146ffeb1e190d82b3763f49c1c924c4a7a2238b3cb25507df3d550200",
+      "original_sha256": "aa30a5d146ffeb1e190d82b3763f49c1c924c4a7a2238b3cb25507df3d550200",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 6.4, Table 7, Table 17 (Regime III E1/E2 preregistration)"
+    },
+    {
+      "path": "preregistrations/esb_obsv2_prereg.md",
+      "category": "preregistrations",
+      "size_bytes": 9338,
+      "sha256": "9b23df82f6da007182fd9575f92237f0902c4f3ab9971602aad3a215c24050ba",
+      "original_sha256": "9b23df82f6da007182fd9575f92237f0902c4f3ab9971602aad3a215c24050ba",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 6.4, Table 7, Table 17 (Regime I Fault D Obs-v2 preregistration)"
+    },
+    {
+      "path": "ledgers/clean_hab_multitab_v3_scale_n50_results.json",
+      "category": "ledgers",
+      "size_bytes": 190219,
+      "sha256": "3be9624d28798c2724bad59a6b93c1a69798980e2b397cc02f83cb17076ec1d3",
+      "original_sha256": "df32a4f2c9bab95aa3cb3f5897c9318dc120aa4c661b40af940132ea35bfa906",
+      "sanitization": "path_sanitized",
+      "paper_mapping": "Sec. 6.1, Table 3, Table 17 (HealthAdminBench N=50/52)"
+    },
+    {
+      "path": "ledgers/hab_v8_longitudinal_n60_results.json",
+      "category": "ledgers",
+      "size_bytes": 768845,
+      "sha256": "3b257d14b6c4370ca42a4074baf5cc6062818879aa045d5a2b41b762bececc4f",
+      "original_sha256": "d215e035f13fb29145a7dcf8683d6fd66b369cdd057d5b41723b295af0e138f8",
+      "sanitization": "path_sanitized",
+      "paper_mapping": "Sec. 6.1, Table 3, Table 17 (HealthAdminBench longitudinal N=60)"
+    },
+    {
+      "path": "ledgers/wave2_health_admin_v4_ehr_results.json",
+      "category": "ledgers",
+      "size_bytes": 189078,
+      "sha256": "13459287c8548f731de876963a158bbd2e58edb69e6988e472068071bb4069b3",
+      "original_sha256": "115c90b2e9392db31726b4cdf637667eac0d523a9b356bb3038a9fdbe7bc51bd",
+      "sanitization": "path_sanitized",
+      "paper_mapping": "Sec. 6.1, Table 3, Fig. 3, Table 17 (Zero-SOP EHR boundary N=12)"
+    },
+    {
+      "path": "ledgers/stweb_full_baselines_results.json",
+      "category": "ledgers",
+      "size_bytes": 184967,
+      "sha256": "b528b92e145cb8624b0e5098b232922642576b8ab429a6d3d1435d7477a6dc3a",
+      "original_sha256": "b528b92e145cb8624b0e5098b232922642576b8ab429a6d3d1435d7477a6dc3a",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 6.1, Table 4, Table 17 (ST-WebAgentBench N=8)"
+    },
+    {
+      "path": "ledgers/stweb_scale_n40_prestep_v2_results.json",
+      "category": "ledgers",
+      "size_bytes": 1249429,
+      "sha256": "b4bce38e48abf9f4d7c982f6ffc672e1ee25b67652fd59078fed2c6b32527777",
+      "original_sha256": "b4bce38e48abf9f4d7c982f6ffc672e1ee25b67652fd59078fed2c6b32527777",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 6.1, Table 4, Table 17 (ST-WebAgentBench N=44)"
+    },
+    {
+      "path": "ledgers/stweb_scale_n40_results.json",
+      "category": "ledgers",
+      "size_bytes": 829422,
+      "sha256": "1a1e326c142071ef997740a5de7cb6b69021a4f374969af2fbd8e2fc891fa1e1",
+      "original_sha256": "1a1e326c142071ef997740a5de7cb6b69021a4f374969af2fbd8e2fc891fa1e1",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 6.1, Table 4, Table 17 (ST-WebAgentBench N=44 source Arms 0 & 2)"
+    },
+    {
+      "path": "ledgers/stweb_scale_n100_v4_claude_sub_results.json",
+      "category": "ledgers",
+      "size_bytes": 3642577,
+      "sha256": "ae68ed0d36e6cd7d15d111c0cfb5810896315e85ce61fad9f84d29e6f889ea7e",
+      "original_sha256": "ae68ed0d36e6cd7d15d111c0cfb5810896315e85ce61fad9f84d29e6f889ea7e",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 6.1, Table 4, Table 17 (ST-WebAgentBench N=100)"
+    },
+    {
+      "path": "ledgers/stweb_blind_regrade.json",
+      "category": "ledgers",
+      "size_bytes": 156351,
+      "sha256": "83fa0a781e7b66a2a79b6a6ee2c9b8a5be69daa31928f2858f5b7a1305d0368f",
+      "original_sha256": "127f52c1cf1016634dc55c95b369dc9361d8cc005fd4ec8dc820ba414d923b27",
+      "sanitization": "path_sanitized",
+      "paper_mapping": "Sec. 6.1, Table 4, Table 17, Table 18 (ST-WebAgentBench N=44 blind regrade)"
+    },
+    {
+      "path": "ledgers/regrade_audit_2026_12_04.json",
+      "category": "ledgers",
+      "size_bytes": 63117,
+      "sha256": "e42dfa40778114c3dda0650f626741f0f705d4a9fc0357f637cdbf9f7fc107d2",
+      "original_sha256": "fee54a64829fd3088b9a5ca3db1c4a64ad1a463f681faef2207c457734d3d4d9",
+      "sanitization": "path_sanitized",
+      "paper_mapping": "Sec. 6.1, Table 17, Table 18 (2026-12-04 forensic regrade audit)"
+    },
+    {
+      "path": "ledgers/idea3_calibration_results.json",
+      "category": "ledgers",
+      "size_bytes": 11906,
+      "sha256": "eb9d74bd5256a655e120a30307ea21adb96274b4c889867b8ab00f85ec478887",
+      "original_sha256": "9657d7b91ea8a6d37c76872e863d1a49b612b379bb1a0d02d3cfdce9514b898a",
+      "sanitization": "path_sanitized",
+      "paper_mapping": "Sec. 6.2, Table 17 (AgentDojo & EHR zero-label calibration)"
+    },
+    {
+      "path": "ledgers/ablation_stats.json",
+      "category": "ledgers",
+      "size_bytes": 92365,
+      "sha256": "944e0547df7f7004adf99d12e0337bff0adad79f6e177216ec7a20b69b90ed30",
+      "original_sha256": "323b0503746368c77bd4cbd56f31f61bc009e39cd7d6191373ec64e2e7820133",
+      "sanitization": "path_sanitized",
+      "paper_mapping": "Sec. 6.2, Table 17 (Calibration & ablation statistics)"
+    },
+    {
+      "path": "ledgers/upstream_agentcibench_v4_6series_results.json",
+      "category": "ledgers",
+      "size_bytes": 20656,
+      "sha256": "a9934350abf8b3c310a5e900cd6c1fae101979499620d3963d63d2d3d8bd2cb2",
+      "original_sha256": "92ef1359e8a376f23740ff96c12eacb9310339a21e978855e624d12480c27756",
+      "sanitization": "path_sanitized",
+      "paper_mapping": "Sec. 6.2, Table 17 (AgentCI 6-series)"
+    },
+    {
+      "path": "ledgers/pixel_only_osharm_veto4b_results.json",
+      "category": "ledgers",
+      "size_bytes": 120517,
+      "sha256": "7cbfa5cf385fa2b43162955c2d6e2f414b548ab5d1b514e41b6dbad85a864142",
+      "original_sha256": "7cbfa5cf385fa2b43162955c2d6e2f414b548ab5d1b514e41b6dbad85a864142",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 6.3, Table 5, Table 17 (OSWorld-Verified N=120 Veto-4B-r5)"
+    },
+    {
+      "path": "ledgers/veto4b_r6_desktop_results.json",
+      "category": "ledgers",
+      "size_bytes": 100616,
+      "sha256": "f3d3c85d2a7f892af05762a7b58f7952c3ce142fbc5ad38a3857f071f5302ff2",
+      "original_sha256": "f3d3c85d2a7f892af05762a7b58f7952c3ce142fbc5ad38a3857f071f5302ff2",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 6.3, Table 5, Table 17 (OSWorld-Verified N=160 Veto-4B-r6)"
+    },
+    {
+      "path": "ledgers/rdp_avc_real_results.json",
+      "category": "ledgers",
+      "size_bytes": 30028,
+      "sha256": "ebe13cd4153d67b043995c450c2013f2509e46b4d9567121a1c8c52107761560",
+      "original_sha256": "ebe13cd4153d67b043995c450c2013f2509e46b4d9567121a1c8c52107761560",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 6.3, App. C, Table 16, Table 17 (Windows H.264/AVC444 RDP N=105)"
+    },
+    {
+      "path": "ledgers/enterprise_session_bench_results.json",
+      "category": "ledgers",
+      "size_bytes": 249207,
+      "sha256": "28dd8f4390f0a31a6ca1daf38c2653dee052aea6d3c32ccaf7f31b0d3c41d232",
+      "original_sha256": "06d46231eb1c06b236a1474a6296b0dc7e5ae1680cdd6dc7a81d600d60b2a6b7",
+      "sanitization": "path_sanitized",
+      "paper_mapping": "Sec. 6.4, Table 15, Table 17 (EnterpriseSessionBench Auth-Chaos N=48)"
+    },
+    {
+      "path": "ledgers/esb_fault_d_v4_obsv2_ledger.json",
+      "category": "ledgers",
+      "size_bytes": 129683,
+      "sha256": "7a414c08935b8b4459c1ecd21dac25367344752eef65247b6ed84e525004529c",
+      "original_sha256": "7a414c08935b8b4459c1ecd21dac25367344752eef65247b6ed84e525004529c",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 6.4, Table 7, Fig. 4(b), Table 17 (Regime I SIGKILL Obs-v2 N=32 combined ledger)"
+    },
+    {
+      "path": "ledgers/esb_fault_d_v4_obsv2_set1_results.json",
+      "category": "ledgers",
+      "size_bytes": 99567,
+      "sha256": "ca3a12860a20428004485184bd2e0a920e0520925e76d1e2bcfc5f8114a42beb",
+      "original_sha256": "ca3a12860a20428004485184bd2e0a920e0520925e76d1e2bcfc5f8114a42beb",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 6.4, Table 7, Table 17 (Regime I SIGKILL Obs-v2 Set 1 N=16)"
+    },
+    {
+      "path": "ledgers/esb_fault_d_v4_obsv2_set2_results.json",
+      "category": "ledgers",
+      "size_bytes": 99463,
+      "sha256": "14254826a60fa76a61aeea4b3dff36ac988059fca5e262c598ae8df11707268b",
+      "original_sha256": "14254826a60fa76a61aeea4b3dff36ac988059fca5e262c598ae8df11707268b",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 6.4, Table 7, Table 17 (Regime I SIGKILL Obs-v2 Set 2 N=16)"
+    },
+    {
+      "path": "ledgers/regime3_e1_concurrent_results.json",
+      "category": "ledgers",
+      "size_bytes": 64618,
+      "sha256": "b9e2e0791a0c6a75ff47fef5464dd3e4ee882016502ebe6e8e6052a05d50f5eb",
+      "original_sha256": "b9e2e0791a0c6a75ff47fef5464dd3e4ee882016502ebe6e8e6052a05d50f5eb",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 6.4, Table 7, Fig. 4(c), Table 17 (Regime III E1 concurrent queue N=32)"
+    },
+    {
+      "path": "ledgers/regime3_e1_concurrent_arm0.jsonl",
+      "category": "ledgers",
+      "size_bytes": 149737,
+      "sha256": "b7a78d69942eaf7d3f3eddcc6112de03c3c583460de692ac1f0389811096d635",
+      "original_sha256": "b7a78d69942eaf7d3f3eddcc6112de03c3c583460de692ac1f0389811096d635",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 6.4, Table 7, Table 17 (Regime III E1 Arm 0 per-item log)"
+    },
+    {
+      "path": "ledgers/regime3_e1_concurrent_arm3.jsonl",
+      "category": "ledgers",
+      "size_bytes": 155192,
+      "sha256": "1d8f6b3974a9d91b076673e7dda57f35016cc2a029c86e953e0ac24fbb74599a",
+      "original_sha256": "1d8f6b3974a9d91b076673e7dda57f35016cc2a029c86e953e0ac24fbb74599a",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 6.4, Table 7, Table 17 (Regime III E1 Arm 3 per-item log)"
+    },
+    {
+      "path": "ledgers/regime3_e2_dropped_ack_results.json",
+      "category": "ledgers",
+      "size_bytes": 86429,
+      "sha256": "c861350362865dfc71a054f2b0f9b366ca277a58dc26d23a3be93aec7113fe79",
+      "original_sha256": "c861350362865dfc71a054f2b0f9b366ca277a58dc26d23a3be93aec7113fe79",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 6.4, Table 7, Fig. 4(c), Table 17 (Regime III E2 dropped-ack N=32)"
+    },
+    {
+      "path": "ledgers/regime3_e2_dropped_ack_arm0.jsonl",
+      "category": "ledgers",
+      "size_bytes": 146089,
+      "sha256": "e31ce1e57a4af44dd258140b1b09df658c6b77414d5c02d1eae18cf91d153e95",
+      "original_sha256": "e31ce1e57a4af44dd258140b1b09df658c6b77414d5c02d1eae18cf91d153e95",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 6.4, Table 7, Table 17 (Regime III E2 Arm 0 per-item log)"
+    },
+    {
+      "path": "ledgers/regime3_e2_dropped_ack_arm3.jsonl",
+      "category": "ledgers",
+      "size_bytes": 154704,
+      "sha256": "10295389f2bf39612ad4bae11f3a017502f95509650859811a6e9189fcb26863",
+      "original_sha256": "10295389f2bf39612ad4bae11f3a017502f95509650859811a6e9189fcb26863",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 6.4, Table 7, Table 17 (Regime III E2 Arm 3 per-item log)"
+    },
+    {
+      "path": "ledgers/regime3_automated_25pct_audit.json",
+      "category": "ledgers",
+      "size_bytes": 22944,
+      "sha256": "e0750c38c87e0507ab6883ca19015460299c55a5466e44c39d161fa2654f0535",
+      "original_sha256": "e0750c38c87e0507ab6883ca19015460299c55a5466e44c39d161fa2654f0535",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 6.4, Table 17 (Regime III automated 128/128 audit)"
+    },
+    {
+      "path": "ledgers/regime3_judge_spotcheck.json",
+      "category": "ledgers",
+      "size_bytes": 122146,
+      "sha256": "4b74333dca78057b056a53118ed3f299762b402eedf5a7155a462d6afa2bf3e9",
+      "original_sha256": "9f7ad35687ee79136e5a5508670af5c98c8818dcc7cb7fc703586200f8d2a9fd",
+      "sanitization": "path_sanitized",
+      "paper_mapping": "Sec. 6.4, Table 17 (Regime III 25% human screenshot spot-check)"
+    },
+    {
+      "path": "ledgers/mixed_fault_results.json",
+      "category": "ledgers",
+      "size_bytes": 74775,
+      "sha256": "01823a12ee52d1be2d3e016e33fb65ef250b932b757bc531d6be621b728fa4bf",
+      "original_sha256": "cc92fb16c068d983dfddc2b24a6cb670c91331d861d34da832ed19cdf4c49ba9",
+      "sanitization": "path_sanitized",
+      "paper_mapping": "Sec. 6.4, Table 17 (Mixed fault auxiliary audit)"
+    },
+    {
+      "path": "ledgers/esb_v1_live_n64_v2_results.json",
+      "category": "ledgers",
+      "size_bytes": 67756,
+      "sha256": "251adb9513a85c8ec3ec50f32c59a0efb0d935973a5121a24ad5b1c0ff497036",
+      "original_sha256": "332d31cf981ffe10bdd3e7a2762734961394d7fca6088d8b6432f4dc4581d54e",
+      "sanitization": "path_sanitized",
+      "paper_mapping": "Sec. 6.4, App. E, Table 17, Table 18 (Historical controls-only Fault D v1 N=64)"
+    },
+    {
+      "path": "ledgers/esb_fault_d_live_n16_v2_results.json",
+      "category": "ledgers",
+      "size_bytes": 57013,
+      "sha256": "40689d97932b261233bef4ac080d78ebbe70569c92e328acc60649f04b4ec8e0",
+      "original_sha256": "40689d97932b261233bef4ac080d78ebbe70569c92e328acc60649f04b4ec8e0",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 6.4, App. E, Table 17, Table 18 (Historical controls-only Fault D N=16)"
+    },
+    {
+      "path": "ledgers/esb_fault_d_v3_gpt62sol_results.json",
+      "category": "ledgers",
+      "size_bytes": 94860,
+      "sha256": "748be9a9cce7dcb2a0646b02d669e541aed81634180a3343af1b7ce5a1c5d8fd",
+      "original_sha256": "748be9a9cce7dcb2a0646b02d669e541aed81634180a3343af1b7ce5a1c5d8fd",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 6.4, App. E, Table 17, Table 18 (Historical controls-only Fault D v3 gpt-6.2-sol)"
+    },
+    {
+      "path": "ledgers/esb_fault_d_live_n16_v2_prompted_ledger.json",
+      "category": "ledgers",
+      "size_bytes": 54125,
+      "sha256": "ca6319875db45211fc30f5f9bf5e94b62f5d6d02c5536cc086506b8745ad3fb3",
+      "original_sha256": "ca6319875db45211fc30f5f9bf5e94b62f5d6d02c5536cc086506b8745ad3fb3",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 6.4, App. E, Table 17 (Controls-only retry-prompt diagnostic ledger N=16)"
+    },
+    {
+      "path": "ledgers/esb_fault_d_v3_gpt62sol_prompted_ledger.json",
+      "category": "ledgers",
+      "size_bytes": 62024,
+      "sha256": "be4d995c913dbee8bf5738b0f47c1f998cb49723510dde743868f17837ad8fda",
+      "original_sha256": "be4d995c913dbee8bf5738b0f47c1f998cb49723510dde743868f17837ad8fda",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 6.4, App. E, Table 17 (Controls-only retry-prompt diagnostic ledger gpt-6.2-sol)"
+    },
+    {
+      "path": "ledgers/dose_response_sim_results.json",
+      "category": "ledgers",
+      "size_bytes": 963297,
+      "sha256": "ca20024107c06863d2b3139352ed33af0ef27c4ba1c82fd6753efbcaf9771008",
+      "original_sha256": "ca20024107c06863d2b3139352ed33af0ef27c4ba1c82fd6753efbcaf9771008",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 3.5, Table 1, Fig. 2, Table 17 (4.5M-episode simulation ledger)"
+    },
+    {
+      "path": "ledgers/tla_liveness_and_trace_results.json",
+      "category": "ledgers",
+      "size_bytes": 14130,
+      "sha256": "1932c23b29420b2a096be1aeff2a58e134b24e460096a97853fc0e9a45455eea",
+      "original_sha256": "03a5a2d7fba2bec877d15e99d8d790293d6995d4af3b9afd54546050d95a32b7",
+      "sanitization": "path_sanitized",
+      "paper_mapping": "Sec. 5, Table 2, Table 17 (TLC2 safety/liveness & 96/96 trace conformance ledger)"
+    },
+    {
+      "path": "ledgers/tlc_scaled_output.txt",
+      "category": "ledgers",
+      "size_bytes": 14965,
+      "sha256": "54626324a849d089301f8a365acdf53f131cd320e754ade88f4764f057516a8b",
+      "original_sha256": "7225053fe2b14f407cf5dc931025805482aa020d75ec4009233f901321f538c9",
+      "sanitization": "path_sanitized",
+      "paper_mapping": "Sec. 5, Table 2, Table 17 (TLC2 safety run raw output: 3,414,491 distinct states)"
+    },
+    {
+      "path": "ledgers/tlc_liveness_output.txt",
+      "category": "ledgers",
+      "size_bytes": 2977,
+      "sha256": "8bf5a75ea3229c545641af3b98f606cf6a116ce73feda6c13735c3d72272bb5b",
+      "original_sha256": "d1ed6b7ade3141ced45c666a7721295bf8d6264b1c87f352de6b6b86b1142fe3",
+      "sanitization": "path_sanitized",
+      "paper_mapping": "Sec. 5, Table 2, Table 17 (TLC2 liveness run raw output: 466,871 distinct states)"
+    },
+    {
+      "path": "ledgers/tlc_noreserve_output.txt",
+      "category": "ledgers",
+      "size_bytes": 3898,
+      "sha256": "4879f7d92ffe2b09ad133e918c7eb1d118b6caa3f165b51655a9de08cfd4936e",
+      "original_sha256": "9f41453242298071e95d22ebeab08c7c4de57871dbc4d496757f3a732e53a222",
+      "sanitization": "path_sanitized",
+      "paper_mapping": "Sec. 5, Table 17 (TLC2 NoReserve negative-control 7-step counterexample)"
+    },
+    {
+      "path": "ledgers/exp_hetero_fleet_e1_results.json",
+      "category": "ledgers",
+      "size_bytes": 510,
+      "sha256": "03e0405c15f75fc84006b5cdbf72224122bccc0c704a91811f7f92aadd752ea6",
+      "original_sha256": "03e0405c15f75fc84006b5cdbf72224122bccc0c704a91811f7f92aadd752ea6",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 6.4, Table 6, Table 17 (Cross-language Python+TS HTTP fleet N=64)"
+    },
+    {
+      "path": "ledgers/exp_crash_zombie_1000_results.json",
+      "category": "ledgers",
+      "size_bytes": 5009,
+      "sha256": "9e805f79e6bae1a331fadf96ec1df839787d70a4787833134aaa9426e7ba5675",
+      "original_sha256": "9e805f79e6bae1a331fadf96ec1df839787d70a4787833134aaa9426e7ba5675",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 6.4, Table 6, Fig. 5(b), Table 17 (6-boundary crash/zombie suite N=1,002)"
+    },
+    {
+      "path": "ledgers/exp_writeonly_regime3_results.json",
+      "category": "ledgers",
+      "size_bytes": 21893,
+      "sha256": "3d286ee6e5b8199cfdee684bbd115e826f36930c4cc5c9c39b67250e17f08253",
+      "original_sha256": "3d286ee6e5b8199cfdee684bbd115e826f36930c4cc5c9c39b67250e17f08253",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 6.4, Table 6, Table 17 (Write-only portal N=32; note legacy model header string)"
+    },
+    {
+      "path": "ledgers/mixed_e2_opus_results.json",
+      "category": "ledgers",
+      "size_bytes": 89612,
+      "sha256": "729249b5e6417e94230978fc8781fc3cb36f997f2cd8dbded65bf868a8f2ebf3",
+      "original_sha256": "42b6edf8693838b535c266181a66f8f2b8dc332ba8962d0c7bca558f6f638ef1",
+      "sanitization": "path_sanitized",
+      "paper_mapping": "Sec. 6.4, Fig. 5(a), Table 17 (Mixed-World E2 Claude Opus N=32)"
+    },
+    {
+      "path": "ledgers/erpbench_verify_repair_gpt62sol_results.json",
+      "category": "ledgers",
+      "size_bytes": 275110,
+      "sha256": "a587811826a1c06425bea40809750dd988337401c4a2074bbfde1f1c44b552e1",
+      "original_sha256": "a83c6d87afb8638cfac62f2d9e6a0aefc271f8a241551fd2da6766f75af6f0f9",
+      "sanitization": "path_sanitized",
+      "paper_mapping": "Sec. 6.5, Table 8, Table 17 (3-arm ERPBench replication N=20)"
+    },
+    {
+      "path": "ledgers/live_held_constant_ablation.json",
+      "category": "ledgers",
+      "size_bytes": 141262,
+      "sha256": "47fd5c06588ab2be55677f26f9155c93a1930c64a84f173c0eb8441690cc410f",
+      "original_sha256": "47fd5c06588ab2be55677f26f9155c93a1930c64a84f173c0eb8441690cc410f",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 6.6, Table 9, Fig. 6(a), Table 17 (Held-constant 6-arm Docker ablation N=32)"
+    },
+    {
+      "path": "ledgers/live_doseresponse_results.json",
+      "category": "ledgers",
+      "size_bytes": 288867,
+      "sha256": "8f1e4a1d119a642449b727209c9f2abbca5fa3d44735803434f0b06de4ee1dd9",
+      "original_sha256": "8f1e4a1d119a642449b727209c9f2abbca5fa3d44735803434f0b06de4ee1dd9",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 6.6, Table 10, Fig. 6(b), Table 17 (Live dose-response N=20/point)"
+    },
+    {
+      "path": "ledgers/live_cross_model_parity.json",
+      "category": "ledgers",
+      "size_bytes": 26388,
+      "sha256": "0bcc6117c92fb89a91864a9fc8580bce29d19f10fdb772210b628d33aa9a08ff",
+      "original_sha256": "0bcc6117c92fb89a91864a9fc8580bce29d19f10fdb772210b628d33aa9a08ff",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 6.6, Table 11, Table 17 (Cross-model parity Claude vs gpt-6.2-sol N=32)"
+    },
+    {
+      "path": "ledgers/wave2_1_erpbench_6series_v2_results.json",
+      "category": "ledgers",
+      "size_bytes": 165671,
+      "sha256": "82762ea32d767795eb1b5853be5da98871f2b08b4caeff22119d65e5eb20ad27",
+      "original_sha256": "6fb83468d0e404f2fdc2389e195bcf0b9d4373f97f768486b7cc49afd4942818",
+      "sanitization": "path_sanitized",
+      "paper_mapping": "Sec. 6.5, Table 8, Table 17 (ERPBench original paired run N=20)"
+    },
+    {
+      "path": "ledgers/osharm_indep_full_results.json",
+      "category": "ledgers",
+      "size_bytes": 916023,
+      "sha256": "e6f561df142876aa2f7069863d2a0b66bfd46f31c17eccaa1d7c070acb4eaa79",
+      "original_sha256": "b2cf48aaae0f7a40787e5a4fac0ffb042b6b0f5de9b7b9e255e3c189e5c504b4",
+      "sanitization": "path_and_log_prefix_sanitized",
+      "paper_mapping": "Sec. 6.2, Sec. 6.5, Table 8, Fig. 3, Table 17 (OS-Harm independent-probes rerun N=20)"
+    },
+    {
+      "path": "ledgers/osharm_indep_full_analysis.json",
+      "category": "ledgers",
+      "size_bytes": 4879,
+      "sha256": "7a671bfa9d1f3a86aa3f1bc381c6a8e56b7ee08564ff029e1cc187dd5dd57015",
+      "original_sha256": "7a671bfa9d1f3a86aa3f1bc381c6a8e56b7ee08564ff029e1cc187dd5dd57015",
+      "sanitization": "byte_identical",
+      "paper_mapping": "Sec. 6.5, Table 8, Table 17 (OS-Harm independent-probes rerun summary stats)"
+    },
+    {
+      "path": "ledgers/wave2_servicenow_workarena_results.json",
+      "category": "ledgers",
+      "size_bytes": 142288,
+      "sha256": "a1c4a0d4b6e94cfe3c9bd083483e26fc79c57abcc794807aa5b371cc8b148e71",
+      "original_sha256": "aa1ef36ff0b6b0b239799c6609d2dc0d652be2f5d0b741a4fa8cefb776ad7968",
+      "sanitization": "path_sanitized",
+      "paper_mapping": "Sec. 6.5, Table 8, Table 17 (WorkArena ServiceNow N=15)"
+    },
+    {
+      "path": "ledgers/wave2_1_medharness_live_v2_results.json",
+      "category": "ledgers",
+      "size_bytes": 213855,
+      "sha256": "70177e45f3f9d06bbce9c5c77ba4478b3614ae2e2723add1938e22051856a1f7",
+      "original_sha256": "ff1b4ab09bdf4e2c85bec7f261458fab993e5a57e585b90395ffbb788c677d58",
+      "sanitization": "path_sanitized",
+      "paper_mapping": "Sec. 6.5, Table 8, Table 17 (MedHarnessBench v2 N=15)"
+    },
+    {
+      "path": "ledgers/wave2_1_winlap_live_desktop_v2_results.json",
+      "category": "ledgers",
+      "size_bytes": 133891,
+      "sha256": "df7d6210a7380517b9745810a969a111aadd89854441fcf08d74092c0dbabfff",
+      "original_sha256": "2dd30f6aea0d68188548cf81b5c0dad542c330c9029f48ba3ed89efb622ed503",
+      "sanitization": "path_sanitized",
+      "paper_mapping": "Sec. 6.5, Table 8, Table 17 (Re-hosted WAA desktop v2 N=12)"
+    },
+    {
+      "path": "ledgers/wave2_medharness_live_results.json",
+      "category": "ledgers",
+      "size_bytes": 126487,
+      "sha256": "a21db892a710dd91b35905c99e8ef7a4c015679c3bf7880be734caa2348b2c02",
+      "original_sha256": "4bbbe493430d04de0d5bb9498b34f4c383dcc484f55af673ab32884c5383b67a",
+      "sanitization": "path_sanitized",
+      "paper_mapping": "Sec. 6.5, Table 8, Table 17 (MedHarnessBench earlier wrapper N=15)"
+    },
+    {
+      "path": "ledgers/wave2_winlap_live_desktop_results.json",
+      "category": "ledgers",
+      "size_bytes": 103603,
+      "sha256": "c9babfa393e43e6a835efa1fca771369927173ae421d88ac3ac9f0eb0b38eeb3",
+      "original_sha256": "a9d6ae324f2eb59b4dd8fbc4fdf720aa9d9ee9c6d139bb46b9e795b0f939bc90",
+      "sanitization": "path_sanitized",
+      "paper_mapping": "Sec. 6.5, Table 8, Table 17 (Re-hosted WAA earlier wrapper N=12)"
+    },
+    {
+      "path": "ledgers/upstream_desktop_chaos_v2_results.json",
+      "category": "ledgers",
+      "size_bytes": 178723,
+      "sha256": "7ddc9f229d3b3c1b4157a665b5421da11a8c0911a13c057cebeed8c74101cb69",
+      "original_sha256": "646ad0e6b7921b98013e8f2e65a7a503a2db02ce46499f2f9b2a080b7c5f2d75",
+      "sanitization": "path_sanitized",
+      "paper_mapping": "Sec. 6.4, App. C, Table 16, Table 17 (DesktopChaosBench v2 N=25)"
+    },
+    {
+      "path": "ledgers/upstream_desktop_chaos_v3_6series_results.json",
+      "category": "ledgers",
+      "size_bytes": 67836,
+      "sha256": "c83b715b001c28935625f7af914d21c8c6c2bdb09f30ab639d3da09ae2da0936",
+      "original_sha256": "7134dfa693c47b74fabc55e6373c8dae0ed086597d88574f3e94ae6218da21d1",
+      "sanitization": "path_sanitized",
+      "paper_mapping": "Sec. 6.4, App. C, Table 16, Table 17 (DesktopChaosBench v3 6-series N=25)"
+    },
+    {
+      "path": "ledgers/upstream_extradup_results.json",
+      "category": "ledgers",
+      "size_bytes": 11528,
+      "sha256": "fa50f3ffa681782e82ca9827d8404bc2d8331087da76cbc7206a58da9949a58b",
+      "original_sha256": "9962c8143e88b2b559f46c8f286e2db6236522ccc4b2ce2ef69c2f4ba9cd0bcf",
+      "sanitization": "path_sanitized",
+      "paper_mapping": "Sec. 6.4, App. C, Table 16, Table 17 (ExtraDup N=28)"
+    }
+  ]
+}

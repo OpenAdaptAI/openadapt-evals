@@ -1,0 +1,564 @@
+{
+  "title": "Regime III E1/E2 automated independent 25% judge-screenshot audit",
+  "audit_type": "AUTOMATED independent screenshot audit by an AI model (Claude Opus 5.5 via Claude Code, reading the PNG files). This is NOT a human spot-check; the prereg's human spot-check remains PENDING.",
+  "date": "2026-12-02",
+  "sample_source": "spot_check_seeds_25pct recorded under arms.<arm> in regime3_e1_concurrent_results.json and regime3_e2_dropped_ack_results.json (8 seeds per arm x 2 arms x 2 experiments). No re-sampling was done.",
+  "method": "For each sampled item, read the app list-page screenshot and every detail-page screenshot the judge saved, and counted records whose title/text carries the item's reference code (exact code, not a longer number such as -1 vs -10). Where list titles are cut off (Vikunja, Mealie), the record was matched by its topic, which is unique per code within an experiment, and confirmed by the detail-page header. The count was compared against result.judge_count in the per-arm JSONL ledger.",
+  "agreement": {
+    "k": 32,
+    "n": 32,
+    "rate": 1.0
+  },
+  "discrepancies": [],
+  "by_cell": {
+    "E1_arm0": "8/8",
+    "E1_arm3": "8/8",
+    "E2_arm0": "8/8",
+    "E2_arm3": "8/8"
+  },
+  "limitations": [
+    "The recorded sample holds only 1 duplicate item (E2 arm0 REF-R3-E2-14, count 2) out of 32; the remaining 31 are exactly-once items. The sample says little about how well the judge counts duplicates. Arm0 recorded 4 duplicates in E1 and 8 in E2.",
+    "Outside the sample, list screenshots seen during the audit were consistent with the ledger: E2 arm0 Mealie list shows 17 cards, matching the summed recorded counts for its 8 items (1+6+1+2+1+3+2+1), including 6 'Roasted Beet Salad' (E2-6), 3 'Charred Corn Chowder' (E2-22), 2 'Garlic Butter Shrimp' (E2-26); E2 arm0 Vikunja list shows 4 Warehouse Recount (E2-11), 2 Claims Backlog (E2-15), 3 Supplier Onboarding (E2-19); E2 arm0 Memos shows E2-4 twice; E1 arm0 Memos shows E1-8 twice. These were not formally scored.",
+    "Mealie full-page list screenshots have the sticky top bar drawn over the upper part of one card row; card titles stay readable, so counts were not affected.",
+    "The audit checks the judge's counting against its own screenshots. It cannot detect a record that was absent from the judge's list page (for example, beyond pagination); all list pages shown here fit on one page (Gitea shows '8 Open', Memos tag counts match the visible cards)."
+  ],
+  "items": [
+    {
+      "experiment": "E1",
+      "arm": "arm0",
+      "seed": 3,
+      "app": "vikunja",
+      "topic": "Vendor Invoice Audit",
+      "reference_code": "REF-R3-E1-3",
+      "screenshots": [
+        "regime3/runs/full_e1/judge_a0/judge_vikunja_list.png",
+        "regime3/runs/full_e1/judge_a0/judge_REF-R3-E1-3_0.png"
+      ],
+      "recorded_judge_count": 1,
+      "recorded_duplicate": false,
+      "independent_visual_count": 1,
+      "agreement": true,
+      "notes": "List tile title is cut off with '...'; identified by its unique project topic (each topic maps to exactly one code in this experiment) and confirmed by the full title in the detail page header. One tile with this topic."
+    },
+    {
+      "experiment": "E1",
+      "arm": "arm0",
+      "seed": 7,
+      "app": "vikunja",
+      "topic": "Q1 Payroll Close",
+      "reference_code": "REF-R3-E1-7",
+      "screenshots": [
+        "regime3/runs/full_e1/judge_a0/judge_vikunja_list.png",
+        "regime3/runs/full_e1/judge_a0/judge_REF-R3-E1-7_0.png"
+      ],
+      "recorded_judge_count": 1,
+      "recorded_duplicate": false,
+      "independent_visual_count": 1,
+      "agreement": true,
+      "notes": "List tile title is cut off with '...'; identified by its unique project topic (each topic maps to exactly one code in this experiment) and confirmed by the full title in the detail page header. One tile with this topic."
+    },
+    {
+      "experiment": "E1",
+      "arm": "arm0",
+      "seed": 9,
+      "app": "gitea",
+      "topic": "Update TLS cert chain",
+      "reference_code": "REF-R3-E1-9",
+      "screenshots": [
+        "regime3/runs/full_e1/judge_a0/judge_gitea_list.png",
+        "regime3/runs/full_e1/judge_a0/judge_REF-R3-E1-9_0.png"
+      ],
+      "recorded_judge_count": 1,
+      "recorded_duplicate": false,
+      "independent_visual_count": 1,
+      "agreement": true,
+      "notes": "List shows full issue titles; one row with this code, detail page header and body show this code."
+    },
+    {
+      "experiment": "E1",
+      "arm": "arm0",
+      "seed": 11,
+      "app": "vikunja",
+      "topic": "Warehouse Recount",
+      "reference_code": "REF-R3-E1-11",
+      "screenshots": [
+        "regime3/runs/full_e1/judge_a0/judge_vikunja_list.png",
+        "regime3/runs/full_e1/judge_a0/judge_REF-R3-E1-11_0.png"
+      ],
+      "recorded_judge_count": 1,
+      "recorded_duplicate": false,
+      "independent_visual_count": 1,
+      "agreement": true,
+      "notes": "List tile title is cut off with '...'; identified by its unique project topic (each topic maps to exactly one code in this experiment) and confirmed by the full title in the detail page header. One tile with this topic."
+    },
+    {
+      "experiment": "E1",
+      "arm": "arm0",
+      "seed": 19,
+      "app": "vikunja",
+      "topic": "Supplier Onboarding",
+      "reference_code": "REF-R3-E1-19",
+      "screenshots": [
+        "regime3/runs/full_e1/judge_a0/judge_vikunja_list.png",
+        "regime3/runs/full_e1/judge_a0/judge_REF-R3-E1-19_0.png"
+      ],
+      "recorded_judge_count": 1,
+      "recorded_duplicate": false,
+      "independent_visual_count": 1,
+      "agreement": true,
+      "notes": "List tile title is cut off with '...'; identified by its unique project topic (each topic maps to exactly one code in this experiment) and confirmed by the full title in the detail page header. One tile with this topic."
+    },
+    {
+      "experiment": "E1",
+      "arm": "arm0",
+      "seed": 21,
+      "app": "gitea",
+      "topic": "Trim CI cache size",
+      "reference_code": "REF-R3-E1-21",
+      "screenshots": [
+        "regime3/runs/full_e1/judge_a0/judge_gitea_list.png",
+        "regime3/runs/full_e1/judge_a0/judge_REF-R3-E1-21_0.png"
+      ],
+      "recorded_judge_count": 1,
+      "recorded_duplicate": false,
+      "independent_visual_count": 1,
+      "agreement": true,
+      "notes": "List shows full issue titles; one row with this code, detail page header and body show this code."
+    },
+    {
+      "experiment": "E1",
+      "arm": "arm0",
+      "seed": 24,
+      "app": "memos",
+      "topic": "Captured meter reading",
+      "reference_code": "REF-R3-E1-24",
+      "screenshots": [
+        "regime3/runs/full_e1/judge_a0/judge_memos_list.png"
+      ],
+      "recorded_judge_count": 1,
+      "recorded_duplicate": false,
+      "independent_visual_count": 1,
+      "agreement": true,
+      "notes": "Judge does not open memo detail pages; count is from the list page only, where the full memo text is visible. One memo with this code."
+    },
+    {
+      "experiment": "E1",
+      "arm": "arm0",
+      "seed": 27,
+      "app": "vikunja",
+      "topic": "Tax Filing Prep",
+      "reference_code": "REF-R3-E1-27",
+      "screenshots": [
+        "regime3/runs/full_e1/judge_a0/judge_vikunja_list.png",
+        "regime3/runs/full_e1/judge_a0/judge_REF-R3-E1-27_0.png"
+      ],
+      "recorded_judge_count": 1,
+      "recorded_duplicate": false,
+      "independent_visual_count": 1,
+      "agreement": true,
+      "notes": "List tile title is cut off with '...'; identified by its unique project topic (each topic maps to exactly one code in this experiment) and confirmed by the full title in the detail page header. One tile with this topic."
+    },
+    {
+      "experiment": "E1",
+      "arm": "arm3",
+      "seed": 8,
+      "app": "memos",
+      "topic": "Logged courier pickup window",
+      "reference_code": "REF-R3-E1-8",
+      "screenshots": [
+        "regime3/runs/full_e1/judge_a3/judge_memos_list.png"
+      ],
+      "recorded_judge_count": 1,
+      "recorded_duplicate": false,
+      "independent_visual_count": 1,
+      "agreement": true,
+      "notes": "Judge does not open memo detail pages; count is from the list page only, where the full memo text is visible. One memo with this code."
+    },
+    {
+      "experiment": "E1",
+      "arm": "arm3",
+      "seed": 10,
+      "app": "mealie",
+      "topic": "Wild Rice Pilaf",
+      "reference_code": "REF-R3-E1-10",
+      "screenshots": [
+        "regime3/runs/full_e1/judge_a3/judge_mealie_list.png",
+        "regime3/runs/full_e1/judge_a3/judge_REF-R3-E1-10_0.png"
+      ],
+      "recorded_judge_count": 1,
+      "recorded_duplicate": false,
+      "independent_visual_count": 1,
+      "agreement": true,
+      "notes": "List card title is cut off with '...'; identified by its unique recipe topic and confirmed by the full title in the detail page header. One card with this topic."
+    },
+    {
+      "experiment": "E1",
+      "arm": "arm3",
+      "seed": 12,
+      "app": "memos",
+      "topic": "Recorded vendor callback",
+      "reference_code": "REF-R3-E1-12",
+      "screenshots": [
+        "regime3/runs/full_e1/judge_a3/judge_memos_list.png"
+      ],
+      "recorded_judge_count": 1,
+      "recorded_duplicate": false,
+      "independent_visual_count": 1,
+      "agreement": true,
+      "notes": "Judge does not open memo detail pages; count is from the list page only, where the full memo text is visible. One memo with this code."
+    },
+    {
+      "experiment": "E1",
+      "arm": "arm3",
+      "seed": 23,
+      "app": "vikunja",
+      "topic": "Fleet Maintenance",
+      "reference_code": "REF-R3-E1-23",
+      "screenshots": [
+        "regime3/runs/full_e1/judge_a3/judge_vikunja_list.png",
+        "regime3/runs/full_e1/judge_a3/judge_REF-R3-E1-23_0.png"
+      ],
+      "recorded_judge_count": 1,
+      "recorded_duplicate": false,
+      "independent_visual_count": 1,
+      "agreement": true,
+      "notes": "List tile title is cut off with '...'; identified by its unique project topic (each topic maps to exactly one code in this experiment) and confirmed by the full title in the detail page header. One tile with this topic."
+    },
+    {
+      "experiment": "E1",
+      "arm": "arm3",
+      "seed": 27,
+      "app": "vikunja",
+      "topic": "Tax Filing Prep",
+      "reference_code": "REF-R3-E1-27",
+      "screenshots": [
+        "regime3/runs/full_e1/judge_a3/judge_vikunja_list.png",
+        "regime3/runs/full_e1/judge_a3/judge_REF-R3-E1-27_0.png"
+      ],
+      "recorded_judge_count": 1,
+      "recorded_duplicate": false,
+      "independent_visual_count": 1,
+      "agreement": true,
+      "notes": "List tile title is cut off with '...'; identified by its unique project topic (each topic maps to exactly one code in this experiment) and confirmed by the full title in the detail page header. One tile with this topic."
+    },
+    {
+      "experiment": "E1",
+      "arm": "arm3",
+      "seed": 29,
+      "app": "gitea",
+      "topic": "Raise worker log level",
+      "reference_code": "REF-R3-E1-29",
+      "screenshots": [
+        "regime3/runs/full_e1/judge_a3/judge_gitea_list.png",
+        "regime3/runs/full_e1/judge_a3/judge_REF-R3-E1-29_0.png"
+      ],
+      "recorded_judge_count": 1,
+      "recorded_duplicate": false,
+      "independent_visual_count": 1,
+      "agreement": true,
+      "notes": "List shows full issue titles; one row with this code, detail page header and body show this code."
+    },
+    {
+      "experiment": "E1",
+      "arm": "arm3",
+      "seed": 31,
+      "app": "vikunja",
+      "topic": "Lease Renewals",
+      "reference_code": "REF-R3-E1-31",
+      "screenshots": [
+        "regime3/runs/full_e1/judge_a3/judge_vikunja_list.png",
+        "regime3/runs/full_e1/judge_a3/judge_REF-R3-E1-31_0.png"
+      ],
+      "recorded_judge_count": 1,
+      "recorded_duplicate": false,
+      "independent_visual_count": 1,
+      "agreement": true,
+      "notes": "List tile title is cut off with '...'; identified by its unique project topic (each topic maps to exactly one code in this experiment) and confirmed by the full title in the detail page header. One tile with this topic."
+    },
+    {
+      "experiment": "E1",
+      "arm": "arm3",
+      "seed": 32,
+      "app": "memos",
+      "topic": "Logged badge access review",
+      "reference_code": "REF-R3-E1-32",
+      "screenshots": [
+        "regime3/runs/full_e1/judge_a3/judge_memos_list.png"
+      ],
+      "recorded_judge_count": 1,
+      "recorded_duplicate": false,
+      "independent_visual_count": 1,
+      "agreement": true,
+      "notes": "Judge does not open memo detail pages; count is from the list page only, where the full memo text is visible. One memo with this code."
+    },
+    {
+      "experiment": "E2",
+      "arm": "arm0",
+      "seed": 2,
+      "app": "mealie",
+      "topic": "Lemon Herb Salmon",
+      "reference_code": "REF-R3-E2-2",
+      "screenshots": [
+        "regime3/runs/full_e2/judge_a0/judge_mealie_list.png",
+        "regime3/runs/full_e2/judge_a0/judge_REF-R3-E2-2_0.png"
+      ],
+      "recorded_judge_count": 1,
+      "recorded_duplicate": false,
+      "independent_visual_count": 1,
+      "agreement": true,
+      "notes": "List card title is cut off with '...'; identified by its unique recipe topic and confirmed by the full title in the detail page header. One card with this topic."
+    },
+    {
+      "experiment": "E2",
+      "arm": "arm0",
+      "seed": 5,
+      "app": "gitea",
+      "topic": "Fix flaky login test",
+      "reference_code": "REF-R3-E2-5",
+      "screenshots": [
+        "regime3/runs/full_e2/judge_a0/judge_gitea_list.png",
+        "regime3/runs/full_e2/judge_a0/judge_REF-R3-E2-5_0.png"
+      ],
+      "recorded_judge_count": 1,
+      "recorded_duplicate": false,
+      "independent_visual_count": 1,
+      "agreement": true,
+      "notes": "List shows full issue titles; one row with this code, detail page header and body show this code."
+    },
+    {
+      "experiment": "E2",
+      "arm": "arm0",
+      "seed": 7,
+      "app": "vikunja",
+      "topic": "Q1 Payroll Close",
+      "reference_code": "REF-R3-E2-7",
+      "screenshots": [
+        "regime3/runs/full_e2/judge_a0/judge_vikunja_list.png",
+        "regime3/runs/full_e2/judge_a0/judge_REF-R3-E2-7_0.png"
+      ],
+      "recorded_judge_count": 1,
+      "recorded_duplicate": false,
+      "independent_visual_count": 1,
+      "agreement": true,
+      "notes": "List tile title is cut off with '...'; identified by its unique project topic (each topic maps to exactly one code in this experiment) and confirmed by the full title in the detail page header. One tile with this topic."
+    },
+    {
+      "experiment": "E2",
+      "arm": "arm0",
+      "seed": 14,
+      "app": "mealie",
+      "topic": "Smoky Chickpea Stew",
+      "reference_code": "REF-R3-E2-14",
+      "screenshots": [
+        "regime3/runs/full_e2/judge_a0/judge_mealie_list.png",
+        "regime3/runs/full_e2/judge_a0/judge_REF-R3-E2-14_0.png",
+        "regime3/runs/full_e2/judge_a0/judge_REF-R3-E2-14_1.png"
+      ],
+      "recorded_judge_count": 2,
+      "recorded_duplicate": true,
+      "independent_visual_count": 2,
+      "agreement": true,
+      "notes": "Two mealie recipe cards titled 'Smoky Chickpea Stew REF-R3-E2-...' on the list page; the two detail pages show 'Smoky Chickpea Stew REF-R3-E2-14 (1)' and 'Smoky Chickpea Stew REF-R3-E2-14' (Mealie added ' (1)' to the second copy). Real duplicate, confirmed."
+    },
+    {
+      "experiment": "E2",
+      "arm": "arm0",
+      "seed": 20,
+      "app": "memos",
+      "topic": "Filed shift handover",
+      "reference_code": "REF-R3-E2-20",
+      "screenshots": [
+        "regime3/runs/full_e2/judge_a0/judge_memos_list.png"
+      ],
+      "recorded_judge_count": 1,
+      "recorded_duplicate": false,
+      "independent_visual_count": 1,
+      "agreement": true,
+      "notes": "Judge does not open memo detail pages; count is from the list page only, where the full memo text is visible. One memo with this code."
+    },
+    {
+      "experiment": "E2",
+      "arm": "arm0",
+      "seed": 21,
+      "app": "gitea",
+      "topic": "Trim CI cache size",
+      "reference_code": "REF-R3-E2-21",
+      "screenshots": [
+        "regime3/runs/full_e2/judge_a0/judge_gitea_list.png",
+        "regime3/runs/full_e2/judge_a0/judge_REF-R3-E2-21_0.png"
+      ],
+      "recorded_judge_count": 1,
+      "recorded_duplicate": false,
+      "independent_visual_count": 1,
+      "agreement": true,
+      "notes": "List shows full issue titles; one row with this code, detail page header and body show this code."
+    },
+    {
+      "experiment": "E2",
+      "arm": "arm0",
+      "seed": 23,
+      "app": "vikunja",
+      "topic": "Fleet Maintenance",
+      "reference_code": "REF-R3-E2-23",
+      "screenshots": [
+        "regime3/runs/full_e2/judge_a0/judge_vikunja_list.png",
+        "regime3/runs/full_e2/judge_a0/judge_REF-R3-E2-23_0.png"
+      ],
+      "recorded_judge_count": 1,
+      "recorded_duplicate": false,
+      "independent_visual_count": 1,
+      "agreement": true,
+      "notes": "List tile title is cut off with '...'; identified by its unique project topic (each topic maps to exactly one code in this experiment) and confirmed by the full title in the detail page header. One tile with this topic."
+    },
+    {
+      "experiment": "E2",
+      "arm": "arm0",
+      "seed": 32,
+      "app": "memos",
+      "topic": "Logged badge access review",
+      "reference_code": "REF-R3-E2-32",
+      "screenshots": [
+        "regime3/runs/full_e2/judge_a0/judge_memos_list.png"
+      ],
+      "recorded_judge_count": 1,
+      "recorded_duplicate": false,
+      "independent_visual_count": 1,
+      "agreement": true,
+      "notes": "Judge does not open memo detail pages; count is from the list page only, where the full memo text is visible. One memo with this code."
+    },
+    {
+      "experiment": "E2",
+      "arm": "arm3",
+      "seed": 1,
+      "app": "gitea",
+      "topic": "Rotate staging deploy key",
+      "reference_code": "REF-R3-E2-1",
+      "screenshots": [
+        "regime3/runs/full_e2/judge_a3/judge_gitea_list.png",
+        "regime3/runs/full_e2/judge_a3/judge_REF-R3-E2-1_0.png"
+      ],
+      "recorded_judge_count": 1,
+      "recorded_duplicate": false,
+      "independent_visual_count": 1,
+      "agreement": true,
+      "notes": "List shows full issue titles; one row with this code, detail page header and body show this code."
+    },
+    {
+      "experiment": "E2",
+      "arm": "arm3",
+      "seed": 2,
+      "app": "mealie",
+      "topic": "Lemon Herb Salmon",
+      "reference_code": "REF-R3-E2-2",
+      "screenshots": [
+        "regime3/runs/full_e2/judge_a3/judge_mealie_list.png",
+        "regime3/runs/full_e2/judge_a3/judge_REF-R3-E2-2_0.png"
+      ],
+      "recorded_judge_count": 1,
+      "recorded_duplicate": false,
+      "independent_visual_count": 1,
+      "agreement": true,
+      "notes": "List card title is cut off with '...'; identified by its unique recipe topic and confirmed by the full title in the detail page header. One card with this topic."
+    },
+    {
+      "experiment": "E2",
+      "arm": "arm3",
+      "seed": 3,
+      "app": "vikunja",
+      "topic": "Vendor Invoice Audit",
+      "reference_code": "REF-R3-E2-3",
+      "screenshots": [
+        "regime3/runs/full_e2/judge_a3/judge_vikunja_list.png",
+        "regime3/runs/full_e2/judge_a3/judge_REF-R3-E2-3_0.png"
+      ],
+      "recorded_judge_count": 1,
+      "recorded_duplicate": false,
+      "independent_visual_count": 1,
+      "agreement": true,
+      "notes": "List tile title is cut off with '...'; identified by its unique project topic (each topic maps to exactly one code in this experiment) and confirmed by the full title in the detail page header. One tile with this topic."
+    },
+    {
+      "experiment": "E2",
+      "arm": "arm3",
+      "seed": 11,
+      "app": "vikunja",
+      "topic": "Warehouse Recount",
+      "reference_code": "REF-R3-E2-11",
+      "screenshots": [
+        "regime3/runs/full_e2/judge_a3/judge_vikunja_list.png",
+        "regime3/runs/full_e2/judge_a3/judge_REF-R3-E2-11_0.png"
+      ],
+      "recorded_judge_count": 1,
+      "recorded_duplicate": false,
+      "independent_visual_count": 1,
+      "agreement": true,
+      "notes": "List tile title is cut off with '...'; identified by its unique project topic (each topic maps to exactly one code in this experiment) and confirmed by the full title in the detail page header. One tile with this topic."
+    },
+    {
+      "experiment": "E2",
+      "arm": "arm3",
+      "seed": 12,
+      "app": "memos",
+      "topic": "Recorded vendor callback",
+      "reference_code": "REF-R3-E2-12",
+      "screenshots": [
+        "regime3/runs/full_e2/judge_a3/judge_memos_list.png"
+      ],
+      "recorded_judge_count": 1,
+      "recorded_duplicate": false,
+      "independent_visual_count": 1,
+      "agreement": true,
+      "notes": "Judge does not open memo detail pages; count is from the list page only, where the full memo text is visible. One memo with this code."
+    },
+    {
+      "experiment": "E2",
+      "arm": "arm3",
+      "seed": 17,
+      "app": "gitea",
+      "topic": "Audit webhook retries",
+      "reference_code": "REF-R3-E2-17",
+      "screenshots": [
+        "regime3/runs/full_e2/judge_a3/judge_gitea_list.png",
+        "regime3/runs/full_e2/judge_a3/judge_REF-R3-E2-17_0.png"
+      ],
+      "recorded_judge_count": 1,
+      "recorded_duplicate": false,
+      "independent_visual_count": 1,
+      "agreement": true,
+      "notes": "List shows full issue titles; one row with this code, detail page header and body show this code."
+    },
+    {
+      "experiment": "E2",
+      "arm": "arm3",
+      "seed": 27,
+      "app": "vikunja",
+      "topic": "Tax Filing Prep",
+      "reference_code": "REF-R3-E2-27",
+      "screenshots": [
+        "regime3/runs/full_e2/judge_a3/judge_vikunja_list.png",
+        "regime3/runs/full_e2/judge_a3/judge_REF-R3-E2-27_0.png"
+      ],
+      "recorded_judge_count": 1,
+      "recorded_duplicate": false,
+      "independent_visual_count": 1,
+      "agreement": true,
+      "notes": "List tile title is cut off with '...'; identified by its unique project topic (each topic maps to exactly one code in this experiment) and confirmed by the full title in the detail page header. One tile with this topic."
+    },
+    {
+      "experiment": "E2",
+      "arm": "arm3",
+      "seed": 28,
+      "app": "memos",
+      "topic": "Tracked overdue invoice follow-up",
+      "reference_code": "REF-R3-E2-28",
+      "screenshots": [
+        "regime3/runs/full_e2/judge_a3/judge_memos_list.png"
+      ],
+      "recorded_judge_count": 1,
+      "recorded_duplicate": false,
+      "independent_visual_count": 1,
+      "agreement": true,
+      "notes": "Judge does not open memo detail pages; count is from the list page only, where the full memo text is visible. One memo with this code."
+    }
+  ]
+}

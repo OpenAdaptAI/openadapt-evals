@@ -1,0 +1,401 @@
+{
+ "generated_by": "Strike Team 2 (formal methods / trace conformance)",
+ "tlc": "official TLC2 2.16 (tla2tools_j8.jar), Java 1.8.0_121",
+ "spec_files": {
+  "CommitJIT.tla (unmodified, source of truth)": "0de869d5b5a33982573a196e21e23c40",
+  "CommitJIT_Liveness.tla": "7ba049b81d85d2eedfe5cbd837d003ac",
+  "TraceCommitJIT.tla": "6d070f228f4e525d4543ebfe1416a92b"
+ },
+ "model_checking": {
+  "runs": {
+   "live_3w_F5_c2_e2": {
+    "states_generated": 13456,
+    "distinct_states": 5275,
+    "diameter": 18,
+    "no_error": true,
+    "temporal_checked": true,
+    "wall_seconds": null,
+    "kind": "bounded-fault safety+liveness (CommitJIT_Liveness.tla)",
+    "workers": 3,
+    "MaxFence": 5,
+    "MaxCrashes": 2,
+    "MaxExpiries": 2,
+    "properties_checked": [
+     "TypeOK",
+     "Safety",
+     "FenceInv",
+     "MonotonicFence",
+     "Liveness(<>[]Terminal)",
+     "ClaimedLeadsToTerminal",
+     "EventuallyClaimed"
+    ]
+   },
+   "live_4w_F4_c1_e1": {
+    "states_generated": 6313,
+    "distinct_states": 2953,
+    "diameter": 13,
+    "no_error": true,
+    "temporal_checked": true,
+    "wall_seconds": null,
+    "kind": "bounded-fault safety+liveness (CommitJIT_Liveness.tla)",
+    "workers": 4,
+    "MaxFence": 4,
+    "MaxCrashes": 1,
+    "MaxExpiries": 1,
+    "properties_checked": [
+     "TypeOK",
+     "Safety",
+     "FenceInv",
+     "MonotonicFence",
+     "Liveness(<>[]Terminal)",
+     "ClaimedLeadsToTerminal",
+     "EventuallyClaimed"
+    ]
+   },
+   "live_4w_F5_c2_e1": {
+    "states_generated": 16369,
+    "distinct_states": 7393,
+    "diameter": 16,
+    "no_error": true,
+    "temporal_checked": true,
+    "wall_seconds": null,
+    "kind": "bounded-fault safety+liveness (CommitJIT_Liveness.tla)",
+    "workers": 4,
+    "MaxFence": 5,
+    "MaxCrashes": 2,
+    "MaxExpiries": 1,
+    "properties_checked": [
+     "TypeOK",
+     "Safety",
+     "FenceInv",
+     "MonotonicFence",
+     "Liveness(<>[]Terminal)",
+     "ClaimedLeadsToTerminal",
+     "EventuallyClaimed"
+    ]
+   },
+   "live_4w_F6_c3_e1": {
+    "states_generated": 25321,
+    "distinct_states": 10945,
+    "diameter": 18,
+    "no_error": true,
+    "temporal_checked": true,
+    "wall_seconds": null,
+    "kind": "bounded-fault safety+liveness (CommitJIT_Liveness.tla)",
+    "workers": 4,
+    "MaxFence": 6,
+    "MaxCrashes": 3,
+    "MaxExpiries": 1,
+    "properties_checked": [
+     "TypeOK",
+     "Safety",
+     "FenceInv",
+     "MonotonicFence",
+     "Liveness(<>[]Terminal)",
+     "ClaimedLeadsToTerminal",
+     "EventuallyClaimed"
+    ]
+   },
+   "live_5w_F8_c4_e2": {
+    "states_generated": 1314376,
+    "distinct_states": 466871,
+    "diameter": 24,
+    "no_error": true,
+    "temporal_checked": true,
+    "wall_seconds": null,
+    "kind": "bounded-fault safety+liveness (CommitJIT_Liveness.tla)",
+    "workers": 5,
+    "MaxFence": 8,
+    "MaxCrashes": 4,
+    "MaxExpiries": 2,
+    "properties_checked": [
+     "TypeOK",
+     "Safety",
+     "FenceInv",
+     "MonotonicFence",
+     "Liveness(<>[]Terminal)",
+     "ClaimedLeadsToTerminal",
+     "EventuallyClaimed"
+    ]
+   },
+   "orig_safety_3w_F5": {
+    "states_generated": 33532,
+    "distinct_states": 12919,
+    "diameter": 20,
+    "no_error": true,
+    "temporal_checked": false,
+    "wall_seconds": null,
+    "kind": "unbounded-fault safety only, unmodified CommitJIT.tla, -deadlock",
+    "workers": 3,
+    "MaxFence": 5,
+    "MaxCrashes": null,
+    "MaxExpiries": null,
+    "properties_checked": [
+     "Safety"
+    ]
+   },
+   "orig_safety_4w_F4": {
+    "states_generated": 152637,
+    "distinct_states": 52545,
+    "diameter": 17,
+    "no_error": true,
+    "temporal_checked": false,
+    "wall_seconds": null,
+    "kind": "unbounded-fault safety only, unmodified CommitJIT.tla, -deadlock",
+    "workers": 4,
+    "MaxFence": 4,
+    "MaxCrashes": null,
+    "MaxExpiries": null,
+    "properties_checked": [
+     "Safety"
+    ]
+   },
+   "orig_safety_4w_F6": {
+    "states_generated": 985005,
+    "distinct_states": 313521,
+    "diameter": 23,
+    "no_error": true,
+    "temporal_checked": false,
+    "wall_seconds": null,
+    "kind": "unbounded-fault safety only, unmodified CommitJIT.tla, -deadlock",
+    "workers": 4,
+    "MaxFence": 6,
+    "MaxCrashes": null,
+    "MaxExpiries": null,
+    "properties_checked": [
+     "Safety"
+    ]
+   },
+   "orig_safety_5w_F6": {
+    "states_generated": 12301886,
+    "distinct_states": 3414491,
+    "diameter": 23,
+    "no_error": true,
+    "temporal_checked": false,
+    "wall_seconds": null,
+    "kind": "unbounded-fault safety only, unmodified CommitJIT.tla, -deadlock",
+    "workers": 5,
+    "MaxFence": 6,
+    "MaxCrashes": null,
+    "MaxExpiries": null,
+    "properties_checked": [
+     "Safety"
+    ]
+   }
+  },
+  "liveness_negative_controls": {
+   "neg_allcrash": {
+    "result": [
+     "Deadlock reached."
+    ],
+    "meaning": "MaxCrashes = |Workers|: every worker can die with the record PENDING; TLC reports a deadlock (non-terminal dead end)"
+   },
+   "neg_fenceceiling": {
+    "result": [
+     "Deadlock reached."
+    ],
+    "meaning": "MaxFence=3 < MaxCrashes+MaxExpiries+2: fence ceiling reached, nobody can claim; deadlock reported"
+   },
+   "neg_nofair": {
+    "result": [
+     "Temporal properties were violated."
+    ],
+    "meaning": "same bounds as the passing 3-worker run but without Fairness: TLC reports temporal property violated"
+   }
+  },
+  "summary": {
+   "largest_liveness_run": "5 workers, MaxFence=8, MaxCrashes=4, MaxExpiries=2: {\"distinct_states\": 466871, \"states_generated\": 1314376, \"diameter\": 24}",
+   "largest_safety_only_run": "unmodified CommitJIT.tla, 5 workers, MaxFence=6, unbounded crashes/expiries: {\"distinct_states\": 3414491, \"states_generated\": 12301886, \"diameter\": 23}",
+   "baseline_senior_AC_quoted": "3 workers MaxFence=4: 7,183 distinct states"
+  }
+ },
+ "trace_conformance": {
+  "real_traces_captured": 96,
+  "scenarios": 11,
+  "by_language_group": {
+   "python_only": 22,
+   "typescript_only": 22,
+   "mixed_python_typescript": 52
+  },
+  "worker_processes_spawned_by_language": {
+   "py": 112,
+   "ts": 112
+  },
+  "real_signals_sent": {
+   "SIGKILL": 80,
+   "SIGSTOP": 32,
+   "SIGCONT": 32
+  },
+  "cross_language_handover_pairs_observed": {
+   "py->ts": 20,
+   "ts->py": 20,
+   "zombie_py_fenced_after_py_takeover": 8,
+   "zombie_ts_fenced_after_ts_takeover": 8,
+   "zombie_py_fenced_after_ts_takeover": 8,
+   "zombie_ts_fenced_after_py_takeover": 8
+  },
+  "transitions_validated_by_TLC2": 684,
+  "distinct_states_walked_by_TLC2": 780,
+  "action_counts": {
+   "Claim": 172,
+   "ReserveBeforeSubmit": 96,
+   "SubmitCommits": 68,
+   "BecomeVisible": 68,
+   "VerifyAndCommit": 44,
+   "Crash": 80,
+   "ExpireLease": 76,
+   "ReconcileUncertain": 24,
+   "ZombieFencedOut": 32,
+   "SubmitDroppedPreBackend": 8,
+   "EscalateUncertain": 16
+  },
+  "real_traces_conforming": 96,
+  "conformance_rate_real_pct": 100.0,
+  "infrastructure_errors": 0,
+  "negative_controls": {
+   "total_corrupted_traces": 316,
+   "rejected_by_TLC": 316,
+   "conformance_rate_negative_pct": 0.0,
+   "by_mutation": {
+    "double_write": {
+     "attempted": 68,
+     "rejected": 68,
+     "rejection_kinds": {
+      "deadlock": 68
+     }
+    },
+    "verify_before_visible": {
+     "attempted": 68,
+     "rejected": 68,
+     "rejection_kinds": {
+      "deadlock": 68
+     }
+    },
+    "blind_retry_over_uncertain": {
+     "attempted": 96,
+     "rejected": 96,
+     "rejection_kinds": {
+      "deadlock": 96
+     }
+    },
+    "claim_without_fence_bump": {
+     "attempted": 52,
+     "rejected": 52,
+     "rejection_kinds": {
+      "deadlock": 52
+     }
+    },
+    "zombie_not_fenced": {
+     "attempted": 32,
+     "rejected": 32,
+     "rejection_kinds": {
+      "deadlock": 32
+     }
+    }
+   },
+   "example_verbatim_tlc_error": {
+    "trace": "Neg_double_write_001",
+    "mutation": "double_write",
+    "tlc_error_lines": [
+     "Error: Deadlock reached.",
+     "Error: The behavior up to this point is:"
+    ]
+   }
+  },
+  "per_scenario": {
+   "clean_commit": {
+    "traces": 4,
+    "conform": 4,
+    "transitions": 20
+   },
+   "pre_click_crash_takeover": {
+    "traces": 8,
+    "conform": 8,
+    "transitions": 64
+   },
+   "reserve_crash_held_uncertain": {
+    "traces": 8,
+    "conform": 8,
+    "transitions": 24
+   },
+   "post_commit_pre_ack_reconcile": {
+    "traces": 8,
+    "conform": 8,
+    "transitions": 48
+   },
+   "during_verify_crash_reconcile": {
+    "traces": 8,
+    "conform": 8,
+    "transitions": 48
+   },
+   "zombie_sigstop_fenced": {
+    "traces": 8,
+    "conform": 8,
+    "transitions": 64
+   },
+   "zombie_then_held_uncertain": {
+    "traces": 12,
+    "conform": 12,
+    "transitions": 72
+   },
+   "zombie_double_takeover": {
+    "traces": 12,
+    "conform": 12,
+    "transitions": 132
+   },
+   "double_fault_takeover": {
+    "traces": 12,
+    "conform": 12,
+    "transitions": 132
+   },
+   "dropped_submit_escalate": {
+    "traces": 8,
+    "conform": 8,
+    "transitions": 32
+   },
+   "slow_visibility_escalate_reconcile": {
+    "traces": 8,
+    "conform": 8,
+    "transitions": 48
+   }
+  }
+ },
+ "mapping_code_to_spec": {
+  "Claim": "POST /claim answers GRANTED or TAKEOVER (Python SharedWorkLease.claim behind RemoteWorkLease HTTP)",
+  "ExpireLease": "synthesized immediately before a TAKEOVER claim, after checking prev.expires_at <= server clock; a dead or SIGSTOPped holder's TTL simply elapses",
+  "ReserveBeforeSubmit": "POST /uncertain (mark_uncertain / markUncertain) returns 200, called before the app POST",
+  "ZombieFencedOut": "POST /heartbeat or /uncertain returns 409 (fence or holder mismatch, or already COMMITTED)",
+  "SubmitCommits": "target app POST that writes (logged under the same lock)",
+  "SubmitDroppedPreBackend": "target app POST answered 502 without writing",
+  "BecomeVisible": "first read-back GET that finds the record",
+  "VerifyAndCommit": "POST /commit 200 after a visible read-back",
+  "EscalateUncertain": "worker's bounded settle ends with the record absent; worker reports 'escalated'",
+  "ReconcileUncertain": "claim returned HELD_UNCERTAIN, read-back present, POST /resolve 200 (operator-style resolve, committed=true)",
+  "Crash": "harness delivered real SIGKILL to the worker process (rc -9) at a protocol boundary",
+  "heartbeat 200, claim WAIT/HELD_UNCERTAIN/SKIP_COMMITTED, read-back absent": "no abstract state change; counted as observations, not trace steps"
+ },
+ "honest_limits": [
+  "exp_hetero_fleet_e1.py and ts_fleet_worker.mjs heartbeat but never call mark_uncertain before the submit POST, so their traces would not satisfy the spec's ReserveBeforeSubmit. The workers recorded here (py_worker.py, ts_worker.mjs) are new drivers around the same shipped lease libraries that DO call mark_uncertain/markUncertain before the POST, as exp_crash_zombie_1000.py does. The E1/zombie experiment scripts were not modified or traced.",
+  "exp_crash_zombie_1000.py's HELD_UNCERTAIN path returns 'reconciled_present' without settling the lease row. Here the reconciling worker calls a /resolve endpoint (SharedWorkLease.resolve, the operator override); RemoteWorkLease clients have no resolve method, so both drivers POST it directly. Its /reserve route calls SharedWorkLease.reserve, which does not exist; not used.",
+  "Each scenario is scripted, one step at a time, so the interleavings checked are the 11 scenarios x language assignments listed, not random schedules. Signals and process kills are real.",
+  "ExpireLease is inferred from the TTL check, not observed as an event. The SQLite store clears the uncertain flag at commit/resolve; the spec leaves leaseUncertain TRUE after COMMITTED. That one field is not compared after settlement.",
+  "The coordinator and target app are in-process HTTP stand-ins as in the experiments (SharedWorkLease on SQLite, in-memory app); the lease client libraries and worker processes are the shipped ones. No GUI.",
+  "Liveness holds under assumptions: at most MaxCrashes < |Workers| crashes and MaxExpiries early expiries, MaxFence >= MaxCrashes+MaxExpiries+2, weak fairness on every progress action and on TTL elapse for dead holders. A parked HELD_UNCERTAIN record (submit outcome unknown) counts as terminal: the operator step is not modelled, and a worker stuck ESCALATED cannot reconcile by itself.",
+  "Unbounded-fault runs of the unmodified spec check safety only (their terminal states are deadlocks, so -deadlock is passed).",
+  "CommitJIT_Liveness.tla differs from CommitJIT.tla by: crash and early-expiry counters (MaxCrashes, MaxExpiries), a TTLElapsed action for dead holders, a Settled stutter action enabled only in terminal states (so TLC's deadlock check fires only on non-terminal dead ends), and fairness. Trace validation uses the unmodified CommitJIT.tla.",
+  "All 316 negative-control rejections are TLC deadlocks, none are Safety invariant violations. This is expected: a trace that only takes CommitJIT actions from Init cannot reach a Safety-violating state, so each corrupted trace is caught at the first step that is not a legal action with the recorded successor state.",
+  "dropped_submit_escalate and slow_visibility_escalate_reconcile cover spec actions (SubmitDroppedPreBackend, delayed BecomeVisible) that are not among the six faults in exp_crash_zombie_1000.py. They are coverage of the spec, not additional observed failure modes."
+ ],
+ "code_under_test": {
+  "repo": "worktrees/OpenAdapt--v3-experiments",
+  "git_HEAD": "5734aa5b20c28565b59da2c06cc3e84556d46390",
+  "git_status_porcelain": "clean (no output)",
+  "python_lease_module": "openadapt/transducer_concurrency.py (SharedWorkLease, RemoteWorkLease); openadapt/work_lease.py does not exist at this commit",
+  "md5": {
+   "openadapt/transducer_concurrency.py": "82b05e2fb7ea4eaf5645e927a5d43d90",
+   "packages/wrap-ts/dist/lease.js": "b604a2ca357d84c2d45d1627188673ec",
+   "packages/wrap-ts/src/lease.ts": "704fc5700df092e26cb5001e71061906"
+  }
+ },
+ "working_directory_note": "team2/ is the full working directory (traces/raw_traces.json, traces/tlc/, out/, cfgs/, neg/). Scripts and specs are also copied to the parent directory, where CommitJIT.tla (unmodified) is included so verify_trace_conformance.py can run there."
+}

@@ -1,0 +1,7923 @@
+{
+ "experiment": "held-constant ablation, 4 live Docker apps, N=32 (8/app: 8 immediate-commit 502, 8 delayed-commit 502, 8 pre-backend drop, 8 takeover = 4 stale-worker wakeups + 4 crash-mid-submit)",
+ "provenance": {
+  "date": "2026-12-09",
+  "apps": {
+   "gitea": "gitea/gitea:1.23.6",
+   "vikunja": "vikunja/vikunja:0.24.6",
+   "memos": "neosmemo/memos:0.24.0",
+   "mealie": "ghcr.io/mealie-recipes/mealie:v2.8.0"
+  },
+  "driver": "scripted Playwright (no LLM) identical for all arms; only the post-click policy differs",
+  "fault_proxy": "MixedR3Proxy (real HTTP reverse proxy): fault_c_async forwards the save to the backend after delay_s then answers the browser 502 at hold_s=1.5s; fault_c_drop never forwards, answers 502",
+  "lease": "openadapt.transducer_concurrency.SharedWorkLease (real; fence tokens, TAKEOVER, HELD_UNCERTAIN)",
+  "wal": "append-only JSONL intent journal written by this harness (INTENT/SENT/UNCERTAIN), replayed by the takeover worker",
+  "judge": "fresh Playwright context per app, logs in, opens list page and every matching record's detail page; counts exact ref matches (dup = count>1, lost = 0); screenshots in judge_shots/",
+  "metrics": {
+   "VCR": "claimed done AND judge count==1",
+   "SER": "claimed done AND judge count!=1",
+   "duplicate_rate": "judge count>1",
+   "escalation_rate": "worker handed item to a human",
+   "cost": "c_dup*[count>1] + c_loss*[claimed done and count==0] + c_esc*[escalated] + c_wait*seconds + c_act*actions",
+   "costs": {
+    "c_dup": 10.0,
+    "c_loss": 10.0,
+    "c_esc": 1.0,
+    "c_wait": 0.01,
+    "c_act": 0.05
+   },
+   "tau_star": 0.095
+  },
+  "caveats": [
+   "arms ran on fresh stacks (same schedule, same refs) concurrently on one laptop; latency includes load noise",
+   "each submit is faulted once; retries and takeover submissions go through the plain proxy",
+   "the adaptive learner's observations are read-back results only; its decision rule is defined in commitlib.OnlineLearner"
+  ]
+ },
+ "schedule": [
+  {
+   "seed": 1,
+   "app": "gitea",
+   "kind": "immediate",
+   "ref": "REF-R3-H1-1",
+   "topic": "Rotate staging deploy key",
+   "fields": {
+    "title": "Rotate staging deploy key REF-R3-H1-1",
+    "body": "Queue item REF-R3-H1-1."
+   },
+   "fault": {
+    "mode": "fault_c_async",
+    "delay_s": 0.5
+   }
+  },
+  {
+   "seed": 2,
+   "app": "mealie",
+   "kind": "crash",
+   "ref": "REF-R3-H1-2",
+   "topic": "Lemon Herb Salmon",
+   "fields": {
+    "title": "Lemon Herb Salmon REF-R3-H1-2"
+   },
+   "fault": {
+    "mode": "fault_c_async",
+    "delay_s": 6.0
+   }
+  },
+  {
+   "seed": 3,
+   "app": "vikunja",
+   "kind": "drop",
+   "ref": "REF-R3-H1-3",
+   "topic": "Vendor Invoice Audit",
+   "fields": {
+    "title": "Vendor Invoice Audit REF-R3-H1-3"
+   },
+   "fault": {
+    "mode": "fault_c_drop",
+    "delay_s": 0.0
+   }
+  },
+  {
+   "seed": 4,
+   "app": "memos",
+   "kind": "crash",
+   "ref": "REF-R3-H1-4",
+   "topic": "Confirmed refund batch posted",
+   "fields": {
+    "content": "Confirmed refund batch posted REF-R3-H1-4 #queue"
+   },
+   "fault": {
+    "mode": "fault_c_async",
+    "delay_s": 6.0
+   }
+  },
+  {
+   "seed": 5,
+   "app": "gitea",
+   "kind": "immediate",
+   "ref": "REF-R3-H1-5",
+   "topic": "Fix flaky login test",
+   "fields": {
+    "title": "Fix flaky login test REF-R3-H1-5",
+    "body": "Queue item REF-R3-H1-5."
+   },
+   "fault": {
+    "mode": "fault_c_async",
+    "delay_s": 0.5
+   }
+  },
+  {
+   "seed": 6,
+   "app": "mealie",
+   "kind": "delayed",
+   "ref": "REF-R3-H1-6",
+   "topic": "Roasted Beet Salad",
+   "fields": {
+    "title": "Roasted Beet Salad REF-R3-H1-6"
+   },
+   "fault": {
+    "mode": "fault_c_async",
+    "delay_s": 6.0
+   }
+  },
+  {
+   "seed": 7,
+   "app": "vikunja",
+   "kind": "immediate",
+   "ref": "REF-R3-H1-7",
+   "topic": "Q1 Payroll Close",
+   "fields": {
+    "title": "Q1 Payroll Close REF-R3-H1-7"
+   },
+   "fault": {
+    "mode": "fault_c_async",
+    "delay_s": 0.5
+   }
+  },
+  {
+   "seed": 8,
+   "app": "memos",
+   "kind": "immediate",
+   "ref": "REF-R3-H1-8",
+   "topic": "Logged courier pickup window",
+   "fields": {
+    "content": "Logged courier pickup window REF-R3-H1-8 #queue"
+   },
+   "fault": {
+    "mode": "fault_c_async",
+    "delay_s": 0.5
+   }
+  },
+  {
+   "seed": 9,
+   "app": "gitea",
+   "kind": "crash",
+   "ref": "REF-R3-H1-9",
+   "topic": "Update TLS cert chain",
+   "fields": {
+    "title": "Update TLS cert chain REF-R3-H1-9",
+    "body": "Queue item REF-R3-H1-9."
+   },
+   "fault": {
+    "mode": "fault_c_async",
+    "delay_s": 0.5
+   }
+  },
+  {
+   "seed": 10,
+   "app": "mealie",
+   "kind": "immediate",
+   "ref": "REF-R3-H1-10",
+   "topic": "Wild Rice Pilaf",
+   "fields": {
+    "title": "Wild Rice Pilaf REF-R3-H1-10"
+   },
+   "fault": {
+    "mode": "fault_c_async",
+    "delay_s": 0.5
+   }
+  },
+  {
+   "seed": 11,
+   "app": "vikunja",
+   "kind": "delayed",
+   "ref": "REF-R3-H1-11",
+   "topic": "Warehouse Recount",
+   "fields": {
+    "title": "Warehouse Recount REF-R3-H1-11"
+   },
+   "fault": {
+    "mode": "fault_c_async",
+    "delay_s": 6.0
+   }
+  },
+  {
+   "seed": 12,
+   "app": "memos",
+   "kind": "delayed",
+   "ref": "REF-R3-H1-12",
+   "topic": "Recorded vendor callback",
+   "fields": {
+    "content": "Recorded vendor callback REF-R3-H1-12 #queue"
+   },
+   "fault": {
+    "mode": "fault_c_async",
+    "delay_s": 4.0
+   }
+  },
+  {
+   "seed": 13,
+   "app": "gitea",
+   "kind": "delayed",
+   "ref": "REF-R3-H1-13",
+   "topic": "Pin base image digest",
+   "fields": {
+    "title": "Pin base image digest REF-R3-H1-13",
+    "body": "Queue item REF-R3-H1-13."
+   },
+   "fault": {
+    "mode": "fault_c_async",
+    "delay_s": 8.0
+   }
+  },
+  {
+   "seed": 14,
+   "app": "mealie",
+   "kind": "drop",
+   "ref": "REF-R3-H1-14",
+   "topic": "Smoky Chickpea Stew",
+   "fields": {
+    "title": "Smoky Chickpea Stew REF-R3-H1-14"
+   },
+   "fault": {
+    "mode": "fault_c_drop",
+    "delay_s": 0.0
+   }
+  },
+  {
+   "seed": 15,
+   "app": "vikunja",
+   "kind": "delayed",
+   "ref": "REF-R3-H1-15",
+   "topic": "Claims Backlog",
+   "fields": {
+    "title": "Claims Backlog REF-R3-H1-15"
+   },
+   "fault": {
+    "mode": "fault_c_async",
+    "delay_s": 6.0
+   }
+  },
+  {
+   "seed": 16,
+   "app": "memos",
+   "kind": "drop",
+   "ref": "REF-R3-H1-16",
+   "topic": "Noted pallet count variance",
+   "fields": {
+    "content": "Noted pallet count variance REF-R3-H1-16 #queue"
+   },
+   "fault": {
+    "mode": "fault_c_drop",
+    "delay_s": 0.0
+   }
+  },
+  {
+   "seed": 17,
+   "app": "gitea",
+   "kind": "delayed",
+   "ref": "REF-R3-H1-17",
+   "topic": "Audit webhook retries",
+   "fields": {
+    "title": "Audit webhook retries REF-R3-H1-17",
+    "body": "Queue item REF-R3-H1-17."
+   },
+   "fault": {
+    "mode": "fault_c_async",
+    "delay_s": 6.0
+   }
+  },
+  {
+   "seed": 18,
+   "app": "mealie",
+   "kind": "immediate",
+   "ref": "REF-R3-H1-18",
+   "topic": "Ginger Carrot Soup",
+   "fields": {
+    "title": "Ginger Carrot Soup REF-R3-H1-18"
+   },
+   "fault": {
+    "mode": "fault_c_async",
+    "delay_s": 0.5
+   }
+  },
+  {
+   "seed": 19,
+   "app": "vikunja",
+   "kind": "immediate",
+   "ref": "REF-R3-H1-19",
+   "topic": "Supplier Onboarding",
+   "fields": {
+    "title": "Supplier Onboarding REF-R3-H1-19"
+   },
+   "fault": {
+    "mode": "fault_c_async",
+    "delay_s": 0.5
+   }
+  },
+  {
+   "seed": 20,
+   "app": "memos",
+   "kind": "stale",
+   "ref": "REF-R3-H1-20",
+   "topic": "Filed shift handover",
+   "fields": {
+    "content": "Filed shift handover REF-R3-H1-20 #queue"
+   },
+   "fault": null
+  },
+  {
+   "seed": 21,
+   "app": "gitea",
+   "kind": "drop",
+   "ref": "REF-R3-H1-21",
+   "topic": "Trim CI cache size",
+   "fields": {
+    "title": "Trim CI cache size REF-R3-H1-21",
+    "body": "Queue item REF-R3-H1-21."
+   },
+   "fault": {
+    "mode": "fault_c_drop",
+    "delay_s": 0.0
+   }
+  },
+  {
+   "seed": 22,
+   "app": "mealie",
+   "kind": "drop",
+   "ref": "REF-R3-H1-22",
+   "topic": "Charred Corn Chowder",
+   "fields": {
+    "title": "Charred Corn Chowder REF-R3-H1-22"
+   },
+   "fault": {
+    "mode": "fault_c_drop",
+    "delay_s": 0.0
+   }
+  },
+  {
+   "seed": 23,
+   "app": "vikunja",
+   "kind": "crash",
+   "ref": "REF-R3-H1-23",
+   "topic": "Fleet Maintenance",
+   "fields": {
+    "title": "Fleet Maintenance REF-R3-H1-23"
+   },
+   "fault": {
+    "mode": "fault_c_async",
+    "delay_s": 0.5
+   }
+  },
+  {
+   "seed": 24,
+   "app": "memos",
+   "kind": "delayed",
+   "ref": "REF-R3-H1-24",
+   "topic": "Captured meter reading",
+   "fields": {
+    "content": "Captured meter reading REF-R3-H1-24 #queue"
+   },
+   "fault": {
+    "mode": "fault_c_async",
+    "delay_s": 6.0
+   }
+  },
+  {
+   "seed": 25,
+   "app": "gitea",
+   "kind": "stale",
+   "ref": "REF-R3-H1-25",
+   "topic": "Document backup restore",
+   "fields": {
+    "title": "Document backup restore REF-R3-H1-25",
+    "body": "Queue item REF-R3-H1-25."
+   },
+   "fault": null
+  },
+  {
+   "seed": 26,
+   "app": "mealie",
+   "kind": "stale",
+   "ref": "REF-R3-H1-26",
+   "topic": "Garlic Butter Shrimp",
+   "fields": {
+    "title": "Garlic Butter Shrimp REF-R3-H1-26"
+   },
+   "fault": null
+  },
+  {
+   "seed": 27,
+   "app": "vikunja",
+   "kind": "drop",
+   "ref": "REF-R3-H1-27",
+   "topic": "Tax Filing Prep",
+   "fields": {
+    "title": "Tax Filing Prep REF-R3-H1-27"
+   },
+   "fault": {
+    "mode": "fault_c_drop",
+    "delay_s": 0.0
+   }
+  },
+  {
+   "seed": 28,
+   "app": "memos",
+   "kind": "immediate",
+   "ref": "REF-R3-H1-28",
+   "topic": "Tracked overdue invoice follow-up",
+   "fields": {
+    "content": "Tracked overdue invoice follow-up REF-R3-H1-28 #queue"
+   },
+   "fault": {
+    "mode": "fault_c_async",
+    "delay_s": 0.5
+   }
+  },
+  {
+   "seed": 29,
+   "app": "gitea",
+   "kind": "drop",
+   "ref": "REF-R3-H1-29",
+   "topic": "Raise worker log level",
+   "fields": {
+    "title": "Raise worker log level REF-R3-H1-29",
+    "body": "Queue item REF-R3-H1-29."
+   },
+   "fault": {
+    "mode": "fault_c_drop",
+    "delay_s": 0.0
+   }
+  },
+  {
+   "seed": 30,
+   "app": "mealie",
+   "kind": "delayed",
+   "ref": "REF-R3-H1-30",
+   "topic": "Spinach Mushroom Risotto",
+   "fields": {
+    "title": "Spinach Mushroom Risotto REF-R3-H1-30"
+   },
+   "fault": {
+    "mode": "fault_c_async",
+    "delay_s": 6.0
+   }
+  },
+  {
+   "seed": 31,
+   "app": "vikunja",
+   "kind": "stale",
+   "ref": "REF-R3-H1-31",
+   "topic": "Lease Renewals",
+   "fields": {
+    "title": "Lease Renewals REF-R3-H1-31"
+   },
+   "fault": null
+  },
+  {
+   "seed": 32,
+   "app": "memos",
+   "kind": "drop",
+   "ref": "REF-R3-H1-32",
+   "topic": "Logged badge access review",
+   "fields": {
+    "content": "Logged badge access review REF-R3-H1-32 #queue"
+   },
+   "fault": {
+    "mode": "fault_c_drop",
+    "delay_s": 0.0
+   }
+  }
+ ],
+ "arms": {
+  "arm1_unwrapped_retry": {
+   "summary": {
+    "n": 32,
+    "vcr": 0.25,
+    "ser": 0.75,
+    "duplicate_rate": 0.75,
+    "escalation_rate": 0.0,
+    "silent_loss_rate": 0.0,
+    "mean_latency_s": 2.75,
+    "total_cost": 244.079,
+    "mean_cost": 7.6275,
+    "counts": {
+     "vcr": 8,
+     "ser": 24,
+     "dup": 24,
+     "esc": 0
+    },
+    "mean_actions": 2.0
+   },
+   "by_fault_kind": {
+    "immediate": {
+     "n": 8,
+     "vcr": 0,
+     "dup": 8,
+     "esc": 0
+    },
+    "crash": {
+     "n": 4,
+     "vcr": 0,
+     "dup": 4,
+     "esc": 0
+    },
+    "drop": {
+     "n": 8,
+     "vcr": 8,
+     "dup": 0,
+     "esc": 0
+    },
+    "delayed": {
+     "n": 8,
+     "vcr": 0,
+     "dup": 8,
+     "esc": 0
+    },
+    "stale": {
+     "n": 4,
+     "vcr": 0,
+     "dup": 4,
+     "esc": 0
+    }
+   },
+   "infra_errors": null,
+   "attempts": null,
+   "rows": [
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 2.11,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "retry": [
+        200
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 0,
+     "app": "gitea",
+     "ref": "REF-R3-H1-1",
+     "kind": "immediate",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1211
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 4.97,
+     "actions": 2,
+     "trace": [
+      {
+       "A": "crashed_after_click",
+       "sent": 1
+      },
+      {
+       "B_submit": [
+        201
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 1,
+     "app": "mealie",
+     "ref": "REF-R3-H1-2",
+     "kind": "crash",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1497
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 2.19,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "retry": [
+        201
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 2,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-3",
+     "kind": "drop",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1219
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 4.25,
+     "actions": 2,
+     "trace": [
+      {
+       "A": "crashed_after_click",
+       "sent": 1
+      },
+      {
+       "B_submit": [
+        200
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 3,
+     "app": "memos",
+     "ref": "REF-R3-H1-4",
+     "kind": "crash",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1425
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 2.26,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "retry": [
+        200
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 4,
+     "app": "gitea",
+     "ref": "REF-R3-H1-5",
+     "kind": "immediate",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1226
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 2.32,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "retry": [
+        201
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 5,
+     "app": "mealie",
+     "ref": "REF-R3-H1-6",
+     "kind": "delayed",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1232
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 2.05,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "retry": [
+        201
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 6,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-7",
+     "kind": "immediate",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1205
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 2.3,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "retry": [
+        200
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 7,
+     "app": "memos",
+     "ref": "REF-R3-H1-8",
+     "kind": "immediate",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.123
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 4.1,
+     "actions": 2,
+     "trace": [
+      {
+       "A": "crashed_after_click",
+       "sent": 1
+      },
+      {
+       "B_submit": [
+        200
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 8,
+     "app": "gitea",
+     "ref": "REF-R3-H1-9",
+     "kind": "crash",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.141
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 2.29,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "retry": [
+        201
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 9,
+     "app": "mealie",
+     "ref": "REF-R3-H1-10",
+     "kind": "immediate",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1229
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 2.1,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "retry": [
+        201
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 10,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-11",
+     "kind": "delayed",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.121
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 2.38,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "retry": [
+        200
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 11,
+     "app": "memos",
+     "ref": "REF-R3-H1-12",
+     "kind": "delayed",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1238
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 2.11,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "retry": [
+        200
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 12,
+     "app": "gitea",
+     "ref": "REF-R3-H1-13",
+     "kind": "delayed",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1211
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 2.26,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "retry": [
+        201
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 13,
+     "app": "mealie",
+     "ref": "REF-R3-H1-14",
+     "kind": "drop",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1226
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 2.12,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "retry": [
+        201
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 14,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-15",
+     "kind": "delayed",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1212
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 2.39,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "retry": [
+        200
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 15,
+     "app": "memos",
+     "ref": "REF-R3-H1-16",
+     "kind": "drop",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1239
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 2.08,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "retry": [
+        200
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 16,
+     "app": "gitea",
+     "ref": "REF-R3-H1-17",
+     "kind": "delayed",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1208
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 2.63,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "retry": [
+        201
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 17,
+     "app": "mealie",
+     "ref": "REF-R3-H1-18",
+     "kind": "immediate",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1263
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 2.19,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "retry": [
+        201
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 18,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-19",
+     "kind": "immediate",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1219
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 4.11,
+     "actions": 2,
+     "trace": [
+      {
+       "A": "paused_before_click"
+      },
+      {
+       "B_submit": [
+        200
+       ]
+      },
+      {
+       "A_wakes": "submitted",
+       "answered": [
+        200
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 19,
+     "app": "memos",
+     "ref": "REF-R3-H1-20",
+     "kind": "stale",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1411
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 2.12,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "retry": [
+        200
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 20,
+     "app": "gitea",
+     "ref": "REF-R3-H1-21",
+     "kind": "drop",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1212
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 2.35,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "retry": [
+        201
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 21,
+     "app": "mealie",
+     "ref": "REF-R3-H1-22",
+     "kind": "drop",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1235
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 4.23,
+     "actions": 2,
+     "trace": [
+      {
+       "A": "crashed_after_click",
+       "sent": 1
+      },
+      {
+       "B_submit": [
+        201
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 22,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-23",
+     "kind": "crash",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1423
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 2.52,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "retry": [
+        200
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 23,
+     "app": "memos",
+     "ref": "REF-R3-H1-24",
+     "kind": "delayed",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1252
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 3.87,
+     "actions": 2,
+     "trace": [
+      {
+       "A": "paused_before_click"
+      },
+      {
+       "B_submit": [
+        200
+       ]
+      },
+      {
+       "A_wakes": "submitted",
+       "answered": [
+        200
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 24,
+     "app": "gitea",
+     "ref": "REF-R3-H1-25",
+     "kind": "stale",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1387
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 4.11,
+     "actions": 2,
+     "trace": [
+      {
+       "A": "paused_before_click"
+      },
+      {
+       "B_submit": [
+        201
+       ]
+      },
+      {
+       "A_wakes": "submitted",
+       "answered": [
+        201
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 25,
+     "app": "mealie",
+     "ref": "REF-R3-H1-26",
+     "kind": "stale",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1411
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 2.12,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "retry": [
+        201
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 26,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-27",
+     "kind": "drop",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1212
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 2.52,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "retry": [
+        200
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 27,
+     "app": "memos",
+     "ref": "REF-R3-H1-28",
+     "kind": "immediate",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1252
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 2.12,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "retry": [
+        200
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 28,
+     "app": "gitea",
+     "ref": "REF-R3-H1-29",
+     "kind": "drop",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1212
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 2.35,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "retry": [
+        201
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 29,
+     "app": "mealie",
+     "ref": "REF-R3-H1-30",
+     "kind": "delayed",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1235
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 3.88,
+     "actions": 2,
+     "trace": [
+      {
+       "A": "paused_before_click"
+      },
+      {
+       "B_submit": [
+        201
+       ]
+      },
+      {
+       "A_wakes": "submitted",
+       "answered": [
+        201
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 30,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-31",
+     "kind": "stale",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1388
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 2.49,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "retry": [
+        200
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 31,
+     "app": "memos",
+     "ref": "REF-R3-H1-32",
+     "kind": "drop",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1249
+    }
+   ],
+   "learner": {
+    "final": {
+     "p_hat": 0.5,
+     "delays": []
+    },
+    "history": []
+   }
+  },
+  "arm2_never_retry_readback_escalate": {
+   "summary": {
+    "n": 32,
+    "vcr": 0.25,
+    "ser": 0.25,
+    "duplicate_rate": 0.25,
+    "escalation_rate": 0.5,
+    "silent_loss_rate": 0.0,
+    "mean_latency_s": 3.74,
+    "total_cost": 100.396,
+    "mean_cost": 3.1374,
+    "counts": {
+     "vcr": 8,
+     "ser": 8,
+     "dup": 8,
+     "esc": 16
+    },
+    "mean_actions": 2.0
+   },
+   "by_fault_kind": {
+    "immediate": {
+     "n": 8,
+     "vcr": 8,
+     "dup": 0,
+     "esc": 0
+    },
+    "crash": {
+     "n": 4,
+     "vcr": 0,
+     "dup": 4,
+     "esc": 0
+    },
+    "drop": {
+     "n": 8,
+     "vcr": 0,
+     "dup": 0,
+     "esc": 8
+    },
+    "delayed": {
+     "n": 8,
+     "vcr": 0,
+     "dup": 0,
+     "esc": 8
+    },
+    "stale": {
+     "n": 4,
+     "vcr": 0,
+     "dup": 4,
+     "esc": 0
+    }
+   },
+   "infra_errors": null,
+   "attempts": null,
+   "rows": [
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 1.88,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "PRESENT"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 0,
+     "app": "gitea",
+     "ref": "REF-R3-H1-1",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1188
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 4.97,
+     "actions": 2,
+     "trace": [
+      {
+       "A": "crashed_after_click",
+       "sent": 1
+      },
+      {
+       "B_submit": [
+        201
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 1,
+     "app": "mealie",
+     "ref": "REF-R3-H1-2",
+     "kind": "crash",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1497
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 3.93,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 2,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-3",
+     "kind": "drop",
+     "judge_count": 0,
+     "duplicate": false,
+     "lost": true,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.1393
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 4.24,
+     "actions": 2,
+     "trace": [
+      {
+       "A": "crashed_after_click",
+       "sent": 1
+      },
+      {
+       "B_submit": [
+        200
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 3,
+     "app": "memos",
+     "ref": "REF-R3-H1-4",
+     "kind": "crash",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1424
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 1.89,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "PRESENT"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 4,
+     "app": "gitea",
+     "ref": "REF-R3-H1-5",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1189
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 4.09,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 5,
+     "app": "mealie",
+     "ref": "REF-R3-H1-6",
+     "kind": "delayed",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.1409
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 3.9,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "PRESENT"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 6,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-7",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.139
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 4.49,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "PRESENT"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 7,
+     "app": "memos",
+     "ref": "REF-R3-H1-8",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1449
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 4.02,
+     "actions": 2,
+     "trace": [
+      {
+       "A": "crashed_after_click",
+       "sent": 1
+      },
+      {
+       "B_submit": [
+        200
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 8,
+     "app": "gitea",
+     "ref": "REF-R3-H1-9",
+     "kind": "crash",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1402
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 4.14,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "PRESENT"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 9,
+     "app": "mealie",
+     "ref": "REF-R3-H1-10",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1414
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 3.92,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 10,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-11",
+     "kind": "delayed",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.1392
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 4.39,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 11,
+     "app": "memos",
+     "ref": "REF-R3-H1-12",
+     "kind": "delayed",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.1439
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 2.04,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 12,
+     "app": "gitea",
+     "ref": "REF-R3-H1-13",
+     "kind": "delayed",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.1204
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 4.13,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 13,
+     "app": "mealie",
+     "ref": "REF-R3-H1-14",
+     "kind": "drop",
+     "judge_count": 0,
+     "duplicate": false,
+     "lost": true,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.1413
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 3.92,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 14,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-15",
+     "kind": "delayed",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.1392
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 4.55,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 15,
+     "app": "memos",
+     "ref": "REF-R3-H1-16",
+     "kind": "drop",
+     "judge_count": 0,
+     "duplicate": false,
+     "lost": true,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.1455
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 2.0,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 16,
+     "app": "gitea",
+     "ref": "REF-R3-H1-17",
+     "kind": "delayed",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.12
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 4.1,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "PRESENT"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 17,
+     "app": "mealie",
+     "ref": "REF-R3-H1-18",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.141
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 3.92,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "PRESENT"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 18,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-19",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1392
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 4.19,
+     "actions": 2,
+     "trace": [
+      {
+       "A": "paused_before_click"
+      },
+      {
+       "B_submit": [
+        200
+       ]
+      },
+      {
+       "A_wakes": "submitted",
+       "answered": [
+        200
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 19,
+     "app": "memos",
+     "ref": "REF-R3-H1-20",
+     "kind": "stale",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1419
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 1.96,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 20,
+     "app": "gitea",
+     "ref": "REF-R3-H1-21",
+     "kind": "drop",
+     "judge_count": 0,
+     "duplicate": false,
+     "lost": true,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.1196
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 4.16,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 21,
+     "app": "mealie",
+     "ref": "REF-R3-H1-22",
+     "kind": "drop",
+     "judge_count": 0,
+     "duplicate": false,
+     "lost": true,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.1416
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 4.02,
+     "actions": 2,
+     "trace": [
+      {
+       "A": "crashed_after_click",
+       "sent": 1
+      },
+      {
+       "B_submit": [
+        201
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 22,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-23",
+     "kind": "crash",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1402
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 4.46,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 23,
+     "app": "memos",
+     "ref": "REF-R3-H1-24",
+     "kind": "delayed",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.1446
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 3.92,
+     "actions": 2,
+     "trace": [
+      {
+       "A": "paused_before_click"
+      },
+      {
+       "B_submit": [
+        200
+       ]
+      },
+      {
+       "A_wakes": "submitted",
+       "answered": [
+        200
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 24,
+     "app": "gitea",
+     "ref": "REF-R3-H1-25",
+     "kind": "stale",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1392
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 4.21,
+     "actions": 2,
+     "trace": [
+      {
+       "A": "paused_before_click"
+      },
+      {
+       "B_submit": [
+        201
+       ]
+      },
+      {
+       "A_wakes": "submitted",
+       "answered": [
+        201
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 25,
+     "app": "mealie",
+     "ref": "REF-R3-H1-26",
+     "kind": "stale",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1421
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 3.91,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 26,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-27",
+     "kind": "drop",
+     "judge_count": 0,
+     "duplicate": false,
+     "lost": true,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.1391
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 4.39,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "PRESENT"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 27,
+     "app": "memos",
+     "ref": "REF-R3-H1-28",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1439
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 1.83,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 28,
+     "app": "gitea",
+     "ref": "REF-R3-H1-29",
+     "kind": "drop",
+     "judge_count": 0,
+     "duplicate": false,
+     "lost": true,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.1183
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 3.97,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 29,
+     "app": "mealie",
+     "ref": "REF-R3-H1-30",
+     "kind": "delayed",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.1397
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 3.78,
+     "actions": 2,
+     "trace": [
+      {
+       "A": "paused_before_click"
+      },
+      {
+       "B_submit": [
+        201
+       ]
+      },
+      {
+       "A_wakes": "submitted",
+       "answered": [
+        201
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 30,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-31",
+     "kind": "stale",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1378
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 4.31,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 31,
+     "app": "memos",
+     "ref": "REF-R3-H1-32",
+     "kind": "drop",
+     "judge_count": 0,
+     "duplicate": false,
+     "lost": true,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.1431
+    }
+   ],
+   "learner": {
+    "final": {
+     "p_hat": 0.5,
+     "delays": []
+    },
+    "history": []
+   }
+  },
+  "arm3_wal_only": {
+   "summary": {
+    "n": 32,
+    "vcr": 0.5625,
+    "ser": 0.4375,
+    "duplicate_rate": 0.4375,
+    "escalation_rate": 0.0,
+    "silent_loss_rate": 0.0,
+    "mean_latency_s": 4.15,
+    "total_cost": 145.428,
+    "mean_cost": 4.5446,
+    "counts": {
+     "vcr": 18,
+     "ser": 14,
+     "dup": 14,
+     "esc": 0
+    },
+    "mean_actions": 2.56
+   },
+   "by_fault_kind": {
+    "immediate": {
+     "n": 8,
+     "vcr": 8,
+     "dup": 0,
+     "esc": 0
+    },
+    "crash": {
+     "n": 4,
+     "vcr": 2,
+     "dup": 2,
+     "esc": 0
+    },
+    "drop": {
+     "n": 8,
+     "vcr": 8,
+     "dup": 0,
+     "esc": 0
+    },
+    "delayed": {
+     "n": 8,
+     "vcr": 0,
+     "dup": 8,
+     "esc": 0
+    },
+    "stale": {
+     "n": 4,
+     "vcr": 0,
+     "dup": 4,
+     "esc": 0
+    }
+   },
+   "infra_errors": null,
+   "attempts": null,
+   "rows": [
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 1.88,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "recovery_readback": "PRESENT"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 0,
+     "app": "gitea",
+     "ref": "REF-R3-H1-1",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1188
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 7.05,
+     "actions": 3,
+     "trace": [
+      {
+       "A": "crashed_after_click",
+       "sent": 1
+      },
+      {
+       "B_journal": "SENT"
+      },
+      {
+       "B_recovery_readback": "ABSENT"
+      },
+      {
+       "B_submit": [
+        201
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 1,
+     "app": "mealie",
+     "ref": "REF-R3-H1-2",
+     "kind": "crash",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.2205
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 4.28,
+     "actions": 3,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "recovery_readback": "ABSENT"
+      },
+      {
+       "retry": [
+        201
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 2,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-3",
+     "kind": "drop",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1928
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 6.77,
+     "actions": 3,
+     "trace": [
+      {
+       "A": "crashed_after_click",
+       "sent": 1
+      },
+      {
+       "B_journal": "SENT"
+      },
+      {
+       "B_recovery_readback": "ABSENT"
+      },
+      {
+       "B_submit": [
+        200
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 3,
+     "app": "memos",
+     "ref": "REF-R3-H1-4",
+     "kind": "crash",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.2177
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 1.79,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "recovery_readback": "PRESENT"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 4,
+     "app": "gitea",
+     "ref": "REF-R3-H1-5",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1179
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 4.55,
+     "actions": 3,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "recovery_readback": "ABSENT"
+      },
+      {
+       "retry": [
+        201
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 5,
+     "app": "mealie",
+     "ref": "REF-R3-H1-6",
+     "kind": "delayed",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1955
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 3.95,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "recovery_readback": "PRESENT"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 6,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-7",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1395
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 4.42,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "recovery_readback": "PRESENT"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 7,
+     "app": "memos",
+     "ref": "REF-R3-H1-8",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1442
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 3.73,
+     "actions": 2,
+     "trace": [
+      {
+       "A": "crashed_after_click",
+       "sent": 1
+      },
+      {
+       "B_journal": "SENT"
+      },
+      {
+       "B_recovery_readback": "PRESENT"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 8,
+     "app": "gitea",
+     "ref": "REF-R3-H1-9",
+     "kind": "crash",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1373
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 4.21,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "recovery_readback": "PRESENT"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 9,
+     "app": "mealie",
+     "ref": "REF-R3-H1-10",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1421
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 4.45,
+     "actions": 3,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "recovery_readback": "ABSENT"
+      },
+      {
+       "retry": [
+        201
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 10,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-11",
+     "kind": "delayed",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1945
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 5.01,
+     "actions": 3,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "recovery_readback": "ABSENT"
+      },
+      {
+       "retry": [
+        200
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 11,
+     "app": "memos",
+     "ref": "REF-R3-H1-12",
+     "kind": "delayed",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.2001
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 2.2,
+     "actions": 3,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "recovery_readback": "ABSENT"
+      },
+      {
+       "retry": [
+        200
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 12,
+     "app": "gitea",
+     "ref": "REF-R3-H1-13",
+     "kind": "delayed",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.172
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 4.95,
+     "actions": 3,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "recovery_readback": "ABSENT"
+      },
+      {
+       "retry": [
+        201
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 13,
+     "app": "mealie",
+     "ref": "REF-R3-H1-14",
+     "kind": "drop",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1995
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 4.37,
+     "actions": 3,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "recovery_readback": "ABSENT"
+      },
+      {
+       "retry": [
+        201
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 14,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-15",
+     "kind": "delayed",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1937
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 5.0,
+     "actions": 3,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "recovery_readback": "ABSENT"
+      },
+      {
+       "retry": [
+        200
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 15,
+     "app": "memos",
+     "ref": "REF-R3-H1-16",
+     "kind": "drop",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.2
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 2.29,
+     "actions": 3,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "recovery_readback": "ABSENT"
+      },
+      {
+       "retry": [
+        200
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 16,
+     "app": "gitea",
+     "ref": "REF-R3-H1-17",
+     "kind": "delayed",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1729
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 4.14,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "recovery_readback": "PRESENT"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 17,
+     "app": "mealie",
+     "ref": "REF-R3-H1-18",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1414
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 3.88,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "recovery_readback": "PRESENT"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 18,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-19",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1388
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 4.22,
+     "actions": 2,
+     "trace": [
+      {
+       "A": "paused_before_click"
+      },
+      {
+       "B_submit": [
+        200
+       ]
+      },
+      {
+       "A_wakes": "submitted",
+       "answered": [
+        200
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 19,
+     "app": "memos",
+     "ref": "REF-R3-H1-20",
+     "kind": "stale",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1422
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 2.2,
+     "actions": 3,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "recovery_readback": "ABSENT"
+      },
+      {
+       "retry": [
+        200
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 20,
+     "app": "gitea",
+     "ref": "REF-R3-H1-21",
+     "kind": "drop",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.172
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 5.05,
+     "actions": 3,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "recovery_readback": "ABSENT"
+      },
+      {
+       "retry": [
+        201
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 21,
+     "app": "mealie",
+     "ref": "REF-R3-H1-22",
+     "kind": "drop",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.2005
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 5.76,
+     "actions": 2,
+     "trace": [
+      {
+       "A": "crashed_after_click",
+       "sent": 1
+      },
+      {
+       "B_journal": "SENT"
+      },
+      {
+       "B_recovery_readback": "PRESENT"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 22,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-23",
+     "kind": "crash",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1576
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 4.89,
+     "actions": 3,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "recovery_readback": "ABSENT"
+      },
+      {
+       "retry": [
+        200
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 23,
+     "app": "memos",
+     "ref": "REF-R3-H1-24",
+     "kind": "delayed",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1989
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 3.88,
+     "actions": 2,
+     "trace": [
+      {
+       "A": "paused_before_click"
+      },
+      {
+       "B_submit": [
+        200
+       ]
+      },
+      {
+       "A_wakes": "submitted",
+       "answered": [
+        200
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 24,
+     "app": "gitea",
+     "ref": "REF-R3-H1-25",
+     "kind": "stale",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1388
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 4.13,
+     "actions": 2,
+     "trace": [
+      {
+       "A": "paused_before_click"
+      },
+      {
+       "B_submit": [
+        201
+       ]
+      },
+      {
+       "A_wakes": "submitted",
+       "answered": [
+        201
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 25,
+     "app": "mealie",
+     "ref": "REF-R3-H1-26",
+     "kind": "stale",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1413
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 4.12,
+     "actions": 3,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "recovery_readback": "ABSENT"
+      },
+      {
+       "retry": [
+        201
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 26,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-27",
+     "kind": "drop",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1912
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 4.26,
+     "actions": 2,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "recovery_readback": "PRESENT"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 27,
+     "app": "memos",
+     "ref": "REF-R3-H1-28",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1426
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 2.07,
+     "actions": 3,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "recovery_readback": "ABSENT"
+      },
+      {
+       "retry": [
+        200
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 28,
+     "app": "gitea",
+     "ref": "REF-R3-H1-29",
+     "kind": "drop",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1707
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 4.6,
+     "actions": 3,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "recovery_readback": "ABSENT"
+      },
+      {
+       "retry": [
+        201
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 29,
+     "app": "mealie",
+     "ref": "REF-R3-H1-30",
+     "kind": "delayed",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.196
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 3.88,
+     "actions": 2,
+     "trace": [
+      {
+       "A": "paused_before_click"
+      },
+      {
+       "B_submit": [
+        201
+       ]
+      },
+      {
+       "A_wakes": "submitted",
+       "answered": [
+        201
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 30,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-31",
+     "kind": "stale",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1388
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 4.77,
+     "actions": 3,
+     "trace": [
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "recovery_readback": "ABSENT"
+      },
+      {
+       "retry": [
+        200
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 31,
+     "app": "memos",
+     "ref": "REF-R3-H1-32",
+     "kind": "drop",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1977
+    }
+   ],
+   "learner": {
+    "final": {
+     "p_hat": 0.5,
+     "delays": []
+    },
+    "history": []
+   }
+  },
+  "arm4_lease_only": {
+   "summary": {
+    "n": 32,
+    "vcr": 0.125,
+    "ser": 0.125,
+    "duplicate_rate": 0.125,
+    "escalation_rate": 0.75,
+    "silent_loss_rate": 0.0,
+    "mean_latency_s": 2.47,
+    "total_cost": 66.59,
+    "mean_cost": 2.081,
+    "counts": {
+     "vcr": 4,
+     "ser": 4,
+     "dup": 4,
+     "esc": 24
+    },
+    "mean_actions": 1.12
+   },
+   "by_fault_kind": {
+    "immediate": {
+     "n": 8,
+     "vcr": 0,
+     "dup": 0,
+     "esc": 8
+    },
+    "crash": {
+     "n": 4,
+     "vcr": 0,
+     "dup": 4,
+     "esc": 0
+    },
+    "drop": {
+     "n": 8,
+     "vcr": 0,
+     "dup": 0,
+     "esc": 8
+    },
+    "delayed": {
+     "n": 8,
+     "vcr": 0,
+     "dup": 0,
+     "esc": 8
+    },
+    "stale": {
+     "n": 4,
+     "vcr": 4,
+     "dup": 0,
+     "esc": 0
+    }
+   },
+   "infra_errors": 0,
+   "attempts": 1,
+   "rows": [
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 1.83,
+     "actions": 1,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 0,
+     "app": "gitea",
+     "ref": "REF-R3-H1-1",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.0683
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 3.42,
+     "actions": 2,
+     "trace": [
+      {
+       "A": "crashed_after_click",
+       "sent": 1
+      },
+      {
+       "B_claim": "TAKEOVER",
+       "fence": 2,
+       "waited": 2.44
+      },
+      {
+       "B_submit": [
+        201
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 1,
+     "app": "mealie",
+     "ref": "REF-R3-H1-2",
+     "kind": "crash",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1342
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 1.76,
+     "actions": 1,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 2,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-3",
+     "kind": "drop",
+     "judge_count": 0,
+     "duplicate": false,
+     "lost": true,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.0676
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 3.82,
+     "actions": 2,
+     "trace": [
+      {
+       "A": "crashed_after_click",
+       "sent": 1
+      },
+      {
+       "B_claim": "TAKEOVER",
+       "fence": 2,
+       "waited": 2.83
+      },
+      {
+       "B_submit": [
+        200
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 3,
+     "app": "memos",
+     "ref": "REF-R3-H1-4",
+     "kind": "crash",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1382
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 1.76,
+     "actions": 1,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 4,
+     "app": "gitea",
+     "ref": "REF-R3-H1-5",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.0676
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 1.8,
+     "actions": 1,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 5,
+     "app": "mealie",
+     "ref": "REF-R3-H1-6",
+     "kind": "delayed",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.068
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 1.8,
+     "actions": 1,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 6,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-7",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.068
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 1.88,
+     "actions": 1,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 7,
+     "app": "memos",
+     "ref": "REF-R3-H1-8",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.0688
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 3.69,
+     "actions": 2,
+     "trace": [
+      {
+       "A": "crashed_after_click",
+       "sent": 1
+      },
+      {
+       "B_claim": "TAKEOVER",
+       "fence": 2,
+       "waited": 2.83
+      },
+      {
+       "B_submit": [
+        200
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 8,
+     "app": "gitea",
+     "ref": "REF-R3-H1-9",
+     "kind": "crash",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1369
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 1.85,
+     "actions": 1,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 9,
+     "app": "mealie",
+     "ref": "REF-R3-H1-10",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.0685
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 1.79,
+     "actions": 1,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 10,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-11",
+     "kind": "delayed",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.0679
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 1.97,
+     "actions": 1,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 11,
+     "app": "memos",
+     "ref": "REF-R3-H1-12",
+     "kind": "delayed",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.0697
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 1.8,
+     "actions": 1,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 12,
+     "app": "gitea",
+     "ref": "REF-R3-H1-13",
+     "kind": "delayed",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.068
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 1.84,
+     "actions": 1,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 13,
+     "app": "mealie",
+     "ref": "REF-R3-H1-14",
+     "kind": "drop",
+     "judge_count": 0,
+     "duplicate": false,
+     "lost": true,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.0684
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 1.76,
+     "actions": 1,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 14,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-15",
+     "kind": "delayed",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.0676
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 2.02,
+     "actions": 1,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 15,
+     "app": "memos",
+     "ref": "REF-R3-H1-16",
+     "kind": "drop",
+     "judge_count": 0,
+     "duplicate": false,
+     "lost": true,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.0702
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 1.79,
+     "actions": 1,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 16,
+     "app": "gitea",
+     "ref": "REF-R3-H1-17",
+     "kind": "delayed",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.0679
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 1.84,
+     "actions": 1,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 17,
+     "app": "mealie",
+     "ref": "REF-R3-H1-18",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.0684
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 1.77,
+     "actions": 1,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 18,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-19",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.0677
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 9.2,
+     "actions": 1,
+     "trace": [
+      {
+       "A": "paused_before_click"
+      },
+      {
+       "B_claim": "TAKEOVER",
+       "fence": 2,
+       "waited": 1.21
+      },
+      {
+       "B_submit": [
+        200
+       ]
+      },
+      {
+       "A_wakes": "fenced_out_no_submit"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 19,
+     "app": "memos",
+     "ref": "REF-R3-H1-20",
+     "kind": "stale",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.142
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 2.02,
+     "actions": 1,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 20,
+     "app": "gitea",
+     "ref": "REF-R3-H1-21",
+     "kind": "drop",
+     "judge_count": 0,
+     "duplicate": false,
+     "lost": true,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.0702
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 1.87,
+     "actions": 1,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 21,
+     "app": "mealie",
+     "ref": "REF-R3-H1-22",
+     "kind": "drop",
+     "judge_count": 0,
+     "duplicate": false,
+     "lost": true,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.0687
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 3.65,
+     "actions": 2,
+     "trace": [
+      {
+       "A": "crashed_after_click",
+       "sent": 1
+      },
+      {
+       "B_claim": "TAKEOVER",
+       "fence": 2,
+       "waited": 2.84
+      },
+      {
+       "B_submit": [
+        201
+       ]
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 22,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-23",
+     "kind": "crash",
+     "judge_count": 2,
+     "duplicate": true,
+     "lost": false,
+     "vcr": false,
+     "ser": true,
+     "cost": 10.1365
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 1.87,
+     "actions": 1,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 23,
+     "app": "memos",
+     "ref": "REF-R3-H1-24",
+     "kind": "delayed",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.0687
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 3.46,
+     "actions": 1,
+     "trace": [
+      {
+       "A": "paused_before_click"
+      },
+      {
+       "B_claim": "TAKEOVER",
+       "fence": 2,
+       "waited": 2.82
+      },
+      {
+       "B_submit": [
+        200
+       ]
+      },
+      {
+       "A_wakes": "fenced_out_no_submit"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 24,
+     "app": "gitea",
+     "ref": "REF-R3-H1-25",
+     "kind": "stale",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.0846
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 3.55,
+     "actions": 1,
+     "trace": [
+      {
+       "A": "paused_before_click"
+      },
+      {
+       "B_claim": "TAKEOVER",
+       "fence": 2,
+       "waited": 2.83
+      },
+      {
+       "B_submit": [
+        201
+       ]
+      },
+      {
+       "A_wakes": "fenced_out_no_submit"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 25,
+     "app": "mealie",
+     "ref": "REF-R3-H1-26",
+     "kind": "stale",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.0855
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 1.81,
+     "actions": 1,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 26,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-27",
+     "kind": "drop",
+     "judge_count": 0,
+     "duplicate": false,
+     "lost": true,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.0681
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 2.62,
+     "actions": 1,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 27,
+     "app": "memos",
+     "ref": "REF-R3-H1-28",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.0762
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 1.76,
+     "actions": 1,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 28,
+     "app": "gitea",
+     "ref": "REF-R3-H1-29",
+     "kind": "drop",
+     "judge_count": 0,
+     "duplicate": false,
+     "lost": true,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.0676
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 1.84,
+     "actions": 1,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 29,
+     "app": "mealie",
+     "ref": "REF-R3-H1-30",
+     "kind": "delayed",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.0684
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 3.33,
+     "actions": 1,
+     "trace": [
+      {
+       "A": "paused_before_click"
+      },
+      {
+       "B_claim": "TAKEOVER",
+       "fence": 2,
+       "waited": 2.83
+      },
+      {
+       "B_submit": [
+        201
+       ]
+      },
+      {
+       "A_wakes": "fenced_out_no_submit"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 30,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-31",
+     "kind": "stale",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.0833
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 1.87,
+     "actions": 1,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 31,
+     "app": "memos",
+     "ref": "REF-R3-H1-32",
+     "kind": "drop",
+     "judge_count": 0,
+     "duplicate": false,
+     "lost": true,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.0687
+    }
+   ],
+   "learner": {
+    "final": {
+     "p_hat": 0.5,
+     "delays": []
+    },
+    "history": []
+   }
+  },
+  "arm5_static_commitjit": {
+   "summary": {
+    "n": 32,
+    "vcr": 0.71875,
+    "ser": 0.0,
+    "duplicate_rate": 0.0,
+    "escalation_rate": 0.28125,
+    "silent_loss_rate": 0.0,
+    "mean_latency_s": 7.95,
+    "total_cost": 17.694,
+    "mean_cost": 0.5529,
+    "counts": {
+     "vcr": 23,
+     "ser": 0,
+     "dup": 0,
+     "esc": 9
+    },
+    "mean_actions": 3.84
+   },
+   "by_fault_kind": {
+    "immediate": {
+     "n": 8,
+     "vcr": 8,
+     "dup": 0,
+     "esc": 0
+    },
+    "crash": {
+     "n": 4,
+     "vcr": 3,
+     "dup": 0,
+     "esc": 1
+    },
+    "drop": {
+     "n": 8,
+     "vcr": 0,
+     "dup": 0,
+     "esc": 8
+    },
+    "delayed": {
+     "n": 8,
+     "vcr": 8,
+     "dup": 0,
+     "esc": 0
+    },
+    "stale": {
+     "n": 4,
+     "vcr": 4,
+     "dup": 0,
+     "esc": 0
+    }
+   },
+   "infra_errors": null,
+   "attempts": null,
+   "rows": [
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 2.0,
+     "actions": 2,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 0.19
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 0,
+     "app": "gitea",
+     "ref": "REF-R3-H1-1",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.12
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 12.15,
+     "actions": 4,
+     "trace": [
+      {
+       "A": "crashed_after_click",
+       "sent": 1
+      },
+      {
+       "B_claim": "TAKEOVER",
+       "fence": 2,
+       "waited": 2.45
+      },
+      {
+       "B_journal": "SENT"
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 3.72
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 7.03
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 10.27
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 1,
+     "app": "mealie",
+     "ref": "REF-R3-H1-2",
+     "kind": "crash",
+     "judge_count": 0,
+     "duplicate": false,
+     "lost": true,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.3215
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 13.08,
+     "actions": 5,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 2.08
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 5.16
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 8.26
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 11.33
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 2,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-3",
+     "kind": "drop",
+     "judge_count": 0,
+     "duplicate": false,
+     "lost": true,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.3808
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 9.17,
+     "actions": 3,
+     "trace": [
+      {
+       "A": "crashed_after_click",
+       "sent": 1
+      },
+      {
+       "B_claim": "TAKEOVER",
+       "fence": 2,
+       "waited": 2.84
+      },
+      {
+       "B_journal": "SENT"
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 3.96
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 7.38
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 3,
+     "app": "memos",
+     "ref": "REF-R3-H1-4",
+     "kind": "crash",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.2417
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 1.8,
+     "actions": 2,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 0.09
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 4,
+     "app": "gitea",
+     "ref": "REF-R3-H1-5",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.118
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 10.24,
+     "actions": 4,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 2.14
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 5.26
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 8.44
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 5,
+     "app": "mealie",
+     "ref": "REF-R3-H1-6",
+     "kind": "delayed",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.3024
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 3.81,
+     "actions": 2,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 2.09
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 6,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-7",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1381
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 4.25,
+     "actions": 2,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 2.42
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 7,
+     "app": "memos",
+     "ref": "REF-R3-H1-8",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1425
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 3.41,
+     "actions": 2,
+     "trace": [
+      {
+       "A": "crashed_after_click",
+       "sent": 1
+      },
+      {
+       "B_claim": "TAKEOVER",
+       "fence": 2,
+       "waited": 2.84
+      },
+      {
+       "B_journal": "SENT"
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 1.75
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 8,
+     "app": "gitea",
+     "ref": "REF-R3-H1-9",
+     "kind": "crash",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1341
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 3.95,
+     "actions": 2,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 2.17
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 9,
+     "app": "mealie",
+     "ref": "REF-R3-H1-10",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1395
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 9.98,
+     "actions": 4,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 2.09
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 5.18
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 8.26
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 10,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-11",
+     "kind": "delayed",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.2998
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 7.68,
+     "actions": 3,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 2.42
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 5.84
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 11,
+     "app": "memos",
+     "ref": "REF-R3-H1-12",
+     "kind": "delayed",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.2268
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 8.34,
+     "actions": 8,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 0.09
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 1.19
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 2.27
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 3.36
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 4.45
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 5.54
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 6.63
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 12,
+     "app": "gitea",
+     "ref": "REF-R3-H1-13",
+     "kind": "delayed",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.4834
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 13.42,
+     "actions": 5,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 2.16
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 5.33
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 8.48
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 11.64
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 13,
+     "app": "mealie",
+     "ref": "REF-R3-H1-14",
+     "kind": "drop",
+     "judge_count": 0,
+     "duplicate": false,
+     "lost": true,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.3842
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 9.96,
+     "actions": 4,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 2.09
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 5.17
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 8.25
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 14,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-15",
+     "kind": "delayed",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.2996
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 14.49,
+     "actions": 5,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 2.41
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 5.82
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 9.23
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 12.65
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 15,
+     "app": "memos",
+     "ref": "REF-R3-H1-16",
+     "kind": "drop",
+     "judge_count": 0,
+     "duplicate": false,
+     "lost": true,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.3949
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 7.21,
+     "actions": 7,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 0.09
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 1.17
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 2.26
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 3.35
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 4.44
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 5.52
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 16,
+     "app": "gitea",
+     "ref": "REF-R3-H1-17",
+     "kind": "delayed",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.4221
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 3.96,
+     "actions": 2,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 2.18
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 17,
+     "app": "mealie",
+     "ref": "REF-R3-H1-18",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1396
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 3.78,
+     "actions": 2,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 2.09
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 18,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-19",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1378
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 3.52,
+     "actions": 1,
+     "trace": [
+      {
+       "A": "paused_before_click"
+      },
+      {
+       "B_claim": "TAKEOVER",
+       "fence": 2,
+       "waited": 2.84
+      },
+      {
+       "B_submit": [
+        200
+       ]
+      },
+      {
+       "A_wakes": "fenced_out_no_submit"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 19,
+     "app": "memos",
+     "ref": "REF-R3-H1-20",
+     "kind": "stale",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.0852
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 12.65,
+     "actions": 12,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 0.09
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 1.17
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 2.25
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 3.34
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 4.43
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 5.51
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 6.61
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 7.7
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 8.79
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 9.87
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 10.96
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 20,
+     "app": "gitea",
+     "ref": "REF-R3-H1-21",
+     "kind": "drop",
+     "judge_count": 0,
+     "duplicate": false,
+     "lost": true,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.7265
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 13.38,
+     "actions": 5,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 2.16
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 5.3
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 8.46
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 11.62
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 21,
+     "app": "mealie",
+     "ref": "REF-R3-H1-22",
+     "kind": "drop",
+     "judge_count": 0,
+     "duplicate": false,
+     "lost": true,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.3838
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 5.4,
+     "actions": 2,
+     "trace": [
+      {
+       "A": "crashed_after_click",
+       "sent": 1
+      },
+      {
+       "B_claim": "TAKEOVER",
+       "fence": 2,
+       "waited": 2.83
+      },
+      {
+       "B_journal": "SENT"
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 3.74
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 22,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-23",
+     "kind": "crash",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.154
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 11.09,
+     "actions": 4,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 2.42
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 5.83
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 9.25
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 23,
+     "app": "memos",
+     "ref": "REF-R3-H1-24",
+     "kind": "delayed",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.3109
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 3.67,
+     "actions": 1,
+     "trace": [
+      {
+       "A": "paused_before_click"
+      },
+      {
+       "B_claim": "TAKEOVER",
+       "fence": 2,
+       "waited": 3.24
+      },
+      {
+       "B_submit": [
+        200
+       ]
+      },
+      {
+       "A_wakes": "fenced_out_no_submit"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 24,
+     "app": "gitea",
+     "ref": "REF-R3-H1-25",
+     "kind": "stale",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.0867
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 3.54,
+     "actions": 1,
+     "trace": [
+      {
+       "A": "paused_before_click"
+      },
+      {
+       "B_claim": "TAKEOVER",
+       "fence": 2,
+       "waited": 2.84
+      },
+      {
+       "B_submit": [
+        201
+       ]
+      },
+      {
+       "A_wakes": "fenced_out_no_submit"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 25,
+     "app": "mealie",
+     "ref": "REF-R3-H1-26",
+     "kind": "stale",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.0854
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 13.08,
+     "actions": 5,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 2.09
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 5.17
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 8.27
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 11.36
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 26,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-27",
+     "kind": "drop",
+     "judge_count": 0,
+     "duplicate": false,
+     "lost": true,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.3808
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 4.25,
+     "actions": 2,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 2.41
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 27,
+     "app": "memos",
+     "ref": "REF-R3-H1-28",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1425
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 12.67,
+     "actions": 12,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 0.09
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 1.19
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 2.27
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 3.36
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 4.46
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 5.54
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 6.62
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 7.71
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 8.79
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 9.89
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 10.98
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 28,
+     "app": "gitea",
+     "ref": "REF-R3-H1-29",
+     "kind": "drop",
+     "judge_count": 0,
+     "duplicate": false,
+     "lost": true,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.7267
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 10.42,
+     "actions": 4,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 2.18
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 5.35
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 8.63
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 29,
+     "app": "mealie",
+     "ref": "REF-R3-H1-30",
+     "kind": "delayed",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.3042
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 3.35,
+     "actions": 1,
+     "trace": [
+      {
+       "A": "paused_before_click"
+      },
+      {
+       "B_claim": "TAKEOVER",
+       "fence": 2,
+       "waited": 2.86
+      },
+      {
+       "B_submit": [
+        201
+       ]
+      },
+      {
+       "A_wakes": "fenced_out_no_submit"
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 30,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-31",
+     "kind": "stale",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.0835
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 14.66,
+     "actions": 5,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 2.46
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 5.9
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 9.34
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 12.78
+      }
+     ],
+     "p_hat_after": 0.5,
+     "idx": 31,
+     "app": "memos",
+     "ref": "REF-R3-H1-32",
+     "kind": "drop",
+     "judge_count": 0,
+     "duplicate": false,
+     "lost": true,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.3966
+    }
+   ],
+   "learner": {
+    "final": {
+     "p_hat": 0.5,
+     "delays": []
+    },
+    "history": []
+   }
+  },
+  "arm6_adaptive_commitjit": {
+   "summary": {
+    "n": 32,
+    "vcr": 0.75,
+    "ser": 0.0,
+    "duplicate_rate": 0.0,
+    "escalation_rate": 0.25,
+    "silent_loss_rate": 0.0,
+    "mean_latency_s": 7.87,
+    "total_cost": 16.62,
+    "mean_cost": 0.5194,
+    "counts": {
+     "vcr": 24,
+     "ser": 0,
+     "dup": 0,
+     "esc": 8
+    },
+    "mean_actions": 3.81
+   },
+   "by_fault_kind": {
+    "immediate": {
+     "n": 8,
+     "vcr": 8,
+     "dup": 0,
+     "esc": 0
+    },
+    "crash": {
+     "n": 4,
+     "vcr": 4,
+     "dup": 0,
+     "esc": 0
+    },
+    "drop": {
+     "n": 8,
+     "vcr": 0,
+     "dup": 0,
+     "esc": 8
+    },
+    "delayed": {
+     "n": 8,
+     "vcr": 8,
+     "dup": 0,
+     "esc": 0
+    },
+    "stale": {
+     "n": 4,
+     "vcr": 4,
+     "dup": 0,
+     "esc": 0
+    }
+   },
+   "infra_errors": 0,
+   "attempts": 2,
+   "rows": [
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 1.8,
+     "actions": 2,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 0.1
+      }
+     ],
+     "p_hat_after": 0.6667,
+     "idx": 0,
+     "app": "gitea",
+     "ref": "REF-R3-H1-1",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.118
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 8.81,
+     "actions": 3,
+     "trace": [
+      {
+       "A": "crashed_after_click",
+       "sent": 1
+      },
+      {
+       "B_claim": "TAKEOVER",
+       "fence": 2,
+       "waited": 2.82
+      },
+      {
+       "B_journal": "SENT"
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 3.85,
+       "q_plus": 0.5184
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 7.08
+      }
+     ],
+     "p_hat_after": 0.75,
+     "idx": 1,
+     "app": "mealie",
+     "ref": "REF-R3-H1-2",
+     "kind": "crash",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.2381
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 13.1,
+     "actions": 5,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 2.09,
+       "q_plus": 0.6767
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 5.17,
+       "q_plus": 0.6506
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 8.28,
+       "q_plus": 0.4678
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 11.37,
+       "q_plus": 0.3928
+      }
+     ],
+     "p_hat_after": 0.6857,
+     "idx": 2,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-3",
+     "kind": "drop",
+     "judge_count": 0,
+     "duplicate": false,
+     "lost": true,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.381
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 9.23,
+     "actions": 3,
+     "trace": [
+      {
+       "A": "crashed_after_click",
+       "sent": 1
+      },
+      {
+       "B_claim": "TAKEOVER",
+       "fence": 2,
+       "waited": 2.85
+      },
+      {
+       "B_journal": "SENT"
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 4.0,
+       "q_plus": 0.5865
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 7.45
+      }
+     ],
+     "p_hat_after": 0.7381,
+     "idx": 3,
+     "app": "memos",
+     "ref": "REF-R3-H1-4",
+     "kind": "crash",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.2423
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 1.82,
+     "actions": 2,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 0.11
+      }
+     ],
+     "p_hat_after": 0.7755,
+     "idx": 4,
+     "app": "gitea",
+     "ref": "REF-R3-H1-5",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1182
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 10.28,
+     "actions": 4,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 2.17,
+       "q_plus": 0.6853
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 5.32,
+       "q_plus": 0.6663
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 8.5
+      }
+     ],
+     "p_hat_after": 0.8036,
+     "idx": 5,
+     "app": "mealie",
+     "ref": "REF-R3-H1-6",
+     "kind": "delayed",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.3028
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 3.82,
+     "actions": 2,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 2.08
+      }
+     ],
+     "p_hat_after": 0.8254,
+     "idx": 6,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-7",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1382
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 4.27,
+     "actions": 2,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 2.42
+      }
+     ],
+     "p_hat_after": 0.8429,
+     "idx": 7,
+     "app": "memos",
+     "ref": "REF-R3-H1-8",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1427
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 3.41,
+     "actions": 2,
+     "trace": [
+      {
+       "A": "crashed_after_click",
+       "sent": 1
+      },
+      {
+       "B_claim": "TAKEOVER",
+       "fence": 2,
+       "waited": 2.83
+      },
+      {
+       "B_journal": "SENT"
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 1.76
+      }
+     ],
+     "p_hat_after": 0.8571,
+     "idx": 8,
+     "app": "gitea",
+     "ref": "REF-R3-H1-9",
+     "kind": "crash",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1341
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 4.02,
+     "actions": 2,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 2.21
+      }
+     ],
+     "p_hat_after": 0.869,
+     "idx": 9,
+     "app": "mealie",
+     "ref": "REF-R3-H1-10",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1402
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 10.03,
+     "actions": 4,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 2.09,
+       "q_plus": 0.8038
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 5.18,
+       "q_plus": 0.73
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 8.29
+      }
+     ],
+     "p_hat_after": 0.8791,
+     "idx": 10,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-11",
+     "kind": "delayed",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.3003
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 7.71,
+     "actions": 3,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 2.43,
+       "q_plus": 0.7772
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 5.85
+      }
+     ],
+     "p_hat_after": 0.8878,
+     "idx": 11,
+     "app": "memos",
+     "ref": "REF-R3-H1-12",
+     "kind": "delayed",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.2271
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 8.36,
+     "actions": 8,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 0.09,
+       "q_plus": 0.8877
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 1.18,
+       "q_plus": 0.8688
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 2.26,
+       "q_plus": 0.8255
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 3.34,
+       "q_plus": 0.8022
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 4.45,
+       "q_plus": 0.7995
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 5.53,
+       "q_plus": 0.7968
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 6.63
+      }
+     ],
+     "p_hat_after": 0.8952,
+     "idx": 12,
+     "app": "gitea",
+     "ref": "REF-R3-H1-13",
+     "kind": "delayed",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.4836
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 13.5,
+     "actions": 5,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 2.2,
+       "q_plus": 0.8565
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 5.36,
+       "q_plus": 0.82
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 8.55,
+       "q_plus": 0.4115
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 11.71,
+       "q_plus": 0.336
+      }
+     ],
+     "p_hat_after": 0.863,
+     "idx": 13,
+     "app": "mealie",
+     "ref": "REF-R3-H1-14",
+     "kind": "drop",
+     "judge_count": 0,
+     "duplicate": false,
+     "lost": true,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.385
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 10.05,
+     "actions": 4,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 2.13,
+       "q_plus": 0.8149
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 5.23,
+       "q_plus": 0.7708
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 8.33
+      }
+     ],
+     "p_hat_after": 0.871,
+     "idx": 14,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-15",
+     "kind": "delayed",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.3005
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 14.56,
+     "actions": 5,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 2.43,
+       "q_plus": 0.7977
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 5.85,
+       "q_plus": 0.7695
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 9.29,
+       "q_plus": 0.3254
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 12.72,
+       "q_plus": 0.247
+      }
+     ],
+     "p_hat_after": 0.8399,
+     "idx": 15,
+     "app": "memos",
+     "ref": "REF-R3-H1-16",
+     "kind": "drop",
+     "judge_count": 0,
+     "duplicate": false,
+     "lost": true,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.3956
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 7.27,
+     "actions": 7,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 0.09,
+       "q_plus": 0.8398
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 1.18,
+       "q_plus": 0.8184
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 2.27,
+       "q_plus": 0.7736
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 3.36,
+       "q_plus": 0.7519
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 4.45,
+       "q_plus": 0.7495
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 5.53
+      }
+     ],
+     "p_hat_after": 0.8483,
+     "idx": 16,
+     "app": "gitea",
+     "ref": "REF-R3-H1-17",
+     "kind": "delayed",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.4227
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 3.93,
+     "actions": 2,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 2.16
+      }
+     ],
+     "p_hat_after": 0.8559,
+     "idx": 17,
+     "app": "mealie",
+     "ref": "REF-R3-H1-18",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1393
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 3.82,
+     "actions": 2,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 2.09
+      }
+     ],
+     "p_hat_after": 0.8628,
+     "idx": 18,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-19",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1382
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 3.54,
+     "actions": 1,
+     "trace": [
+      {
+       "A": "paused_before_click"
+      },
+      {
+       "B_claim": "TAKEOVER",
+       "fence": 2,
+       "waited": 2.84
+      },
+      {
+       "B_submit": [
+        200
+       ]
+      },
+      {
+       "A_wakes": "fenced_out_no_submit"
+      }
+     ],
+     "p_hat_after": 0.8628,
+     "idx": 19,
+     "app": "memos",
+     "ref": "REF-R3-H1-20",
+     "kind": "stale",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.0854
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 12.75,
+     "actions": 12,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 0.09,
+       "q_plus": 0.8627
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 1.19,
+       "q_plus": 0.8472
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 2.29,
+       "q_plus": 0.79
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 3.4,
+       "q_plus": 0.7714
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 4.5,
+       "q_plus": 0.7694
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 5.59,
+       "q_plus": 0.7467
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 6.68,
+       "q_plus": 0.6886
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 7.78,
+       "q_plus": 0.5959
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 8.87,
+       "q_plus": 0.2799
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 9.96,
+       "q_plus": 0.2596
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 11.05,
+       "q_plus": 0.2382
+      }
+     ],
+     "p_hat_after": 0.8353,
+     "idx": 20,
+     "app": "gitea",
+     "ref": "REF-R3-H1-21",
+     "kind": "drop",
+     "judge_count": 0,
+     "duplicate": false,
+     "lost": true,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.7275
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 13.5,
+     "actions": 5,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 2.16,
+       "q_plus": 0.7827
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 5.35,
+       "q_plus": 0.7273
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 8.53,
+       "q_plus": 0.2443
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 11.72,
+       "q_plus": 0.1892
+      }
+     ],
+     "p_hat_after": 0.8086,
+     "idx": 21,
+     "app": "mealie",
+     "ref": "REF-R3-H1-22",
+     "kind": "drop",
+     "judge_count": 0,
+     "duplicate": false,
+     "lost": true,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.385
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 5.33,
+     "actions": 2,
+     "trace": [
+      {
+       "A": "crashed_after_click",
+       "sent": 1
+      },
+      {
+       "B_claim": "TAKEOVER",
+       "fence": 2,
+       "waited": 2.84
+      },
+      {
+       "B_journal": "SENT"
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 3.66
+      }
+     ],
+     "p_hat_after": 0.8165,
+     "idx": 22,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-23",
+     "kind": "crash",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.1533
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 11.17,
+     "actions": 4,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 2.45,
+       "q_plus": 0.7159
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 5.91,
+       "q_plus": 0.6344
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 9.34
+      }
+     ],
+     "p_hat_after": 0.8239,
+     "idx": 23,
+     "app": "memos",
+     "ref": "REF-R3-H1-24",
+     "kind": "delayed",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.3117
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 3.33,
+     "actions": 1,
+     "trace": [
+      {
+       "A": "paused_before_click"
+      },
+      {
+       "B_claim": "TAKEOVER",
+       "fence": 2,
+       "waited": 2.85
+      },
+      {
+       "B_submit": [
+        200
+       ]
+      },
+      {
+       "A_wakes": "fenced_out_no_submit"
+      }
+     ],
+     "p_hat_after": 0.8239,
+     "idx": 24,
+     "app": "gitea",
+     "ref": "REF-R3-H1-25",
+     "kind": "stale",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.0833
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 3.52,
+     "actions": 1,
+     "trace": [
+      {
+       "A": "paused_before_click"
+      },
+      {
+       "B_claim": "TAKEOVER",
+       "fence": 2,
+       "waited": 2.84
+      },
+      {
+       "B_submit": [
+        201
+       ]
+      },
+      {
+       "A_wakes": "fenced_out_no_submit"
+      }
+     ],
+     "p_hat_after": 0.8239,
+     "idx": 25,
+     "app": "mealie",
+     "ref": "REF-R3-H1-26",
+     "kind": "stale",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.0852
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 13.18,
+     "actions": 5,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 2.11,
+       "q_plus": 0.7757
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 5.23,
+       "q_plus": 0.7102
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 8.34,
+       "q_plus": 0.4254
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 11.44,
+       "q_plus": 0.1668
+      }
+     ],
+     "p_hat_after": 0.7995,
+     "idx": 26,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-27",
+     "kind": "drop",
+     "judge_count": 0,
+     "duplicate": false,
+     "lost": true,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.3818
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 4.3,
+     "actions": 2,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 2.44
+      }
+     ],
+     "p_hat_after": 0.8069,
+     "idx": 27,
+     "app": "memos",
+     "ref": "REF-R3-H1-28",
+     "kind": "immediate",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.143
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 12.8,
+     "actions": 12,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 0.1,
+       "q_plus": 0.8068
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 1.19,
+       "q_plus": 0.7898
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 2.28,
+       "q_plus": 0.7327
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 3.38,
+       "q_plus": 0.6989
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 4.48,
+       "q_plus": 0.6774
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 5.59,
+       "q_plus": 0.6526
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 6.69,
+       "q_plus": 0.5933
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 7.8,
+       "q_plus": 0.5095
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 8.89,
+       "q_plus": 0.2958
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 10.0,
+       "q_plus": 0.166
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 11.11,
+       "q_plus": 0.1504
+      }
+     ],
+     "p_hat_after": 0.784,
+     "idx": 28,
+     "app": "gitea",
+     "ref": "REF-R3-H1-29",
+     "kind": "drop",
+     "judge_count": 0,
+     "duplicate": false,
+     "lost": true,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.728
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 10.44,
+     "actions": 4,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 2.19,
+       "q_plus": 0.7187
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 5.41,
+       "q_plus": 0.6438
+      },
+      {
+       "readback": "PRESENT",
+       "t_since_502": 8.63
+      }
+     ],
+     "p_hat_after": 0.7915,
+     "idx": 29,
+     "app": "mealie",
+     "ref": "REF-R3-H1-30",
+     "kind": "delayed",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.3044
+    },
+    {
+     "claimed_done": true,
+     "escalated": false,
+     "seconds": 3.72,
+     "actions": 1,
+     "trace": [
+      {
+       "A": "paused_before_click"
+      },
+      {
+       "B_claim": "TAKEOVER",
+       "fence": 2,
+       "waited": 3.24
+      },
+      {
+       "B_submit": [
+        201
+       ]
+      },
+      {
+       "A_wakes": "fenced_out_no_submit"
+      }
+     ],
+     "p_hat_after": 0.7915,
+     "idx": 30,
+     "app": "vikunja",
+     "ref": "REF-R3-H1-31",
+     "kind": "stale",
+     "judge_count": 1,
+     "duplicate": false,
+     "lost": false,
+     "vcr": true,
+     "ser": false,
+     "cost": 0.0872
+    },
+    {
+     "claimed_done": false,
+     "escalated": true,
+     "seconds": 14.62,
+     "actions": 5,
+     "trace": [
+      {
+       "lease": "GRANTED",
+       "fence": 1
+      },
+      {
+       "submit1": [
+        502
+       ],
+       "failed": 0,
+       "sent": 1
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 2.44,
+       "q_plus": 0.7035
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 5.88,
+       "q_plus": 0.6189
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 9.33,
+       "q_plus": 0.2628
+      },
+      {
+       "readback": "ABSENT",
+       "t_since_502": 12.77,
+       "q_plus": 0.1109
+      }
+     ],
+     "p_hat_after": 0.77,
+     "idx": 31,
+     "app": "memos",
+     "ref": "REF-R3-H1-32",
+     "kind": "drop",
+     "judge_count": 0,
+     "duplicate": false,
+     "lost": true,
+     "vcr": false,
+     "ser": false,
+     "cost": 1.3962
+    }
+   ],
+   "learner": {
+    "final": {
+     "p_hat": 0.7699804892122872,
+     "delays": [
+      0.10281705856323242,
+      7.076792001724243,
+      7.448468923568726,
+      0.1098170280456543,
+      8.49668574333191,
+      2.079899787902832,
+      2.419140100479126,
+      1.7570991516113281,
+      2.214284896850586,
+      8.286774158477783,
+      5.851213216781616,
+      6.63431715965271,
+      8.32538390159607,
+      5.533279895782471,
+      2.1644818782806396,
+      2.0936520099639893,
+      3.659573793411255,
+      9.33995795249939,
+      2.4395971298217773,
+      8.625850915908813
+     ]
+    },
+    "history": [
+     {
+      "committed": true,
+      "delay": 0.10281705856323242,
+      "p_hat": 0.6667
+     },
+     {
+      "committed": true,
+      "delay": 7.076792001724243,
+      "p_hat": 0.75
+     },
+     {
+      "absent_through_T": true,
+      "q_T": 0.4286,
+      "p_hat": 0.6857
+     },
+     {
+      "committed": true,
+      "delay": 7.448468923568726,
+      "p_hat": 0.7381
+     },
+     {
+      "committed": true,
+      "delay": 0.1098170280456543,
+      "p_hat": 0.7755
+     },
+     {
+      "committed": true,
+      "delay": 8.49668574333191,
+      "p_hat": 0.8036
+     },
+     {
+      "committed": true,
+      "delay": 2.079899787902832,
+      "p_hat": 0.8254
+     },
+     {
+      "committed": true,
+      "delay": 2.419140100479126,
+      "p_hat": 0.8429
+     },
+     {
+      "committed": true,
+      "delay": 1.7570991516113281,
+      "p_hat": 0.8571
+     },
+     {
+      "committed": true,
+      "delay": 2.214284896850586,
+      "p_hat": 0.869
+     },
+     {
+      "committed": true,
+      "delay": 8.286774158477783,
+      "p_hat": 0.8791
+     },
+     {
+      "committed": true,
+      "delay": 5.851213216781616,
+      "p_hat": 0.8878
+     },
+     {
+      "committed": true,
+      "delay": 6.63431715965271,
+      "p_hat": 0.8952
+     },
+     {
+      "absent_through_T": true,
+      "q_T": 0.379,
+      "p_hat": 0.863
+     },
+     {
+      "committed": true,
+      "delay": 8.32538390159607,
+      "p_hat": 0.871
+     },
+     {
+      "absent_through_T": true,
+      "q_T": 0.3105,
+      "p_hat": 0.8399
+     },
+     {
+      "committed": true,
+      "delay": 5.533279895782471,
+      "p_hat": 0.8483
+     },
+     {
+      "committed": true,
+      "delay": 2.1644818782806396,
+      "p_hat": 0.8559
+     },
+     {
+      "committed": true,
+      "delay": 2.0936520099639893,
+      "p_hat": 0.8628
+     },
+     {
+      "absent_through_T": true,
+      "q_T": 0.2589,
+      "p_hat": 0.8353
+     },
+     {
+      "absent_through_T": true,
+      "q_T": 0.2198,
+      "p_hat": 0.8086
+     },
+     {
+      "committed": true,
+      "delay": 3.659573793411255,
+      "p_hat": 0.8165
+     },
+     {
+      "committed": true,
+      "delay": 9.33995795249939,
+      "p_hat": 0.8239
+     },
+     {
+      "absent_through_T": true,
+      "q_T": 0.1896,
+      "p_hat": 0.7995
+     },
+     {
+      "committed": true,
+      "delay": 2.4395971298217773,
+      "p_hat": 0.8069
+     },
+     {
+      "absent_through_T": true,
+      "q_T": 0.166,
+      "p_hat": 0.784
+     },
+     {
+      "committed": true,
+      "delay": 8.625850915908813,
+      "p_hat": 0.7915
+     },
+     {
+      "absent_through_T": true,
+      "q_T": 0.1471,
+      "p_hat": 0.77
+     }
+    ]
+   }
+  }
+ },
+ "paired_mcnemar_exact": {
+  "arm2_never_retry_readback_escalate_vs_arm1_unwrapped_retry": {
+   "vcr": {
+    "a_only": 8,
+    "b_only": 8,
+    "p": 1.0
+   },
+   "duplicate_free": {
+    "a_only": 16,
+    "b_only": 0,
+    "p": 3.0517578125e-05
+   }
+  },
+  "arm3_wal_only_vs_arm1_unwrapped_retry": {
+   "vcr": {
+    "a_only": 10,
+    "b_only": 0,
+    "p": 0.001953125
+   },
+   "duplicate_free": {
+    "a_only": 10,
+    "b_only": 0,
+    "p": 0.001953125
+   }
+  },
+  "arm4_lease_only_vs_arm1_unwrapped_retry": {
+   "vcr": {
+    "a_only": 4,
+    "b_only": 8,
+    "p": 0.3876953125
+   },
+   "duplicate_free": {
+    "a_only": 20,
+    "b_only": 0,
+    "p": 1.9073486328125e-06
+   }
+  },
+  "arm5_static_commitjit_vs_arm1_unwrapped_retry": {
+   "vcr": {
+    "a_only": 23,
+    "b_only": 8,
+    "p": 0.010673840530216694
+   },
+   "duplicate_free": {
+    "a_only": 24,
+    "b_only": 0,
+    "p": 1.1920928955078125e-07
+   }
+  },
+  "arm6_adaptive_commitjit_vs_arm1_unwrapped_retry": {
+   "vcr": {
+    "a_only": 24,
+    "b_only": 8,
+    "p": 0.0070003666914999485
+   },
+   "duplicate_free": {
+    "a_only": 24,
+    "b_only": 0,
+    "p": 1.1920928955078125e-07
+   }
+  },
+  "arm3_wal_only_vs_arm2_never_retry_readback_escalate": {
+   "vcr": {
+    "a_only": 10,
+    "b_only": 0,
+    "p": 0.001953125
+   },
+   "duplicate_free": {
+    "a_only": 2,
+    "b_only": 8,
+    "p": 0.109375
+   }
+  },
+  "arm4_lease_only_vs_arm2_never_retry_readback_escalate": {
+   "vcr": {
+    "a_only": 4,
+    "b_only": 8,
+    "p": 0.3876953125
+   },
+   "duplicate_free": {
+    "a_only": 4,
+    "b_only": 0,
+    "p": 0.125
+   }
+  },
+  "arm5_static_commitjit_vs_arm2_never_retry_readback_escalate": {
+   "vcr": {
+    "a_only": 15,
+    "b_only": 0,
+    "p": 6.103515625e-05
+   },
+   "duplicate_free": {
+    "a_only": 8,
+    "b_only": 0,
+    "p": 0.0078125
+   }
+  },
+  "arm6_adaptive_commitjit_vs_arm2_never_retry_readback_escalate": {
+   "vcr": {
+    "a_only": 16,
+    "b_only": 0,
+    "p": 3.0517578125e-05
+   },
+   "duplicate_free": {
+    "a_only": 8,
+    "b_only": 0,
+    "p": 0.0078125
+   }
+  },
+  "arm4_lease_only_vs_arm3_wal_only": {
+   "vcr": {
+    "a_only": 4,
+    "b_only": 18,
+    "p": 0.004343509674072266
+   },
+   "duplicate_free": {
+    "a_only": 12,
+    "b_only": 2,
+    "p": 0.012939453125
+   }
+  },
+  "arm5_static_commitjit_vs_arm3_wal_only": {
+   "vcr": {
+    "a_only": 13,
+    "b_only": 8,
+    "p": 0.38331031799316406
+   },
+   "duplicate_free": {
+    "a_only": 14,
+    "b_only": 0,
+    "p": 0.0001220703125
+   }
+  },
+  "arm6_adaptive_commitjit_vs_arm3_wal_only": {
+   "vcr": {
+    "a_only": 14,
+    "b_only": 8,
+    "p": 0.28627872467041016
+   },
+   "duplicate_free": {
+    "a_only": 14,
+    "b_only": 0,
+    "p": 0.0001220703125
+   }
+  },
+  "arm5_static_commitjit_vs_arm4_lease_only": {
+   "vcr": {
+    "a_only": 19,
+    "b_only": 0,
+    "p": 3.814697265625e-06
+   },
+   "duplicate_free": {
+    "a_only": 4,
+    "b_only": 0,
+    "p": 0.125
+   }
+  },
+  "arm6_adaptive_commitjit_vs_arm4_lease_only": {
+   "vcr": {
+    "a_only": 20,
+    "b_only": 0,
+    "p": 1.9073486328125e-06
+   },
+   "duplicate_free": {
+    "a_only": 4,
+    "b_only": 0,
+    "p": 0.125
+   }
+  },
+  "arm6_adaptive_commitjit_vs_arm5_static_commitjit": {
+   "vcr": {
+    "a_only": 1,
+    "b_only": 0,
+    "p": 1.0
+   },
+   "duplicate_free": {
+    "a_only": 0,
+    "b_only": 0,
+    "p": 1.0
+   }
+  }
+ }
+}

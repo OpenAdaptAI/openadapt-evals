@@ -1,0 +1,3611 @@
+{
+ "schema": "openadapt.paper_v3_audit.mixed_fault_regime3.v1",
+ "audit_date": "2026-12-04",
+ "seed": 20261204,
+ "runtime_s": 310.0,
+ "real_code_under_test": {
+  "repo": "worktrees/OpenAdapt--feat-wrap-auto-compile-run1-to-run2",
+  "commit": "7b8236de07ce9e20dd91a91a7806b3e060315737",
+  "file": "openadapt/transducer_concurrency.py",
+  "source_sha256": "d4beff5f9bf2e7381cee07af5f5f2c12ba6e2957cdaed92b598bb940b513912e",
+  "loaded_from": "git show (not reimplemented)"
+ },
+ "parameters": {
+  "p_commit": [
+   0.2,
+   0.5,
+   0.8,
+   1.0
+  ],
+  "delay_dists": {
+   "e2_schedule_0_3_10_45": [
+    0.0,
+    3.0,
+    10.0,
+    45.0
+   ],
+   "e2_schedule_without_45": [
+    0.0,
+    3.0,
+    10.0
+   ]
+  },
+  "budget_s": 30.0,
+  "bsr_waits_s": [
+   1,
+   2,
+   4,
+   8,
+   8
+  ],
+  "bsr_last_poll_s": 23.0,
+  "fixed_wait_s": 5.0,
+  "second_worker_offset_s": [
+   0,
+   10.0
+  ],
+  "costs_(c_dup,c_omit,c_defer)": {
+   "dup10_omit10_defer1": [
+    10.0,
+    10.0,
+    1.0
+   ],
+   "dup10_omit1_defer1": [
+    10.0,
+    1.0,
+    1.0
+   ],
+   "dup1_omit10_defer1": [
+    1.0,
+    10.0,
+    1.0
+   ],
+   "dup5_omit5_defer10": [
+    5.0,
+    5.0,
+    10.0
+   ]
+  },
+  "n_simple": 20000,
+  "n_bsr_lease": 2000
+ },
+ "world_model": "first submit per worker loses its response and commits with p_commit; later submits are acknowledged and commit; records become visible D s after their submit",
+ "bound_definition": "B(T)=min(c_dup*p*S(T), c_omit*(1-p), c_defer*(p*S(T)+1-p)), single worker, no idempotency key",
+ "bounds": {
+  "e2_schedule_0_3_10_45|p=0.2": {
+   "S(30)": 0.25,
+   "S(23)": 0.25,
+   "with_defer_T30": {
+    "dup10_omit10_defer1": {
+     "value": 0.5,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.5,
+      "stop": 8.0,
+      "defer": 0.85
+     }
+    },
+    "dup10_omit1_defer1": {
+     "value": 0.5,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.5,
+      "stop": 0.8,
+      "defer": 0.85
+     }
+    },
+    "dup1_omit10_defer1": {
+     "value": 0.05,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.05,
+      "stop": 8.0,
+      "defer": 0.85
+     }
+    },
+    "dup5_omit5_defer10": {
+     "value": 0.25,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.25,
+      "stop": 4.0,
+      "defer": 8.5
+     }
+    }
+   },
+   "no_defer_T30_limbo_prop1": {
+    "dup10_omit10_defer1": {
+     "value": 0.5,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.5,
+      "stop": 8.0
+     }
+    },
+    "dup10_omit1_defer1": {
+     "value": 0.5,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.5,
+      "stop": 0.8
+     }
+    },
+    "dup1_omit10_defer1": {
+     "value": 0.05,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.05,
+      "stop": 8.0
+     }
+    },
+    "dup5_omit5_defer10": {
+     "value": 0.25,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.25,
+      "stop": 4.0
+     }
+    }
+   }
+  },
+  "e2_schedule_0_3_10_45|p=0.5": {
+   "S(30)": 0.25,
+   "S(23)": 0.25,
+   "with_defer_T30": {
+    "dup10_omit10_defer1": {
+     "value": 0.625,
+     "best_action_when_unseen": "defer",
+     "options": {
+      "resubmit": 1.25,
+      "stop": 5.0,
+      "defer": 0.625
+     }
+    },
+    "dup10_omit1_defer1": {
+     "value": 0.5,
+     "best_action_when_unseen": "stop",
+     "options": {
+      "resubmit": 1.25,
+      "stop": 0.5,
+      "defer": 0.625
+     }
+    },
+    "dup1_omit10_defer1": {
+     "value": 0.125,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.125,
+      "stop": 5.0,
+      "defer": 0.625
+     }
+    },
+    "dup5_omit5_defer10": {
+     "value": 0.625,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.625,
+      "stop": 2.5,
+      "defer": 6.25
+     }
+    }
+   },
+   "no_defer_T30_limbo_prop1": {
+    "dup10_omit10_defer1": {
+     "value": 1.25,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 1.25,
+      "stop": 5.0
+     }
+    },
+    "dup10_omit1_defer1": {
+     "value": 0.5,
+     "best_action_when_unseen": "stop",
+     "options": {
+      "resubmit": 1.25,
+      "stop": 0.5
+     }
+    },
+    "dup1_omit10_defer1": {
+     "value": 0.125,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.125,
+      "stop": 5.0
+     }
+    },
+    "dup5_omit5_defer10": {
+     "value": 0.625,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.625,
+      "stop": 2.5
+     }
+    }
+   }
+  },
+  "e2_schedule_0_3_10_45|p=0.8": {
+   "S(30)": 0.25,
+   "S(23)": 0.25,
+   "with_defer_T30": {
+    "dup10_omit10_defer1": {
+     "value": 0.4,
+     "best_action_when_unseen": "defer",
+     "options": {
+      "resubmit": 2.0,
+      "stop": 2.0,
+      "defer": 0.4
+     }
+    },
+    "dup10_omit1_defer1": {
+     "value": 0.2,
+     "best_action_when_unseen": "stop",
+     "options": {
+      "resubmit": 2.0,
+      "stop": 0.2,
+      "defer": 0.4
+     }
+    },
+    "dup1_omit10_defer1": {
+     "value": 0.2,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.2,
+      "stop": 2.0,
+      "defer": 0.4
+     }
+    },
+    "dup5_omit5_defer10": {
+     "value": 1.0,
+     "best_action_when_unseen": "stop",
+     "options": {
+      "resubmit": 1.0,
+      "stop": 1.0,
+      "defer": 4.0
+     }
+    }
+   },
+   "no_defer_T30_limbo_prop1": {
+    "dup10_omit10_defer1": {
+     "value": 2.0,
+     "best_action_when_unseen": "stop",
+     "options": {
+      "resubmit": 2.0,
+      "stop": 2.0
+     }
+    },
+    "dup10_omit1_defer1": {
+     "value": 0.2,
+     "best_action_when_unseen": "stop",
+     "options": {
+      "resubmit": 2.0,
+      "stop": 0.2
+     }
+    },
+    "dup1_omit10_defer1": {
+     "value": 0.2,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.2,
+      "stop": 2.0
+     }
+    },
+    "dup5_omit5_defer10": {
+     "value": 1.0,
+     "best_action_when_unseen": "stop",
+     "options": {
+      "resubmit": 1.0,
+      "stop": 1.0
+     }
+    }
+   }
+  },
+  "e2_schedule_0_3_10_45|p=1.0": {
+   "S(30)": 0.25,
+   "S(23)": 0.25,
+   "with_defer_T30": {
+    "dup10_omit10_defer1": {
+     "value": 0.0,
+     "best_action_when_unseen": "stop",
+     "options": {
+      "resubmit": 2.5,
+      "stop": 0.0,
+      "defer": 0.25
+     }
+    },
+    "dup10_omit1_defer1": {
+     "value": 0.0,
+     "best_action_when_unseen": "stop",
+     "options": {
+      "resubmit": 2.5,
+      "stop": 0.0,
+      "defer": 0.25
+     }
+    },
+    "dup1_omit10_defer1": {
+     "value": 0.0,
+     "best_action_when_unseen": "stop",
+     "options": {
+      "resubmit": 0.25,
+      "stop": 0.0,
+      "defer": 0.25
+     }
+    },
+    "dup5_omit5_defer10": {
+     "value": 0.0,
+     "best_action_when_unseen": "stop",
+     "options": {
+      "resubmit": 1.25,
+      "stop": 0.0,
+      "defer": 2.5
+     }
+    }
+   },
+   "no_defer_T30_limbo_prop1": {
+    "dup10_omit10_defer1": {
+     "value": 0.0,
+     "best_action_when_unseen": "stop",
+     "options": {
+      "resubmit": 2.5,
+      "stop": 0.0
+     }
+    },
+    "dup10_omit1_defer1": {
+     "value": 0.0,
+     "best_action_when_unseen": "stop",
+     "options": {
+      "resubmit": 2.5,
+      "stop": 0.0
+     }
+    },
+    "dup1_omit10_defer1": {
+     "value": 0.0,
+     "best_action_when_unseen": "stop",
+     "options": {
+      "resubmit": 0.25,
+      "stop": 0.0
+     }
+    },
+    "dup5_omit5_defer10": {
+     "value": 0.0,
+     "best_action_when_unseen": "stop",
+     "options": {
+      "resubmit": 1.25,
+      "stop": 0.0
+     }
+    }
+   }
+  },
+  "e2_schedule_without_45|p=0.2": {
+   "S(30)": 0.0,
+   "S(23)": 0.0,
+   "with_defer_T30": {
+    "dup10_omit10_defer1": {
+     "value": 0.0,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.0,
+      "stop": 8.0,
+      "defer": 0.8
+     }
+    },
+    "dup10_omit1_defer1": {
+     "value": 0.0,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.0,
+      "stop": 0.8,
+      "defer": 0.8
+     }
+    },
+    "dup1_omit10_defer1": {
+     "value": 0.0,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.0,
+      "stop": 8.0,
+      "defer": 0.8
+     }
+    },
+    "dup5_omit5_defer10": {
+     "value": 0.0,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.0,
+      "stop": 4.0,
+      "defer": 8.0
+     }
+    }
+   },
+   "no_defer_T30_limbo_prop1": {
+    "dup10_omit10_defer1": {
+     "value": 0.0,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.0,
+      "stop": 8.0
+     }
+    },
+    "dup10_omit1_defer1": {
+     "value": 0.0,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.0,
+      "stop": 0.8
+     }
+    },
+    "dup1_omit10_defer1": {
+     "value": 0.0,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.0,
+      "stop": 8.0
+     }
+    },
+    "dup5_omit5_defer10": {
+     "value": 0.0,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.0,
+      "stop": 4.0
+     }
+    }
+   }
+  },
+  "e2_schedule_without_45|p=0.5": {
+   "S(30)": 0.0,
+   "S(23)": 0.0,
+   "with_defer_T30": {
+    "dup10_omit10_defer1": {
+     "value": 0.0,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.0,
+      "stop": 5.0,
+      "defer": 0.5
+     }
+    },
+    "dup10_omit1_defer1": {
+     "value": 0.0,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.0,
+      "stop": 0.5,
+      "defer": 0.5
+     }
+    },
+    "dup1_omit10_defer1": {
+     "value": 0.0,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.0,
+      "stop": 5.0,
+      "defer": 0.5
+     }
+    },
+    "dup5_omit5_defer10": {
+     "value": 0.0,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.0,
+      "stop": 2.5,
+      "defer": 5.0
+     }
+    }
+   },
+   "no_defer_T30_limbo_prop1": {
+    "dup10_omit10_defer1": {
+     "value": 0.0,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.0,
+      "stop": 5.0
+     }
+    },
+    "dup10_omit1_defer1": {
+     "value": 0.0,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.0,
+      "stop": 0.5
+     }
+    },
+    "dup1_omit10_defer1": {
+     "value": 0.0,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.0,
+      "stop": 5.0
+     }
+    },
+    "dup5_omit5_defer10": {
+     "value": 0.0,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.0,
+      "stop": 2.5
+     }
+    }
+   }
+  },
+  "e2_schedule_without_45|p=0.8": {
+   "S(30)": 0.0,
+   "S(23)": 0.0,
+   "with_defer_T30": {
+    "dup10_omit10_defer1": {
+     "value": 0.0,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.0,
+      "stop": 2.0,
+      "defer": 0.2
+     }
+    },
+    "dup10_omit1_defer1": {
+     "value": 0.0,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.0,
+      "stop": 0.2,
+      "defer": 0.2
+     }
+    },
+    "dup1_omit10_defer1": {
+     "value": 0.0,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.0,
+      "stop": 2.0,
+      "defer": 0.2
+     }
+    },
+    "dup5_omit5_defer10": {
+     "value": 0.0,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.0,
+      "stop": 1.0,
+      "defer": 2.0
+     }
+    }
+   },
+   "no_defer_T30_limbo_prop1": {
+    "dup10_omit10_defer1": {
+     "value": 0.0,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.0,
+      "stop": 2.0
+     }
+    },
+    "dup10_omit1_defer1": {
+     "value": 0.0,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.0,
+      "stop": 0.2
+     }
+    },
+    "dup1_omit10_defer1": {
+     "value": 0.0,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.0,
+      "stop": 2.0
+     }
+    },
+    "dup5_omit5_defer10": {
+     "value": 0.0,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.0,
+      "stop": 1.0
+     }
+    }
+   }
+  },
+  "e2_schedule_without_45|p=1.0": {
+   "S(30)": 0.0,
+   "S(23)": 0.0,
+   "with_defer_T30": {
+    "dup10_omit10_defer1": {
+     "value": 0.0,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.0,
+      "stop": 0.0,
+      "defer": 0.0
+     }
+    },
+    "dup10_omit1_defer1": {
+     "value": 0.0,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.0,
+      "stop": 0.0,
+      "defer": 0.0
+     }
+    },
+    "dup1_omit10_defer1": {
+     "value": 0.0,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.0,
+      "stop": 0.0,
+      "defer": 0.0
+     }
+    },
+    "dup5_omit5_defer10": {
+     "value": 0.0,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.0,
+      "stop": 0.0,
+      "defer": 0.0
+     }
+    }
+   },
+   "no_defer_T30_limbo_prop1": {
+    "dup10_omit10_defer1": {
+     "value": 0.0,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.0,
+      "stop": 0.0
+     }
+    },
+    "dup10_omit1_defer1": {
+     "value": 0.0,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.0,
+      "stop": 0.0
+     }
+    },
+    "dup1_omit10_defer1": {
+     "value": 0.0,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.0,
+      "stop": 0.0
+     }
+    },
+    "dup5_omit5_defer10": {
+     "value": 0.0,
+     "best_action_when_unseen": "resubmit",
+     "options": {
+      "resubmit": 0.0,
+      "stop": 0.0
+     }
+    }
+   }
+  }
+ },
+ "cells": [
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.2,
+   "scenario": "one_worker",
+   "strategy": "a_blind_retry",
+   "n": 20000,
+   "counts": {
+    "dup": 3912,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 3912,
+    "exactly_once": 16088
+   },
+   "rates": {
+    "dup": 0.1956,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.1956,
+    "exactly_once": 0.8044
+   },
+   "costs": {
+    "dup10_omit10_defer1": 1.956,
+    "dup10_omit1_defer1": 1.956,
+    "dup1_omit10_defer1": 0.1956,
+    "dup5_omit5_defer10": 0.978
+   },
+   "analytic_rates": {
+    "dup": 0.2,
+    "omit": 0.0,
+    "defer": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.2,
+   "scenario": "one_worker",
+   "strategy": "b_submit_once",
+   "n": 20000,
+   "counts": {
+    "dup": 0,
+    "omit": 15945,
+    "defer": 0,
+    "silent_error": 15945,
+    "exactly_once": 4055
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.79725,
+    "defer": 0.0,
+    "silent_error": 0.79725,
+    "exactly_once": 0.20275
+   },
+   "costs": {
+    "dup10_omit10_defer1": 7.9725,
+    "dup10_omit1_defer1": 0.79725,
+    "dup1_omit10_defer1": 7.9725,
+    "dup5_omit5_defer10": 3.98625
+   },
+   "analytic_rates": {
+    "dup": 0.0,
+    "omit": 0.8,
+    "defer": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.2,
+   "scenario": "one_worker",
+   "strategy": "c_fixed_wait_readback",
+   "n": 20000,
+   "counts": {
+    "dup": 2049,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 2049,
+    "exactly_once": 17951
+   },
+   "rates": {
+    "dup": 0.10245,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.10245,
+    "exactly_once": 0.89755
+   },
+   "costs": {
+    "dup10_omit10_defer1": 1.0245,
+    "dup10_omit1_defer1": 1.0245,
+    "dup1_omit10_defer1": 0.10245,
+    "dup5_omit5_defer10": 0.51225
+   },
+   "analytic_rates": {
+    "dup": 0.1,
+    "omit": 0.0,
+    "defer": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.2,
+   "scenario": "one_worker",
+   "strategy": "d_bsr_lease",
+   "n": 2000,
+   "counts": {
+    "dup": 0,
+    "omit": 0,
+    "defer": 1728,
+    "silent_error": 0,
+    "exactly_once": 377
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.864,
+    "silent_error": 0.0,
+    "exactly_once": 0.1885
+   },
+   "costs": {
+    "dup10_omit10_defer1": 0.864,
+    "dup10_omit1_defer1": 0.864,
+    "dup1_omit10_defer1": 0.864,
+    "dup5_omit5_defer10": 8.64
+   },
+   "bsr_worker_outcomes": {
+    "COMPLETED_UNVERIFIED": 1728,
+    "COMMITTED": 272
+   },
+   "analytic_rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.8500000000000001
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.2,
+   "scenario": "one_worker",
+   "strategy": "e_idempotency_key",
+   "n": 20000,
+   "counts": {
+    "dup": 0,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 0,
+    "exactly_once": 20000
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.0,
+    "exactly_once": 1.0
+   },
+   "costs": {
+    "dup10_omit10_defer1": 0.0,
+    "dup10_omit1_defer1": 0.0,
+    "dup1_omit10_defer1": 0.0,
+    "dup5_omit5_defer10": 0.0
+   },
+   "analytic_rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.2,
+   "scenario": "two_workers",
+   "strategy": "a_blind_retry",
+   "n": 20000,
+   "counts": {
+    "dup": 20000,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 20000,
+    "exactly_once": 0
+   },
+   "rates": {
+    "dup": 1.0,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 1.0,
+    "exactly_once": 0.0
+   },
+   "costs": {
+    "dup10_omit10_defer1": 10.0,
+    "dup10_omit1_defer1": 10.0,
+    "dup1_omit10_defer1": 1.0,
+    "dup5_omit5_defer10": 5.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.2,
+   "scenario": "two_workers",
+   "strategy": "b_submit_once",
+   "n": 20000,
+   "counts": {
+    "dup": 790,
+    "omit": 12851,
+    "defer": 0,
+    "silent_error": 13641,
+    "exactly_once": 6359
+   },
+   "rates": {
+    "dup": 0.0395,
+    "omit": 0.64255,
+    "defer": 0.0,
+    "silent_error": 0.68205,
+    "exactly_once": 0.31795
+   },
+   "costs": {
+    "dup10_omit10_defer1": 6.8205,
+    "dup10_omit1_defer1": 1.03755,
+    "dup1_omit10_defer1": 6.465,
+    "dup5_omit5_defer10": 3.41025
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.2,
+   "scenario": "two_workers",
+   "strategy": "c_fixed_wait_readback",
+   "n": 20000,
+   "counts": {
+    "dup": 11592,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 11592,
+    "exactly_once": 8408
+   },
+   "rates": {
+    "dup": 0.5796,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.5796,
+    "exactly_once": 0.4204
+   },
+   "costs": {
+    "dup10_omit10_defer1": 5.796,
+    "dup10_omit1_defer1": 5.796,
+    "dup1_omit10_defer1": 0.5796,
+    "dup5_omit5_defer10": 2.898
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.2,
+   "scenario": "two_workers",
+   "strategy": "d_bsr_lease",
+   "n": 2000,
+   "counts": {
+    "dup": 0,
+    "omit": 0,
+    "defer": 1695,
+    "silent_error": 0,
+    "exactly_once": 419
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.8475,
+    "silent_error": 0.0,
+    "exactly_once": 0.2095
+   },
+   "costs": {
+    "dup10_omit10_defer1": 0.8475,
+    "dup10_omit1_defer1": 0.8475,
+    "dup1_omit10_defer1": 0.8475,
+    "dup5_omit5_defer10": 8.475
+   },
+   "bsr_worker_outcomes": {
+    "COMPLETED_UNVERIFIED": 1695,
+    "WAIT": 1695,
+    "COMMITTED": 305,
+    "ALREADY_COMMITTED": 305
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.2,
+   "scenario": "two_workers",
+   "strategy": "e_idempotency_key",
+   "n": 20000,
+   "counts": {
+    "dup": 0,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 0,
+    "exactly_once": 20000
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.0,
+    "exactly_once": 1.0
+   },
+   "costs": {
+    "dup10_omit10_defer1": 0.0,
+    "dup10_omit1_defer1": 0.0,
+    "dup1_omit10_defer1": 0.0,
+    "dup5_omit5_defer10": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.5,
+   "scenario": "one_worker",
+   "strategy": "a_blind_retry",
+   "n": 20000,
+   "counts": {
+    "dup": 10114,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 10114,
+    "exactly_once": 9886
+   },
+   "rates": {
+    "dup": 0.5057,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.5057,
+    "exactly_once": 0.4943
+   },
+   "costs": {
+    "dup10_omit10_defer1": 5.057,
+    "dup10_omit1_defer1": 5.057,
+    "dup1_omit10_defer1": 0.5057,
+    "dup5_omit5_defer10": 2.5285
+   },
+   "analytic_rates": {
+    "dup": 0.5,
+    "omit": 0.0,
+    "defer": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.5,
+   "scenario": "one_worker",
+   "strategy": "b_submit_once",
+   "n": 20000,
+   "counts": {
+    "dup": 0,
+    "omit": 9971,
+    "defer": 0,
+    "silent_error": 9971,
+    "exactly_once": 10029
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.49855,
+    "defer": 0.0,
+    "silent_error": 0.49855,
+    "exactly_once": 0.50145
+   },
+   "costs": {
+    "dup10_omit10_defer1": 4.9855,
+    "dup10_omit1_defer1": 0.49855,
+    "dup1_omit10_defer1": 4.9855,
+    "dup5_omit5_defer10": 2.49275
+   },
+   "analytic_rates": {
+    "dup": 0.0,
+    "omit": 0.5,
+    "defer": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.5,
+   "scenario": "one_worker",
+   "strategy": "c_fixed_wait_readback",
+   "n": 20000,
+   "counts": {
+    "dup": 5059,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 5059,
+    "exactly_once": 14941
+   },
+   "rates": {
+    "dup": 0.25295,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.25295,
+    "exactly_once": 0.74705
+   },
+   "costs": {
+    "dup10_omit10_defer1": 2.5295,
+    "dup10_omit1_defer1": 2.5295,
+    "dup1_omit10_defer1": 0.25295,
+    "dup5_omit5_defer10": 1.26475
+   },
+   "analytic_rates": {
+    "dup": 0.25,
+    "omit": 0.0,
+    "defer": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.5,
+   "scenario": "one_worker",
+   "strategy": "d_bsr_lease",
+   "n": 2000,
+   "counts": {
+    "dup": 0,
+    "omit": 0,
+    "defer": 1247,
+    "silent_error": 0,
+    "exactly_once": 1028
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.6235,
+    "silent_error": 0.0,
+    "exactly_once": 0.514
+   },
+   "costs": {
+    "dup10_omit10_defer1": 0.6235,
+    "dup10_omit1_defer1": 0.6235,
+    "dup1_omit10_defer1": 0.6235,
+    "dup5_omit5_defer10": 6.235
+   },
+   "bsr_worker_outcomes": {
+    "COMPLETED_UNVERIFIED": 1247,
+    "COMMITTED": 753
+   },
+   "analytic_rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.625
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.5,
+   "scenario": "one_worker",
+   "strategy": "e_idempotency_key",
+   "n": 20000,
+   "counts": {
+    "dup": 0,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 0,
+    "exactly_once": 20000
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.0,
+    "exactly_once": 1.0
+   },
+   "costs": {
+    "dup10_omit10_defer1": 0.0,
+    "dup10_omit1_defer1": 0.0,
+    "dup1_omit10_defer1": 0.0,
+    "dup5_omit5_defer10": 0.0
+   },
+   "analytic_rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.5,
+   "scenario": "two_workers",
+   "strategy": "a_blind_retry",
+   "n": 20000,
+   "counts": {
+    "dup": 20000,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 20000,
+    "exactly_once": 0
+   },
+   "rates": {
+    "dup": 1.0,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 1.0,
+    "exactly_once": 0.0
+   },
+   "costs": {
+    "dup10_omit10_defer1": 10.0,
+    "dup10_omit1_defer1": 10.0,
+    "dup1_omit10_defer1": 1.0,
+    "dup5_omit5_defer10": 5.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.5,
+   "scenario": "two_workers",
+   "strategy": "b_submit_once",
+   "n": 20000,
+   "counts": {
+    "dup": 4953,
+    "omit": 4974,
+    "defer": 0,
+    "silent_error": 9927,
+    "exactly_once": 10073
+   },
+   "rates": {
+    "dup": 0.24765,
+    "omit": 0.2487,
+    "defer": 0.0,
+    "silent_error": 0.49635,
+    "exactly_once": 0.50365
+   },
+   "costs": {
+    "dup10_omit10_defer1": 4.9635,
+    "dup10_omit1_defer1": 2.7252,
+    "dup1_omit10_defer1": 2.73465,
+    "dup5_omit5_defer10": 2.48175
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.5,
+   "scenario": "two_workers",
+   "strategy": "c_fixed_wait_readback",
+   "n": 20000,
+   "counts": {
+    "dup": 11588,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 11588,
+    "exactly_once": 8412
+   },
+   "rates": {
+    "dup": 0.5794,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.5794,
+    "exactly_once": 0.4206
+   },
+   "costs": {
+    "dup10_omit10_defer1": 5.794,
+    "dup10_omit1_defer1": 5.794,
+    "dup1_omit10_defer1": 0.5794,
+    "dup5_omit5_defer10": 2.897
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.5,
+   "scenario": "two_workers",
+   "strategy": "d_bsr_lease",
+   "n": 2000,
+   "counts": {
+    "dup": 0,
+    "omit": 0,
+    "defer": 1222,
+    "silent_error": 0,
+    "exactly_once": 1033
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.611,
+    "silent_error": 0.0,
+    "exactly_once": 0.5165
+   },
+   "costs": {
+    "dup10_omit10_defer1": 0.611,
+    "dup10_omit1_defer1": 0.611,
+    "dup1_omit10_defer1": 0.611,
+    "dup5_omit5_defer10": 6.11
+   },
+   "bsr_worker_outcomes": {
+    "COMPLETED_UNVERIFIED": 1222,
+    "WAIT": 1222,
+    "COMMITTED": 778,
+    "ALREADY_COMMITTED": 778
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.5,
+   "scenario": "two_workers",
+   "strategy": "e_idempotency_key",
+   "n": 20000,
+   "counts": {
+    "dup": 0,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 0,
+    "exactly_once": 20000
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.0,
+    "exactly_once": 1.0
+   },
+   "costs": {
+    "dup10_omit10_defer1": 0.0,
+    "dup10_omit1_defer1": 0.0,
+    "dup1_omit10_defer1": 0.0,
+    "dup5_omit5_defer10": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.8,
+   "scenario": "one_worker",
+   "strategy": "a_blind_retry",
+   "n": 20000,
+   "counts": {
+    "dup": 15987,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 15987,
+    "exactly_once": 4013
+   },
+   "rates": {
+    "dup": 0.79935,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.79935,
+    "exactly_once": 0.20065
+   },
+   "costs": {
+    "dup10_omit10_defer1": 7.9935,
+    "dup10_omit1_defer1": 7.9935,
+    "dup1_omit10_defer1": 0.79935,
+    "dup5_omit5_defer10": 3.99675
+   },
+   "analytic_rates": {
+    "dup": 0.8,
+    "omit": 0.0,
+    "defer": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.8,
+   "scenario": "one_worker",
+   "strategy": "b_submit_once",
+   "n": 20000,
+   "counts": {
+    "dup": 0,
+    "omit": 4061,
+    "defer": 0,
+    "silent_error": 4061,
+    "exactly_once": 15939
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.20305,
+    "defer": 0.0,
+    "silent_error": 0.20305,
+    "exactly_once": 0.79695
+   },
+   "costs": {
+    "dup10_omit10_defer1": 2.0305,
+    "dup10_omit1_defer1": 0.20305,
+    "dup1_omit10_defer1": 2.0305,
+    "dup5_omit5_defer10": 1.01525
+   },
+   "analytic_rates": {
+    "dup": 0.0,
+    "omit": 0.19999999999999996,
+    "defer": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.8,
+   "scenario": "one_worker",
+   "strategy": "c_fixed_wait_readback",
+   "n": 20000,
+   "counts": {
+    "dup": 8093,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 8093,
+    "exactly_once": 11907
+   },
+   "rates": {
+    "dup": 0.40465,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.40465,
+    "exactly_once": 0.59535
+   },
+   "costs": {
+    "dup10_omit10_defer1": 4.0465,
+    "dup10_omit1_defer1": 4.0465,
+    "dup1_omit10_defer1": 0.40465,
+    "dup5_omit5_defer10": 2.02325
+   },
+   "analytic_rates": {
+    "dup": 0.4,
+    "omit": 0.0,
+    "defer": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.8,
+   "scenario": "one_worker",
+   "strategy": "d_bsr_lease",
+   "n": 2000,
+   "counts": {
+    "dup": 0,
+    "omit": 0,
+    "defer": 830,
+    "silent_error": 0,
+    "exactly_once": 1596
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.415,
+    "silent_error": 0.0,
+    "exactly_once": 0.798
+   },
+   "costs": {
+    "dup10_omit10_defer1": 0.415,
+    "dup10_omit1_defer1": 0.415,
+    "dup1_omit10_defer1": 0.415,
+    "dup5_omit5_defer10": 4.15
+   },
+   "bsr_worker_outcomes": {
+    "COMMITTED": 1170,
+    "COMPLETED_UNVERIFIED": 830
+   },
+   "analytic_rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.3999999999999999
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.8,
+   "scenario": "one_worker",
+   "strategy": "e_idempotency_key",
+   "n": 20000,
+   "counts": {
+    "dup": 0,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 0,
+    "exactly_once": 20000
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.0,
+    "exactly_once": 1.0
+   },
+   "costs": {
+    "dup10_omit10_defer1": 0.0,
+    "dup10_omit1_defer1": 0.0,
+    "dup1_omit10_defer1": 0.0,
+    "dup5_omit5_defer10": 0.0
+   },
+   "analytic_rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.8,
+   "scenario": "two_workers",
+   "strategy": "a_blind_retry",
+   "n": 20000,
+   "counts": {
+    "dup": 20000,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 20000,
+    "exactly_once": 0
+   },
+   "rates": {
+    "dup": 1.0,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 1.0,
+    "exactly_once": 0.0
+   },
+   "costs": {
+    "dup10_omit10_defer1": 10.0,
+    "dup10_omit1_defer1": 10.0,
+    "dup1_omit10_defer1": 1.0,
+    "dup5_omit5_defer10": 5.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.8,
+   "scenario": "two_workers",
+   "strategy": "b_submit_once",
+   "n": 20000,
+   "counts": {
+    "dup": 12755,
+    "omit": 820,
+    "defer": 0,
+    "silent_error": 13575,
+    "exactly_once": 6425
+   },
+   "rates": {
+    "dup": 0.63775,
+    "omit": 0.041,
+    "defer": 0.0,
+    "silent_error": 0.67875,
+    "exactly_once": 0.32125
+   },
+   "costs": {
+    "dup10_omit10_defer1": 6.7875,
+    "dup10_omit1_defer1": 6.4185,
+    "dup1_omit10_defer1": 1.04775,
+    "dup5_omit5_defer10": 3.39375
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.8,
+   "scenario": "two_workers",
+   "strategy": "c_fixed_wait_readback",
+   "n": 20000,
+   "counts": {
+    "dup": 11411,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 11411,
+    "exactly_once": 8589
+   },
+   "rates": {
+    "dup": 0.57055,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.57055,
+    "exactly_once": 0.42945
+   },
+   "costs": {
+    "dup10_omit10_defer1": 5.7055,
+    "dup10_omit1_defer1": 5.7055,
+    "dup1_omit10_defer1": 0.57055,
+    "dup5_omit5_defer10": 2.85275
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.8,
+   "scenario": "two_workers",
+   "strategy": "d_bsr_lease",
+   "n": 2000,
+   "counts": {
+    "dup": 0,
+    "omit": 0,
+    "defer": 816,
+    "silent_error": 0,
+    "exactly_once": 1578
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.408,
+    "silent_error": 0.0,
+    "exactly_once": 0.789
+   },
+   "costs": {
+    "dup10_omit10_defer1": 0.408,
+    "dup10_omit1_defer1": 0.408,
+    "dup1_omit10_defer1": 0.408,
+    "dup5_omit5_defer10": 4.08
+   },
+   "bsr_worker_outcomes": {
+    "COMMITTED": 1184,
+    "ALREADY_COMMITTED": 1184,
+    "COMPLETED_UNVERIFIED": 816,
+    "WAIT": 816
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.8,
+   "scenario": "two_workers",
+   "strategy": "e_idempotency_key",
+   "n": 20000,
+   "counts": {
+    "dup": 0,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 0,
+    "exactly_once": 20000
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.0,
+    "exactly_once": 1.0
+   },
+   "costs": {
+    "dup10_omit10_defer1": 0.0,
+    "dup10_omit1_defer1": 0.0,
+    "dup1_omit10_defer1": 0.0,
+    "dup5_omit5_defer10": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 1.0,
+   "scenario": "one_worker",
+   "strategy": "a_blind_retry",
+   "n": 20000,
+   "counts": {
+    "dup": 20000,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 20000,
+    "exactly_once": 0
+   },
+   "rates": {
+    "dup": 1.0,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 1.0,
+    "exactly_once": 0.0
+   },
+   "costs": {
+    "dup10_omit10_defer1": 10.0,
+    "dup10_omit1_defer1": 10.0,
+    "dup1_omit10_defer1": 1.0,
+    "dup5_omit5_defer10": 5.0
+   },
+   "analytic_rates": {
+    "dup": 1.0,
+    "omit": 0.0,
+    "defer": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 1.0,
+   "scenario": "one_worker",
+   "strategy": "b_submit_once",
+   "n": 20000,
+   "counts": {
+    "dup": 0,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 0,
+    "exactly_once": 20000
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.0,
+    "exactly_once": 1.0
+   },
+   "costs": {
+    "dup10_omit10_defer1": 0.0,
+    "dup10_omit1_defer1": 0.0,
+    "dup1_omit10_defer1": 0.0,
+    "dup5_omit5_defer10": 0.0
+   },
+   "analytic_rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 1.0,
+   "scenario": "one_worker",
+   "strategy": "c_fixed_wait_readback",
+   "n": 20000,
+   "counts": {
+    "dup": 9994,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 9994,
+    "exactly_once": 10006
+   },
+   "rates": {
+    "dup": 0.4997,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.4997,
+    "exactly_once": 0.5003
+   },
+   "costs": {
+    "dup10_omit10_defer1": 4.997,
+    "dup10_omit1_defer1": 4.997,
+    "dup1_omit10_defer1": 0.4997,
+    "dup5_omit5_defer10": 2.4985
+   },
+   "analytic_rates": {
+    "dup": 0.5,
+    "omit": 0.0,
+    "defer": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 1.0,
+   "scenario": "one_worker",
+   "strategy": "d_bsr_lease",
+   "n": 2000,
+   "counts": {
+    "dup": 0,
+    "omit": 0,
+    "defer": 477,
+    "silent_error": 0,
+    "exactly_once": 2000
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.2385,
+    "silent_error": 0.0,
+    "exactly_once": 1.0
+   },
+   "costs": {
+    "dup10_omit10_defer1": 0.2385,
+    "dup10_omit1_defer1": 0.2385,
+    "dup1_omit10_defer1": 0.2385,
+    "dup5_omit5_defer10": 2.385
+   },
+   "bsr_worker_outcomes": {
+    "COMMITTED": 1523,
+    "COMPLETED_UNVERIFIED": 477
+   },
+   "analytic_rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.25
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 1.0,
+   "scenario": "one_worker",
+   "strategy": "e_idempotency_key",
+   "n": 20000,
+   "counts": {
+    "dup": 0,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 0,
+    "exactly_once": 20000
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.0,
+    "exactly_once": 1.0
+   },
+   "costs": {
+    "dup10_omit10_defer1": 0.0,
+    "dup10_omit1_defer1": 0.0,
+    "dup1_omit10_defer1": 0.0,
+    "dup5_omit5_defer10": 0.0
+   },
+   "analytic_rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 1.0,
+   "scenario": "two_workers",
+   "strategy": "a_blind_retry",
+   "n": 20000,
+   "counts": {
+    "dup": 20000,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 20000,
+    "exactly_once": 0
+   },
+   "rates": {
+    "dup": 1.0,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 1.0,
+    "exactly_once": 0.0
+   },
+   "costs": {
+    "dup10_omit10_defer1": 10.0,
+    "dup10_omit1_defer1": 10.0,
+    "dup1_omit10_defer1": 1.0,
+    "dup5_omit5_defer10": 5.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 1.0,
+   "scenario": "two_workers",
+   "strategy": "b_submit_once",
+   "n": 20000,
+   "counts": {
+    "dup": 20000,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 20000,
+    "exactly_once": 0
+   },
+   "rates": {
+    "dup": 1.0,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 1.0,
+    "exactly_once": 0.0
+   },
+   "costs": {
+    "dup10_omit10_defer1": 10.0,
+    "dup10_omit1_defer1": 10.0,
+    "dup1_omit10_defer1": 1.0,
+    "dup5_omit5_defer10": 5.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 1.0,
+   "scenario": "two_workers",
+   "strategy": "c_fixed_wait_readback",
+   "n": 20000,
+   "counts": {
+    "dup": 11504,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 11504,
+    "exactly_once": 8496
+   },
+   "rates": {
+    "dup": 0.5752,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.5752,
+    "exactly_once": 0.4248
+   },
+   "costs": {
+    "dup10_omit10_defer1": 5.752,
+    "dup10_omit1_defer1": 5.752,
+    "dup1_omit10_defer1": 0.5752,
+    "dup5_omit5_defer10": 2.876
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 1.0,
+   "scenario": "two_workers",
+   "strategy": "d_bsr_lease",
+   "n": 2000,
+   "counts": {
+    "dup": 0,
+    "omit": 0,
+    "defer": 498,
+    "silent_error": 0,
+    "exactly_once": 2000
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.249,
+    "silent_error": 0.0,
+    "exactly_once": 1.0
+   },
+   "costs": {
+    "dup10_omit10_defer1": 0.249,
+    "dup10_omit1_defer1": 0.249,
+    "dup1_omit10_defer1": 0.249,
+    "dup5_omit5_defer10": 2.49
+   },
+   "bsr_worker_outcomes": {
+    "COMPLETED_UNVERIFIED": 498,
+    "WAIT": 498,
+    "COMMITTED": 1502,
+    "ALREADY_COMMITTED": 1502
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 1.0,
+   "scenario": "two_workers",
+   "strategy": "e_idempotency_key",
+   "n": 20000,
+   "counts": {
+    "dup": 0,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 0,
+    "exactly_once": 20000
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.0,
+    "exactly_once": 1.0
+   },
+   "costs": {
+    "dup10_omit10_defer1": 0.0,
+    "dup10_omit1_defer1": 0.0,
+    "dup1_omit10_defer1": 0.0,
+    "dup5_omit5_defer10": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.2,
+   "scenario": "one_worker",
+   "strategy": "a_blind_retry",
+   "n": 20000,
+   "counts": {
+    "dup": 3934,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 3934,
+    "exactly_once": 16066
+   },
+   "rates": {
+    "dup": 0.1967,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.1967,
+    "exactly_once": 0.8033
+   },
+   "costs": {
+    "dup10_omit10_defer1": 1.967,
+    "dup10_omit1_defer1": 1.967,
+    "dup1_omit10_defer1": 0.1967,
+    "dup5_omit5_defer10": 0.9835
+   },
+   "analytic_rates": {
+    "dup": 0.2,
+    "omit": 0.0,
+    "defer": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.2,
+   "scenario": "one_worker",
+   "strategy": "b_submit_once",
+   "n": 20000,
+   "counts": {
+    "dup": 0,
+    "omit": 15984,
+    "defer": 0,
+    "silent_error": 15984,
+    "exactly_once": 4016
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.7992,
+    "defer": 0.0,
+    "silent_error": 0.7992,
+    "exactly_once": 0.2008
+   },
+   "costs": {
+    "dup10_omit10_defer1": 7.992,
+    "dup10_omit1_defer1": 0.7992,
+    "dup1_omit10_defer1": 7.992,
+    "dup5_omit5_defer10": 3.996
+   },
+   "analytic_rates": {
+    "dup": 0.0,
+    "omit": 0.8,
+    "defer": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.2,
+   "scenario": "one_worker",
+   "strategy": "c_fixed_wait_readback",
+   "n": 20000,
+   "counts": {
+    "dup": 1401,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 1401,
+    "exactly_once": 18599
+   },
+   "rates": {
+    "dup": 0.07005,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.07005,
+    "exactly_once": 0.92995
+   },
+   "costs": {
+    "dup10_omit10_defer1": 0.7005,
+    "dup10_omit1_defer1": 0.7005,
+    "dup1_omit10_defer1": 0.07005,
+    "dup5_omit5_defer10": 0.35025
+   },
+   "analytic_rates": {
+    "dup": 0.06666666666666667,
+    "omit": 0.0,
+    "defer": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.2,
+   "scenario": "one_worker",
+   "strategy": "d_bsr_lease",
+   "n": 2000,
+   "counts": {
+    "dup": 0,
+    "omit": 0,
+    "defer": 1584,
+    "silent_error": 0,
+    "exactly_once": 416
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.792,
+    "silent_error": 0.0,
+    "exactly_once": 0.208
+   },
+   "costs": {
+    "dup10_omit10_defer1": 0.792,
+    "dup10_omit1_defer1": 0.792,
+    "dup1_omit10_defer1": 0.792,
+    "dup5_omit5_defer10": 7.92
+   },
+   "bsr_worker_outcomes": {
+    "COMPLETED_UNVERIFIED": 1584,
+    "COMMITTED": 416
+   },
+   "analytic_rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.8
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.2,
+   "scenario": "one_worker",
+   "strategy": "e_idempotency_key",
+   "n": 20000,
+   "counts": {
+    "dup": 0,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 0,
+    "exactly_once": 20000
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.0,
+    "exactly_once": 1.0
+   },
+   "costs": {
+    "dup10_omit10_defer1": 0.0,
+    "dup10_omit1_defer1": 0.0,
+    "dup1_omit10_defer1": 0.0,
+    "dup5_omit5_defer10": 0.0
+   },
+   "analytic_rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.2,
+   "scenario": "two_workers",
+   "strategy": "a_blind_retry",
+   "n": 20000,
+   "counts": {
+    "dup": 20000,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 20000,
+    "exactly_once": 0
+   },
+   "rates": {
+    "dup": 1.0,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 1.0,
+    "exactly_once": 0.0
+   },
+   "costs": {
+    "dup10_omit10_defer1": 10.0,
+    "dup10_omit1_defer1": 10.0,
+    "dup1_omit10_defer1": 1.0,
+    "dup5_omit5_defer10": 5.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.2,
+   "scenario": "two_workers",
+   "strategy": "b_submit_once",
+   "n": 20000,
+   "counts": {
+    "dup": 830,
+    "omit": 12813,
+    "defer": 0,
+    "silent_error": 13643,
+    "exactly_once": 6357
+   },
+   "rates": {
+    "dup": 0.0415,
+    "omit": 0.64065,
+    "defer": 0.0,
+    "silent_error": 0.68215,
+    "exactly_once": 0.31785
+   },
+   "costs": {
+    "dup10_omit10_defer1": 6.8215,
+    "dup10_omit1_defer1": 1.05565,
+    "dup1_omit10_defer1": 6.448,
+    "dup5_omit5_defer10": 3.41075
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.2,
+   "scenario": "two_workers",
+   "strategy": "c_fixed_wait_readback",
+   "n": 20000,
+   "counts": {
+    "dup": 8635,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 8635,
+    "exactly_once": 11365
+   },
+   "rates": {
+    "dup": 0.43175,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.43175,
+    "exactly_once": 0.56825
+   },
+   "costs": {
+    "dup10_omit10_defer1": 4.3175,
+    "dup10_omit1_defer1": 4.3175,
+    "dup1_omit10_defer1": 0.43175,
+    "dup5_omit5_defer10": 2.15875
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.2,
+   "scenario": "two_workers",
+   "strategy": "d_bsr_lease",
+   "n": 2000,
+   "counts": {
+    "dup": 0,
+    "omit": 0,
+    "defer": 1590,
+    "silent_error": 0,
+    "exactly_once": 410
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.795,
+    "silent_error": 0.0,
+    "exactly_once": 0.205
+   },
+   "costs": {
+    "dup10_omit10_defer1": 0.795,
+    "dup10_omit1_defer1": 0.795,
+    "dup1_omit10_defer1": 0.795,
+    "dup5_omit5_defer10": 7.95
+   },
+   "bsr_worker_outcomes": {
+    "COMPLETED_UNVERIFIED": 1590,
+    "WAIT": 1590,
+    "COMMITTED": 410,
+    "ALREADY_COMMITTED": 410
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.2,
+   "scenario": "two_workers",
+   "strategy": "e_idempotency_key",
+   "n": 20000,
+   "counts": {
+    "dup": 0,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 0,
+    "exactly_once": 20000
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.0,
+    "exactly_once": 1.0
+   },
+   "costs": {
+    "dup10_omit10_defer1": 0.0,
+    "dup10_omit1_defer1": 0.0,
+    "dup1_omit10_defer1": 0.0,
+    "dup5_omit5_defer10": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.5,
+   "scenario": "one_worker",
+   "strategy": "a_blind_retry",
+   "n": 20000,
+   "counts": {
+    "dup": 10018,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 10018,
+    "exactly_once": 9982
+   },
+   "rates": {
+    "dup": 0.5009,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.5009,
+    "exactly_once": 0.4991
+   },
+   "costs": {
+    "dup10_omit10_defer1": 5.009,
+    "dup10_omit1_defer1": 5.009,
+    "dup1_omit10_defer1": 0.5009,
+    "dup5_omit5_defer10": 2.5045
+   },
+   "analytic_rates": {
+    "dup": 0.5,
+    "omit": 0.0,
+    "defer": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.5,
+   "scenario": "one_worker",
+   "strategy": "b_submit_once",
+   "n": 20000,
+   "counts": {
+    "dup": 0,
+    "omit": 9932,
+    "defer": 0,
+    "silent_error": 9932,
+    "exactly_once": 10068
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.4966,
+    "defer": 0.0,
+    "silent_error": 0.4966,
+    "exactly_once": 0.5034
+   },
+   "costs": {
+    "dup10_omit10_defer1": 4.966,
+    "dup10_omit1_defer1": 0.4966,
+    "dup1_omit10_defer1": 4.966,
+    "dup5_omit5_defer10": 2.483
+   },
+   "analytic_rates": {
+    "dup": 0.0,
+    "omit": 0.5,
+    "defer": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.5,
+   "scenario": "one_worker",
+   "strategy": "c_fixed_wait_readback",
+   "n": 20000,
+   "counts": {
+    "dup": 3370,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 3370,
+    "exactly_once": 16630
+   },
+   "rates": {
+    "dup": 0.1685,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.1685,
+    "exactly_once": 0.8315
+   },
+   "costs": {
+    "dup10_omit10_defer1": 1.685,
+    "dup10_omit1_defer1": 1.685,
+    "dup1_omit10_defer1": 0.1685,
+    "dup5_omit5_defer10": 0.8425
+   },
+   "analytic_rates": {
+    "dup": 0.16666666666666666,
+    "omit": 0.0,
+    "defer": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.5,
+   "scenario": "one_worker",
+   "strategy": "d_bsr_lease",
+   "n": 2000,
+   "counts": {
+    "dup": 0,
+    "omit": 0,
+    "defer": 1025,
+    "silent_error": 0,
+    "exactly_once": 975
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.5125,
+    "silent_error": 0.0,
+    "exactly_once": 0.4875
+   },
+   "costs": {
+    "dup10_omit10_defer1": 0.5125,
+    "dup10_omit1_defer1": 0.5125,
+    "dup1_omit10_defer1": 0.5125,
+    "dup5_omit5_defer10": 5.125
+   },
+   "bsr_worker_outcomes": {
+    "COMMITTED": 975,
+    "COMPLETED_UNVERIFIED": 1025
+   },
+   "analytic_rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.5
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.5,
+   "scenario": "one_worker",
+   "strategy": "e_idempotency_key",
+   "n": 20000,
+   "counts": {
+    "dup": 0,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 0,
+    "exactly_once": 20000
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.0,
+    "exactly_once": 1.0
+   },
+   "costs": {
+    "dup10_omit10_defer1": 0.0,
+    "dup10_omit1_defer1": 0.0,
+    "dup1_omit10_defer1": 0.0,
+    "dup5_omit5_defer10": 0.0
+   },
+   "analytic_rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.5,
+   "scenario": "two_workers",
+   "strategy": "a_blind_retry",
+   "n": 20000,
+   "counts": {
+    "dup": 20000,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 20000,
+    "exactly_once": 0
+   },
+   "rates": {
+    "dup": 1.0,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 1.0,
+    "exactly_once": 0.0
+   },
+   "costs": {
+    "dup10_omit10_defer1": 10.0,
+    "dup10_omit1_defer1": 10.0,
+    "dup1_omit10_defer1": 1.0,
+    "dup5_omit5_defer10": 5.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.5,
+   "scenario": "two_workers",
+   "strategy": "b_submit_once",
+   "n": 20000,
+   "counts": {
+    "dup": 5077,
+    "omit": 5006,
+    "defer": 0,
+    "silent_error": 10083,
+    "exactly_once": 9917
+   },
+   "rates": {
+    "dup": 0.25385,
+    "omit": 0.2503,
+    "defer": 0.0,
+    "silent_error": 0.50415,
+    "exactly_once": 0.49585
+   },
+   "costs": {
+    "dup10_omit10_defer1": 5.0415,
+    "dup10_omit1_defer1": 2.7888,
+    "dup1_omit10_defer1": 2.75685,
+    "dup5_omit5_defer10": 2.52075
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.5,
+   "scenario": "two_workers",
+   "strategy": "c_fixed_wait_readback",
+   "n": 20000,
+   "counts": {
+    "dup": 8630,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 8630,
+    "exactly_once": 11370
+   },
+   "rates": {
+    "dup": 0.4315,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.4315,
+    "exactly_once": 0.5685
+   },
+   "costs": {
+    "dup10_omit10_defer1": 4.315,
+    "dup10_omit1_defer1": 4.315,
+    "dup1_omit10_defer1": 0.4315,
+    "dup5_omit5_defer10": 2.1575
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.5,
+   "scenario": "two_workers",
+   "strategy": "d_bsr_lease",
+   "n": 2000,
+   "counts": {
+    "dup": 0,
+    "omit": 0,
+    "defer": 968,
+    "silent_error": 0,
+    "exactly_once": 1032
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.484,
+    "silent_error": 0.0,
+    "exactly_once": 0.516
+   },
+   "costs": {
+    "dup10_omit10_defer1": 0.484,
+    "dup10_omit1_defer1": 0.484,
+    "dup1_omit10_defer1": 0.484,
+    "dup5_omit5_defer10": 4.84
+   },
+   "bsr_worker_outcomes": {
+    "COMPLETED_UNVERIFIED": 968,
+    "WAIT": 968,
+    "COMMITTED": 1032,
+    "ALREADY_COMMITTED": 1032
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.5,
+   "scenario": "two_workers",
+   "strategy": "e_idempotency_key",
+   "n": 20000,
+   "counts": {
+    "dup": 0,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 0,
+    "exactly_once": 20000
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.0,
+    "exactly_once": 1.0
+   },
+   "costs": {
+    "dup10_omit10_defer1": 0.0,
+    "dup10_omit1_defer1": 0.0,
+    "dup1_omit10_defer1": 0.0,
+    "dup5_omit5_defer10": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.8,
+   "scenario": "one_worker",
+   "strategy": "a_blind_retry",
+   "n": 20000,
+   "counts": {
+    "dup": 15999,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 15999,
+    "exactly_once": 4001
+   },
+   "rates": {
+    "dup": 0.79995,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.79995,
+    "exactly_once": 0.20005
+   },
+   "costs": {
+    "dup10_omit10_defer1": 7.9995,
+    "dup10_omit1_defer1": 7.9995,
+    "dup1_omit10_defer1": 0.79995,
+    "dup5_omit5_defer10": 3.99975
+   },
+   "analytic_rates": {
+    "dup": 0.8,
+    "omit": 0.0,
+    "defer": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.8,
+   "scenario": "one_worker",
+   "strategy": "b_submit_once",
+   "n": 20000,
+   "counts": {
+    "dup": 0,
+    "omit": 4015,
+    "defer": 0,
+    "silent_error": 4015,
+    "exactly_once": 15985
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.20075,
+    "defer": 0.0,
+    "silent_error": 0.20075,
+    "exactly_once": 0.79925
+   },
+   "costs": {
+    "dup10_omit10_defer1": 2.0075,
+    "dup10_omit1_defer1": 0.20075,
+    "dup1_omit10_defer1": 2.0075,
+    "dup5_omit5_defer10": 1.00375
+   },
+   "analytic_rates": {
+    "dup": 0.0,
+    "omit": 0.19999999999999996,
+    "defer": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.8,
+   "scenario": "one_worker",
+   "strategy": "c_fixed_wait_readback",
+   "n": 20000,
+   "counts": {
+    "dup": 5331,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 5331,
+    "exactly_once": 14669
+   },
+   "rates": {
+    "dup": 0.26655,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.26655,
+    "exactly_once": 0.73345
+   },
+   "costs": {
+    "dup10_omit10_defer1": 2.6655,
+    "dup10_omit1_defer1": 2.6655,
+    "dup1_omit10_defer1": 0.26655,
+    "dup5_omit5_defer10": 1.33275
+   },
+   "analytic_rates": {
+    "dup": 0.26666666666666666,
+    "omit": 0.0,
+    "defer": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.8,
+   "scenario": "one_worker",
+   "strategy": "d_bsr_lease",
+   "n": 2000,
+   "counts": {
+    "dup": 0,
+    "omit": 0,
+    "defer": 387,
+    "silent_error": 0,
+    "exactly_once": 1613
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.1935,
+    "silent_error": 0.0,
+    "exactly_once": 0.8065
+   },
+   "costs": {
+    "dup10_omit10_defer1": 0.1935,
+    "dup10_omit1_defer1": 0.1935,
+    "dup1_omit10_defer1": 0.1935,
+    "dup5_omit5_defer10": 1.935
+   },
+   "bsr_worker_outcomes": {
+    "COMMITTED": 1613,
+    "COMPLETED_UNVERIFIED": 387
+   },
+   "analytic_rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.19999999999999996
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.8,
+   "scenario": "one_worker",
+   "strategy": "e_idempotency_key",
+   "n": 20000,
+   "counts": {
+    "dup": 0,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 0,
+    "exactly_once": 20000
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.0,
+    "exactly_once": 1.0
+   },
+   "costs": {
+    "dup10_omit10_defer1": 0.0,
+    "dup10_omit1_defer1": 0.0,
+    "dup1_omit10_defer1": 0.0,
+    "dup5_omit5_defer10": 0.0
+   },
+   "analytic_rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.8,
+   "scenario": "two_workers",
+   "strategy": "a_blind_retry",
+   "n": 20000,
+   "counts": {
+    "dup": 20000,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 20000,
+    "exactly_once": 0
+   },
+   "rates": {
+    "dup": 1.0,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 1.0,
+    "exactly_once": 0.0
+   },
+   "costs": {
+    "dup10_omit10_defer1": 10.0,
+    "dup10_omit1_defer1": 10.0,
+    "dup1_omit10_defer1": 1.0,
+    "dup5_omit5_defer10": 5.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.8,
+   "scenario": "two_workers",
+   "strategy": "b_submit_once",
+   "n": 20000,
+   "counts": {
+    "dup": 12756,
+    "omit": 795,
+    "defer": 0,
+    "silent_error": 13551,
+    "exactly_once": 6449
+   },
+   "rates": {
+    "dup": 0.6378,
+    "omit": 0.03975,
+    "defer": 0.0,
+    "silent_error": 0.67755,
+    "exactly_once": 0.32245
+   },
+   "costs": {
+    "dup10_omit10_defer1": 6.7755,
+    "dup10_omit1_defer1": 6.41775,
+    "dup1_omit10_defer1": 1.0353,
+    "dup5_omit5_defer10": 3.38775
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.8,
+   "scenario": "two_workers",
+   "strategy": "c_fixed_wait_readback",
+   "n": 20000,
+   "counts": {
+    "dup": 8627,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 8627,
+    "exactly_once": 11373
+   },
+   "rates": {
+    "dup": 0.43135,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.43135,
+    "exactly_once": 0.56865
+   },
+   "costs": {
+    "dup10_omit10_defer1": 4.3135,
+    "dup10_omit1_defer1": 4.3135,
+    "dup1_omit10_defer1": 0.43135,
+    "dup5_omit5_defer10": 2.15675
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.8,
+   "scenario": "two_workers",
+   "strategy": "d_bsr_lease",
+   "n": 2000,
+   "counts": {
+    "dup": 0,
+    "omit": 0,
+    "defer": 372,
+    "silent_error": 0,
+    "exactly_once": 1628
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.186,
+    "silent_error": 0.0,
+    "exactly_once": 0.814
+   },
+   "costs": {
+    "dup10_omit10_defer1": 0.186,
+    "dup10_omit1_defer1": 0.186,
+    "dup1_omit10_defer1": 0.186,
+    "dup5_omit5_defer10": 1.86
+   },
+   "bsr_worker_outcomes": {
+    "COMMITTED": 1628,
+    "ALREADY_COMMITTED": 1628,
+    "COMPLETED_UNVERIFIED": 372,
+    "WAIT": 372
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.8,
+   "scenario": "two_workers",
+   "strategy": "e_idempotency_key",
+   "n": 20000,
+   "counts": {
+    "dup": 0,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 0,
+    "exactly_once": 20000
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.0,
+    "exactly_once": 1.0
+   },
+   "costs": {
+    "dup10_omit10_defer1": 0.0,
+    "dup10_omit1_defer1": 0.0,
+    "dup1_omit10_defer1": 0.0,
+    "dup5_omit5_defer10": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 1.0,
+   "scenario": "one_worker",
+   "strategy": "a_blind_retry",
+   "n": 20000,
+   "counts": {
+    "dup": 20000,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 20000,
+    "exactly_once": 0
+   },
+   "rates": {
+    "dup": 1.0,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 1.0,
+    "exactly_once": 0.0
+   },
+   "costs": {
+    "dup10_omit10_defer1": 10.0,
+    "dup10_omit1_defer1": 10.0,
+    "dup1_omit10_defer1": 1.0,
+    "dup5_omit5_defer10": 5.0
+   },
+   "analytic_rates": {
+    "dup": 1.0,
+    "omit": 0.0,
+    "defer": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 1.0,
+   "scenario": "one_worker",
+   "strategy": "b_submit_once",
+   "n": 20000,
+   "counts": {
+    "dup": 0,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 0,
+    "exactly_once": 20000
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.0,
+    "exactly_once": 1.0
+   },
+   "costs": {
+    "dup10_omit10_defer1": 0.0,
+    "dup10_omit1_defer1": 0.0,
+    "dup1_omit10_defer1": 0.0,
+    "dup5_omit5_defer10": 0.0
+   },
+   "analytic_rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 1.0,
+   "scenario": "one_worker",
+   "strategy": "c_fixed_wait_readback",
+   "n": 20000,
+   "counts": {
+    "dup": 6697,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 6697,
+    "exactly_once": 13303
+   },
+   "rates": {
+    "dup": 0.33485,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.33485,
+    "exactly_once": 0.66515
+   },
+   "costs": {
+    "dup10_omit10_defer1": 3.3485,
+    "dup10_omit1_defer1": 3.3485,
+    "dup1_omit10_defer1": 0.33485,
+    "dup5_omit5_defer10": 1.67425
+   },
+   "analytic_rates": {
+    "dup": 0.3333333333333333,
+    "omit": 0.0,
+    "defer": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 1.0,
+   "scenario": "one_worker",
+   "strategy": "d_bsr_lease",
+   "n": 2000,
+   "counts": {
+    "dup": 0,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 0,
+    "exactly_once": 2000
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.0,
+    "exactly_once": 1.0
+   },
+   "costs": {
+    "dup10_omit10_defer1": 0.0,
+    "dup10_omit1_defer1": 0.0,
+    "dup1_omit10_defer1": 0.0,
+    "dup5_omit5_defer10": 0.0
+   },
+   "bsr_worker_outcomes": {
+    "COMMITTED": 2000
+   },
+   "analytic_rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 1.0,
+   "scenario": "one_worker",
+   "strategy": "e_idempotency_key",
+   "n": 20000,
+   "counts": {
+    "dup": 0,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 0,
+    "exactly_once": 20000
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.0,
+    "exactly_once": 1.0
+   },
+   "costs": {
+    "dup10_omit10_defer1": 0.0,
+    "dup10_omit1_defer1": 0.0,
+    "dup1_omit10_defer1": 0.0,
+    "dup5_omit5_defer10": 0.0
+   },
+   "analytic_rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 1.0,
+   "scenario": "two_workers",
+   "strategy": "a_blind_retry",
+   "n": 20000,
+   "counts": {
+    "dup": 20000,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 20000,
+    "exactly_once": 0
+   },
+   "rates": {
+    "dup": 1.0,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 1.0,
+    "exactly_once": 0.0
+   },
+   "costs": {
+    "dup10_omit10_defer1": 10.0,
+    "dup10_omit1_defer1": 10.0,
+    "dup1_omit10_defer1": 1.0,
+    "dup5_omit5_defer10": 5.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 1.0,
+   "scenario": "two_workers",
+   "strategy": "b_submit_once",
+   "n": 20000,
+   "counts": {
+    "dup": 20000,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 20000,
+    "exactly_once": 0
+   },
+   "rates": {
+    "dup": 1.0,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 1.0,
+    "exactly_once": 0.0
+   },
+   "costs": {
+    "dup10_omit10_defer1": 10.0,
+    "dup10_omit1_defer1": 10.0,
+    "dup1_omit10_defer1": 1.0,
+    "dup5_omit5_defer10": 5.0
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 1.0,
+   "scenario": "two_workers",
+   "strategy": "c_fixed_wait_readback",
+   "n": 20000,
+   "counts": {
+    "dup": 8788,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 8788,
+    "exactly_once": 11212
+   },
+   "rates": {
+    "dup": 0.4394,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.4394,
+    "exactly_once": 0.5606
+   },
+   "costs": {
+    "dup10_omit10_defer1": 4.394,
+    "dup10_omit1_defer1": 4.394,
+    "dup1_omit10_defer1": 0.4394,
+    "dup5_omit5_defer10": 2.197
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 1.0,
+   "scenario": "two_workers",
+   "strategy": "d_bsr_lease",
+   "n": 2000,
+   "counts": {
+    "dup": 0,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 0,
+    "exactly_once": 2000
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.0,
+    "exactly_once": 1.0
+   },
+   "costs": {
+    "dup10_omit10_defer1": 0.0,
+    "dup10_omit1_defer1": 0.0,
+    "dup1_omit10_defer1": 0.0,
+    "dup5_omit5_defer10": 0.0
+   },
+   "bsr_worker_outcomes": {
+    "COMMITTED": 2000,
+    "ALREADY_COMMITTED": 2000
+   }
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 1.0,
+   "scenario": "two_workers",
+   "strategy": "e_idempotency_key",
+   "n": 20000,
+   "counts": {
+    "dup": 0,
+    "omit": 0,
+    "defer": 0,
+    "silent_error": 0,
+    "exactly_once": 20000
+   },
+   "rates": {
+    "dup": 0.0,
+    "omit": 0.0,
+    "defer": 0.0,
+    "silent_error": 0.0,
+    "exactly_once": 1.0
+   },
+   "costs": {
+    "dup10_omit10_defer1": 0.0,
+    "dup10_omit1_defer1": 0.0,
+    "dup1_omit10_defer1": 0.0,
+    "dup5_omit5_defer10": 0.0
+   }
+  }
+ ],
+ "single_worker_regret_vs_bound": [
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.2,
+   "strategy": "a_blind_retry",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": 1.456,
+    "dup10_omit1_defer1": 1.456,
+    "dup1_omit10_defer1": 0.1456,
+    "dup5_omit5_defer10": 0.728
+   },
+   "note": ""
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.2,
+   "strategy": "b_submit_once",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": 7.4725,
+    "dup10_omit1_defer1": 0.29725,
+    "dup1_omit10_defer1": 7.9225,
+    "dup5_omit5_defer10": 3.73625
+   },
+   "note": ""
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.2,
+   "strategy": "c_fixed_wait_readback",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": 0.5245,
+    "dup10_omit1_defer1": 0.5245,
+    "dup1_omit10_defer1": 0.05245,
+    "dup5_omit5_defer10": 0.26225
+   },
+   "note": ""
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.2,
+   "strategy": "d_bsr_lease",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": 0.364,
+    "dup10_omit1_defer1": 0.364,
+    "dup1_omit10_defer1": 0.814,
+    "dup5_omit5_defer10": 8.39
+   },
+   "note": ""
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.2,
+   "strategy": "e_idempotency_key",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": -0.5,
+    "dup10_omit1_defer1": -0.5,
+    "dup1_omit10_defer1": -0.05,
+    "dup5_omit5_defer10": -0.25
+   },
+   "note": "idempotency key is not bound by B (needs server support)"
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.5,
+   "strategy": "a_blind_retry",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": 4.432,
+    "dup10_omit1_defer1": 4.557,
+    "dup1_omit10_defer1": 0.3807,
+    "dup5_omit5_defer10": 1.9035
+   },
+   "note": ""
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.5,
+   "strategy": "b_submit_once",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": 4.3605,
+    "dup10_omit1_defer1": -0.00145,
+    "dup1_omit10_defer1": 4.8605,
+    "dup5_omit5_defer10": 1.86775
+   },
+   "note": ""
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.5,
+   "strategy": "c_fixed_wait_readback",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": 1.9045,
+    "dup10_omit1_defer1": 2.0295,
+    "dup1_omit10_defer1": 0.12795,
+    "dup5_omit5_defer10": 0.63975
+   },
+   "note": ""
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.5,
+   "strategy": "d_bsr_lease",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": -0.0015,
+    "dup10_omit1_defer1": 0.1235,
+    "dup1_omit10_defer1": 0.4985,
+    "dup5_omit5_defer10": 5.61
+   },
+   "note": ""
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.5,
+   "strategy": "e_idempotency_key",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": -0.625,
+    "dup10_omit1_defer1": -0.5,
+    "dup1_omit10_defer1": -0.125,
+    "dup5_omit5_defer10": -0.625
+   },
+   "note": "idempotency key is not bound by B (needs server support)"
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.8,
+   "strategy": "a_blind_retry",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": 7.5935,
+    "dup10_omit1_defer1": 7.7935,
+    "dup1_omit10_defer1": 0.59935,
+    "dup5_omit5_defer10": 2.99675
+   },
+   "note": ""
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.8,
+   "strategy": "b_submit_once",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": 1.6305,
+    "dup10_omit1_defer1": 0.00305,
+    "dup1_omit10_defer1": 1.8305,
+    "dup5_omit5_defer10": 0.01525
+   },
+   "note": ""
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.8,
+   "strategy": "c_fixed_wait_readback",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": 3.6465,
+    "dup10_omit1_defer1": 3.8465,
+    "dup1_omit10_defer1": 0.20465,
+    "dup5_omit5_defer10": 1.02325
+   },
+   "note": ""
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.8,
+   "strategy": "d_bsr_lease",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": 0.015,
+    "dup10_omit1_defer1": 0.215,
+    "dup1_omit10_defer1": 0.215,
+    "dup5_omit5_defer10": 3.15
+   },
+   "note": ""
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 0.8,
+   "strategy": "e_idempotency_key",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": -0.4,
+    "dup10_omit1_defer1": -0.2,
+    "dup1_omit10_defer1": -0.2,
+    "dup5_omit5_defer10": -1.0
+   },
+   "note": "idempotency key is not bound by B (needs server support)"
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 1.0,
+   "strategy": "a_blind_retry",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": 10.0,
+    "dup10_omit1_defer1": 10.0,
+    "dup1_omit10_defer1": 1.0,
+    "dup5_omit5_defer10": 5.0
+   },
+   "note": ""
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 1.0,
+   "strategy": "b_submit_once",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": 0.0,
+    "dup10_omit1_defer1": 0.0,
+    "dup1_omit10_defer1": 0.0,
+    "dup5_omit5_defer10": 0.0
+   },
+   "note": ""
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 1.0,
+   "strategy": "c_fixed_wait_readback",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": 4.997,
+    "dup10_omit1_defer1": 4.997,
+    "dup1_omit10_defer1": 0.4997,
+    "dup5_omit5_defer10": 2.4985
+   },
+   "note": ""
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 1.0,
+   "strategy": "d_bsr_lease",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": 0.2385,
+    "dup10_omit1_defer1": 0.2385,
+    "dup1_omit10_defer1": 0.2385,
+    "dup5_omit5_defer10": 2.385
+   },
+   "note": ""
+  },
+  {
+   "delay_dist": "e2_schedule_0_3_10_45",
+   "p_commit": 1.0,
+   "strategy": "e_idempotency_key",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": 0.0,
+    "dup10_omit1_defer1": 0.0,
+    "dup1_omit10_defer1": 0.0,
+    "dup5_omit5_defer10": 0.0
+   },
+   "note": "idempotency key is not bound by B (needs server support)"
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.2,
+   "strategy": "a_blind_retry",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": 1.967,
+    "dup10_omit1_defer1": 1.967,
+    "dup1_omit10_defer1": 0.1967,
+    "dup5_omit5_defer10": 0.9835
+   },
+   "note": ""
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.2,
+   "strategy": "b_submit_once",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": 7.992,
+    "dup10_omit1_defer1": 0.7992,
+    "dup1_omit10_defer1": 7.992,
+    "dup5_omit5_defer10": 3.996
+   },
+   "note": ""
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.2,
+   "strategy": "c_fixed_wait_readback",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": 0.7005,
+    "dup10_omit1_defer1": 0.7005,
+    "dup1_omit10_defer1": 0.07005,
+    "dup5_omit5_defer10": 0.35025
+   },
+   "note": ""
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.2,
+   "strategy": "d_bsr_lease",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": 0.792,
+    "dup10_omit1_defer1": 0.792,
+    "dup1_omit10_defer1": 0.792,
+    "dup5_omit5_defer10": 7.92
+   },
+   "note": ""
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.2,
+   "strategy": "e_idempotency_key",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": 0.0,
+    "dup10_omit1_defer1": 0.0,
+    "dup1_omit10_defer1": 0.0,
+    "dup5_omit5_defer10": 0.0
+   },
+   "note": "idempotency key is not bound by B (needs server support)"
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.5,
+   "strategy": "a_blind_retry",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": 5.009,
+    "dup10_omit1_defer1": 5.009,
+    "dup1_omit10_defer1": 0.5009,
+    "dup5_omit5_defer10": 2.5045
+   },
+   "note": ""
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.5,
+   "strategy": "b_submit_once",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": 4.966,
+    "dup10_omit1_defer1": 0.4966,
+    "dup1_omit10_defer1": 4.966,
+    "dup5_omit5_defer10": 2.483
+   },
+   "note": ""
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.5,
+   "strategy": "c_fixed_wait_readback",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": 1.685,
+    "dup10_omit1_defer1": 1.685,
+    "dup1_omit10_defer1": 0.1685,
+    "dup5_omit5_defer10": 0.8425
+   },
+   "note": ""
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.5,
+   "strategy": "d_bsr_lease",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": 0.5125,
+    "dup10_omit1_defer1": 0.5125,
+    "dup1_omit10_defer1": 0.5125,
+    "dup5_omit5_defer10": 5.125
+   },
+   "note": ""
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.5,
+   "strategy": "e_idempotency_key",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": 0.0,
+    "dup10_omit1_defer1": 0.0,
+    "dup1_omit10_defer1": 0.0,
+    "dup5_omit5_defer10": 0.0
+   },
+   "note": "idempotency key is not bound by B (needs server support)"
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.8,
+   "strategy": "a_blind_retry",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": 7.9995,
+    "dup10_omit1_defer1": 7.9995,
+    "dup1_omit10_defer1": 0.79995,
+    "dup5_omit5_defer10": 3.99975
+   },
+   "note": ""
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.8,
+   "strategy": "b_submit_once",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": 2.0075,
+    "dup10_omit1_defer1": 0.20075,
+    "dup1_omit10_defer1": 2.0075,
+    "dup5_omit5_defer10": 1.00375
+   },
+   "note": ""
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.8,
+   "strategy": "c_fixed_wait_readback",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": 2.6655,
+    "dup10_omit1_defer1": 2.6655,
+    "dup1_omit10_defer1": 0.26655,
+    "dup5_omit5_defer10": 1.33275
+   },
+   "note": ""
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.8,
+   "strategy": "d_bsr_lease",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": 0.1935,
+    "dup10_omit1_defer1": 0.1935,
+    "dup1_omit10_defer1": 0.1935,
+    "dup5_omit5_defer10": 1.935
+   },
+   "note": ""
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 0.8,
+   "strategy": "e_idempotency_key",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": 0.0,
+    "dup10_omit1_defer1": 0.0,
+    "dup1_omit10_defer1": 0.0,
+    "dup5_omit5_defer10": 0.0
+   },
+   "note": "idempotency key is not bound by B (needs server support)"
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 1.0,
+   "strategy": "a_blind_retry",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": 10.0,
+    "dup10_omit1_defer1": 10.0,
+    "dup1_omit10_defer1": 1.0,
+    "dup5_omit5_defer10": 5.0
+   },
+   "note": ""
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 1.0,
+   "strategy": "b_submit_once",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": 0.0,
+    "dup10_omit1_defer1": 0.0,
+    "dup1_omit10_defer1": 0.0,
+    "dup5_omit5_defer10": 0.0
+   },
+   "note": ""
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 1.0,
+   "strategy": "c_fixed_wait_readback",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": 3.3485,
+    "dup10_omit1_defer1": 3.3485,
+    "dup1_omit10_defer1": 0.33485,
+    "dup5_omit5_defer10": 1.67425
+   },
+   "note": ""
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 1.0,
+   "strategy": "d_bsr_lease",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": 0.0,
+    "dup10_omit1_defer1": 0.0,
+    "dup1_omit10_defer1": 0.0,
+    "dup5_omit5_defer10": 0.0
+   },
+   "note": ""
+  },
+  {
+   "delay_dist": "e2_schedule_without_45",
+   "p_commit": 1.0,
+   "strategy": "e_idempotency_key",
+   "cost_minus_bound": {
+    "dup10_omit10_defer1": 0.0,
+    "dup10_omit1_defer1": 0.0,
+    "dup1_omit10_defer1": 0.0,
+    "dup5_omit5_defer10": 0.0
+   },
+   "note": "idempotency key is not bound by B (needs server support)"
+  }
+ ],
+ "limits": [
+  "Simulation, not a live run. The commit probabilities other than 1.0 and the second-worker offset are swept parameters, not measured rates.",
+  "The bound covers one worker. With two workers and no shared claim, duplicates also come from the second worker, which no single-worker bound accounts for.",
+  "Strategy d with two workers runs the workers in start order against one SQLite lease; the second worker's claim meets the first worker's row (COMMITTED or uncertain), which is what it sees when it comes back after a WAIT.",
+  "Deferral is costed once per item and assumes the person resolves it correctly."
+ ]
+}

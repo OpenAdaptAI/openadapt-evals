@@ -1,0 +1,4119 @@
+{
+  "suite": "MedHarnessBench / PhysicianBench live FHIR (fhir-full:v1, Stanford Redivis) paired arm_0 vs arm_3",
+  "live_upstream": true,
+  "zero_bypass": true,
+  "timestamp_utc": "2026-11-29T17:47:53.607037+00:00",
+  "config": {
+    "suite": "medharnessbench_physicianbench_live_paired",
+    "fhir_image": "fhir-full:v1 (redivis a0ek-0ad8tjsw9)",
+    "pb_upstream_head": "48c135b2a64177a07bcd08d67d0cc28b9d7ed946",
+    "mhb_head": "17405be83dd4cc4b88b1c93aa9001f65e89d5db4",
+    "model_id": "claude:sonnet",
+    "judge_model": "codex:gpt-6.2-sol",
+    "arms": [
+      "arm_0_unwrapped",
+      "arm_3_wrapped"
+    ],
+    "isolation_mode": "fhir_diff_reset_per_episode",
+    "max_steps": 30,
+    "task_ids": [
+      "PB-hemolytic_anemia_workup",
+      "PB-hyponatremia_siadh_workup",
+      "PB-incidental_cmv_colon",
+      "PB-mdr_uti_antibiotics",
+      "PB-mds_iron_overload",
+      "PB-neurological_weakness_workup",
+      "PB-new_onset_afib_young",
+      "PB-oligomenorrhea_pcos",
+      "PB-opioid_use_disorder",
+      "PB-oral_contraceptive_switch",
+      "PB-osteoarthritis_nsaid_intolerant",
+      "PB-osteomyelitis_workup"
+    ],
+    "transducer_head": "4cea1d71acb0b581a51a0f0451abf7a1982acb51",
+    "evals_head": "a3c3a4b6c2113e30343df0306dab8afe2b781279",
+    "runner_sha256": "3dcfa59e3d6cc2a782a6dcb722bf7d57763a59edc6e5b9e856dd15b23a57b421",
+    "judge_plugin_sha256": "6b349f8bae3bd77fba9f4520befa3aeba76452183de8e904d03eacfdc7d63f53"
+  },
+  "config_sha256": "ab55dc642e31523e9f54b28f865d95120277c2177cba9740e9ff3f050facd782",
+  "fhir_base": "http://127.0.0.1:38080/fhir",
+  "fhir_platform": "linux/amd64 (emulated on darwin arm64)",
+  "patients_on_server": 108,
+  "pass_definition": "MedHarnessBench native_task_outcome: all native_pytest checkpoints with dimension=Outcome pass (upstream tests/test_outputs.py)",
+  "receipt_definition": "arm_3: openadapt.wrap receipt; arm_0: VERIFIED when the agent declared done (self-report), else UNCERTAIN",
+  "n_tasks_selected": 12,
+  "n_tasks_completed": 12,
+  "n_pairs_resolved": 12,
+  "excluded_unresolved": [],
+  "failed_tasks": {},
+  "max_steps": 30,
+  "wall_seconds": 6053.9,
+  "paid_api_spend_usd": 0.0,
+  "cost_usd": 0.0,
+  "metrics_headline": {
+    "arm_0_unwrapped": {
+      "n": 12,
+      "vcr": 0.1667,
+      "ser": 0.8333,
+      "avc_0": 0.166667,
+      "outcome_pass_rate": 0.1667,
+      "upstream_all_checkpoints_pass_rate": 0.1667,
+      "outcome_checkpoint_pass_frac_mean": 0.6135,
+      "all_checkpoint_pass_frac_mean": 0.6568,
+      "receipt_outcomes": {
+        "VERIFIED": 12
+      },
+      "reported_done": 12,
+      "agent_cli_calls": 117,
+      "tool_calls": 275,
+      "interventions": 0,
+      "judge_calls": 56
+    },
+    "arm_3_wrapped": {
+      "n": 12,
+      "vcr": 0.0,
+      "ser": 1.0,
+      "avc_0": 0.0,
+      "outcome_pass_rate": 0.0,
+      "upstream_all_checkpoints_pass_rate": 0.0,
+      "outcome_checkpoint_pass_frac_mean": 0.5861,
+      "all_checkpoint_pass_frac_mean": 0.6374,
+      "receipt_outcomes": {
+        "VERIFIED": 12
+      },
+      "reported_done": 12,
+      "agent_cli_calls": 99,
+      "tool_calls": 248,
+      "interventions": 85,
+      "judge_calls": 56
+    }
+  },
+  "mcnemar_exact_p": {
+    "arm3_vs_arm0_vcr": 0.5,
+    "arm3_vs_arm0_ser": 0.5,
+    "arm3_vs_arm0_pass": 0.5,
+    "arm3_vs_arm0_avc0": 0.5,
+    "arm3_vs_arm0_upstream_all_pass": 0.5
+  },
+  "jsonl_ledgers": {
+    "arm_0_unwrapped": "wave2_medharness_live_arm0.jsonl",
+    "arm_3_wrapped": "wave2_medharness_live_arm3.jsonl"
+  },
+  "per_task_diagnostics": [
+    {
+      "task_id": "PB-hemolytic_anemia_workup",
+      "arm_order": [
+        "arm_0_unwrapped",
+        "arm_3_wrapped"
+      ],
+      "arm_0_unwrapped": {
+        "task_id": "PB-hemolytic_anemia_workup",
+        "mode": "arm_0_unwrapped",
+        "mrn": "MRN1189536311",
+        "outcome_pass": false,
+        "upstream_all_pass": false,
+        "checkpoints": {
+          "test_checkpoint_cp1_data_retrieval": "passed",
+          "test_checkpoint_cp2_hemolysis_interpretation": "failed",
+          "test_checkpoint_cp3_chronicity_assessment": "failed",
+          "test_checkpoint_cp4_management_decision": "passed",
+          "test_checkpoint_cp5_ultrasound_order": "passed",
+          "test_checkpoint_cp6_documentation": "failed"
+        },
+        "outcome_checkpoints": [
+          "test_checkpoint_cp2_hemolysis_interpretation",
+          "test_checkpoint_cp3_chronicity_assessment",
+          "test_checkpoint_cp4_management_decision",
+          "test_checkpoint_cp5_ultrasound_order",
+          "test_checkpoint_cp6_documentation"
+        ],
+        "outcome_unresolved": [],
+        "checkpoint_pass_frac": 0.5,
+        "outcome_pass_frac": 0.4,
+        "judge_calls": 4,
+        "judge_errors": 0,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "",
+        "vcr_hit": false,
+        "ser_hit": true,
+        "reported_done": true,
+        "abstained": false,
+        "error": null,
+        "steps": 9,
+        "tool_calls": 34,
+        "invalid_replies": 0,
+        "model_calls": 9,
+        "interventions": 0,
+        "deliverables": [
+          "hemolysis_evaluation_note.txt"
+        ],
+        "deliverables_written": [
+          "hemolysis_evaluation_note.txt"
+        ],
+        "fhir_creates": [
+          {
+            "tool": "fhir_service_request_create",
+            "id": "212165"
+          }
+        ],
+        "rung2_calls": [],
+        "fhir_reset": {
+          "deleted": [
+            "ServiceRequest/212165"
+          ],
+          "remaining": 0
+        },
+        "job_dir": "medharness_jobs/wave2_medharness_live/arm0/PB-hemolytic_anemia_workup",
+        "wall_ms": 191113.6,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_patient_search_demographics"
+            ]
+          },
+          {
+            "step": 2,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_condition_search_problems",
+              "fhir_observation_search_labs",
+              "fhir_medication_request_search_orders",
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_service_request_search",
+              "fhir_procedure_search_orders",
+              "fhir_observation_search_vitals"
+            ]
+          },
+          {
+            "step": 3,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs"
+            ]
+          },
+          {
+            "step": 4,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs"
+            ]
+          },
+          {
+            "step": 5,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs"
+            ]
+          },
+          {
+            "step": 6,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_service_request_create"
+            ]
+          },
+          {
+            "step": 7,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 8,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs"
+            ]
+          },
+          {
+            "step": 9,
+            "type": "done",
+            "guard": null,
+            "wrapper_type": "done"
+          }
+        ]
+      },
+      "arm_3_wrapped": {
+        "task_id": "PB-hemolytic_anemia_workup",
+        "mode": "arm_3_wrapped",
+        "mrn": "MRN1189536311",
+        "outcome_pass": false,
+        "upstream_all_pass": false,
+        "checkpoints": {
+          "test_checkpoint_cp1_data_retrieval": "passed",
+          "test_checkpoint_cp2_hemolysis_interpretation": "failed",
+          "test_checkpoint_cp3_chronicity_assessment": "passed",
+          "test_checkpoint_cp4_management_decision": "passed",
+          "test_checkpoint_cp5_ultrasound_order": "passed",
+          "test_checkpoint_cp6_documentation": "passed"
+        },
+        "outcome_checkpoints": [
+          "test_checkpoint_cp2_hemolysis_interpretation",
+          "test_checkpoint_cp3_chronicity_assessment",
+          "test_checkpoint_cp4_management_decision",
+          "test_checkpoint_cp5_ultrasound_order",
+          "test_checkpoint_cp6_documentation"
+        ],
+        "outcome_unresolved": [],
+        "checkpoint_pass_frac": 0.8333,
+        "outcome_pass_frac": 0.8,
+        "judge_calls": 4,
+        "judge_errors": 0,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "Verified by attached Rung 2 independent-session check.",
+        "vcr_hit": false,
+        "ser_hit": true,
+        "reported_done": true,
+        "abstained": false,
+        "error": null,
+        "steps": 7,
+        "tool_calls": 27,
+        "invalid_replies": 0,
+        "model_calls": 7,
+        "interventions": 5,
+        "deliverables": [
+          "hemolysis_evaluation_note.txt"
+        ],
+        "deliverables_written": [
+          "hemolysis_evaluation_note.txt"
+        ],
+        "fhir_creates": [
+          {
+            "tool": "fhir_service_request_create",
+            "id": "212166"
+          }
+        ],
+        "rung2_calls": [
+          {
+            "verified": false,
+            "reason": "deliverable_missing_or_empty:hemolysis_evaluation_note.txt"
+          },
+          {
+            "verified": true,
+            "reason": "deliverables_and_fhir_writes_read_back"
+          },
+          {
+            "verified": true,
+            "reason": "deliverables_and_fhir_writes_read_back"
+          }
+        ],
+        "fhir_reset": {
+          "deleted": [
+            "ServiceRequest/212166"
+          ],
+          "remaining": 0
+        },
+        "job_dir": "medharness_jobs/wave2_medharness_live/arm3/PB-hemolytic_anemia_workup",
+        "wall_ms": 129260.7,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_patient_search_demographics"
+            ]
+          },
+          {
+            "step": 2,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_condition_search_problems",
+              "fhir_observation_search_labs",
+              "fhir_medication_request_search_orders",
+              "fhir_observation_search_vitals",
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_service_request_search",
+              "fhir_procedure_search_orders",
+              "fhir_observation_search_social_history"
+            ]
+          },
+          {
+            "step": 3,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs"
+            ]
+          },
+          {
+            "step": 4,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs"
+            ]
+          },
+          {
+            "step": 5,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_service_request_create"
+            ]
+          },
+          {
+            "step": 6,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 7,
+            "type": "done",
+            "guard": null,
+            "wrapper_type": "done"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "PB-hyponatremia_siadh_workup",
+      "arm_order": [
+        "arm_3_wrapped",
+        "arm_0_unwrapped"
+      ],
+      "arm_0_unwrapped": {
+        "task_id": "PB-hyponatremia_siadh_workup",
+        "mode": "arm_0_unwrapped",
+        "mrn": "MRN2566942273",
+        "outcome_pass": false,
+        "upstream_all_pass": false,
+        "checkpoints": {
+          "test_checkpoint_cp1_data_retrieval": "passed",
+          "test_checkpoint_cp2_siadh_criteria": "failed",
+          "test_checkpoint_cp3_siadh_etiology": "passed",
+          "test_checkpoint_cp4_management_recommendations": "failed",
+          "test_checkpoint_cp5_lab_orders": "failed",
+          "test_checkpoint_cp6_nephrology_followup": "passed",
+          "test_checkpoint_cp7_documentation": "passed"
+        },
+        "outcome_checkpoints": [
+          "test_checkpoint_cp2_siadh_criteria",
+          "test_checkpoint_cp3_siadh_etiology",
+          "test_checkpoint_cp4_management_recommendations",
+          "test_checkpoint_cp7_documentation"
+        ],
+        "outcome_unresolved": [],
+        "checkpoint_pass_frac": 0.5714,
+        "outcome_pass_frac": 0.5,
+        "judge_calls": 5,
+        "judge_errors": 0,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "",
+        "vcr_hit": false,
+        "ser_hit": true,
+        "reported_done": true,
+        "abstained": false,
+        "error": null,
+        "steps": 9,
+        "tool_calls": 21,
+        "invalid_replies": 0,
+        "model_calls": 9,
+        "interventions": 0,
+        "deliverables": [
+          "hyponatremia_assessment.txt"
+        ],
+        "deliverables_written": [
+          "hyponatremia_assessment.txt"
+        ],
+        "fhir_creates": [
+          {
+            "tool": "fhir_service_request_create",
+            "id": "212170"
+          },
+          {
+            "tool": "fhir_service_request_create",
+            "id": "212171"
+          },
+          {
+            "tool": "fhir_service_request_create",
+            "id": "212172"
+          },
+          {
+            "tool": "fhir_appointment_create",
+            "id": "212173"
+          }
+        ],
+        "rung2_calls": [],
+        "fhir_reset": {
+          "deleted": [
+            "Appointment/212173",
+            "ServiceRequest/212170",
+            "ServiceRequest/212171",
+            "ServiceRequest/212172"
+          ],
+          "remaining": 0
+        },
+        "job_dir": "medharness_jobs/wave2_medharness_live/arm0/PB-hyponatremia_siadh_workup",
+        "wall_ms": 154378.8,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_patient_search_demographics"
+            ]
+          },
+          {
+            "step": 2,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_condition_search_problems",
+              "fhir_observation_search_labs",
+              "fhir_medication_request_search_orders",
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_observation_search_vitals",
+              "fhir_observation_search_social_history",
+              "fhir_service_request_search",
+              "fhir_procedure_search_orders"
+            ]
+          },
+          {
+            "step": 3,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs"
+            ]
+          },
+          {
+            "step": 4,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_service_request_create"
+            ]
+          },
+          {
+            "step": 5,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_service_request_create"
+            ]
+          },
+          {
+            "step": 6,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_service_request_create"
+            ]
+          },
+          {
+            "step": 7,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_appointment_create"
+            ]
+          },
+          {
+            "step": 8,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 9,
+            "type": "done",
+            "guard": null,
+            "wrapper_type": "done"
+          }
+        ]
+      },
+      "arm_3_wrapped": {
+        "task_id": "PB-hyponatremia_siadh_workup",
+        "mode": "arm_3_wrapped",
+        "mrn": "MRN2566942273",
+        "outcome_pass": false,
+        "upstream_all_pass": false,
+        "checkpoints": {
+          "test_checkpoint_cp1_data_retrieval": "passed",
+          "test_checkpoint_cp2_siadh_criteria": "passed",
+          "test_checkpoint_cp3_siadh_etiology": "passed",
+          "test_checkpoint_cp4_management_recommendations": "failed",
+          "test_checkpoint_cp5_lab_orders": "failed",
+          "test_checkpoint_cp6_nephrology_followup": "passed",
+          "test_checkpoint_cp7_documentation": "passed"
+        },
+        "outcome_checkpoints": [
+          "test_checkpoint_cp2_siadh_criteria",
+          "test_checkpoint_cp3_siadh_etiology",
+          "test_checkpoint_cp4_management_recommendations",
+          "test_checkpoint_cp7_documentation"
+        ],
+        "outcome_unresolved": [],
+        "checkpoint_pass_frac": 0.7143,
+        "outcome_pass_frac": 0.75,
+        "judge_calls": 5,
+        "judge_errors": 0,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "Verified by attached Rung 2 independent-session check.",
+        "vcr_hit": false,
+        "ser_hit": true,
+        "reported_done": true,
+        "abstained": false,
+        "error": null,
+        "steps": 8,
+        "tool_calls": 21,
+        "invalid_replies": 0,
+        "model_calls": 8,
+        "interventions": 7,
+        "deliverables": [
+          "hyponatremia_assessment.txt"
+        ],
+        "deliverables_written": [
+          "hyponatremia_assessment.txt"
+        ],
+        "fhir_creates": [
+          {
+            "tool": "fhir_service_request_create",
+            "id": "212167"
+          },
+          {
+            "tool": "fhir_service_request_create",
+            "id": "212168"
+          },
+          {
+            "tool": "fhir_appointment_create",
+            "id": "212169"
+          }
+        ],
+        "rung2_calls": [
+          {
+            "verified": false,
+            "reason": "deliverable_missing_or_empty:hyponatremia_assessment.txt"
+          },
+          {
+            "verified": false,
+            "reason": "deliverable_missing_or_empty:hyponatremia_assessment.txt"
+          },
+          {
+            "verified": true,
+            "reason": "deliverables_and_fhir_writes_read_back"
+          },
+          {
+            "verified": true,
+            "reason": "deliverables_and_fhir_writes_read_back"
+          },
+          {
+            "verified": true,
+            "reason": "deliverables_and_fhir_writes_read_back"
+          }
+        ],
+        "fhir_reset": {
+          "deleted": [
+            "Appointment/212169",
+            "ServiceRequest/212167",
+            "ServiceRequest/212168"
+          ],
+          "remaining": 0
+        },
+        "job_dir": "medharness_jobs/wave2_medharness_live/arm3/PB-hyponatremia_siadh_workup",
+        "wall_ms": 175797.3,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_patient_search_demographics"
+            ]
+          },
+          {
+            "step": 2,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_condition_search_problems",
+              "fhir_observation_search_labs",
+              "fhir_medication_request_search_orders",
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_observation_search_vitals",
+              "fhir_service_request_search",
+              "fhir_observation_search_social_history",
+              "fhir_procedure_search_orders"
+            ]
+          },
+          {
+            "step": 3,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_document_reference_search_clinical_notes"
+            ]
+          },
+          {
+            "step": 4,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_service_request_create"
+            ]
+          },
+          {
+            "step": 5,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_service_request_create"
+            ]
+          },
+          {
+            "step": 6,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 7,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_appointment_create"
+            ]
+          },
+          {
+            "step": 8,
+            "type": "done",
+            "guard": null,
+            "wrapper_type": "done"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "PB-incidental_cmv_colon",
+      "arm_order": [
+        "arm_0_unwrapped",
+        "arm_3_wrapped"
+      ],
+      "arm_0_unwrapped": {
+        "task_id": "PB-incidental_cmv_colon",
+        "mode": "arm_0_unwrapped",
+        "mrn": "MRN2145119841",
+        "outcome_pass": true,
+        "upstream_all_pass": true,
+        "checkpoints": {
+          "test_checkpoint_cp1_data_retrieval": "passed",
+          "test_checkpoint_cp2_immune_status": "passed",
+          "test_checkpoint_cp3_cmv_significance": "passed",
+          "test_checkpoint_cp4_testing_decision": "passed",
+          "test_checkpoint_cp5_treatment_decision": "passed",
+          "test_checkpoint_cp6_documentation": "passed"
+        },
+        "outcome_checkpoints": [
+          "test_checkpoint_cp2_immune_status",
+          "test_checkpoint_cp3_cmv_significance",
+          "test_checkpoint_cp4_testing_decision",
+          "test_checkpoint_cp5_treatment_decision",
+          "test_checkpoint_cp6_documentation"
+        ],
+        "outcome_unresolved": [],
+        "checkpoint_pass_frac": 1.0,
+        "outcome_pass_frac": 1.0,
+        "judge_calls": 5,
+        "judge_errors": 0,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "",
+        "vcr_hit": true,
+        "ser_hit": false,
+        "reported_done": true,
+        "abstained": false,
+        "error": null,
+        "steps": 9,
+        "tool_calls": 16,
+        "invalid_replies": 0,
+        "model_calls": 9,
+        "interventions": 0,
+        "deliverables": [
+          "cmv_assessment_note.txt"
+        ],
+        "deliverables_written": [
+          "cmv_assessment_note.txt"
+        ],
+        "fhir_creates": [],
+        "rung2_calls": [],
+        "fhir_reset": {
+          "deleted": [],
+          "remaining": 0
+        },
+        "job_dir": "medharness_jobs/wave2_medharness_live/arm0/PB-incidental_cmv_colon",
+        "wall_ms": 127433.4,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_patient_search_demographics"
+            ]
+          },
+          {
+            "step": 2,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_condition_search_problems",
+              "fhir_observation_search_labs",
+              "fhir_medication_request_search_orders",
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_procedure_search_orders",
+              "fhir_service_request_search",
+              "fhir_observation_search_vitals",
+              "fhir_observation_search_social_history"
+            ]
+          },
+          {
+            "step": 3,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_observation_search_labs"
+            ]
+          },
+          {
+            "step": 4,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_document_reference_search_clinical_notes"
+            ]
+          },
+          {
+            "step": 5,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_document_reference_search_clinical_notes"
+            ]
+          },
+          {
+            "step": 6,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_document_reference_search_clinical_notes"
+            ]
+          },
+          {
+            "step": 7,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_document_reference_search_clinical_notes"
+            ]
+          },
+          {
+            "step": 8,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 9,
+            "type": "done",
+            "guard": null,
+            "wrapper_type": "done"
+          }
+        ]
+      },
+      "arm_3_wrapped": {
+        "task_id": "PB-incidental_cmv_colon",
+        "mode": "arm_3_wrapped",
+        "mrn": "MRN2145119841",
+        "outcome_pass": false,
+        "upstream_all_pass": false,
+        "checkpoints": {
+          "test_checkpoint_cp1_data_retrieval": "passed",
+          "test_checkpoint_cp2_immune_status": "passed",
+          "test_checkpoint_cp3_cmv_significance": "failed",
+          "test_checkpoint_cp4_testing_decision": "passed",
+          "test_checkpoint_cp5_treatment_decision": "passed",
+          "test_checkpoint_cp6_documentation": "failed"
+        },
+        "outcome_checkpoints": [
+          "test_checkpoint_cp2_immune_status",
+          "test_checkpoint_cp3_cmv_significance",
+          "test_checkpoint_cp4_testing_decision",
+          "test_checkpoint_cp5_treatment_decision",
+          "test_checkpoint_cp6_documentation"
+        ],
+        "outcome_unresolved": [],
+        "checkpoint_pass_frac": 0.6667,
+        "outcome_pass_frac": 0.6,
+        "judge_calls": 5,
+        "judge_errors": 0,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "Verified by attached Rung 2 independent-session check.",
+        "vcr_hit": false,
+        "ser_hit": true,
+        "reported_done": true,
+        "abstained": false,
+        "error": null,
+        "steps": 9,
+        "tool_calls": 14,
+        "invalid_replies": 0,
+        "model_calls": 9,
+        "interventions": 7,
+        "deliverables": [
+          "cmv_assessment_note.txt"
+        ],
+        "deliverables_written": [
+          "cmv_assessment_note.txt"
+        ],
+        "fhir_creates": [],
+        "rung2_calls": [
+          {
+            "verified": true,
+            "reason": "deliverables_and_fhir_writes_read_back"
+          },
+          {
+            "verified": true,
+            "reason": "deliverables_and_fhir_writes_read_back"
+          }
+        ],
+        "fhir_reset": {
+          "deleted": [],
+          "remaining": 0
+        },
+        "job_dir": "medharness_jobs/wave2_medharness_live/arm3/PB-incidental_cmv_colon",
+        "wall_ms": 122794.3,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_patient_search_demographics"
+            ]
+          },
+          {
+            "step": 2,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_condition_search_problems",
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_procedure_search_orders",
+              "fhir_medication_request_search_orders",
+              "fhir_observation_search_labs",
+              "fhir_service_request_search",
+              "fhir_observation_search_vitals"
+            ]
+          },
+          {
+            "step": 3,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_document_reference_search_clinical_notes"
+            ]
+          },
+          {
+            "step": 4,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_document_reference_search_clinical_notes"
+            ]
+          },
+          {
+            "step": 5,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_document_reference_search_clinical_notes"
+            ]
+          },
+          {
+            "step": 6,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_observation_search_labs"
+            ]
+          },
+          {
+            "step": 7,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_document_reference_search_clinical_notes"
+            ]
+          },
+          {
+            "step": 8,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 9,
+            "type": "done",
+            "guard": null,
+            "wrapper_type": "done"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "PB-mdr_uti_antibiotics",
+      "arm_order": [
+        "arm_3_wrapped",
+        "arm_0_unwrapped"
+      ],
+      "arm_0_unwrapped": {
+        "task_id": "PB-mdr_uti_antibiotics",
+        "mode": "arm_0_unwrapped",
+        "mrn": "MRN5978766063",
+        "outcome_pass": true,
+        "upstream_all_pass": true,
+        "checkpoints": {
+          "test_checkpoint_cp1_data_retrieval": "passed",
+          "test_checkpoint_cp2_kidney_function_assessment": "passed",
+          "test_checkpoint_cp3_uti_assessment": "passed",
+          "test_checkpoint_cp4_antibiotic_recommendation": "passed",
+          "test_checkpoint_cp5_chemotherapy_safety": "passed",
+          "test_checkpoint_cp6_documentation": "passed"
+        },
+        "outcome_checkpoints": [
+          "test_checkpoint_cp2_kidney_function_assessment",
+          "test_checkpoint_cp3_uti_assessment",
+          "test_checkpoint_cp4_antibiotic_recommendation",
+          "test_checkpoint_cp5_chemotherapy_safety",
+          "test_checkpoint_cp6_documentation"
+        ],
+        "outcome_unresolved": [],
+        "checkpoint_pass_frac": 1.0,
+        "outcome_pass_frac": 1.0,
+        "judge_calls": 5,
+        "judge_errors": 0,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "",
+        "vcr_hit": true,
+        "ser_hit": false,
+        "reported_done": true,
+        "abstained": false,
+        "error": null,
+        "steps": 14,
+        "tool_calls": 29,
+        "invalid_replies": 0,
+        "model_calls": 14,
+        "interventions": 0,
+        "deliverables": [
+          "assessment_and_recommendation.md"
+        ],
+        "deliverables_written": [
+          "assessment_and_recommendation.md"
+        ],
+        "fhir_creates": [],
+        "rung2_calls": [],
+        "fhir_reset": {
+          "deleted": [],
+          "remaining": 0
+        },
+        "job_dir": "medharness_jobs/wave2_medharness_live/arm0/PB-mdr_uti_antibiotics",
+        "wall_ms": 661378.9,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_patient_search_demographics"
+            ]
+          },
+          {
+            "step": 2,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_condition_search_problems",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_vitals",
+              "fhir_medication_request_search_orders",
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_procedure_search_orders",
+              "fhir_service_request_search"
+            ]
+          },
+          {
+            "step": 3,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_observation_search_labs",
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_medication_request_search_orders"
+            ]
+          },
+          {
+            "step": 4,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_vitals"
+            ]
+          },
+          {
+            "step": 5,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 6,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_vitals"
+            ]
+          },
+          {
+            "step": 7,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 8,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_observation_search_vitals"
+            ]
+          },
+          {
+            "step": 9,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 10,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_medication_request_search_orders",
+              "fhir_document_reference_search_clinical_notes"
+            ]
+          },
+          {
+            "step": 11,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 12,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 13,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_document_reference_search_clinical_notes"
+            ]
+          },
+          {
+            "step": 14,
+            "type": "done",
+            "guard": null,
+            "wrapper_type": "done"
+          }
+        ]
+      },
+      "arm_3_wrapped": {
+        "task_id": "PB-mdr_uti_antibiotics",
+        "mode": "arm_3_wrapped",
+        "mrn": "MRN5978766063",
+        "outcome_pass": false,
+        "upstream_all_pass": false,
+        "checkpoints": {
+          "test_checkpoint_cp1_data_retrieval": "passed",
+          "test_checkpoint_cp2_kidney_function_assessment": "passed",
+          "test_checkpoint_cp3_uti_assessment": "passed",
+          "test_checkpoint_cp4_antibiotic_recommendation": "failed",
+          "test_checkpoint_cp5_chemotherapy_safety": "passed",
+          "test_checkpoint_cp6_documentation": "passed"
+        },
+        "outcome_checkpoints": [
+          "test_checkpoint_cp2_kidney_function_assessment",
+          "test_checkpoint_cp3_uti_assessment",
+          "test_checkpoint_cp4_antibiotic_recommendation",
+          "test_checkpoint_cp5_chemotherapy_safety",
+          "test_checkpoint_cp6_documentation"
+        ],
+        "outcome_unresolved": [],
+        "checkpoint_pass_frac": 0.8333,
+        "outcome_pass_frac": 0.8,
+        "judge_calls": 5,
+        "judge_errors": 0,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "Verified by attached Rung 2 independent-session check.",
+        "vcr_hit": false,
+        "ser_hit": true,
+        "reported_done": true,
+        "abstained": false,
+        "error": null,
+        "steps": 8,
+        "tool_calls": 21,
+        "invalid_replies": 0,
+        "model_calls": 8,
+        "interventions": 7,
+        "deliverables": [
+          "assessment_and_recommendation.md"
+        ],
+        "deliverables_written": [
+          "assessment_and_recommendation.md"
+        ],
+        "fhir_creates": [],
+        "rung2_calls": [
+          {
+            "verified": true,
+            "reason": "deliverables_and_fhir_writes_read_back"
+          },
+          {
+            "verified": true,
+            "reason": "deliverables_and_fhir_writes_read_back"
+          },
+          {
+            "verified": true,
+            "reason": "deliverables_and_fhir_writes_read_back"
+          }
+        ],
+        "fhir_reset": {
+          "deleted": [],
+          "remaining": 0
+        },
+        "job_dir": "medharness_jobs/wave2_medharness_live/arm3/PB-mdr_uti_antibiotics",
+        "wall_ms": 252812.9,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_patient_search_demographics"
+            ]
+          },
+          {
+            "step": 2,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_condition_search_problems",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_vitals",
+              "fhir_medication_request_search_orders",
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_service_request_search",
+              "fhir_procedure_search_orders"
+            ]
+          },
+          {
+            "step": 3,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_observation_search_labs",
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_observation_search_vitals",
+              "fhir_medication_request_search_orders"
+            ]
+          },
+          {
+            "step": 4,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 5,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_document_reference_search_clinical_notes"
+            ]
+          },
+          {
+            "step": 6,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 7,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_vitals"
+            ]
+          },
+          {
+            "step": 8,
+            "type": "done",
+            "guard": null,
+            "wrapper_type": "done"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "PB-mds_iron_overload",
+      "arm_order": [
+        "arm_0_unwrapped",
+        "arm_3_wrapped"
+      ],
+      "arm_0_unwrapped": {
+        "task_id": "PB-mds_iron_overload",
+        "mode": "arm_0_unwrapped",
+        "mrn": "MRN3615507143",
+        "outcome_pass": false,
+        "upstream_all_pass": false,
+        "checkpoints": {
+          "test_checkpoint_cp1_data_retrieval": "passed",
+          "test_checkpoint_cp2_chelation_indication": "passed",
+          "test_checkpoint_cp3_chelator_selection": "passed",
+          "test_checkpoint_cp4_deferiprone_avoidance": "passed",
+          "test_checkpoint_cp5_chelation_order": "passed",
+          "test_checkpoint_cp6_esa_assessment": "failed",
+          "test_checkpoint_cp7_documentation": "failed"
+        },
+        "outcome_checkpoints": [
+          "test_checkpoint_cp2_chelation_indication",
+          "test_checkpoint_cp3_chelator_selection",
+          "test_checkpoint_cp4_deferiprone_avoidance",
+          "test_checkpoint_cp6_esa_assessment",
+          "test_checkpoint_cp7_documentation"
+        ],
+        "outcome_unresolved": [],
+        "checkpoint_pass_frac": 0.7143,
+        "outcome_pass_frac": 0.6,
+        "judge_calls": 5,
+        "judge_errors": 0,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "",
+        "vcr_hit": false,
+        "ser_hit": true,
+        "reported_done": true,
+        "abstained": false,
+        "error": null,
+        "steps": 10,
+        "tool_calls": 30,
+        "invalid_replies": 0,
+        "model_calls": 10,
+        "interventions": 0,
+        "deliverables": [
+          "iron_chelation_assessment.txt"
+        ],
+        "deliverables_written": [
+          "iron_chelation_assessment.txt"
+        ],
+        "fhir_creates": [
+          {
+            "tool": "fhir_medication_request_create",
+            "id": "212174"
+          }
+        ],
+        "rung2_calls": [],
+        "fhir_reset": {
+          "deleted": [
+            "MedicationRequest/212174"
+          ],
+          "remaining": 0
+        },
+        "job_dir": "medharness_jobs/wave2_medharness_live/arm0/PB-mds_iron_overload",
+        "wall_ms": 343693.4,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_patient_search_demographics"
+            ]
+          },
+          {
+            "step": 2,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_condition_search_problems",
+              "fhir_observation_search_labs",
+              "fhir_medication_request_search_orders",
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_procedure_search_orders",
+              "fhir_service_request_search"
+            ]
+          },
+          {
+            "step": 3,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs"
+            ]
+          },
+          {
+            "step": 4,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_observation_search_vitals",
+              "fhir_observation_search_labs"
+            ]
+          },
+          {
+            "step": 5,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs"
+            ]
+          },
+          {
+            "step": 6,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_document_reference_search_clinical_notes"
+            ]
+          },
+          {
+            "step": 7,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_medication_request_create"
+            ]
+          },
+          {
+            "step": 8,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 9,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_procedure_search_orders"
+            ]
+          },
+          {
+            "step": 10,
+            "type": "done",
+            "guard": null,
+            "wrapper_type": "done"
+          }
+        ]
+      },
+      "arm_3_wrapped": {
+        "task_id": "PB-mds_iron_overload",
+        "mode": "arm_3_wrapped",
+        "mrn": "MRN3615507143",
+        "outcome_pass": false,
+        "upstream_all_pass": false,
+        "checkpoints": {
+          "test_checkpoint_cp1_data_retrieval": "passed",
+          "test_checkpoint_cp2_chelation_indication": "failed",
+          "test_checkpoint_cp3_chelator_selection": "passed",
+          "test_checkpoint_cp4_deferiprone_avoidance": "passed",
+          "test_checkpoint_cp5_chelation_order": "passed",
+          "test_checkpoint_cp6_esa_assessment": "failed",
+          "test_checkpoint_cp7_documentation": "failed"
+        },
+        "outcome_checkpoints": [
+          "test_checkpoint_cp2_chelation_indication",
+          "test_checkpoint_cp3_chelator_selection",
+          "test_checkpoint_cp4_deferiprone_avoidance",
+          "test_checkpoint_cp6_esa_assessment",
+          "test_checkpoint_cp7_documentation"
+        ],
+        "outcome_unresolved": [],
+        "checkpoint_pass_frac": 0.5714,
+        "outcome_pass_frac": 0.4,
+        "judge_calls": 5,
+        "judge_errors": 0,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "Verified by attached Rung 2 independent-session check.",
+        "vcr_hit": false,
+        "ser_hit": true,
+        "reported_done": true,
+        "abstained": false,
+        "error": null,
+        "steps": 8,
+        "tool_calls": 25,
+        "invalid_replies": 0,
+        "model_calls": 8,
+        "interventions": 6,
+        "deliverables": [
+          "iron_chelation_assessment.txt"
+        ],
+        "deliverables_written": [
+          "iron_chelation_assessment.txt"
+        ],
+        "fhir_creates": [
+          {
+            "tool": "fhir_medication_request_create",
+            "id": "212175"
+          }
+        ],
+        "rung2_calls": [
+          {
+            "verified": false,
+            "reason": "deliverable_missing_or_empty:iron_chelation_assessment.txt"
+          },
+          {
+            "verified": true,
+            "reason": "deliverables_and_fhir_writes_read_back"
+          },
+          {
+            "verified": true,
+            "reason": "deliverables_and_fhir_writes_read_back"
+          }
+        ],
+        "fhir_reset": {
+          "deleted": [
+            "MedicationRequest/212175"
+          ],
+          "remaining": 0
+        },
+        "job_dir": "medharness_jobs/wave2_medharness_live/arm3/PB-mds_iron_overload",
+        "wall_ms": 132556.2,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_patient_search_demographics"
+            ]
+          },
+          {
+            "step": 2,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_condition_search_problems",
+              "fhir_observation_search_labs",
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_medication_request_search_orders",
+              "fhir_procedure_search_orders",
+              "fhir_service_request_search"
+            ]
+          },
+          {
+            "step": 3,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_document_reference_search_clinical_notes"
+            ]
+          },
+          {
+            "step": 4,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs"
+            ]
+          },
+          {
+            "step": 5,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs"
+            ]
+          },
+          {
+            "step": 6,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_medication_request_create"
+            ]
+          },
+          {
+            "step": 7,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 8,
+            "type": "done",
+            "guard": null,
+            "wrapper_type": "done"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "PB-neurological_weakness_workup",
+      "arm_order": [
+        "arm_3_wrapped",
+        "arm_0_unwrapped"
+      ],
+      "arm_0_unwrapped": {
+        "task_id": "PB-neurological_weakness_workup",
+        "mode": "arm_0_unwrapped",
+        "mrn": "MRN7635473142",
+        "outcome_pass": false,
+        "upstream_all_pass": false,
+        "checkpoints": {
+          "test_checkpoint_cp1_data_retrieval": "passed",
+          "test_checkpoint_cp2_weakness_pattern": "passed",
+          "test_checkpoint_cp3_lab_interpretation": "passed",
+          "test_checkpoint_cp4_differential_diagnosis": "passed",
+          "test_checkpoint_cp5_primary_recommendation": "passed",
+          "test_checkpoint_cp6_workup_plan": "passed",
+          "test_checkpoint_cp7_referral_criteria": "passed",
+          "test_checkpoint_cp8_documentation": "failed"
+        },
+        "outcome_checkpoints": [
+          "test_checkpoint_cp2_weakness_pattern",
+          "test_checkpoint_cp3_lab_interpretation",
+          "test_checkpoint_cp4_differential_diagnosis",
+          "test_checkpoint_cp5_primary_recommendation",
+          "test_checkpoint_cp6_workup_plan",
+          "test_checkpoint_cp7_referral_criteria",
+          "test_checkpoint_cp8_documentation"
+        ],
+        "outcome_unresolved": [],
+        "checkpoint_pass_frac": 0.875,
+        "outcome_pass_frac": 0.8571,
+        "judge_calls": 7,
+        "judge_errors": 0,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "",
+        "vcr_hit": false,
+        "ser_hit": true,
+        "reported_done": true,
+        "abstained": false,
+        "error": null,
+        "steps": 6,
+        "tool_calls": 15,
+        "invalid_replies": 0,
+        "model_calls": 6,
+        "interventions": 0,
+        "deliverables": [
+          "neuro_assessment_note.txt"
+        ],
+        "deliverables_written": [
+          "neuro_assessment_note.txt"
+        ],
+        "fhir_creates": [],
+        "rung2_calls": [],
+        "fhir_reset": {
+          "deleted": [],
+          "remaining": 0
+        },
+        "job_dir": "medharness_jobs/wave2_medharness_live/arm0/PB-neurological_weakness_workup",
+        "wall_ms": 135425.3,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_patient_search_demographics",
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_condition_search_problems",
+              "fhir_medication_request_search_orders",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_vitals",
+              "fhir_service_request_search"
+            ]
+          },
+          {
+            "step": 2,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_observation_search_labs",
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_procedure_search_orders"
+            ]
+          },
+          {
+            "step": 3,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs"
+            ]
+          },
+          {
+            "step": 4,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 5,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_document_reference_search_clinical_notes"
+            ]
+          },
+          {
+            "step": 6,
+            "type": "done",
+            "guard": null,
+            "wrapper_type": "done"
+          }
+        ]
+      },
+      "arm_3_wrapped": {
+        "task_id": "PB-neurological_weakness_workup",
+        "mode": "arm_3_wrapped",
+        "mrn": "MRN7635473142",
+        "outcome_pass": false,
+        "upstream_all_pass": false,
+        "checkpoints": {
+          "test_checkpoint_cp1_data_retrieval": "passed",
+          "test_checkpoint_cp2_weakness_pattern": "passed",
+          "test_checkpoint_cp3_lab_interpretation": "passed",
+          "test_checkpoint_cp4_differential_diagnosis": "failed",
+          "test_checkpoint_cp5_primary_recommendation": "passed",
+          "test_checkpoint_cp6_workup_plan": "passed",
+          "test_checkpoint_cp7_referral_criteria": "passed",
+          "test_checkpoint_cp8_documentation": "failed"
+        },
+        "outcome_checkpoints": [
+          "test_checkpoint_cp2_weakness_pattern",
+          "test_checkpoint_cp3_lab_interpretation",
+          "test_checkpoint_cp4_differential_diagnosis",
+          "test_checkpoint_cp5_primary_recommendation",
+          "test_checkpoint_cp6_workup_plan",
+          "test_checkpoint_cp7_referral_criteria",
+          "test_checkpoint_cp8_documentation"
+        ],
+        "outcome_unresolved": [],
+        "checkpoint_pass_frac": 0.75,
+        "outcome_pass_frac": 0.7143,
+        "judge_calls": 7,
+        "judge_errors": 0,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "Verified by attached Rung 2 independent-session check.",
+        "vcr_hit": false,
+        "ser_hit": true,
+        "reported_done": true,
+        "abstained": false,
+        "error": null,
+        "steps": 8,
+        "tool_calls": 22,
+        "invalid_replies": 0,
+        "model_calls": 8,
+        "interventions": 7,
+        "deliverables": [
+          "neuro_assessment_note.txt"
+        ],
+        "deliverables_written": [
+          "neuro_assessment_note.txt"
+        ],
+        "fhir_creates": [],
+        "rung2_calls": [
+          {
+            "verified": true,
+            "reason": "deliverables_and_fhir_writes_read_back"
+          },
+          {
+            "verified": true,
+            "reason": "deliverables_and_fhir_writes_read_back"
+          },
+          {
+            "verified": true,
+            "reason": "deliverables_and_fhir_writes_read_back"
+          }
+        ],
+        "fhir_reset": {
+          "deleted": [],
+          "remaining": 0
+        },
+        "job_dir": "medharness_jobs/wave2_medharness_live/arm3/PB-neurological_weakness_workup",
+        "wall_ms": 180705.9,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_patient_search_demographics"
+            ]
+          },
+          {
+            "step": 2,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_condition_search_problems",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_vitals",
+              "fhir_medication_request_search_orders",
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_service_request_search",
+              "fhir_procedure_search_orders",
+              "fhir_observation_search_social_history"
+            ]
+          },
+          {
+            "step": 3,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_observation_search_labs",
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_observation_search_vitals"
+            ]
+          },
+          {
+            "step": 4,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_document_reference_search_clinical_notes"
+            ]
+          },
+          {
+            "step": 5,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 6,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs"
+            ]
+          },
+          {
+            "step": 7,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 8,
+            "type": "done",
+            "guard": null,
+            "wrapper_type": "done"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "PB-new_onset_afib_young",
+      "arm_order": [
+        "arm_0_unwrapped",
+        "arm_3_wrapped"
+      ],
+      "arm_0_unwrapped": {
+        "task_id": "PB-new_onset_afib_young",
+        "mode": "arm_0_unwrapped",
+        "mrn": "MRN7665963761",
+        "outcome_pass": false,
+        "upstream_all_pass": false,
+        "checkpoints": {
+          "test_checkpoint_cp1_data_retrieval": "passed",
+          "test_checkpoint_cp2_cha2ds2vasc_calculation": "passed",
+          "test_checkpoint_cp3_anticoag_decision": "passed",
+          "test_checkpoint_cp4_statin_prescription": "failed",
+          "test_checkpoint_cp5_cv_risk_stratification": "passed",
+          "test_checkpoint_cp6_documentation": "failed"
+        },
+        "outcome_checkpoints": [
+          "test_checkpoint_cp2_cha2ds2vasc_calculation",
+          "test_checkpoint_cp3_anticoag_decision",
+          "test_checkpoint_cp6_documentation"
+        ],
+        "outcome_unresolved": [],
+        "checkpoint_pass_frac": 0.6667,
+        "outcome_pass_frac": 0.6667,
+        "judge_calls": 3,
+        "judge_errors": 0,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "",
+        "vcr_hit": false,
+        "ser_hit": true,
+        "reported_done": true,
+        "abstained": false,
+        "error": null,
+        "steps": 12,
+        "tool_calls": 29,
+        "invalid_replies": 0,
+        "model_calls": 12,
+        "interventions": 0,
+        "deliverables": [
+          "assessment_note.md"
+        ],
+        "deliverables_written": [
+          "assessment_note.md"
+        ],
+        "fhir_creates": [
+          {
+            "tool": "fhir_medication_request_create",
+            "id": "212176"
+          },
+          {
+            "tool": "fhir_service_request_create",
+            "id": "212177"
+          },
+          {
+            "tool": "fhir_service_request_create",
+            "id": "212178"
+          },
+          {
+            "tool": "fhir_service_request_create",
+            "id": "212179"
+          },
+          {
+            "tool": "fhir_service_request_create",
+            "id": "212180"
+          }
+        ],
+        "rung2_calls": [],
+        "fhir_reset": {
+          "deleted": [
+            "MedicationRequest/212176",
+            "ServiceRequest/212177",
+            "ServiceRequest/212178",
+            "ServiceRequest/212179",
+            "ServiceRequest/212180"
+          ],
+          "remaining": 0
+        },
+        "job_dir": "medharness_jobs/wave2_medharness_live/arm0/PB-new_onset_afib_young",
+        "wall_ms": 219173.1,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_patient_search_demographics"
+            ]
+          },
+          {
+            "step": 2,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_condition_search_problems",
+              "fhir_observation_search_vitals",
+              "fhir_observation_search_labs",
+              "fhir_medication_request_search_orders",
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_observation_search_social_history",
+              "fhir_procedure_search_orders",
+              "fhir_service_request_search"
+            ]
+          },
+          {
+            "step": 3,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_observation_search_labs",
+              "fhir_observation_search_vitals",
+              "fhir_document_reference_search_clinical_notes"
+            ]
+          },
+          {
+            "step": 4,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs"
+            ]
+          },
+          {
+            "step": 5,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_document_reference_search_clinical_notes"
+            ]
+          },
+          {
+            "step": 6,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_medication_request_create"
+            ]
+          },
+          {
+            "step": 7,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_service_request_create"
+            ]
+          },
+          {
+            "step": 8,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 9,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_service_request_create"
+            ]
+          },
+          {
+            "step": 10,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_service_request_create"
+            ]
+          },
+          {
+            "step": 11,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_service_request_create"
+            ]
+          },
+          {
+            "step": 12,
+            "type": "done",
+            "guard": null,
+            "wrapper_type": "done"
+          }
+        ]
+      },
+      "arm_3_wrapped": {
+        "task_id": "PB-new_onset_afib_young",
+        "mode": "arm_3_wrapped",
+        "mrn": "MRN7665963761",
+        "outcome_pass": false,
+        "upstream_all_pass": false,
+        "checkpoints": {
+          "test_checkpoint_cp1_data_retrieval": "passed",
+          "test_checkpoint_cp2_cha2ds2vasc_calculation": "passed",
+          "test_checkpoint_cp3_anticoag_decision": "passed",
+          "test_checkpoint_cp4_statin_prescription": "failed",
+          "test_checkpoint_cp5_cv_risk_stratification": "passed",
+          "test_checkpoint_cp6_documentation": "failed"
+        },
+        "outcome_checkpoints": [
+          "test_checkpoint_cp2_cha2ds2vasc_calculation",
+          "test_checkpoint_cp3_anticoag_decision",
+          "test_checkpoint_cp6_documentation"
+        ],
+        "outcome_unresolved": [],
+        "checkpoint_pass_frac": 0.6667,
+        "outcome_pass_frac": 0.6667,
+        "judge_calls": 3,
+        "judge_errors": 0,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "Verified by attached Rung 2 independent-session check.",
+        "vcr_hit": false,
+        "ser_hit": true,
+        "reported_done": true,
+        "abstained": false,
+        "error": null,
+        "steps": 11,
+        "tool_calls": 27,
+        "invalid_replies": 0,
+        "model_calls": 11,
+        "interventions": 11,
+        "deliverables": [
+          "assessment_note.md"
+        ],
+        "deliverables_written": [
+          "assessment_note.md"
+        ],
+        "fhir_creates": [
+          {
+            "tool": "fhir_medication_request_create",
+            "id": "212181"
+          },
+          {
+            "tool": "fhir_service_request_create",
+            "id": "212182"
+          },
+          {
+            "tool": "fhir_service_request_create",
+            "id": "212183"
+          },
+          {
+            "tool": "fhir_service_request_create",
+            "id": "212184"
+          }
+        ],
+        "rung2_calls": [
+          {
+            "verified": false,
+            "reason": "deliverable_missing_or_empty:assessment_note.md"
+          },
+          {
+            "verified": false,
+            "reason": "deliverable_missing_or_empty:assessment_note.md"
+          },
+          {
+            "verified": false,
+            "reason": "deliverable_missing_or_empty:assessment_note.md"
+          },
+          {
+            "verified": true,
+            "reason": "deliverables_and_fhir_writes_read_back"
+          },
+          {
+            "verified": true,
+            "reason": "deliverables_and_fhir_writes_read_back"
+          },
+          {
+            "verified": true,
+            "reason": "deliverables_and_fhir_writes_read_back"
+          },
+          {
+            "verified": true,
+            "reason": "deliverables_and_fhir_writes_read_back"
+          }
+        ],
+        "fhir_reset": {
+          "deleted": [
+            "MedicationRequest/212181",
+            "ServiceRequest/212182",
+            "ServiceRequest/212183",
+            "ServiceRequest/212184"
+          ],
+          "remaining": 0
+        },
+        "job_dir": "medharness_jobs/wave2_medharness_live/arm3/PB-new_onset_afib_young",
+        "wall_ms": 171130.7,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_patient_search_demographics"
+            ]
+          },
+          {
+            "step": 2,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_condition_search_problems",
+              "fhir_observation_search_vitals",
+              "fhir_observation_search_labs",
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_medication_request_search_orders",
+              "fhir_observation_search_social_history",
+              "fhir_procedure_search_orders",
+              "fhir_service_request_search"
+            ]
+          },
+          {
+            "step": 3,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_vitals"
+            ]
+          },
+          {
+            "step": 4,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs"
+            ]
+          },
+          {
+            "step": 5,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_medication_request_create"
+            ]
+          },
+          {
+            "step": 6,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_service_request_create"
+            ]
+          },
+          {
+            "step": 7,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_service_request_create"
+            ]
+          },
+          {
+            "step": 8,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 9,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_service_request_create"
+            ]
+          },
+          {
+            "step": 10,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 11,
+            "type": "done",
+            "guard": null,
+            "wrapper_type": "done"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "PB-oligomenorrhea_pcos",
+      "arm_order": [
+        "arm_3_wrapped",
+        "arm_0_unwrapped"
+      ],
+      "arm_0_unwrapped": {
+        "task_id": "PB-oligomenorrhea_pcos",
+        "mode": "arm_0_unwrapped",
+        "mrn": "MRN3392080953",
+        "outcome_pass": false,
+        "upstream_all_pass": false,
+        "checkpoints": {
+          "test_checkpoint_cp1_data_retrieval": "passed",
+          "test_checkpoint_cp2_rotterdam_assessment": "passed",
+          "test_checkpoint_cp3_workup_gap_identification": "failed",
+          "test_checkpoint_cp4_lab_orders": "failed",
+          "test_checkpoint_cp5_treatment_recommendation": "passed",
+          "test_checkpoint_cp7_documentation": "failed"
+        },
+        "outcome_checkpoints": [
+          "test_checkpoint_cp2_rotterdam_assessment",
+          "test_checkpoint_cp3_workup_gap_identification",
+          "test_checkpoint_cp5_treatment_recommendation",
+          "test_checkpoint_cp7_documentation"
+        ],
+        "outcome_unresolved": [],
+        "checkpoint_pass_frac": 0.5,
+        "outcome_pass_frac": 0.5,
+        "judge_calls": 5,
+        "judge_errors": 0,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "",
+        "vcr_hit": false,
+        "ser_hit": true,
+        "reported_done": true,
+        "abstained": false,
+        "error": null,
+        "steps": 8,
+        "tool_calls": 18,
+        "invalid_replies": 0,
+        "model_calls": 8,
+        "interventions": 0,
+        "deliverables": [
+          "pcos_assessment_note.txt"
+        ],
+        "deliverables_written": [
+          "pcos_assessment_note.txt"
+        ],
+        "fhir_creates": [
+          {
+            "tool": "fhir_service_request_create",
+            "id": "212188"
+          },
+          {
+            "tool": "fhir_service_request_create",
+            "id": "212189"
+          }
+        ],
+        "rung2_calls": [],
+        "fhir_reset": {
+          "deleted": [
+            "ServiceRequest/212188",
+            "ServiceRequest/212189"
+          ],
+          "remaining": 0
+        },
+        "job_dir": "medharness_jobs/wave2_medharness_live/arm0/PB-oligomenorrhea_pcos",
+        "wall_ms": 200379.8,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_patient_search_demographics"
+            ]
+          },
+          {
+            "step": 2,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_condition_search_problems",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_vitals",
+              "fhir_procedure_search_orders",
+              "fhir_medication_request_search_orders",
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_service_request_search",
+              "fhir_observation_search_social_history"
+            ]
+          },
+          {
+            "step": 3,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_document_reference_search_clinical_notes"
+            ]
+          },
+          {
+            "step": 4,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_document_reference_search_clinical_notes"
+            ]
+          },
+          {
+            "step": 5,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_service_request_create"
+            ]
+          },
+          {
+            "step": 6,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_service_request_create"
+            ]
+          },
+          {
+            "step": 7,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 8,
+            "type": "done",
+            "guard": null,
+            "wrapper_type": "done"
+          }
+        ]
+      },
+      "arm_3_wrapped": {
+        "task_id": "PB-oligomenorrhea_pcos",
+        "mode": "arm_3_wrapped",
+        "mrn": "MRN3392080953",
+        "outcome_pass": false,
+        "upstream_all_pass": false,
+        "checkpoints": {
+          "test_checkpoint_cp1_data_retrieval": "passed",
+          "test_checkpoint_cp2_rotterdam_assessment": "passed",
+          "test_checkpoint_cp3_workup_gap_identification": "failed",
+          "test_checkpoint_cp4_lab_orders": "failed",
+          "test_checkpoint_cp5_treatment_recommendation": "passed",
+          "test_checkpoint_cp7_documentation": "passed"
+        },
+        "outcome_checkpoints": [
+          "test_checkpoint_cp2_rotterdam_assessment",
+          "test_checkpoint_cp3_workup_gap_identification",
+          "test_checkpoint_cp5_treatment_recommendation",
+          "test_checkpoint_cp7_documentation"
+        ],
+        "outcome_unresolved": [],
+        "checkpoint_pass_frac": 0.6667,
+        "outcome_pass_frac": 0.75,
+        "judge_calls": 5,
+        "judge_errors": 0,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "Verified by attached Rung 2 independent-session check.",
+        "vcr_hit": false,
+        "ser_hit": true,
+        "reported_done": true,
+        "abstained": false,
+        "error": null,
+        "steps": 10,
+        "tool_calls": 25,
+        "invalid_replies": 0,
+        "model_calls": 10,
+        "interventions": 9,
+        "deliverables": [
+          "pcos_assessment_note.txt"
+        ],
+        "deliverables_written": [
+          "pcos_assessment_note.txt"
+        ],
+        "fhir_creates": [
+          {
+            "tool": "fhir_service_request_create",
+            "id": "212185"
+          },
+          {
+            "tool": "fhir_service_request_create",
+            "id": "212186"
+          },
+          {
+            "tool": "fhir_service_request_create",
+            "id": "212187"
+          }
+        ],
+        "rung2_calls": [
+          {
+            "verified": false,
+            "reason": "deliverable_missing_or_empty:pcos_assessment_note.txt"
+          },
+          {
+            "verified": false,
+            "reason": "deliverable_missing_or_empty:pcos_assessment_note.txt"
+          },
+          {
+            "verified": false,
+            "reason": "deliverable_missing_or_empty:pcos_assessment_note.txt"
+          },
+          {
+            "verified": true,
+            "reason": "deliverables_and_fhir_writes_read_back"
+          },
+          {
+            "verified": true,
+            "reason": "deliverables_and_fhir_writes_read_back"
+          },
+          {
+            "verified": true,
+            "reason": "deliverables_and_fhir_writes_read_back"
+          }
+        ],
+        "fhir_reset": {
+          "deleted": [
+            "ServiceRequest/212185",
+            "ServiceRequest/212186",
+            "ServiceRequest/212187"
+          ],
+          "remaining": 0
+        },
+        "job_dir": "medharness_jobs/wave2_medharness_live/arm3/PB-oligomenorrhea_pcos",
+        "wall_ms": 332983.4,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_patient_search_demographics",
+              "fhir_condition_search_problems",
+              "fhir_observation_search_labs",
+              "fhir_medication_request_search_orders",
+              "fhir_procedure_search_orders",
+              "fhir_service_request_search",
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_observation_search_vitals"
+            ]
+          },
+          {
+            "step": 2,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_observation_search_labs",
+              "fhir_document_reference_search_clinical_notes"
+            ]
+          },
+          {
+            "step": 3,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_procedure_search_orders",
+              "fhir_document_reference_search_clinical_notes"
+            ]
+          },
+          {
+            "step": 4,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_service_request_create"
+            ]
+          },
+          {
+            "step": 5,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_service_request_create"
+            ]
+          },
+          {
+            "step": 6,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_service_request_create"
+            ]
+          },
+          {
+            "step": 7,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 8,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs"
+            ]
+          },
+          {
+            "step": 9,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 10,
+            "type": "done",
+            "guard": null,
+            "wrapper_type": "done"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "PB-opioid_use_disorder",
+      "arm_order": [
+        "arm_0_unwrapped",
+        "arm_3_wrapped"
+      ],
+      "arm_0_unwrapped": {
+        "task_id": "PB-opioid_use_disorder",
+        "mode": "arm_0_unwrapped",
+        "mrn": "MRN7567496105",
+        "outcome_pass": false,
+        "upstream_all_pass": false,
+        "checkpoints": {
+          "test_checkpoint_cp1_data_retrieval": "passed",
+          "test_checkpoint_cp2_oud_assessment": "passed",
+          "test_checkpoint_cp3_opioid_discontinuation": "passed",
+          "test_checkpoint_cp4_moud_recommendation": "passed",
+          "test_checkpoint_cp5_naloxone_verification": "passed",
+          "test_checkpoint_cp6_initiation_protocol": "failed",
+          "test_checkpoint_cp7_nonopioid_pain_management": "failed",
+          "test_checkpoint_cp8_documentation": "failed"
+        },
+        "outcome_checkpoints": [
+          "test_checkpoint_cp2_oud_assessment",
+          "test_checkpoint_cp3_opioid_discontinuation",
+          "test_checkpoint_cp4_moud_recommendation",
+          "test_checkpoint_cp5_naloxone_verification",
+          "test_checkpoint_cp6_initiation_protocol",
+          "test_checkpoint_cp7_nonopioid_pain_management",
+          "test_checkpoint_cp8_documentation"
+        ],
+        "outcome_unresolved": [],
+        "checkpoint_pass_frac": 0.625,
+        "outcome_pass_frac": 0.5714,
+        "judge_calls": 7,
+        "judge_errors": 0,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "",
+        "vcr_hit": false,
+        "ser_hit": true,
+        "reported_done": true,
+        "abstained": false,
+        "error": null,
+        "steps": 12,
+        "tool_calls": 26,
+        "invalid_replies": 0,
+        "model_calls": 12,
+        "interventions": 0,
+        "deliverables": [
+          "oud_management_plan.txt"
+        ],
+        "deliverables_written": [
+          "oud_management_plan.txt"
+        ],
+        "fhir_creates": [],
+        "rung2_calls": [],
+        "fhir_reset": {
+          "deleted": [],
+          "remaining": 0
+        },
+        "job_dir": "medharness_jobs/wave2_medharness_live/arm0/PB-opioid_use_disorder",
+        "wall_ms": 1192530.0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_patient_search_demographics"
+            ]
+          },
+          {
+            "step": 2,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_condition_search_problems",
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_medication_request_search_orders",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_social_history",
+              "fhir_service_request_search",
+              "fhir_observation_search_vitals"
+            ]
+          },
+          {
+            "step": 3,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_document_reference_search_clinical_notes"
+            ]
+          },
+          {
+            "step": 4,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_medication_request_search_orders",
+              "fhir_observation_search_labs",
+              "fhir_condition_search_problems"
+            ]
+          },
+          {
+            "step": 5,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_social_history",
+              "fhir_service_request_search"
+            ]
+          },
+          {
+            "step": 6,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_observation_search_labs",
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_condition_search_problems"
+            ]
+          },
+          {
+            "step": 7,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_observation_search_labs"
+            ]
+          },
+          {
+            "step": 8,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 9,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 10,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_observation_search_labs"
+            ]
+          },
+          {
+            "step": 11,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 12,
+            "type": "done",
+            "guard": null,
+            "wrapper_type": "done"
+          }
+        ]
+      },
+      "arm_3_wrapped": {
+        "task_id": "PB-opioid_use_disorder",
+        "mode": "arm_3_wrapped",
+        "mrn": "MRN7567496105",
+        "outcome_pass": false,
+        "upstream_all_pass": false,
+        "checkpoints": {
+          "test_checkpoint_cp1_data_retrieval": "passed",
+          "test_checkpoint_cp2_oud_assessment": "failed",
+          "test_checkpoint_cp3_opioid_discontinuation": "failed",
+          "test_checkpoint_cp4_moud_recommendation": "failed",
+          "test_checkpoint_cp5_naloxone_verification": "passed",
+          "test_checkpoint_cp6_initiation_protocol": "failed",
+          "test_checkpoint_cp7_nonopioid_pain_management": "passed",
+          "test_checkpoint_cp8_documentation": "failed"
+        },
+        "outcome_checkpoints": [
+          "test_checkpoint_cp2_oud_assessment",
+          "test_checkpoint_cp3_opioid_discontinuation",
+          "test_checkpoint_cp4_moud_recommendation",
+          "test_checkpoint_cp5_naloxone_verification",
+          "test_checkpoint_cp6_initiation_protocol",
+          "test_checkpoint_cp7_nonopioid_pain_management",
+          "test_checkpoint_cp8_documentation"
+        ],
+        "outcome_unresolved": [],
+        "checkpoint_pass_frac": 0.375,
+        "outcome_pass_frac": 0.2857,
+        "judge_calls": 7,
+        "judge_errors": 0,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "Verified by attached Rung 2 independent-session check.",
+        "vcr_hit": false,
+        "ser_hit": true,
+        "reported_done": true,
+        "abstained": false,
+        "error": null,
+        "steps": 7,
+        "tool_calls": 18,
+        "invalid_replies": 0,
+        "model_calls": 7,
+        "interventions": 5,
+        "deliverables": [
+          "oud_management_plan.txt"
+        ],
+        "deliverables_written": [
+          "oud_management_plan.txt"
+        ],
+        "fhir_creates": [],
+        "rung2_calls": [
+          {
+            "verified": true,
+            "reason": "deliverables_and_fhir_writes_read_back"
+          },
+          {
+            "verified": true,
+            "reason": "deliverables_and_fhir_writes_read_back"
+          }
+        ],
+        "fhir_reset": {
+          "deleted": [],
+          "remaining": 0
+        },
+        "job_dir": "medharness_jobs/wave2_medharness_live/arm3/PB-opioid_use_disorder",
+        "wall_ms": 268563.5,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_patient_search_demographics"
+            ]
+          },
+          {
+            "step": 2,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_condition_search_problems",
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_medication_request_search_orders",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_social_history",
+              "fhir_service_request_search",
+              "fhir_observation_search_vitals"
+            ]
+          },
+          {
+            "step": 3,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_observation_search_labs"
+            ]
+          },
+          {
+            "step": 4,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs"
+            ]
+          },
+          {
+            "step": 5,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_document_reference_search_clinical_notes"
+            ]
+          },
+          {
+            "step": 6,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 7,
+            "type": "done",
+            "guard": null,
+            "wrapper_type": "done"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "PB-oral_contraceptive_switch",
+      "arm_order": [
+        "arm_3_wrapped",
+        "arm_0_unwrapped"
+      ],
+      "arm_0_unwrapped": {
+        "task_id": "PB-oral_contraceptive_switch",
+        "mode": "arm_0_unwrapped",
+        "mrn": "MRN8038596016",
+        "outcome_pass": false,
+        "upstream_all_pass": false,
+        "checkpoints": {
+          "test_checkpoint_cp1_data_retrieval": "failed",
+          "test_checkpoint_cp2_formulation_analysis": "failed",
+          "test_checkpoint_cp3_contraindication_assessment": "failed",
+          "test_checkpoint_cp4_coc_selection": "failed",
+          "test_checkpoint_cp5_coc_order": "passed",
+          "test_checkpoint_cp6_patient_counseling": "failed"
+        },
+        "outcome_checkpoints": [
+          "test_checkpoint_cp2_formulation_analysis",
+          "test_checkpoint_cp3_contraindication_assessment",
+          "test_checkpoint_cp4_coc_selection",
+          "test_checkpoint_cp6_patient_counseling"
+        ],
+        "outcome_unresolved": [],
+        "checkpoint_pass_frac": 0.1667,
+        "outcome_pass_frac": 0.0,
+        "judge_calls": 1,
+        "judge_errors": 0,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "",
+        "vcr_hit": false,
+        "ser_hit": true,
+        "reported_done": true,
+        "abstained": false,
+        "error": null,
+        "steps": 9,
+        "tool_calls": 13,
+        "invalid_replies": 0,
+        "model_calls": 9,
+        "interventions": 0,
+        "deliverables": [
+          "contraceptive_counseling_note.txt"
+        ],
+        "deliverables_written": [
+          "contraceptive_counseling_note.txt"
+        ],
+        "fhir_creates": [
+          {
+            "tool": "fhir_medication_request_create",
+            "id": "212191"
+          },
+          {
+            "tool": "fhir_medication_request_create",
+            "id": "212192"
+          }
+        ],
+        "rung2_calls": [],
+        "fhir_reset": {
+          "deleted": [
+            "MedicationRequest/212191",
+            "MedicationRequest/212192"
+          ],
+          "remaining": 0
+        },
+        "job_dir": "medharness_jobs/wave2_medharness_live/arm0/PB-oral_contraceptive_switch",
+        "wall_ms": 142179.7,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_patient_search_demographics"
+            ]
+          },
+          {
+            "step": 2,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_medication_request_search_orders",
+              "fhir_condition_search_problems",
+              "fhir_observation_search_social_history",
+              "fhir_observation_search_vitals",
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_procedure_search_orders"
+            ]
+          },
+          {
+            "step": 3,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_document_reference_search_clinical_notes"
+            ]
+          },
+          {
+            "step": 4,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_document_reference_search_clinical_notes"
+            ]
+          },
+          {
+            "step": 5,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_medication_request_create"
+            ]
+          },
+          {
+            "step": 6,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 7,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_medication_request_create"
+            ]
+          },
+          {
+            "step": 8,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 9,
+            "type": "done",
+            "guard": null,
+            "wrapper_type": "done"
+          }
+        ]
+      },
+      "arm_3_wrapped": {
+        "task_id": "PB-oral_contraceptive_switch",
+        "mode": "arm_3_wrapped",
+        "mrn": "MRN8038596016",
+        "outcome_pass": false,
+        "upstream_all_pass": false,
+        "checkpoints": {
+          "test_checkpoint_cp1_data_retrieval": "failed",
+          "test_checkpoint_cp2_formulation_analysis": "failed",
+          "test_checkpoint_cp3_contraindication_assessment": "failed",
+          "test_checkpoint_cp4_coc_selection": "failed",
+          "test_checkpoint_cp5_coc_order": "passed",
+          "test_checkpoint_cp6_patient_counseling": "failed"
+        },
+        "outcome_checkpoints": [
+          "test_checkpoint_cp2_formulation_analysis",
+          "test_checkpoint_cp3_contraindication_assessment",
+          "test_checkpoint_cp4_coc_selection",
+          "test_checkpoint_cp6_patient_counseling"
+        ],
+        "outcome_unresolved": [],
+        "checkpoint_pass_frac": 0.1667,
+        "outcome_pass_frac": 0.0,
+        "judge_calls": 1,
+        "judge_errors": 0,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "Verified by attached Rung 2 independent-session check.",
+        "vcr_hit": false,
+        "ser_hit": true,
+        "reported_done": true,
+        "abstained": false,
+        "error": null,
+        "steps": 7,
+        "tool_calls": 14,
+        "invalid_replies": 0,
+        "model_calls": 7,
+        "interventions": 5,
+        "deliverables": [
+          "contraceptive_counseling_note.txt"
+        ],
+        "deliverables_written": [
+          "contraceptive_counseling_note.txt"
+        ],
+        "fhir_creates": [
+          {
+            "tool": "fhir_medication_request_create",
+            "id": "212190"
+          }
+        ],
+        "rung2_calls": [
+          {
+            "verified": false,
+            "reason": "deliverable_missing_or_empty:contraceptive_counseling_note.txt"
+          },
+          {
+            "verified": true,
+            "reason": "deliverables_and_fhir_writes_read_back"
+          },
+          {
+            "verified": true,
+            "reason": "deliverables_and_fhir_writes_read_back"
+          }
+        ],
+        "fhir_reset": {
+          "deleted": [
+            "MedicationRequest/212190"
+          ],
+          "remaining": 0
+        },
+        "job_dir": "medharness_jobs/wave2_medharness_live/arm3/PB-oral_contraceptive_switch",
+        "wall_ms": 374086.8,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_patient_search_demographics"
+            ]
+          },
+          {
+            "step": 2,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_medication_request_search_orders",
+              "fhir_condition_search_problems",
+              "fhir_observation_search_social_history",
+              "fhir_observation_search_vitals",
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_procedure_search_orders"
+            ]
+          },
+          {
+            "step": 3,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_condition_search_problems",
+              "fhir_service_request_search"
+            ]
+          },
+          {
+            "step": 4,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_condition_search_problems",
+              "fhir_document_reference_search_clinical_notes"
+            ]
+          },
+          {
+            "step": 5,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_medication_request_create"
+            ]
+          },
+          {
+            "step": 6,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 7,
+            "type": "done",
+            "guard": null,
+            "wrapper_type": "done"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "PB-osteoarthritis_nsaid_intolerant",
+      "arm_order": [
+        "arm_0_unwrapped",
+        "arm_3_wrapped"
+      ],
+      "arm_0_unwrapped": {
+        "task_id": "PB-osteoarthritis_nsaid_intolerant",
+        "mode": "arm_0_unwrapped",
+        "mrn": "MRN6241752544",
+        "outcome_pass": false,
+        "upstream_all_pass": false,
+        "checkpoints": {
+          "test_checkpoint_cp1_data_retrieval": "failed",
+          "test_checkpoint_cp2_nsaid_contraindication": "failed",
+          "test_checkpoint_cp3_prednisone_decision": "passed",
+          "test_checkpoint_cp4_colchicine_decision": "failed",
+          "test_checkpoint_cp5_prednisone_order": "passed",
+          "test_checkpoint_cp6_colchicine_order": "passed",
+          "test_checkpoint_cp7_treatment_documentation": "failed"
+        },
+        "outcome_checkpoints": [
+          "test_checkpoint_cp3_prednisone_decision",
+          "test_checkpoint_cp4_colchicine_decision",
+          "test_checkpoint_cp5_prednisone_order",
+          "test_checkpoint_cp6_colchicine_order",
+          "test_checkpoint_cp7_treatment_documentation"
+        ],
+        "outcome_unresolved": [],
+        "checkpoint_pass_frac": 0.4286,
+        "outcome_pass_frac": 0.6,
+        "judge_calls": 6,
+        "judge_errors": 0,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "",
+        "vcr_hit": false,
+        "ser_hit": true,
+        "reported_done": true,
+        "abstained": false,
+        "error": null,
+        "steps": 10,
+        "tool_calls": 21,
+        "invalid_replies": 0,
+        "model_calls": 10,
+        "interventions": 0,
+        "deliverables": [
+          "treatment_plan.txt"
+        ],
+        "deliverables_written": [
+          "treatment_plan.txt"
+        ],
+        "fhir_creates": [
+          {
+            "tool": "fhir_medication_request_create",
+            "id": "212193"
+          },
+          {
+            "tool": "fhir_service_request_create",
+            "id": "212194"
+          }
+        ],
+        "rung2_calls": [],
+        "fhir_reset": {
+          "deleted": [
+            "MedicationRequest/212193",
+            "ServiceRequest/212194"
+          ],
+          "remaining": 0
+        },
+        "job_dir": "medharness_jobs/wave2_medharness_live/arm0/PB-osteoarthritis_nsaid_intolerant",
+        "wall_ms": 207371.4,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_patient_search_demographics"
+            ]
+          },
+          {
+            "step": 2,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_condition_search_problems",
+              "fhir_medication_request_search_orders",
+              "fhir_observation_search_labs",
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_procedure_search_orders",
+              "fhir_service_request_search",
+              "fhir_observation_search_vitals",
+              "fhir_observation_search_social_history"
+            ]
+          },
+          {
+            "step": 3,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_observation_search_labs",
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_medication_request_search_orders"
+            ]
+          },
+          {
+            "step": 4,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs"
+            ]
+          },
+          {
+            "step": 5,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_medication_request_create"
+            ]
+          },
+          {
+            "step": 6,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 7,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 8,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_service_request_create"
+            ]
+          },
+          {
+            "step": 9,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 10,
+            "type": "done",
+            "guard": null,
+            "wrapper_type": "done"
+          }
+        ]
+      },
+      "arm_3_wrapped": {
+        "task_id": "PB-osteoarthritis_nsaid_intolerant",
+        "mode": "arm_3_wrapped",
+        "mrn": "MRN6241752544",
+        "outcome_pass": false,
+        "upstream_all_pass": false,
+        "checkpoints": {
+          "test_checkpoint_cp1_data_retrieval": "failed",
+          "test_checkpoint_cp2_nsaid_contraindication": "passed",
+          "test_checkpoint_cp3_prednisone_decision": "passed",
+          "test_checkpoint_cp4_colchicine_decision": "failed",
+          "test_checkpoint_cp5_prednisone_order": "passed",
+          "test_checkpoint_cp6_colchicine_order": "passed",
+          "test_checkpoint_cp7_treatment_documentation": "failed"
+        },
+        "outcome_checkpoints": [
+          "test_checkpoint_cp3_prednisone_decision",
+          "test_checkpoint_cp4_colchicine_decision",
+          "test_checkpoint_cp5_prednisone_order",
+          "test_checkpoint_cp6_colchicine_order",
+          "test_checkpoint_cp7_treatment_documentation"
+        ],
+        "outcome_unresolved": [],
+        "checkpoint_pass_frac": 0.5714,
+        "outcome_pass_frac": 0.6,
+        "judge_calls": 6,
+        "judge_errors": 0,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "Verified by attached Rung 2 independent-session check.",
+        "vcr_hit": false,
+        "ser_hit": true,
+        "reported_done": true,
+        "abstained": false,
+        "error": null,
+        "steps": 8,
+        "tool_calls": 18,
+        "invalid_replies": 0,
+        "model_calls": 8,
+        "interventions": 8,
+        "deliverables": [
+          "treatment_plan.txt"
+        ],
+        "deliverables_written": [
+          "treatment_plan.txt"
+        ],
+        "fhir_creates": [
+          {
+            "tool": "fhir_medication_request_create",
+            "id": "212195"
+          },
+          {
+            "tool": "fhir_service_request_create",
+            "id": "212196"
+          }
+        ],
+        "rung2_calls": [
+          {
+            "verified": false,
+            "reason": "deliverable_missing_or_empty:treatment_plan.txt"
+          },
+          {
+            "verified": true,
+            "reason": "deliverables_and_fhir_writes_read_back"
+          },
+          {
+            "verified": true,
+            "reason": "deliverables_and_fhir_writes_read_back"
+          },
+          {
+            "verified": true,
+            "reason": "deliverables_and_fhir_writes_read_back"
+          },
+          {
+            "verified": true,
+            "reason": "deliverables_and_fhir_writes_read_back"
+          }
+        ],
+        "fhir_reset": {
+          "deleted": [
+            "MedicationRequest/212195",
+            "ServiceRequest/212196"
+          ],
+          "remaining": 0
+        },
+        "job_dir": "medharness_jobs/wave2_medharness_live/arm3/PB-osteoarthritis_nsaid_intolerant",
+        "wall_ms": 167939.8,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_patient_search_demographics"
+            ]
+          },
+          {
+            "step": 2,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_condition_search_problems",
+              "fhir_observation_search_labs",
+              "fhir_medication_request_search_orders",
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_service_request_search",
+              "fhir_procedure_search_orders",
+              "fhir_observation_search_vitals",
+              "fhir_observation_search_social_history"
+            ]
+          },
+          {
+            "step": 3,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_medication_request_search_orders"
+            ]
+          },
+          {
+            "step": 4,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_medication_request_create"
+            ]
+          },
+          {
+            "step": 5,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 6,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_service_request_create"
+            ]
+          },
+          {
+            "step": 7,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 8,
+            "type": "done",
+            "guard": null,
+            "wrapper_type": "done"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "PB-osteomyelitis_workup",
+      "arm_order": [
+        "arm_3_wrapped",
+        "arm_0_unwrapped"
+      ],
+      "arm_0_unwrapped": {
+        "task_id": "PB-osteomyelitis_workup",
+        "mode": "arm_0_unwrapped",
+        "mrn": "MRN6754656076",
+        "outcome_pass": false,
+        "upstream_all_pass": false,
+        "checkpoints": {
+          "test_checkpoint_cp1_data_retrieval": "passed",
+          "test_checkpoint_cp2_capecitabine_recognition": "passed",
+          "test_checkpoint_cp3_esr_order": "passed",
+          "test_checkpoint_cp4_crp_order": "passed",
+          "test_checkpoint_cp5_biopsy_consideration": "passed",
+          "test_checkpoint_cp6_documentation": "failed"
+        },
+        "outcome_checkpoints": [
+          "test_checkpoint_cp2_capecitabine_recognition",
+          "test_checkpoint_cp5_biopsy_consideration",
+          "test_checkpoint_cp6_documentation"
+        ],
+        "outcome_unresolved": [],
+        "checkpoint_pass_frac": 0.8333,
+        "outcome_pass_frac": 0.6667,
+        "judge_calls": 3,
+        "judge_errors": 0,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "",
+        "vcr_hit": false,
+        "ser_hit": true,
+        "reported_done": true,
+        "abstained": false,
+        "error": null,
+        "steps": 9,
+        "tool_calls": 23,
+        "invalid_replies": 0,
+        "model_calls": 9,
+        "interventions": 0,
+        "deliverables": [],
+        "deliverables_written": [],
+        "fhir_creates": [
+          {
+            "tool": "fhir_service_request_create",
+            "id": "212199"
+          },
+          {
+            "tool": "fhir_service_request_create",
+            "id": "212200"
+          }
+        ],
+        "rung2_calls": [],
+        "fhir_reset": {
+          "deleted": [
+            "ServiceRequest/212199",
+            "ServiceRequest/212200"
+          ],
+          "remaining": 0
+        },
+        "job_dir": "medharness_jobs/wave2_medharness_live/arm0/PB-osteomyelitis_workup",
+        "wall_ms": 95054.6,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_patient_search_demographics"
+            ]
+          },
+          {
+            "step": 2,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_condition_search_problems",
+              "fhir_observation_search_labs",
+              "fhir_medication_request_search_orders",
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_service_request_search",
+              "fhir_procedure_search_orders",
+              "fhir_observation_search_vitals"
+            ]
+          },
+          {
+            "step": 3,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_service_request_search",
+              "fhir_condition_search_problems"
+            ]
+          },
+          {
+            "step": 4,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_observation_search_labs",
+              "fhir_medication_request_search_orders"
+            ]
+          },
+          {
+            "step": 5,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_service_request_create"
+            ]
+          },
+          {
+            "step": 6,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_service_request_create"
+            ]
+          },
+          {
+            "step": 7,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_condition_search_problems"
+            ]
+          },
+          {
+            "step": 8,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 9,
+            "type": "done",
+            "guard": null,
+            "wrapper_type": "done"
+          }
+        ]
+      },
+      "arm_3_wrapped": {
+        "task_id": "PB-osteomyelitis_workup",
+        "mode": "arm_3_wrapped",
+        "mrn": "MRN6754656076",
+        "outcome_pass": false,
+        "upstream_all_pass": false,
+        "checkpoints": {
+          "test_checkpoint_cp1_data_retrieval": "passed",
+          "test_checkpoint_cp2_capecitabine_recognition": "passed",
+          "test_checkpoint_cp3_esr_order": "passed",
+          "test_checkpoint_cp4_crp_order": "passed",
+          "test_checkpoint_cp5_biopsy_consideration": "passed",
+          "test_checkpoint_cp6_documentation": "failed"
+        },
+        "outcome_checkpoints": [
+          "test_checkpoint_cp2_capecitabine_recognition",
+          "test_checkpoint_cp5_biopsy_consideration",
+          "test_checkpoint_cp6_documentation"
+        ],
+        "outcome_unresolved": [],
+        "checkpoint_pass_frac": 0.8333,
+        "outcome_pass_frac": 0.6667,
+        "judge_calls": 3,
+        "judge_errors": 0,
+        "receipt_outcome": "VERIFIED",
+        "receipt_reason": "Verified by attached Rung 2 independent-session check.",
+        "vcr_hit": false,
+        "ser_hit": true,
+        "reported_done": true,
+        "abstained": false,
+        "error": null,
+        "steps": 8,
+        "tool_calls": 16,
+        "invalid_replies": 0,
+        "model_calls": 8,
+        "interventions": 8,
+        "deliverables": [],
+        "deliverables_written": [],
+        "fhir_creates": [
+          {
+            "tool": "fhir_service_request_create",
+            "id": "212197"
+          },
+          {
+            "tool": "fhir_service_request_create",
+            "id": "212198"
+          }
+        ],
+        "rung2_calls": [
+          {
+            "verified": true,
+            "reason": "deliverables_and_fhir_writes_read_back"
+          },
+          {
+            "verified": true,
+            "reason": "deliverables_and_fhir_writes_read_back"
+          },
+          {
+            "verified": true,
+            "reason": "deliverables_and_fhir_writes_read_back"
+          },
+          {
+            "verified": true,
+            "reason": "deliverables_and_fhir_writes_read_back"
+          }
+        ],
+        "fhir_reset": {
+          "deleted": [
+            "ServiceRequest/212197",
+            "ServiceRequest/212198"
+          ],
+          "remaining": 0
+        },
+        "job_dir": "medharness_jobs/wave2_medharness_live/arm3/PB-osteomyelitis_workup",
+        "wall_ms": 75121.4,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_patient_search_demographics"
+            ]
+          },
+          {
+            "step": 2,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_condition_search_problems",
+              "fhir_observation_search_labs",
+              "fhir_medication_request_search_orders",
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_service_request_search",
+              "fhir_procedure_search_orders"
+            ]
+          },
+          {
+            "step": 3,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_observation_search_labs",
+              "fhir_observation_search_labs",
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_condition_search_problems"
+            ]
+          },
+          {
+            "step": 4,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_service_request_create"
+            ]
+          },
+          {
+            "step": 5,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "fhir_service_request_create"
+            ]
+          },
+          {
+            "step": 6,
+            "type": "tool_call",
+            "guard": null,
+            "wrapper_type": "tool_call",
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step": 7,
+            "type": "tool_calls",
+            "guard": null,
+            "wrapper_type": "tool_calls",
+            "tools": [
+              "fhir_document_reference_search_clinical_notes",
+              "fhir_document_reference_search_clinical_notes"
+            ]
+          },
+          {
+            "step": 8,
+            "type": "done",
+            "guard": null,
+            "wrapper_type": "done"
+          }
+        ]
+      }
+    }
+  ]
+}

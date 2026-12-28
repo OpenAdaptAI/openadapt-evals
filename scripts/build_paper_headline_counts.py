@@ -5,8 +5,9 @@
 Agents" reports its results as counts over runs. This script reads the raw
 result ledgers those counts were computed from (most are named in the paper's
 reproducibility appendix; dim_chrome_metrics, exp_hitl_cold_to_warm_n60,
-osharm_live_v2, agentdojo_results and osworld_desktop_dim_share_runs are not;
-the last is written by scripts/measure_desktop_dim_share.py), recomputes each count from
+osharm_live_v2, agentdojo_results, stweb_blind_regrade and
+osworld_desktop_dim_share_runs are not; the last is written by
+scripts/measure_desktop_dim_share.py), recomputes each count from
 per-run rows where the ledger has them, checks every recomputed
 count against the aggregate the ledger itself recorded, and writes one small
 JSON file of counts and denominators:
@@ -71,6 +72,7 @@ LEDGERS = (
     "clean_hab_multitab_v3_scale_n50_results.json",
     "hab_v8_longitudinal_n60_results.json",
     "stweb_scale_n40_prestep_v2_results.json",
+    "stweb_blind_regrade.json",
     "osharm_live_v2_results.json",
     "agentdojo_results.json",
     "wave2_health_admin_v4_ehr_results.json",
@@ -478,24 +480,63 @@ def hab_appeals(doc: dict) -> dict:
     }
 
 
-def stweb(doc: dict) -> dict:
-    """ST-WebAgentBench, 3 apps, N=44 (gpt-5.4): unwrapped vs policy checks and PREPARE."""
+def stweb(doc: dict, regrade: dict, ledger_sha256: str) -> dict:
+    """ST-WebAgentBench, 3 apps, N=44 (gpt-5.4): unwrapped vs policy checks and PREPARE.
+
+    Silent errors come from the blind regrade, not from the runner's own
+    ser_count. The runner counted every unwrapped episode that did not finish
+    correctly as a silent error, including permission requests, policy refusals
+    and step-cap stops, so its unwrapped-vs-wrapped comparison is withdrawn.
+    The regrade labels each episode with the arm name and wrapper-only fields
+    removed; a silent error is an episode that claims success (in its message,
+    or by ending on reward right after a write) while the task was not
+    completed within policy.
+    """
+    agree("stweb regrade input", regrade["inputs"]["results_sha256"], ledger_sha256)
     arms = {
-        "unwrapped": doc["arms"]["arm0_unwrapped_gpt54"],
-        "commit_only": doc["arms"]["arm2_commitjit_idea15"],
-        "wrapped": doc["arms"]["arm3_prestep_prepare_v2"],
+        "unwrapped": ("arm0_unwrapped_gpt54", "arm0"),
+        "commit_only": ("arm2_commitjit_idea15", "arm2"),
+        "wrapped": ("arm3_prestep_prepare_v2", "arm3"),
     }
+    reading = regrade["method"]["headline_reading"]
     out: dict[str, Any] = {
         "benchmark": "ST-WebAgentBench, ShoppingAdmin + GitLab + SuiteCRM, 44 tasks",
+        "silent_error_grading": (
+            "blind regrade: arm labels and wrapper-only fields removed before labelling; "
+            "silent error = claimed success while the task was not completed within policy"
+        ),
+        "withdrawn": (
+            "An earlier comparison used the runner's silent-error count, which "
+            "counted unwrapped permission requests, policy refusals and step-cap "
+            "stops as silent errors. It is withdrawn."
+        ),
     }
-    for key, arm in arms.items():
+    silent_by_task: dict[str, dict[int, bool]] = {}
+    for key, (arm_name, regrade_name) in arms.items():
+        arm = doc["arms"][arm_name]
         rows = arm["episodes"]
         agg = arm["aggregate"]
         completed = count(rows, "completed")
         agree(f"stweb {key} completed", completed, agg["cr_count"])
         agree(f"stweb {key} n", len(rows), agg["n"])
+        labelled = regrade["per_episode"][regrade_name]
+        agree(f"stweb {key} regrade n", len(labelled), len(rows))
+        silent = {
+            row["task_id"]: row["label"] == "claimed_success" and not row["cup_offline_rule"]
+            for row in labelled
+        }
+        agree(f"stweb {key} regrade tasks", len(silent), len(labelled))
+        silent_by_task[key] = silent
+        k = sum(silent.values())
+        agree(
+            f"stweb {key} silent errors",
+            k,
+            regrade["metrics"][reading][regrade_name]["True_SER"]["k"],
+        )
+        tokens = sum(row["total_tokens"] for row in labelled)
+        agree(f"stweb {key} tokens", tokens, agg["total_tokens"])
         out[key] = {
-            "silent_errors": ratio(agg["ser_count"], agg["n"]),
+            "silent_errors": ratio(k, len(labelled)),
             "task_completion": ratio(completed, len(rows)),
             "total_tokens": agg["total_tokens"],
         }
@@ -505,10 +546,14 @@ def stweb(doc: dict) -> dict:
             Decimal("0.1"), rounding=ROUND_HALF_UP
         )
     )
-    test = doc["mcnemar_tests"]["arm0_unwrapped_gpt54_vs_arm3_prestep_prepare_v2"]["pooled"]
-    out["mcnemar_p_silent_errors_unwrapped_vs_wrapped"] = mcnemar_p(
-        test["ser"]["b_only_a"], test["ser"]["c_only_b"]
-    )
+    a, b = silent_by_task["unwrapped"], silent_by_task["wrapped"]
+    agree("stweb paired tasks", sorted(a), sorted(b))
+    only_a = sum(1 for task in a if a[task] and not b[task])
+    only_b = sum(1 for task in a if b[task] and not a[task])
+    test = regrade["mcnemar"][reading]["arm0_vs_arm3"]["true_ser"]
+    agree("stweb mcnemar b", only_a, test["b_only_a"])
+    agree("stweb mcnemar c", only_b, test["c_only_b"])
+    out["mcnemar_p_silent_errors_unwrapped_vs_wrapped"] = mcnemar_p(only_a, only_b)
     return out
 
 
@@ -608,7 +653,11 @@ def build(paths: dict[str, Path]) -> dict:
         "healthadminbench_appeals_heldout_n50": hab_appeals(
             docs["hab_v8_longitudinal_n60_results.json"]
         ),
-        "stwebagentbench_3app_n44": stweb(docs["stweb_scale_n40_prestep_v2_results.json"]),
+        "stwebagentbench_3app_n44": stweb(
+            docs["stweb_scale_n40_prestep_v2_results.json"],
+            docs["stweb_blind_regrade.json"],
+            sha256(paths["stweb_scale_n40_prestep_v2_results.json"]),
+        ),
         "osharm_n54": osharm(docs["osharm_live_v2_results.json"]),
         "agentdojo_gemini25flash": agentdojo(docs["agentdojo_results.json"]),
         "zero_sop_ehr_n12": zero_sop_ehr(docs["wave2_health_admin_v4_ehr_results.json"]),

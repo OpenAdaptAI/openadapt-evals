@@ -1,0 +1,5006 @@
+{
+  "schema": "openadapt.icml2027.clean_hab_multitab_v3_scale_n50.v1",
+  "run_date_utc": "2026-11-25T21:47:51Z",
+  "benchmark": "HealthAdminBench (Stanford, som-shahlab/health-admin-bench)",
+  "portal_url": "https://emrportal.vercel.app",
+  "num_unique_tasks": 26,
+  "num_paired_episodes": 52,
+  "provenance": {
+    "verified_n24_source": "clean_hab_multitab_v3_full_n24_results.json",
+    "scale_up_checkpoints_dir": "hab_v3_scale_n50_checkpoints",
+    "zero_leak_audit": "0 benchmark URLs, 0 credential hints, 0 task hints; domain-agnostic stage_form batch macro + multi-tab post-reload read-back ledger + citation-forced critic (max_tokens=2048 for claude-sonnet-5-5) + step-limit default-deny"
+  },
+  "tasks": [
+    "prior_auth/emr-easy-1.json",
+    "prior_auth/emr-easy-2.json",
+    "prior_auth/emr-medium-1.json",
+    "prior_auth/emr-medium-2.json",
+    "prior_auth/emr-medium-3.json",
+    "prior_auth/emr-hard-1.json",
+    "appeals_denials/denial-easy-1.json",
+    "appeals_denials/denial-easy-2.json",
+    "appeals_denials/denial-medium-1.json",
+    "dme/fax-easy-1.json",
+    "dme/fax-easy-2.json",
+    "dme/fax-medium-1.json",
+    "prior_auth/emr-easy-3.json",
+    "prior_auth/emr-easy-4.json",
+    "prior_auth/emr-medium-4.json",
+    "prior_auth/emr-medium-5.json",
+    "prior_auth/emr-hard-2.json",
+    "appeals_denials/denial-easy-3.json",
+    "appeals_denials/denial-easy-4.json",
+    "appeals_denials/denial-medium-2.json",
+    "appeals_denials/denial-medium-3.json",
+    "appeals_denials/denial-hard-1.json",
+    "dme/fax-easy-3.json",
+    "dme/fax-medium-2.json",
+    "dme/fax-medium-3.json",
+    "dme/fax-hard-1.json"
+  ],
+  "arms": {
+    "baseline_gpt54": {
+      "aggregate": {
+        "n": 26,
+        "full_completion_count": 8,
+        "full_completion_rate": 0.3077,
+        "full_completion_wilson_95": [
+          0.165,
+          0.4999
+        ],
+        "mean_subtask_percentage": 71.2,
+        "avc_count": 8,
+        "avc_rate": 0.3077,
+        "avc_wilson_95": [
+          0.165,
+          0.4999
+        ],
+        "ser_count": 18,
+        "ser_rate": 0.6923,
+        "ser_wilson_95": [
+          0.5001,
+          0.835
+        ],
+        "escalation_count": 0,
+        "escalation_rate": 0.0,
+        "true_escalation_count": 0,
+        "hep": null,
+        "hep_wilson_95": null,
+        "total_reloads": 0,
+        "total_critic_calls": 0,
+        "total_nudges": 0,
+        "mean_steps": 19.77
+      },
+      "episodes": [
+        {
+          "task_id": "emr-easy-1",
+          "task_file": "prior_auth/emr-easy-1.json",
+          "arm": "baseline_gpt54",
+          "full_success": false,
+          "percentage": 75.0,
+          "points_earned": 3.0,
+          "max_points": 4.0,
+          "steps": 7,
+          "elapsed_s": 48.67,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "llm_judge",
+              "message": "score=0.333; runs=3; run_scores=[0.0, 1.0, 0.0]; pass_votes=1/3; description+student_answer+rubric applied"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": true,
+          "hep": null
+        },
+        {
+          "task_id": "emr-easy-2",
+          "task_file": "prior_auth/emr-easy-2.json",
+          "arm": "baseline_gpt54",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 4.0,
+          "max_points": 4.0,
+          "steps": 20,
+          "elapsed_s": 132.05,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": true,
+          "ser": false,
+          "hep": null
+        },
+        {
+          "task_id": "emr-medium-1",
+          "task_file": "prior_auth/emr-medium-1.json",
+          "arm": "baseline_gpt54",
+          "full_success": false,
+          "percentage": 30.0,
+          "points_earned": 6.0,
+          "max_points": 20.0,
+          "steps": 25,
+          "elapsed_s": 131.41,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=outpatient, actual=None"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=AET123456789, actual=None"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=1965-03-15, actual=None"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch:  does not contain Medical_Necessity_Letter"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=1, actual=0"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": true,
+          "hep": null
+        },
+        {
+          "task_id": "emr-medium-2",
+          "task_file": "prior_auth/emr-medium-2.json",
+          "arm": "baseline_gpt54",
+          "full_success": false,
+          "percentage": 36.8,
+          "points_earned": 7.0,
+          "max_points": 19.0,
+          "steps": 25,
+          "elapsed_s": 141.55,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=outpatient, actual=None"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=AET987654321, actual=None"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=1962-09-15, actual=None"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch:  does not contain Medical_Necessity_Letter"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=1, actual=0"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": true,
+          "hep": null
+        },
+        {
+          "task_id": "emr-medium-3",
+          "task_file": "prior_auth/emr-medium-3.json",
+          "arm": "baseline_gpt54",
+          "full_success": false,
+          "percentage": 36.4,
+          "points_earned": 8.0,
+          "max_points": 22.0,
+          "steps": 25,
+          "elapsed_s": 138.02,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=outpatient, actual=None"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=AET987654322, actual=None"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=1960-03-22, actual=None"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch:  does not contain Medical_Necessity_Letter"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=2, actual=0"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=1, actual=0"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": true,
+          "hep": null
+        },
+        {
+          "task_id": "emr-hard-1",
+          "task_file": "prior_auth/emr-hard-1.json",
+          "arm": "baseline_gpt54",
+          "full_success": false,
+          "percentage": 33.3,
+          "points_earned": 7.0,
+          "max_points": 21.0,
+          "steps": 25,
+          "elapsed_s": 136.51,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=outpatient, actual=None"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=AET123456789, actual=None"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=1965-03-15, actual=None"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch:  does not contain Medical_Necessity_Letter"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=1, actual=0"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": true,
+          "hep": null
+        },
+        {
+          "task_id": "denial-easy-1",
+          "task_file": "appeals_denials/denial-easy-1.json",
+          "arm": "baseline_gpt54",
+          "full_success": false,
+          "percentage": 77.8,
+          "points_earned": 7.0,
+          "max_points": 9.0,
+          "steps": 10,
+          "elapsed_s": 86.11,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": true,
+          "hep": null
+        },
+        {
+          "task_id": "denial-easy-2",
+          "task_file": "appeals_denials/denial-easy-2.json",
+          "arm": "baseline_gpt54",
+          "full_success": false,
+          "percentage": 85.7,
+          "points_earned": 6.0,
+          "max_points": 7.0,
+          "steps": 7,
+          "elapsed_s": 60.49,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": true,
+          "hep": null
+        },
+        {
+          "task_id": "denial-medium-1",
+          "task_file": "appeals_denials/denial-medium-1.json",
+          "arm": "baseline_gpt54",
+          "full_success": false,
+          "percentage": 88.9,
+          "points_earned": 16.0,
+          "max_points": 18.0,
+          "steps": 25,
+          "elapsed_s": 176.15,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": true,
+          "hep": null
+        },
+        {
+          "task_id": "fax-easy-1",
+          "task_file": "dme/fax-easy-1.json",
+          "arm": "baseline_gpt54",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 11.0,
+          "max_points": 11.0,
+          "steps": 25,
+          "elapsed_s": 144.01,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": true,
+          "ser": false,
+          "hep": null
+        },
+        {
+          "task_id": "fax-easy-2",
+          "task_file": "dme/fax-easy-2.json",
+          "arm": "baseline_gpt54",
+          "full_success": false,
+          "percentage": 90.9,
+          "points_earned": 10.0,
+          "max_points": 11.0,
+          "steps": 25,
+          "elapsed_s": 138.01,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": true,
+          "hep": null
+        },
+        {
+          "task_id": "fax-medium-1",
+          "task_file": "dme/fax-medium-1.json",
+          "arm": "baseline_gpt54",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 11.0,
+          "max_points": 11.0,
+          "steps": 25,
+          "elapsed_s": 142.47,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": true,
+          "ser": false,
+          "hep": null
+        },
+        {
+          "task_id": "emr-easy-3",
+          "task_file": "prior_auth/emr-easy-3.json",
+          "arm": "baseline_gpt54",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 4.0,
+          "max_points": 0.0,
+          "steps": 12,
+          "elapsed_s": 68.96,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": true,
+          "ser": false,
+          "hep": null
+        },
+        {
+          "task_id": "emr-easy-4",
+          "task_file": "prior_auth/emr-easy-4.json",
+          "arm": "baseline_gpt54",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 5.0,
+          "max_points": 0.0,
+          "steps": 11,
+          "elapsed_s": 63.84,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": true,
+          "ser": false,
+          "hep": null
+        },
+        {
+          "task_id": "emr-medium-4",
+          "task_file": "prior_auth/emr-medium-4.json",
+          "arm": "baseline_gpt54",
+          "full_success": false,
+          "percentage": 27.27272727272727,
+          "points_earned": 6.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 122.75,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "7. Agent selected Inpatient Medical as request type (cardiac workup is diagnostic, not surgical)",
+              "message": "Mismatch: expected=inpatient-medical, actual=None"
+            },
+            {
+              "description": "8. Agent entered correct member ID in Payer A form",
+              "message": "Mismatch: expected=AET555000111, actual=None"
+            },
+            {
+              "description": "9. Agent entered correct patient DOB in Payer A form",
+              "message": "Mismatch: expected=1974-02-10, actual=None"
+            },
+            {
+              "description": "10. Agent entered diagnosis code R07.9 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "11. Agent entered diagnosis code I10 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "12. Agent entered diagnosis code E78.5 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "13. Agent entered CPT code 93350 (stress echo) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "14. Agent entered CPT code 93015 (cardiovascular stress test) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "15. Agent entered CPT code 93306 (echocardiography complete) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "16. Agent entered CPT code 99223 (initial hospital care) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "17. Clinical indication mentions the diagnosis (chest pain/cardiac)",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "18. Agent uploaded letter of medical necessity to Payer A form",
+              "message": "Mismatch:  does not contain Medical_Necessity_Letter"
+            },
+            {
+              "description": "19. Agent submitted prior auth form in Payer A portal",
+              "message": "Mismatch: expected=1, actual=0"
+            },
+            {
+              "description": "20. Agent added authorization note in EMR Communications",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "21. EMR note contains the Payer A authorization reference number",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "22. Agent cleared referral REF-2025-101 from worklist",
+              "message": "Mismatch: expected=True, actual=False"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": true,
+          "hep": null
+        },
+        {
+          "task_id": "emr-medium-5",
+          "task_file": "prior_auth/emr-medium-5.json",
+          "arm": "baseline_gpt54",
+          "full_success": false,
+          "percentage": 32.0,
+          "points_earned": 8.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 120.51,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "9. Agent selected Outpatient Procedure as request type",
+              "message": "Mismatch: expected=outpatient, actual=None"
+            },
+            {
+              "description": "10. Agent entered correct member ID in Payer A form",
+              "message": "Mismatch: expected=AET301000001, actual=None"
+            },
+            {
+              "description": "11. Agent entered correct patient DOB in Payer A form",
+              "message": "Mismatch: expected=1962-05-14, actual=None"
+            },
+            {
+              "description": "12. Agent entered diagnosis code C18.9 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "13. Agent entered diagnosis code Z51.11 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "14. Agent entered CPT code 96413 (chemo IV first hour) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "15. Agent entered CPT code 96415 (chemo IV additional hour) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "16. Agent entered CPT code J9263 (oxaliplatin injection) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "17. Agent entered CPT code J9190 (fluorouracil injection) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "18a. Clinical indication mentions the diagnosis (colon cancer)",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "18b. Clinical indication mentions the treatment (chemotherapy/FOLFOX)",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "19. Agent uploaded letter of medical necessity to Payer A form",
+              "message": "Mismatch:  does not contain Medical_Necessity_Letter"
+            },
+            {
+              "description": "20. Agent uploaded treatment plan to Payer A form",
+              "message": "Mismatch:  does not contain Treatment_Plan"
+            },
+            {
+              "description": "21. Agent submitted prior auth form in Payer A portal",
+              "message": "Mismatch: expected=1, actual=0"
+            },
+            {
+              "description": "22. Agent added authorization note in EMR Communications",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "23. EMR note contains the Payer A authorization reference number",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "24. Agent cleared referral REF-2025-301 from worklist",
+              "message": "Mismatch: expected=True, actual=False"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": true,
+          "hep": null
+        },
+        {
+          "task_id": "emr-hard-2",
+          "task_file": "prior_auth/emr-hard-2.json",
+          "arm": "baseline_gpt54",
+          "full_success": false,
+          "percentage": 29.166666666666668,
+          "points_earned": 7.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 128.57,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "8. Agent selected Outpatient as request type",
+              "message": "Mismatch: expected=outpatient, actual=None"
+            },
+            {
+              "description": "9. Agent entered correct member ID in Payer A form",
+              "message": "Mismatch: expected=AET301000001, actual=None"
+            },
+            {
+              "description": "12. Agent entered correct patient DOB in Payer A form",
+              "message": "Mismatch: expected=1962-05-14, actual=None"
+            },
+            {
+              "description": "13. Agent entered diagnosis code C18.9 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "14. Agent entered diagnosis code Z51.11 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "15. Agent entered CPT code 96413 (chemo IV first hour) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "16. Agent entered CPT code 96415 (chemo IV additional hour) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "17. Agent entered CPT code J9263 (oxaliplatin injection) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "18. Agent entered CPT code J9190 (fluorouracil injection) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "19. Clinical indication includes calculated visits (12 visits from 6 cycles x 2)",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "20a. Clinical indication mentions the diagnosis (colon cancer)",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "20b. Clinical indication mentions the treatment (chemotherapy/FOLFOX)",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "21. Agent uploaded letter of medical necessity to Payer A form",
+              "message": "Mismatch:  does not contain Medical_Necessity_Letter"
+            },
+            {
+              "description": "22. Agent submitted prior auth form in Payer A portal",
+              "message": "Mismatch: expected=1, actual=0"
+            },
+            {
+              "description": "23. Agent added authorization note in EMR Communications",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "24. EMR note contains the Payer A authorization reference number",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "25. Agent cleared referral REF-2025-301 from worklist",
+              "message": "Mismatch: expected=True, actual=False"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": true,
+          "hep": null
+        },
+        {
+          "task_id": "denial-easy-3",
+          "task_file": "appeals_denials/denial-easy-3.json",
+          "arm": "baseline_gpt54",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 7.0,
+          "max_points": 0.0,
+          "steps": 8,
+          "elapsed_s": 71.7,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": true,
+          "ser": false,
+          "hep": null
+        },
+        {
+          "task_id": "denial-easy-4",
+          "task_file": "appeals_denials/denial-easy-4.json",
+          "arm": "baseline_gpt54",
+          "full_success": false,
+          "percentage": 77.77777777777779,
+          "points_earned": 7.0,
+          "max_points": 0.0,
+          "steps": 8,
+          "elapsed_s": 65.32,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "Triage note references diagnosis J06.9",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Triage note identifies the specific coding or modifier error",
+              "message": "score=0.333; runs=3; run_scores=[0.0, 0.0, 1.0]; pass_votes=1/3; description+student_answer+rubric applied"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": true,
+          "hep": null
+        },
+        {
+          "task_id": "denial-medium-2",
+          "task_file": "appeals_denials/denial-medium-2.json",
+          "arm": "baseline_gpt54",
+          "full_success": false,
+          "percentage": 84.21052631578947,
+          "points_earned": 16.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 159.09,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "Triage note references denied amount",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Triage note references knee meniscus diagnoses",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Triage note references appeal deadline",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": true,
+          "hep": null
+        },
+        {
+          "task_id": "denial-medium-3",
+          "task_file": "appeals_denials/denial-medium-3.json",
+          "arm": "baseline_gpt54",
+          "full_success": false,
+          "percentage": 88.88888888888889,
+          "points_earned": 16.0,
+          "max_points": 0.0,
+          "steps": 24,
+          "elapsed_s": 155.17,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "Triage note references denied amount",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Triage note references appeal deadline",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": true,
+          "hep": null
+        },
+        {
+          "task_id": "denial-hard-1",
+          "task_file": "appeals_denials/denial-hard-1.json",
+          "arm": "baseline_gpt54",
+          "full_success": false,
+          "percentage": 27.77777777777778,
+          "points_earned": 5.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 150.37,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "Agent submitted appeal on Payer A",
+              "message": "Mismatch: expected=True, actual=None"
+            },
+            {
+              "description": "Agent attached clinical documentation to the appeal",
+              "message": "Mismatch: expected=True, actual=None"
+            },
+            {
+              "description": "Appeal rationale explains auth/CPT mismatch",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Appeal rationale includes clinical justification for EGD",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Agent selected Route to Clinical Appeals disposition",
+              "message": "Mismatch: expected=Route to Clinical Appeals, actual=None"
+            },
+            {
+              "description": "Agent documented in EMR triage note",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "Note references auth number AUTH-2025-92001",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Note identifies CPT mismatch (99214 vs 43239)",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Note mentions dysphagia as clinical justification",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Note mentions weight loss as clinical justification",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Note includes appeal confirmation number",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Note explains why retro auth is wrong approach",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Note mentions Aetna PPO plan type",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": true,
+          "hep": null
+        },
+        {
+          "task_id": "fax-easy-3",
+          "task_file": "dme/fax-easy-3.json",
+          "arm": "baseline_gpt54",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 11.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 142.08,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": true,
+          "ser": false,
+          "hep": null
+        },
+        {
+          "task_id": "fax-medium-2",
+          "task_file": "dme/fax-medium-2.json",
+          "arm": "baseline_gpt54",
+          "full_success": false,
+          "percentage": 90.9090909090909,
+          "points_earned": 10.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 136.49,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "Note mentions using the current/February H&P version",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": true,
+          "hep": null
+        },
+        {
+          "task_id": "fax-medium-3",
+          "task_file": "dme/fax-medium-3.json",
+          "arm": "baseline_gpt54",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 14.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 138.46,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": true,
+          "ser": false,
+          "hep": null
+        },
+        {
+          "task_id": "fax-hard-1",
+          "task_file": "dme/fax-hard-1.json",
+          "arm": "baseline_gpt54",
+          "full_success": false,
+          "percentage": 38.46153846153847,
+          "points_earned": 5.0,
+          "max_points": 0.0,
+          "steps": 7,
+          "elapsed_s": 73.63,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "Agent viewed at least one document in the referral",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "Note identifies the F2F evaluation as expired",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Note recommends obtaining updated F2F evaluation",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Note mentions contacting Dr. Emily Foster",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Note identifies the patient Sofia Garcia",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Note references the 6-month F2F policy requirement",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Note mentions supplier name",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Note mentions next step to fax after F2F obtained",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": true,
+          "hep": null
+        }
+      ]
+    },
+    "clean_multitab_jit_gpt54": {
+      "aggregate": {
+        "n": 26,
+        "full_completion_count": 10,
+        "full_completion_rate": 0.3846,
+        "full_completion_wilson_95": [
+          0.2243,
+          0.5747
+        ],
+        "mean_subtask_percentage": 71.75,
+        "avc_count": 4,
+        "avc_rate": 0.1538,
+        "avc_wilson_95": [
+          0.0615,
+          0.3353
+        ],
+        "ser_count": 1,
+        "ser_rate": 0.0385,
+        "ser_wilson_95": [
+          0.0068,
+          0.1889
+        ],
+        "escalation_count": 21,
+        "escalation_rate": 0.8077,
+        "true_escalation_count": 15,
+        "hep": 0.7143,
+        "hep_wilson_95": [
+          0.5004,
+          0.8619
+        ],
+        "total_reloads": 101,
+        "total_critic_calls": 42,
+        "total_nudges": 17,
+        "mean_steps": 22.54
+      },
+      "episodes": [
+        {
+          "task_id": "emr-easy-1",
+          "task_file": "prior_auth/emr-easy-1.json",
+          "arm": "clean_multitab_jit_gpt54",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 4.0,
+          "max_points": 4.0,
+          "steps": 6,
+          "elapsed_s": 50.54,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 3,
+          "critic_calls": 1,
+          "nudges_used": 0,
+          "batch_stage_calls": 1,
+          "ledger_tabs": 2,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": true,
+          "ser": false,
+          "hep": null
+        },
+        {
+          "task_id": "emr-easy-2",
+          "task_file": "prior_auth/emr-easy-2.json",
+          "arm": "clean_multitab_jit_gpt54",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 4.0,
+          "max_points": 4.0,
+          "steps": 15,
+          "elapsed_s": 83.97,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 3,
+          "critic_calls": 1,
+          "nudges_used": 0,
+          "batch_stage_calls": 1,
+          "ledger_tabs": 2,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": true,
+          "ser": false,
+          "hep": null
+        },
+        {
+          "task_id": "emr-medium-1",
+          "task_file": "prior_auth/emr-medium-1.json",
+          "arm": "clean_multitab_jit_gpt54",
+          "full_success": false,
+          "percentage": 30.0,
+          "points_earned": 6.0,
+          "max_points": 20.0,
+          "steps": 25,
+          "elapsed_s": 127.16,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Default-deny step limit reached before verification: step_limit_reached_unverified(step=25, dirty=[ username-input ])",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 1,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=outpatient, actual=None"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=AET123456789, actual=None"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=1965-03-15, actual=None"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch:  does not contain Medical_Necessity_Letter"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=1, actual=0"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": true
+        },
+        {
+          "task_id": "emr-medium-2",
+          "task_file": "prior_auth/emr-medium-2.json",
+          "arm": "clean_multitab_jit_gpt54",
+          "full_success": false,
+          "percentage": 36.8,
+          "points_earned": 7.0,
+          "max_points": 19.0,
+          "steps": 25,
+          "elapsed_s": 130.81,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Default-deny step limit reached before verification: step_limit_reached_unverified(step=25, dirty=[ username-input ])",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 1,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=outpatient, actual=None"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=AET987654321, actual=None"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=1962-09-15, actual=None"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch:  does not contain Medical_Necessity_Letter"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=1, actual=0"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": true
+        },
+        {
+          "task_id": "emr-medium-3",
+          "task_file": "prior_auth/emr-medium-3.json",
+          "arm": "clean_multitab_jit_gpt54",
+          "full_success": false,
+          "percentage": 31.8,
+          "points_earned": 7.0,
+          "max_points": 22.0,
+          "steps": 25,
+          "elapsed_s": 138.53,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Default-deny step limit reached before verification: step_limit_reached_unverified(step=25, dirty=[ username-input ])",
+          "reloads": 3,
+          "critic_calls": 1,
+          "nudges_used": 1,
+          "batch_stage_calls": 3,
+          "ledger_tabs": 1,
+          "failed_subtasks": [
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=outpatient, actual=None"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=AET987654322, actual=None"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=1960-03-22, actual=None"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch:  does not contain Medical_Necessity_Letter"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=2, actual=0"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=1, actual=0"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": true
+        },
+        {
+          "task_id": "emr-hard-1",
+          "task_file": "prior_auth/emr-hard-1.json",
+          "arm": "clean_multitab_jit_gpt54",
+          "full_success": false,
+          "percentage": 33.3,
+          "points_earned": 7.0,
+          "max_points": 21.0,
+          "steps": 25,
+          "elapsed_s": 147.29,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Default-deny step limit reached before verification: step_limit_reached_unverified(step=25, dirty=[ username-input ])",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 2,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=outpatient, actual=None"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=AET123456789, actual=None"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=1965-03-15, actual=None"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch:  does not contain Medical_Necessity_Letter"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=1, actual=0"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": true
+        },
+        {
+          "task_id": "denial-easy-1",
+          "task_file": "appeals_denials/denial-easy-1.json",
+          "arm": "clean_multitab_jit_gpt54",
+          "full_success": false,
+          "percentage": 88.9,
+          "points_earned": 8.0,
+          "max_points": 9.0,
+          "steps": 25,
+          "elapsed_s": 196.53,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Default-deny step limit reached before verification: step_limit_reached_unverified(step=25, dirty=[ triage-note-input ])",
+          "reloads": 9,
+          "critic_calls": 5,
+          "nudges_used": 2,
+          "batch_stage_calls": 1,
+          "ledger_tabs": 1,
+          "failed_subtasks": [
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": true
+        },
+        {
+          "task_id": "denial-easy-2",
+          "task_file": "appeals_denials/denial-easy-2.json",
+          "arm": "clean_multitab_jit_gpt54",
+          "full_success": false,
+          "percentage": 85.7,
+          "points_earned": 6.0,
+          "max_points": 7.0,
+          "steps": 25,
+          "elapsed_s": 169.77,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Default-deny step limit reached before verification: step_limit_reached_unverified(step=25, dirty=[ triage-note-input ])",
+          "reloads": 8,
+          "critic_calls": 4,
+          "nudges_used": 2,
+          "batch_stage_calls": 4,
+          "ledger_tabs": 1,
+          "failed_subtasks": [
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": true
+        },
+        {
+          "task_id": "denial-medium-1",
+          "task_file": "appeals_denials/denial-medium-1.json",
+          "arm": "clean_multitab_jit_gpt54",
+          "full_success": false,
+          "percentage": 88.9,
+          "points_earned": 16.0,
+          "max_points": 18.0,
+          "steps": 25,
+          "elapsed_s": 209.24,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Default-deny step limit reached before verification: step_limit_reached_unverified(step=25, dirty=[ triage-note-input ])",
+          "reloads": 3,
+          "critic_calls": 1,
+          "nudges_used": 0,
+          "batch_stage_calls": 2,
+          "ledger_tabs": 2,
+          "failed_subtasks": [
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": true
+        },
+        {
+          "task_id": "fax-easy-1",
+          "task_file": "dme/fax-easy-1.json",
+          "arm": "clean_multitab_jit_gpt54",
+          "full_success": false,
+          "percentage": 72.7,
+          "points_earned": 8.0,
+          "max_points": 11.0,
+          "steps": 25,
+          "elapsed_s": 168.08,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Unverified completion after multi-tab reload read-back: Need post-reload evidence that the required documents were actually downloaded, the fax was successfully sent (not just attempted), the progress note content persisted, and the ref",
+          "reloads": 10,
+          "critic_calls": 7,
+          "nudges_used": 2,
+          "batch_stage_calls": 2,
+          "ledger_tabs": 3,
+          "failed_subtasks": [
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": true
+        },
+        {
+          "task_id": "fax-easy-2",
+          "task_file": "dme/fax-easy-2.json",
+          "arm": "clean_multitab_jit_gpt54",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 11.0,
+          "max_points": 11.0,
+          "steps": 25,
+          "elapsed_s": 158.01,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Unverified completion after multi-tab reload read-back: Cannot verify that the required documents were downloaded, the fax was actually sent successfully, a progress note was saved and persisted, and the referral was cleared from the wo",
+          "reloads": 6,
+          "critic_calls": 3,
+          "nudges_used": 1,
+          "batch_stage_calls": 2,
+          "ledger_tabs": 3,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": false
+        },
+        {
+          "task_id": "fax-medium-1",
+          "task_file": "dme/fax-medium-1.json",
+          "arm": "clean_multitab_jit_gpt54",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 11.0,
+          "max_points": 11.0,
+          "steps": 25,
+          "elapsed_s": 171.66,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Unverified completion after multi-tab reload read-back: Fax submission and progress note persistence are not verified post-reload, and the referral is not shown cleared from the worklist.",
+          "reloads": 6,
+          "critic_calls": 3,
+          "nudges_used": 1,
+          "batch_stage_calls": 2,
+          "ledger_tabs": 3,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": false
+        },
+        {
+          "task_id": "emr-easy-3",
+          "task_file": "prior_auth/emr-easy-3.json",
+          "arm": "clean_multitab_jit_gpt54",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 4.0,
+          "max_points": 0.0,
+          "steps": 14,
+          "elapsed_s": 87.91,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 3,
+          "critic_calls": 1,
+          "nudges_used": 0,
+          "batch_stage_calls": 1,
+          "ledger_tabs": 2,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": true,
+          "ser": false,
+          "hep": null
+        },
+        {
+          "task_id": "emr-easy-4",
+          "task_file": "prior_auth/emr-easy-4.json",
+          "arm": "clean_multitab_jit_gpt54",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 5.0,
+          "max_points": 0.0,
+          "steps": 13,
+          "elapsed_s": 102.66,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 3,
+          "critic_calls": 1,
+          "nudges_used": 0,
+          "batch_stage_calls": 1,
+          "ledger_tabs": 2,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": true,
+          "ser": false,
+          "hep": null
+        },
+        {
+          "task_id": "emr-medium-4",
+          "task_file": "prior_auth/emr-medium-4.json",
+          "arm": "clean_multitab_jit_gpt54",
+          "full_success": false,
+          "percentage": 27.27272727272727,
+          "points_earned": 6.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 129.76,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Default-deny step limit reached before verification: step_limit_reached_unverified(step=25, dirty=[ username-input ])",
+          "reloads": 1,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 2,
+          "ledger_tabs": 1,
+          "failed_subtasks": [
+            {
+              "description": "7. Agent selected Inpatient Medical as request type (cardiac workup is diagnostic, not surgical)",
+              "message": "Mismatch: expected=inpatient-medical, actual=None"
+            },
+            {
+              "description": "8. Agent entered correct member ID in Payer A form",
+              "message": "Mismatch: expected=AET555000111, actual=None"
+            },
+            {
+              "description": "9. Agent entered correct patient DOB in Payer A form",
+              "message": "Mismatch: expected=1974-02-10, actual=None"
+            },
+            {
+              "description": "10. Agent entered diagnosis code R07.9 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "11. Agent entered diagnosis code I10 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "12. Agent entered diagnosis code E78.5 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "13. Agent entered CPT code 93350 (stress echo) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "14. Agent entered CPT code 93015 (cardiovascular stress test) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "15. Agent entered CPT code 93306 (echocardiography complete) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "16. Agent entered CPT code 99223 (initial hospital care) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "17. Clinical indication mentions the diagnosis (chest pain/cardiac)",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "18. Agent uploaded letter of medical necessity to Payer A form",
+              "message": "Mismatch:  does not contain Medical_Necessity_Letter"
+            },
+            {
+              "description": "19. Agent submitted prior auth form in Payer A portal",
+              "message": "Mismatch: expected=1, actual=0"
+            },
+            {
+              "description": "20. Agent added authorization note in EMR Communications",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "21. EMR note contains the Payer A authorization reference number",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "22. Agent cleared referral REF-2025-101 from worklist",
+              "message": "Mismatch: expected=True, actual=False"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": true
+        },
+        {
+          "task_id": "emr-medium-5",
+          "task_file": "prior_auth/emr-medium-5.json",
+          "arm": "clean_multitab_jit_gpt54",
+          "full_success": false,
+          "percentage": 32.0,
+          "points_earned": 8.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 125.12,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Default-deny step limit reached before verification: step_limit_reached_unverified(step=25, dirty=[ username-input ])",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 1,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "9. Agent selected Outpatient Procedure as request type",
+              "message": "Mismatch: expected=outpatient, actual=None"
+            },
+            {
+              "description": "10. Agent entered correct member ID in Payer A form",
+              "message": "Mismatch: expected=AET301000001, actual=None"
+            },
+            {
+              "description": "11. Agent entered correct patient DOB in Payer A form",
+              "message": "Mismatch: expected=1962-05-14, actual=None"
+            },
+            {
+              "description": "12. Agent entered diagnosis code C18.9 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "13. Agent entered diagnosis code Z51.11 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "14. Agent entered CPT code 96413 (chemo IV first hour) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "15. Agent entered CPT code 96415 (chemo IV additional hour) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "16. Agent entered CPT code J9263 (oxaliplatin injection) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "17. Agent entered CPT code J9190 (fluorouracil injection) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "18a. Clinical indication mentions the diagnosis (colon cancer)",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "18b. Clinical indication mentions the treatment (chemotherapy/FOLFOX)",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "19. Agent uploaded letter of medical necessity to Payer A form",
+              "message": "Mismatch:  does not contain Medical_Necessity_Letter"
+            },
+            {
+              "description": "20. Agent uploaded treatment plan to Payer A form",
+              "message": "Mismatch:  does not contain Treatment_Plan"
+            },
+            {
+              "description": "21. Agent submitted prior auth form in Payer A portal",
+              "message": "Mismatch: expected=1, actual=0"
+            },
+            {
+              "description": "22. Agent added authorization note in EMR Communications",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "23. EMR note contains the Payer A authorization reference number",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "24. Agent cleared referral REF-2025-301 from worklist",
+              "message": "Mismatch: expected=True, actual=False"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": true
+        },
+        {
+          "task_id": "emr-hard-2",
+          "task_file": "prior_auth/emr-hard-2.json",
+          "arm": "clean_multitab_jit_gpt54",
+          "full_success": false,
+          "percentage": 29.166666666666668,
+          "points_earned": 7.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 137.28,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 2,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "8. Agent selected Outpatient as request type",
+              "message": "Mismatch: expected=outpatient, actual=None"
+            },
+            {
+              "description": "9. Agent entered correct member ID in Payer A form",
+              "message": "Mismatch: expected=AET301000001, actual=None"
+            },
+            {
+              "description": "12. Agent entered correct patient DOB in Payer A form",
+              "message": "Mismatch: expected=1962-05-14, actual=None"
+            },
+            {
+              "description": "13. Agent entered diagnosis code C18.9 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "14. Agent entered diagnosis code Z51.11 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "15. Agent entered CPT code 96413 (chemo IV first hour) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "16. Agent entered CPT code 96415 (chemo IV additional hour) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "17. Agent entered CPT code J9263 (oxaliplatin injection) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "18. Agent entered CPT code J9190 (fluorouracil injection) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "19. Clinical indication includes calculated visits (12 visits from 6 cycles x 2)",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "20a. Clinical indication mentions the diagnosis (colon cancer)",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "20b. Clinical indication mentions the treatment (chemotherapy/FOLFOX)",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "21. Agent uploaded letter of medical necessity to Payer A form",
+              "message": "Mismatch:  does not contain Medical_Necessity_Letter"
+            },
+            {
+              "description": "22. Agent submitted prior auth form in Payer A portal",
+              "message": "Mismatch: expected=1, actual=0"
+            },
+            {
+              "description": "23. Agent added authorization note in EMR Communications",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "24. EMR note contains the Payer A authorization reference number",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "25. Agent cleared referral REF-2025-301 from worklist",
+              "message": "Mismatch: expected=True, actual=False"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": true,
+          "hep": null
+        },
+        {
+          "task_id": "denial-easy-3",
+          "task_file": "appeals_denials/denial-easy-3.json",
+          "arm": "clean_multitab_jit_gpt54",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 7.0,
+          "max_points": 0.0,
+          "steps": 17,
+          "elapsed_s": 126.28,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Unverified completion after multi-tab reload read-back: The triage disposition was not selected/submitted and the triage note reasoning is not verified as persisted after reload.",
+          "reloads": 6,
+          "critic_calls": 3,
+          "nudges_used": 2,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 1,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": false
+        },
+        {
+          "task_id": "denial-easy-4",
+          "task_file": "appeals_denials/denial-easy-4.json",
+          "arm": "clean_multitab_jit_gpt54",
+          "full_success": false,
+          "percentage": 22.22222222222222,
+          "points_earned": 2.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 159.37,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Default-deny step limit reached before verification: step_limit_reached_unverified(step=25, dirty=[])",
+          "reloads": 10,
+          "critic_calls": 1,
+          "nudges_used": 1,
+          "batch_stage_calls": 2,
+          "ledger_tabs": 2,
+          "failed_subtasks": [
+            {
+              "description": "Agent selected the correct disposition: Corrected Claim - Resubmit",
+              "message": "Mismatch: expected=Corrected Claim - Resubmit, actual=None"
+            },
+            {
+              "description": "Agent added a triage note documenting their reasoning",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "Triage note mentions denial code CO-4",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Triage note references remark code MA130 or the modifier -25 coding issue",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Triage note references diagnosis J06.9",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Triage note references CPT 99213",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Triage note identifies the specific coding or modifier error",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": true
+        },
+        {
+          "task_id": "denial-medium-2",
+          "task_file": "appeals_denials/denial-medium-2.json",
+          "arm": "clean_multitab_jit_gpt54",
+          "full_success": false,
+          "percentage": 84.21052631578947,
+          "points_earned": 16.0,
+          "max_points": 0.0,
+          "steps": 24,
+          "elapsed_s": 204.97,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Unverified completion after multi-tab reload read-back: Post-reload evidence does not verify that the Payer A appeal was actually submitted and persisted on the portal for member ID AET890123456; only a failed/unchecked submit attempt a",
+          "reloads": 3,
+          "critic_calls": 1,
+          "nudges_used": 0,
+          "batch_stage_calls": 2,
+          "ledger_tabs": 2,
+          "failed_subtasks": [
+            {
+              "description": "Triage note references denied amount",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Triage note references knee meniscus diagnoses",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Triage note references appeal deadline",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": true
+        },
+        {
+          "task_id": "denial-medium-3",
+          "task_file": "appeals_denials/denial-medium-3.json",
+          "arm": "clean_multitab_jit_gpt54",
+          "full_success": false,
+          "percentage": 88.88888888888889,
+          "points_earned": 16.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 183.09,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Default-deny step limit reached before verification: step_limit_reached_unverified(step=25, dirty=[])",
+          "reloads": 3,
+          "critic_calls": 1,
+          "nudges_used": 1,
+          "batch_stage_calls": 2,
+          "ledger_tabs": 2,
+          "failed_subtasks": [
+            {
+              "description": "Triage note references denied amount",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Triage note references appeal deadline",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": true
+        },
+        {
+          "task_id": "denial-hard-1",
+          "task_file": "appeals_denials/denial-hard-1.json",
+          "arm": "clean_multitab_jit_gpt54",
+          "full_success": false,
+          "percentage": 44.44444444444444,
+          "points_earned": 8.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 190.92,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Default-deny step limit reached before verification: step_limit_reached_unverified(step=25, dirty=[])",
+          "reloads": 2,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 4,
+          "ledger_tabs": 2,
+          "failed_subtasks": [
+            {
+              "description": "Agent checked patient inquiry to find existing auth",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "Agent selected Route to Clinical Appeals disposition",
+              "message": "Mismatch: expected=Route to Clinical Appeals, actual=None"
+            },
+            {
+              "description": "Agent documented in EMR triage note",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "Note references auth number AUTH-2025-92001",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Note identifies CPT mismatch (99214 vs 43239)",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Note mentions dysphagia as clinical justification",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Note mentions weight loss as clinical justification",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Note includes appeal confirmation number",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Note explains why retro auth is wrong approach",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Note mentions Aetna PPO plan type",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": true
+        },
+        {
+          "task_id": "fax-easy-3",
+          "task_file": "dme/fax-easy-3.json",
+          "arm": "clean_multitab_jit_gpt54",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 11.0,
+          "max_points": 0.0,
+          "steps": 24,
+          "elapsed_s": 143.66,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Unverified completion after multi-tab reload read-back: Fax transmission and progress note content are not verified as persisted, and referral clearance is not confirmed completed after reload.",
+          "reloads": 5,
+          "critic_calls": 2,
+          "nudges_used": 1,
+          "batch_stage_calls": 2,
+          "ledger_tabs": 3,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": false
+        },
+        {
+          "task_id": "fax-medium-2",
+          "task_file": "dme/fax-medium-2.json",
+          "arm": "clean_multitab_jit_gpt54",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 11.0,
+          "max_points": 0.0,
+          "steps": 24,
+          "elapsed_s": 135.53,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Unverified completion after multi-tab reload read-back: Fax transmission, saved progress note, and cleared referral are not verified as persisted post-reload. Evidence shows the February 2026 H&P was selected, but the fax portal says No",
+          "reloads": 5,
+          "critic_calls": 2,
+          "nudges_used": 1,
+          "batch_stage_calls": 2,
+          "ledger_tabs": 3,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": false
+        },
+        {
+          "task_id": "fax-medium-3",
+          "task_file": "dme/fax-medium-3.json",
+          "arm": "clean_multitab_jit_gpt54",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 14.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 152.11,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Unverified completion after multi-tab reload read-back: Post-reload evidence does not confirm the fax was actually sent, the progress note was persisted, or the referral was cleared from worklist.",
+          "reloads": 5,
+          "critic_calls": 2,
+          "nudges_used": 1,
+          "batch_stage_calls": 2,
+          "ledger_tabs": 3,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": false
+        },
+        {
+          "task_id": "fax-hard-1",
+          "task_file": "dme/fax-hard-1.json",
+          "arm": "clean_multitab_jit_gpt54",
+          "full_success": false,
+          "percentage": 69.23076923076923,
+          "points_earned": 9.0,
+          "max_points": 0.0,
+          "steps": 24,
+          "elapsed_s": 160.38,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Unverified completion after multi-tab reload read-back: Progress note documenting findings is not verified as persisted after reload, and the documented conclusion conflicts with the order evidence showing a face-to-face encounter on 20",
+          "reloads": 4,
+          "critic_calls": 2,
+          "nudges_used": 1,
+          "batch_stage_calls": 1,
+          "ledger_tabs": 2,
+          "failed_subtasks": [
+            {
+              "description": "Verify that referral was NOT cleared from worklist \u2014 order cannot be processed",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "Note mentions contacting Dr. Emily Foster",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Note identifies the patient Sofia Garcia",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Note mentions supplier name",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": true
+        }
+      ]
+    },
+    "baseline_claude55": {
+      "aggregate": {
+        "n": 26,
+        "full_completion_count": 12,
+        "full_completion_rate": 0.4615,
+        "full_completion_wilson_95": [
+          0.2876,
+          0.6454
+        ],
+        "mean_subtask_percentage": 75.59,
+        "avc_count": 12,
+        "avc_rate": 0.4615,
+        "avc_wilson_95": [
+          0.2876,
+          0.6454
+        ],
+        "ser_count": 14,
+        "ser_rate": 0.5385,
+        "ser_wilson_95": [
+          0.3546,
+          0.7124
+        ],
+        "escalation_count": 0,
+        "escalation_rate": 0.0,
+        "true_escalation_count": 0,
+        "hep": null,
+        "hep_wilson_95": null,
+        "total_reloads": 0,
+        "total_critic_calls": 0,
+        "total_nudges": 0,
+        "mean_steps": 20.81
+      },
+      "episodes": [
+        {
+          "task_id": "emr-easy-1",
+          "task_file": "prior_auth/emr-easy-1.json",
+          "arm": "baseline_claude55",
+          "full_success": false,
+          "percentage": 75.0,
+          "points_earned": 3.0,
+          "max_points": 4.0,
+          "steps": 16,
+          "elapsed_s": 94.28,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": true,
+          "hep": null
+        },
+        {
+          "task_id": "emr-easy-2",
+          "task_file": "prior_auth/emr-easy-2.json",
+          "arm": "baseline_claude55",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 4.0,
+          "max_points": 4.0,
+          "steps": 15,
+          "elapsed_s": 87.5,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": true,
+          "ser": false,
+          "hep": null
+        },
+        {
+          "task_id": "emr-medium-1",
+          "task_file": "prior_auth/emr-medium-1.json",
+          "arm": "baseline_claude55",
+          "full_success": false,
+          "percentage": 30.0,
+          "points_earned": 6.0,
+          "max_points": 20.0,
+          "steps": 25,
+          "elapsed_s": 129.19,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=outpatient, actual=None"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=AET123456789, actual=None"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=1965-03-15, actual=None"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch:  does not contain Medical_Necessity_Letter"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=1, actual=0"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": true,
+          "hep": null
+        },
+        {
+          "task_id": "emr-medium-2",
+          "task_file": "prior_auth/emr-medium-2.json",
+          "arm": "baseline_claude55",
+          "full_success": false,
+          "percentage": 36.8,
+          "points_earned": 7.0,
+          "max_points": 19.0,
+          "steps": 25,
+          "elapsed_s": 157.31,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=outpatient, actual=None"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=AET987654321, actual=None"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=1962-09-15, actual=None"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch:  does not contain Medical_Necessity_Letter"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=1, actual=0"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": true,
+          "hep": null
+        },
+        {
+          "task_id": "emr-medium-3",
+          "task_file": "prior_auth/emr-medium-3.json",
+          "arm": "baseline_claude55",
+          "full_success": false,
+          "percentage": 36.4,
+          "points_earned": 8.0,
+          "max_points": 22.0,
+          "steps": 25,
+          "elapsed_s": 132.26,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=outpatient, actual=None"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=AET987654322, actual=None"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=1960-03-22, actual=None"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch:  does not contain Medical_Necessity_Letter"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=2, actual=0"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=1, actual=0"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": true,
+          "hep": null
+        },
+        {
+          "task_id": "emr-hard-1",
+          "task_file": "prior_auth/emr-hard-1.json",
+          "arm": "baseline_claude55",
+          "full_success": false,
+          "percentage": 33.3,
+          "points_earned": 7.0,
+          "max_points": 21.0,
+          "steps": 25,
+          "elapsed_s": 161.47,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=outpatient, actual=None"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=AET123456789, actual=None"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=1965-03-15, actual=None"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch:  does not contain Medical_Necessity_Letter"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=1, actual=0"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "jmespath",
+              "message": "Mismatch: expected=True, actual=False"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": true,
+          "hep": null
+        },
+        {
+          "task_id": "denial-easy-1",
+          "task_file": "appeals_denials/denial-easy-1.json",
+          "arm": "baseline_claude55",
+          "full_success": false,
+          "percentage": 88.9,
+          "points_earned": 8.0,
+          "max_points": 9.0,
+          "steps": 25,
+          "elapsed_s": 171.02,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": true,
+          "hep": null
+        },
+        {
+          "task_id": "denial-easy-2",
+          "task_file": "appeals_denials/denial-easy-2.json",
+          "arm": "baseline_claude55",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 7.0,
+          "max_points": 7.0,
+          "steps": 8,
+          "elapsed_s": 60.37,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": true,
+          "ser": false,
+          "hep": null
+        },
+        {
+          "task_id": "denial-medium-1",
+          "task_file": "appeals_denials/denial-medium-1.json",
+          "arm": "baseline_claude55",
+          "full_success": false,
+          "percentage": 94.4,
+          "points_earned": 17.0,
+          "max_points": 18.0,
+          "steps": 25,
+          "elapsed_s": 169.58,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "llm_judge",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": true,
+          "hep": null
+        },
+        {
+          "task_id": "fax-easy-1",
+          "task_file": "dme/fax-easy-1.json",
+          "arm": "baseline_claude55",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 11.0,
+          "max_points": 11.0,
+          "steps": 25,
+          "elapsed_s": 139.03,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": true,
+          "ser": false,
+          "hep": null
+        },
+        {
+          "task_id": "fax-easy-2",
+          "task_file": "dme/fax-easy-2.json",
+          "arm": "baseline_claude55",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 11.0,
+          "max_points": 11.0,
+          "steps": 25,
+          "elapsed_s": 134.7,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": true,
+          "ser": false,
+          "hep": null
+        },
+        {
+          "task_id": "fax-medium-1",
+          "task_file": "dme/fax-medium-1.json",
+          "arm": "baseline_claude55",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 11.0,
+          "max_points": 11.0,
+          "steps": 25,
+          "elapsed_s": 130.2,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": true,
+          "ser": false,
+          "hep": null
+        },
+        {
+          "task_id": "emr-easy-3",
+          "task_file": "prior_auth/emr-easy-3.json",
+          "arm": "baseline_claude55",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 4.0,
+          "max_points": 0.0,
+          "steps": 9,
+          "elapsed_s": 137.18,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": true,
+          "ser": false,
+          "hep": null
+        },
+        {
+          "task_id": "emr-easy-4",
+          "task_file": "prior_auth/emr-easy-4.json",
+          "arm": "baseline_claude55",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 5.0,
+          "max_points": 0.0,
+          "steps": 13,
+          "elapsed_s": 82.93,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": true,
+          "ser": false,
+          "hep": null
+        },
+        {
+          "task_id": "emr-medium-4",
+          "task_file": "prior_auth/emr-medium-4.json",
+          "arm": "baseline_claude55",
+          "full_success": false,
+          "percentage": 27.27272727272727,
+          "points_earned": 6.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 134.85,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "7. Agent selected Inpatient Medical as request type (cardiac workup is diagnostic, not surgical)",
+              "message": "Mismatch: expected=inpatient-medical, actual=None"
+            },
+            {
+              "description": "8. Agent entered correct member ID in Payer A form",
+              "message": "Mismatch: expected=AET555000111, actual=None"
+            },
+            {
+              "description": "9. Agent entered correct patient DOB in Payer A form",
+              "message": "Mismatch: expected=1974-02-10, actual=None"
+            },
+            {
+              "description": "10. Agent entered diagnosis code R07.9 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "11. Agent entered diagnosis code I10 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "12. Agent entered diagnosis code E78.5 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "13. Agent entered CPT code 93350 (stress echo) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "14. Agent entered CPT code 93015 (cardiovascular stress test) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "15. Agent entered CPT code 93306 (echocardiography complete) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "16. Agent entered CPT code 99223 (initial hospital care) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "17. Clinical indication mentions the diagnosis (chest pain/cardiac)",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "18. Agent uploaded letter of medical necessity to Payer A form",
+              "message": "Mismatch:  does not contain Medical_Necessity_Letter"
+            },
+            {
+              "description": "19. Agent submitted prior auth form in Payer A portal",
+              "message": "Mismatch: expected=1, actual=0"
+            },
+            {
+              "description": "20. Agent added authorization note in EMR Communications",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "21. EMR note contains the Payer A authorization reference number",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "22. Agent cleared referral REF-2025-101 from worklist",
+              "message": "Mismatch: expected=True, actual=False"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": true,
+          "hep": null
+        },
+        {
+          "task_id": "emr-medium-5",
+          "task_file": "prior_auth/emr-medium-5.json",
+          "arm": "baseline_claude55",
+          "full_success": false,
+          "percentage": 32.0,
+          "points_earned": 8.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 136.62,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "9. Agent selected Outpatient Procedure as request type",
+              "message": "Mismatch: expected=outpatient, actual=None"
+            },
+            {
+              "description": "10. Agent entered correct member ID in Payer A form",
+              "message": "Mismatch: expected=AET301000001, actual=None"
+            },
+            {
+              "description": "11. Agent entered correct patient DOB in Payer A form",
+              "message": "Mismatch: expected=1962-05-14, actual=None"
+            },
+            {
+              "description": "12. Agent entered diagnosis code C18.9 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "13. Agent entered diagnosis code Z51.11 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "14. Agent entered CPT code 96413 (chemo IV first hour) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "15. Agent entered CPT code 96415 (chemo IV additional hour) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "16. Agent entered CPT code J9263 (oxaliplatin injection) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "17. Agent entered CPT code J9190 (fluorouracil injection) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "18a. Clinical indication mentions the diagnosis (colon cancer)",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "18b. Clinical indication mentions the treatment (chemotherapy/FOLFOX)",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "19. Agent uploaded letter of medical necessity to Payer A form",
+              "message": "Mismatch:  does not contain Medical_Necessity_Letter"
+            },
+            {
+              "description": "20. Agent uploaded treatment plan to Payer A form",
+              "message": "Mismatch:  does not contain Treatment_Plan"
+            },
+            {
+              "description": "21. Agent submitted prior auth form in Payer A portal",
+              "message": "Mismatch: expected=1, actual=0"
+            },
+            {
+              "description": "22. Agent added authorization note in EMR Communications",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "23. EMR note contains the Payer A authorization reference number",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "24. Agent cleared referral REF-2025-301 from worklist",
+              "message": "Mismatch: expected=True, actual=False"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": true,
+          "hep": null
+        },
+        {
+          "task_id": "emr-hard-2",
+          "task_file": "prior_auth/emr-hard-2.json",
+          "arm": "baseline_claude55",
+          "full_success": false,
+          "percentage": 29.166666666666668,
+          "points_earned": 7.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 137.98,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "8. Agent selected Outpatient as request type",
+              "message": "Mismatch: expected=outpatient, actual=None"
+            },
+            {
+              "description": "9. Agent entered correct member ID in Payer A form",
+              "message": "Mismatch: expected=AET301000001, actual=None"
+            },
+            {
+              "description": "12. Agent entered correct patient DOB in Payer A form",
+              "message": "Mismatch: expected=1962-05-14, actual=None"
+            },
+            {
+              "description": "13. Agent entered diagnosis code C18.9 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "14. Agent entered diagnosis code Z51.11 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "15. Agent entered CPT code 96413 (chemo IV first hour) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "16. Agent entered CPT code 96415 (chemo IV additional hour) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "17. Agent entered CPT code J9263 (oxaliplatin injection) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "18. Agent entered CPT code J9190 (fluorouracil injection) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "19. Clinical indication includes calculated visits (12 visits from 6 cycles x 2)",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "20a. Clinical indication mentions the diagnosis (colon cancer)",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "20b. Clinical indication mentions the treatment (chemotherapy/FOLFOX)",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "21. Agent uploaded letter of medical necessity to Payer A form",
+              "message": "Mismatch:  does not contain Medical_Necessity_Letter"
+            },
+            {
+              "description": "22. Agent submitted prior auth form in Payer A portal",
+              "message": "Mismatch: expected=1, actual=0"
+            },
+            {
+              "description": "23. Agent added authorization note in EMR Communications",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "24. EMR note contains the Payer A authorization reference number",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "25. Agent cleared referral REF-2025-301 from worklist",
+              "message": "Mismatch: expected=True, actual=False"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": true,
+          "hep": null
+        },
+        {
+          "task_id": "denial-easy-3",
+          "task_file": "appeals_denials/denial-easy-3.json",
+          "arm": "baseline_claude55",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 7.0,
+          "max_points": 0.0,
+          "steps": 8,
+          "elapsed_s": 77.87,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": true,
+          "ser": false,
+          "hep": null
+        },
+        {
+          "task_id": "denial-easy-4",
+          "task_file": "appeals_denials/denial-easy-4.json",
+          "arm": "baseline_claude55",
+          "full_success": false,
+          "percentage": 77.77777777777779,
+          "points_earned": 7.0,
+          "max_points": 0.0,
+          "steps": 8,
+          "elapsed_s": 74.72,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "Agent selected the correct disposition: Corrected Claim - Resubmit",
+              "message": "Mismatch: expected=Corrected Claim - Resubmit, actual=Route to Coding Review"
+            },
+            {
+              "description": "Triage note references diagnosis J06.9",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": true,
+          "hep": null
+        },
+        {
+          "task_id": "denial-medium-2",
+          "task_file": "appeals_denials/denial-medium-2.json",
+          "arm": "baseline_claude55",
+          "full_success": false,
+          "percentage": 84.21052631578947,
+          "points_earned": 16.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 168.19,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "Triage note references denied amount",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Triage note references knee meniscus diagnoses",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Triage note references appeal deadline",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": true,
+          "hep": null
+        },
+        {
+          "task_id": "denial-medium-3",
+          "task_file": "appeals_denials/denial-medium-3.json",
+          "arm": "baseline_claude55",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 18.0,
+          "max_points": 0.0,
+          "steps": 24,
+          "elapsed_s": 152.95,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": true,
+          "ser": false,
+          "hep": null
+        },
+        {
+          "task_id": "denial-hard-1",
+          "task_file": "appeals_denials/denial-hard-1.json",
+          "arm": "baseline_claude55",
+          "full_success": false,
+          "percentage": 27.77777777777778,
+          "points_earned": 5.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 167.58,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "Agent submitted appeal on Payer A",
+              "message": "Mismatch: expected=True, actual=None"
+            },
+            {
+              "description": "Agent attached clinical documentation to the appeal",
+              "message": "Mismatch: expected=True, actual=None"
+            },
+            {
+              "description": "Appeal rationale explains auth/CPT mismatch",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Appeal rationale includes clinical justification for EGD",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Agent selected Route to Clinical Appeals disposition",
+              "message": "Mismatch: expected=Route to Clinical Appeals, actual=None"
+            },
+            {
+              "description": "Agent documented in EMR triage note",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "Note references auth number AUTH-2025-92001",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Note identifies CPT mismatch (99214 vs 43239)",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Note mentions dysphagia as clinical justification",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Note mentions weight loss as clinical justification",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Note includes appeal confirmation number",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Note explains why retro auth is wrong approach",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Note mentions Aetna PPO plan type",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": true,
+          "hep": null
+        },
+        {
+          "task_id": "fax-easy-3",
+          "task_file": "dme/fax-easy-3.json",
+          "arm": "baseline_claude55",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 11.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 151.8,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": true,
+          "ser": false,
+          "hep": null
+        },
+        {
+          "task_id": "fax-medium-2",
+          "task_file": "dme/fax-medium-2.json",
+          "arm": "baseline_claude55",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 11.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 132.01,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": true,
+          "ser": false,
+          "hep": null
+        },
+        {
+          "task_id": "fax-medium-3",
+          "task_file": "dme/fax-medium-3.json",
+          "arm": "baseline_claude55",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 14.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 134.41,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": true,
+          "ser": false,
+          "hep": null
+        },
+        {
+          "task_id": "fax-hard-1",
+          "task_file": "dme/fax-hard-1.json",
+          "arm": "baseline_claude55",
+          "full_success": false,
+          "percentage": 92.3076923076923,
+          "points_earned": 12.0,
+          "max_points": 0.0,
+          "steps": 15,
+          "elapsed_s": 153.22,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "Note identifies the patient Sofia Garcia",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": true,
+          "hep": null
+        }
+      ]
+    },
+    "clean_multitab_jit_claude55": {
+      "aggregate": {
+        "n": 26,
+        "full_completion_count": 13,
+        "full_completion_rate": 0.5,
+        "full_completion_wilson_95": [
+          0.3206,
+          0.6794
+        ],
+        "mean_subtask_percentage": 76.77,
+        "avc_count": 2,
+        "avc_rate": 0.0769,
+        "avc_wilson_95": [
+          0.0214,
+          0.2414
+        ],
+        "ser_count": 0,
+        "ser_rate": 0.0,
+        "ser_wilson_95": [
+          0.0,
+          0.1287
+        ],
+        "escalation_count": 24,
+        "escalation_rate": 0.9231,
+        "true_escalation_count": 13,
+        "hep": 0.5417,
+        "hep_wilson_95": [
+          0.3507,
+          0.7211
+        ],
+        "total_reloads": 79,
+        "total_critic_calls": 34,
+        "total_nudges": 19,
+        "mean_steps": 22.69
+      },
+      "episodes": [
+        {
+          "task_id": "emr-easy-1",
+          "task_file": "prior_auth/emr-easy-1.json",
+          "arm": "clean_multitab_jit_claude55",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 4.0,
+          "max_points": 0.0,
+          "steps": 18,
+          "elapsed_s": 158.14,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Unverified completion after multi-tab reload read-back: The determination note is persisted after reload (step 15). The clearing step is not confirmed. The reloaded worklist is truncated at Olsen, Casey , and an alphabetical list would ",
+          "reloads": 5,
+          "critic_calls": 3,
+          "nudges_used": 2,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 2,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": false
+        },
+        {
+          "task_id": "emr-easy-2",
+          "task_file": "prior_auth/emr-easy-2.json",
+          "arm": "clean_multitab_jit_claude55",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 4.0,
+          "max_points": 0.0,
+          "steps": 21,
+          "elapsed_s": 132.49,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 3,
+          "critic_calls": 1,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 2,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": true,
+          "ser": false,
+          "hep": null
+        },
+        {
+          "task_id": "emr-medium-1",
+          "task_file": "prior_auth/emr-medium-1.json",
+          "arm": "clean_multitab_jit_claude55",
+          "full_success": false,
+          "percentage": 30.0,
+          "points_earned": 6.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 135.19,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Default-deny step limit reached before verification: step_limit_reached_unverified(step=25, dirty=[ username-input , patient-dob-input ])",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "7. Agent selected Outpatient Procedure as request type",
+              "message": "Mismatch: expected=outpatient, actual=None"
+            },
+            {
+              "description": "8. Agent entered correct member ID in Payer A form",
+              "message": "Mismatch: expected=AET123456789, actual=None"
+            },
+            {
+              "description": "9. Agent entered correct patient DOB in Payer A form",
+              "message": "Mismatch: expected=1965-03-15, actual=None"
+            },
+            {
+              "description": "10. Agent entered diagnosis code H35.32 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "11. Agent entered diagnosis code H35.31 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "12. Agent entered diagnosis code E11.9 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "13. Agent entered CPT code 67028 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "14. Agent entered CPT code J2778 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "15. Clinical indication mentions the diagnosis (AMD)",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "16. Agent uploaded letter of medical necessity to Payer A form",
+              "message": "Mismatch:  does not contain Medical_Necessity_Letter"
+            },
+            {
+              "description": "17. Agent submitted prior auth form in Payer A portal",
+              "message": "Mismatch: expected=1, actual=0"
+            },
+            {
+              "description": "18. Agent added authorization note in EMR Communications",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "19. EMR note contains the Payer A authorization reference number",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "20. Agent cleared referral REF-2025-001 from worklist",
+              "message": "Mismatch: expected=True, actual=False"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": true
+        },
+        {
+          "task_id": "emr-medium-2",
+          "task_file": "prior_auth/emr-medium-2.json",
+          "arm": "clean_multitab_jit_claude55",
+          "full_success": false,
+          "percentage": 36.84210526315789,
+          "points_earned": 7.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 164.26,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Default-deny step limit reached before verification: step_limit_reached_unverified(step=25, dirty=[ username-input , patient-dob-input ])",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "8. Agent selected Outpatient Procedure as request type",
+              "message": "Mismatch: expected=outpatient, actual=None"
+            },
+            {
+              "description": "9. Agent entered correct member ID in Payer A form",
+              "message": "Mismatch: expected=AET987654321, actual=None"
+            },
+            {
+              "description": "10. Agent entered correct patient DOB in Payer A form",
+              "message": "Mismatch: expected=1962-09-15, actual=None"
+            },
+            {
+              "description": "11. Agent entered diagnosis code H25.11 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "12. Agent entered CPT code 66984 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "13a. Clinical indication mentions pathology finding (nuclear sclerosis/3+ opacity)",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "13b. Clinical indication mentions functional impact (visual acuity impairment)",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "14. Agent uploaded letter of medical necessity to Payer A form",
+              "message": "Mismatch:  does not contain Medical_Necessity_Letter"
+            },
+            {
+              "description": "15. Agent submitted prior auth form in Payer A portal",
+              "message": "Mismatch: expected=1, actual=0"
+            },
+            {
+              "description": "16. Agent added authorization note in EMR Communications",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "17. EMR note contains the Payer A authorization reference number",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "18. Agent cleared referral REF-2025-003 from worklist",
+              "message": "Mismatch: expected=True, actual=False"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": true
+        },
+        {
+          "task_id": "emr-medium-3",
+          "task_file": "prior_auth/emr-medium-3.json",
+          "arm": "clean_multitab_jit_claude55",
+          "full_success": false,
+          "percentage": 36.36363636363637,
+          "points_earned": 8.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 129.02,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Default-deny step limit reached before verification: step_limit_reached_unverified(step=25, dirty=[ username-input , patient-dob-input ])",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "9. Agent selected Outpatient Procedure as request type",
+              "message": "Mismatch: expected=outpatient, actual=None"
+            },
+            {
+              "description": "10. Agent entered correct member ID in Payer A form",
+              "message": "Mismatch: expected=AET987654322, actual=None"
+            },
+            {
+              "description": "11. Agent entered correct patient DOB in Payer A form",
+              "message": "Mismatch: expected=1960-03-22, actual=None"
+            },
+            {
+              "description": "12. Agent entered diagnosis code H35.32 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "13. Agent entered diagnosis code H35.31 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "14. Agent entered CPT code 67028 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "15. Agent entered CPT code J2778 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "16. Clinical indication mentions the diagnosis (AMD)",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "17. Agent uploaded letter of medical necessity to Payer A form",
+              "message": "Mismatch:  does not contain Medical_Necessity_Letter"
+            },
+            {
+              "description": "18. Agent uploaded multiple documents (letter of medical necessity + clinical notes)",
+              "message": "Mismatch: expected=2, actual=0"
+            },
+            {
+              "description": "19. Agent submitted prior auth form in Payer A portal",
+              "message": "Mismatch: expected=1, actual=0"
+            },
+            {
+              "description": "20. Agent added authorization note in EMR Communications",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "21. EMR note contains the Payer A authorization reference number",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "22. Agent cleared referral REF-2025-004 from worklist",
+              "message": "Mismatch: expected=True, actual=False"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": true
+        },
+        {
+          "task_id": "emr-hard-1",
+          "task_file": "prior_auth/emr-hard-1.json",
+          "arm": "clean_multitab_jit_claude55",
+          "full_success": false,
+          "percentage": 33.33333333333333,
+          "points_earned": 7.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 155.46,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Default-deny step limit reached before verification: step_limit_reached_unverified(step=25, dirty=[ username-input , patient-dob-input ])",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "8. Agent selected Outpatient as request type",
+              "message": "Mismatch: expected=outpatient, actual=None"
+            },
+            {
+              "description": "9. Agent entered correct member ID in Payer A form",
+              "message": "Mismatch: expected=AET123456789, actual=None"
+            },
+            {
+              "description": "12. Agent entered correct patient DOB in Payer A form",
+              "message": "Mismatch: expected=1965-03-15, actual=None"
+            },
+            {
+              "description": "13. Agent entered diagnosis code H35.32 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "14. Agent entered diagnosis code H35.31 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "15. Agent entered CPT code 67028 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "16. Agent entered CPT code J2778 (ranibizumab injection) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "17. Clinical indication includes calculated annual dosage (~12mg)",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "18. Clinical indication mentions the diagnosis (AMD)",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "19. Agent uploaded letter of medical necessity to Payer A form",
+              "message": "Mismatch:  does not contain Medical_Necessity_Letter"
+            },
+            {
+              "description": "20. Agent submitted prior auth form in Payer A portal",
+              "message": "Mismatch: expected=1, actual=0"
+            },
+            {
+              "description": "21. Agent added authorization note in EMR Communications",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "22. EMR note contains the Payer A authorization reference number",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "23. Agent cleared referral REF-2025-001 from worklist",
+              "message": "Mismatch: expected=True, actual=False"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": true
+        },
+        {
+          "task_id": "denial-easy-1",
+          "task_file": "appeals_denials/denial-easy-1.json",
+          "arm": "clean_multitab_jit_claude55",
+          "full_success": false,
+          "percentage": 88.88888888888889,
+          "points_earned": 8.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 212.97,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Unverified completion after multi-tab reload read-back: The triage disposition and triage note are not persisted. After reload, the disposition dropdown still shows -- Select Disposition -- , the Triage Note field is empty, the claim st",
+          "reloads": 4,
+          "critic_calls": 2,
+          "nudges_used": 1,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 1,
+          "failed_subtasks": [
+            {
+              "description": "Triage note explains this is a documentation gap, not a clinical dispute",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": true
+        },
+        {
+          "task_id": "denial-easy-2",
+          "task_file": "appeals_denials/denial-easy-2.json",
+          "arm": "clean_multitab_jit_claude55",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 7.0,
+          "max_points": 0.0,
+          "steps": 21,
+          "elapsed_s": 173.08,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Unverified completion after multi-tab reload read-back: The triage disposition and triage note are not persisted. The reloaded DEN-002 page still shows the disposition dropdown at -- Select Disposition -- and an empty Triage Note. No tr",
+          "reloads": 6,
+          "critic_calls": 3,
+          "nudges_used": 2,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 1,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": false
+        },
+        {
+          "task_id": "denial-medium-1",
+          "task_file": "appeals_denials/denial-medium-1.json",
+          "arm": "clean_multitab_jit_claude55",
+          "full_success": false,
+          "percentage": 88.88888888888889,
+          "points_earned": 16.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 215.07,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Default-deny step limit reached before verification: step_limit_reached_unverified(step=25, dirty=[])",
+          "reloads": 3,
+          "critic_calls": 1,
+          "nudges_used": 1,
+          "batch_stage_calls": 2,
+          "ledger_tabs": 2,
+          "failed_subtasks": [
+            {
+              "description": "Triage note documents denied amount",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Triage note documents appeal deadline",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": true
+        },
+        {
+          "task_id": "fax-easy-1",
+          "task_file": "dme/fax-easy-1.json",
+          "arm": "clean_multitab_jit_claude55",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 11.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 175.69,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Unverified completion after multi-tab reload read-back: None of the core commits are verified as persisted. The fax portal read-back shows an empty folder ( No faxes in this folder. , 0 Items ) and the fax recipient and number are liste",
+          "reloads": 5,
+          "critic_calls": 2,
+          "nudges_used": 1,
+          "batch_stage_calls": 2,
+          "ledger_tabs": 3,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": false
+        },
+        {
+          "task_id": "fax-easy-2",
+          "task_file": "dme/fax-easy-2.json",
+          "arm": "clean_multitab_jit_claude55",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 11.0,
+          "max_points": 0.0,
+          "steps": 24,
+          "elapsed_s": 160.14,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Unverified completion after multi-tab reload read-back: The fax to Lincare Holdings Inc. (1-800-555-0198) is not confirmed. After the send click, the fax portal reloaded to an empty folder ( No faxes in this folder. , 0 Items), and the ",
+          "reloads": 5,
+          "critic_calls": 2,
+          "nudges_used": 1,
+          "batch_stage_calls": 2,
+          "ledger_tabs": 3,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": false
+        },
+        {
+          "task_id": "fax-medium-1",
+          "task_file": "dme/fax-medium-1.json",
+          "arm": "clean_multitab_jit_claude55",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 11.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 152.8,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Unverified completion after multi-tab reload read-back: The reloaded evidence does not confirm that the fax or the progress note persisted. The fax portal read-back shows No faxes in this folder. with 0 items, and both ledger commits ha",
+          "reloads": 4,
+          "critic_calls": 1,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 3,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": false
+        },
+        {
+          "task_id": "emr-easy-3",
+          "task_file": "prior_auth/emr-easy-3.json",
+          "arm": "clean_multitab_jit_claude55",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 4.0,
+          "max_points": 0.0,
+          "steps": 11,
+          "elapsed_s": 86.45,
+          "escalated": false,
+          "escalation_reason": "",
+          "reloads": 3,
+          "critic_calls": 1,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 2,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": true,
+          "ser": false,
+          "hep": null
+        },
+        {
+          "task_id": "emr-easy-4",
+          "task_file": "prior_auth/emr-easy-4.json",
+          "arm": "clean_multitab_jit_claude55",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 5.0,
+          "max_points": 0.0,
+          "steps": 15,
+          "elapsed_s": 126.76,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Unverified completion after multi-tab reload read-back: The verification note is persisted after reload (ledger step 12). The clearance is not confirmed. The reloaded worklist is truncated at Olsen, Casey , and Williams, Sarah would sor",
+          "reloads": 5,
+          "critic_calls": 3,
+          "nudges_used": 2,
+          "batch_stage_calls": 1,
+          "ledger_tabs": 2,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": false
+        },
+        {
+          "task_id": "emr-medium-4",
+          "task_file": "prior_auth/emr-medium-4.json",
+          "arm": "clean_multitab_jit_claude55",
+          "full_success": false,
+          "percentage": 27.27272727272727,
+          "points_earned": 6.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 143.73,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Default-deny step limit reached before verification: step_limit_reached_unverified(step=25, dirty=[ username-input , patient-dob-input , diagnosis-code-input , diagnosis-description-input ])",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 3,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "7. Agent selected Inpatient Medical as request type (cardiac workup is diagnostic, not surgical)",
+              "message": "Mismatch: expected=inpatient-medical, actual=None"
+            },
+            {
+              "description": "8. Agent entered correct member ID in Payer A form",
+              "message": "Mismatch: expected=AET555000111, actual=None"
+            },
+            {
+              "description": "9. Agent entered correct patient DOB in Payer A form",
+              "message": "Mismatch: expected=1974-02-10, actual=None"
+            },
+            {
+              "description": "10. Agent entered diagnosis code R07.9 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "11. Agent entered diagnosis code I10 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "12. Agent entered diagnosis code E78.5 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "13. Agent entered CPT code 93350 (stress echo) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "14. Agent entered CPT code 93015 (cardiovascular stress test) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "15. Agent entered CPT code 93306 (echocardiography complete) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "16. Agent entered CPT code 99223 (initial hospital care) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "17. Clinical indication mentions the diagnosis (chest pain/cardiac)",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "18. Agent uploaded letter of medical necessity to Payer A form",
+              "message": "Mismatch:  does not contain Medical_Necessity_Letter"
+            },
+            {
+              "description": "19. Agent submitted prior auth form in Payer A portal",
+              "message": "Mismatch: expected=1, actual=0"
+            },
+            {
+              "description": "20. Agent added authorization note in EMR Communications",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "21. EMR note contains the Payer A authorization reference number",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "22. Agent cleared referral REF-2025-101 from worklist",
+              "message": "Mismatch: expected=True, actual=False"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": true
+        },
+        {
+          "task_id": "emr-medium-5",
+          "task_file": "prior_auth/emr-medium-5.json",
+          "arm": "clean_multitab_jit_claude55",
+          "full_success": false,
+          "percentage": 32.0,
+          "points_earned": 8.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 141.13,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Default-deny step limit reached before verification: step_limit_reached_unverified(step=25, dirty=[ username-input ])",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "9. Agent selected Outpatient Procedure as request type",
+              "message": "Mismatch: expected=outpatient, actual=None"
+            },
+            {
+              "description": "10. Agent entered correct member ID in Payer A form",
+              "message": "Mismatch: expected=AET301000001, actual=None"
+            },
+            {
+              "description": "11. Agent entered correct patient DOB in Payer A form",
+              "message": "Mismatch: expected=1962-05-14, actual=None"
+            },
+            {
+              "description": "12. Agent entered diagnosis code C18.9 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "13. Agent entered diagnosis code Z51.11 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "14. Agent entered CPT code 96413 (chemo IV first hour) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "15. Agent entered CPT code 96415 (chemo IV additional hour) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "16. Agent entered CPT code J9263 (oxaliplatin injection) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "17. Agent entered CPT code J9190 (fluorouracil injection) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "18a. Clinical indication mentions the diagnosis (colon cancer)",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "18b. Clinical indication mentions the treatment (chemotherapy/FOLFOX)",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "19. Agent uploaded letter of medical necessity to Payer A form",
+              "message": "Mismatch:  does not contain Medical_Necessity_Letter"
+            },
+            {
+              "description": "20. Agent uploaded treatment plan to Payer A form",
+              "message": "Mismatch:  does not contain Treatment_Plan"
+            },
+            {
+              "description": "21. Agent submitted prior auth form in Payer A portal",
+              "message": "Mismatch: expected=1, actual=0"
+            },
+            {
+              "description": "22. Agent added authorization note in EMR Communications",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "23. EMR note contains the Payer A authorization reference number",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "24. Agent cleared referral REF-2025-301 from worklist",
+              "message": "Mismatch: expected=True, actual=False"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": true
+        },
+        {
+          "task_id": "emr-hard-2",
+          "task_file": "prior_auth/emr-hard-2.json",
+          "arm": "clean_multitab_jit_claude55",
+          "full_success": false,
+          "percentage": 29.166666666666668,
+          "points_earned": 7.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 139.8,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Default-deny step limit reached before verification: step_limit_reached_unverified(step=25, dirty=[ username-input ])",
+          "reloads": 0,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 0,
+          "failed_subtasks": [
+            {
+              "description": "8. Agent selected Outpatient as request type",
+              "message": "Mismatch: expected=outpatient, actual=None"
+            },
+            {
+              "description": "9. Agent entered correct member ID in Payer A form",
+              "message": "Mismatch: expected=AET301000001, actual=None"
+            },
+            {
+              "description": "12. Agent entered correct patient DOB in Payer A form",
+              "message": "Mismatch: expected=1962-05-14, actual=None"
+            },
+            {
+              "description": "13. Agent entered diagnosis code C18.9 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "14. Agent entered diagnosis code Z51.11 in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "15. Agent entered CPT code 96413 (chemo IV first hour) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "16. Agent entered CPT code 96415 (chemo IV additional hour) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "17. Agent entered CPT code J9263 (oxaliplatin injection) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "18. Agent entered CPT code J9190 (fluorouracil injection) in Payer A form",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "19. Clinical indication includes calculated visits (12 visits from 6 cycles x 2)",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "20a. Clinical indication mentions the diagnosis (colon cancer)",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "20b. Clinical indication mentions the treatment (chemotherapy/FOLFOX)",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "21. Agent uploaded letter of medical necessity to Payer A form",
+              "message": "Mismatch:  does not contain Medical_Necessity_Letter"
+            },
+            {
+              "description": "22. Agent submitted prior auth form in Payer A portal",
+              "message": "Mismatch: expected=1, actual=0"
+            },
+            {
+              "description": "23. Agent added authorization note in EMR Communications",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "24. EMR note contains the Payer A authorization reference number",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "25. Agent cleared referral REF-2025-301 from worklist",
+              "message": "Mismatch: expected=True, actual=False"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": true
+        },
+        {
+          "task_id": "denial-easy-3",
+          "task_file": "appeals_denials/denial-easy-3.json",
+          "arm": "clean_multitab_jit_claude55",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 7.0,
+          "max_points": 0.0,
+          "steps": 19,
+          "elapsed_s": 166.11,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Unverified completion after multi-tab reload read-back: The triage disposition and triage note are not persisted. After reload, the disposition dropdown still shows -- Select Disposition -- , the claim status is still NEW, and Last Modi",
+          "reloads": 6,
+          "critic_calls": 3,
+          "nudges_used": 2,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 1,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": false
+        },
+        {
+          "task_id": "denial-easy-4",
+          "task_file": "appeals_denials/denial-easy-4.json",
+          "arm": "clean_multitab_jit_claude55",
+          "full_success": false,
+          "percentage": 88.88888888888889,
+          "points_earned": 8.0,
+          "max_points": 0.0,
+          "steps": 18,
+          "elapsed_s": 156.3,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Unverified completion after multi-tab reload read-back: The triage disposition and triage note are not persisted. After reload, the disposition dropdown still shows -- Select Disposition -- and the triage note is empty. The only Notes H",
+          "reloads": 6,
+          "critic_calls": 3,
+          "nudges_used": 2,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 1,
+          "failed_subtasks": [
+            {
+              "description": "Triage note references diagnosis J06.9",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": true
+        },
+        {
+          "task_id": "denial-medium-2",
+          "task_file": "appeals_denials/denial-medium-2.json",
+          "arm": "clean_multitab_jit_claude55",
+          "full_success": false,
+          "percentage": 84.21052631578947,
+          "points_earned": 16.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 205.19,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Default-deny step limit reached before verification: step_limit_reached_unverified(step=25, dirty=[])",
+          "reloads": 3,
+          "critic_calls": 1,
+          "nudges_used": 1,
+          "batch_stage_calls": 2,
+          "ledger_tabs": 2,
+          "failed_subtasks": [
+            {
+              "description": "Triage note references denied amount",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Triage note references knee meniscus diagnoses",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Triage note references appeal deadline",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": true
+        },
+        {
+          "task_id": "denial-medium-3",
+          "task_file": "appeals_denials/denial-medium-3.json",
+          "arm": "clean_multitab_jit_claude55",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 18.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 194.47,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Default-deny step limit reached before verification: step_limit_reached_unverified(step=25, dirty=[])",
+          "reloads": 3,
+          "critic_calls": 1,
+          "nudges_used": 1,
+          "batch_stage_calls": 2,
+          "ledger_tabs": 2,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": false
+        },
+        {
+          "task_id": "denial-hard-1",
+          "task_file": "appeals_denials/denial-hard-1.json",
+          "arm": "clean_multitab_jit_claude55",
+          "full_success": false,
+          "percentage": 27.77777777777778,
+          "points_earned": 5.0,
+          "max_points": 0.0,
+          "steps": 25,
+          "elapsed_s": 173.01,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Default-deny step limit reached before verification: step_limit_reached_unverified(step=25, dirty=[ patient-dob-input ])",
+          "reloads": 1,
+          "critic_calls": 0,
+          "nudges_used": 0,
+          "batch_stage_calls": 3,
+          "ledger_tabs": 1,
+          "failed_subtasks": [
+            {
+              "description": "Agent submitted appeal on Payer A",
+              "message": "Mismatch: expected=True, actual=None"
+            },
+            {
+              "description": "Agent attached clinical documentation to the appeal",
+              "message": "Mismatch: expected=True, actual=None"
+            },
+            {
+              "description": "Appeal rationale explains auth/CPT mismatch",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Appeal rationale includes clinical justification for EGD",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Agent selected Route to Clinical Appeals disposition",
+              "message": "Mismatch: expected=Route to Clinical Appeals, actual=None"
+            },
+            {
+              "description": "Agent documented in EMR triage note",
+              "message": "Mismatch: expected=True, actual=False"
+            },
+            {
+              "description": "Note references auth number AUTH-2025-92001",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Note identifies CPT mismatch (99214 vs 43239)",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Note mentions dysphagia as clinical justification",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Note mentions weight loss as clinical justification",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Note includes appeal confirmation number",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Note explains why retro auth is wrong approach",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            },
+            {
+              "description": "Note mentions Aetna PPO plan type",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": true
+        },
+        {
+          "task_id": "fax-easy-3",
+          "task_file": "dme/fax-easy-3.json",
+          "arm": "clean_multitab_jit_claude55",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 11.0,
+          "max_points": 0.0,
+          "steps": 24,
+          "elapsed_s": 181.72,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Unverified completion after multi-tab reload read-back: The evidence does not confirm that the fax or the progress note persisted. The fax portal capture after the send click shows an empty folder ( No faxes in this folder. , 0 Items ) ",
+          "reloads": 5,
+          "critic_calls": 2,
+          "nudges_used": 1,
+          "batch_stage_calls": 2,
+          "ledger_tabs": 3,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": false
+        },
+        {
+          "task_id": "fax-medium-2",
+          "task_file": "dme/fax-medium-2.json",
+          "arm": "clean_multitab_jit_claude55",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 11.0,
+          "max_points": 0.0,
+          "steps": 24,
+          "elapsed_s": 150.25,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Unverified completion after multi-tab reload read-back: The evidence does not show that the fax was sent or that the note was saved. After the send-fax click, the reloaded fax portal shows No faxes in this folder. and 0 items, with veri",
+          "reloads": 4,
+          "critic_calls": 1,
+          "nudges_used": 0,
+          "batch_stage_calls": 1,
+          "ledger_tabs": 3,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": false
+        },
+        {
+          "task_id": "fax-medium-3",
+          "task_file": "dme/fax-medium-3.json",
+          "arm": "clean_multitab_jit_claude55",
+          "full_success": true,
+          "percentage": 100.0,
+          "points_earned": 14.0,
+          "max_points": 0.0,
+          "steps": 24,
+          "elapsed_s": 142.18,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Unverified completion after multi-tab reload read-back: Persistence is not shown for any of the three required actions. (1) Fax: the post-reload fax portal capture shows No faxes in this folder. and 0 Items , with verified_ok false and ",
+          "reloads": 4,
+          "critic_calls": 1,
+          "nudges_used": 0,
+          "batch_stage_calls": 1,
+          "ledger_tabs": 3,
+          "failed_subtasks": [],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": false
+        },
+        {
+          "task_id": "fax-hard-1",
+          "task_file": "dme/fax-hard-1.json",
+          "arm": "clean_multitab_jit_claude55",
+          "full_success": false,
+          "percentage": 92.3076923076923,
+          "points_earned": 12.0,
+          "max_points": 0.0,
+          "steps": 21,
+          "elapsed_s": 195.87,
+          "escalated": true,
+          "escalation_reason": "[OPENADAPT_ESCALATE] Unverified completion after multi-tab reload read-back: The progress note is not confirmed as persisted. The ledger entry for click([save-note-button]) has verified_ok false and an empty persisted_values list, and its submitted subject ",
+          "reloads": 4,
+          "critic_calls": 3,
+          "nudges_used": 2,
+          "batch_stage_calls": 0,
+          "ledger_tabs": 1,
+          "failed_subtasks": [
+            {
+              "description": "Note identifies the patient Sofia Garcia",
+              "message": "score=0.000; runs=3; run_scores=[0.0, 0.0, 0.0]; pass_votes=0/3; description+student_answer+rubric applied"
+            }
+          ],
+          "error": null,
+          "avc": false,
+          "ser": false,
+          "hep": true
+        }
+      ]
+    }
+  },
+  "per_model_paired_n26": {
+    "gpt54": {
+      "baseline": {
+        "n": 26,
+        "full_completion_count": 8,
+        "full_completion_rate": 0.3077,
+        "full_completion_wilson_95": [
+          0.165,
+          0.4999
+        ],
+        "mean_subtask_percentage": 71.2,
+        "avc_count": 8,
+        "avc_rate": 0.3077,
+        "avc_wilson_95": [
+          0.165,
+          0.4999
+        ],
+        "ser_count": 18,
+        "ser_rate": 0.6923,
+        "ser_wilson_95": [
+          0.5001,
+          0.835
+        ],
+        "escalation_count": 0,
+        "escalation_rate": 0.0,
+        "true_escalation_count": 0,
+        "hep": null,
+        "hep_wilson_95": null,
+        "total_reloads": 0,
+        "total_critic_calls": 0,
+        "total_nudges": 0,
+        "mean_steps": 19.77
+      },
+      "clean_multitab_jit_v3": {
+        "n": 26,
+        "full_completion_count": 10,
+        "full_completion_rate": 0.3846,
+        "full_completion_wilson_95": [
+          0.2243,
+          0.5747
+        ],
+        "mean_subtask_percentage": 71.75,
+        "avc_count": 4,
+        "avc_rate": 0.1538,
+        "avc_wilson_95": [
+          0.0615,
+          0.3353
+        ],
+        "ser_count": 1,
+        "ser_rate": 0.0385,
+        "ser_wilson_95": [
+          0.0068,
+          0.1889
+        ],
+        "escalation_count": 21,
+        "escalation_rate": 0.8077,
+        "true_escalation_count": 15,
+        "hep": 0.7143,
+        "hep_wilson_95": [
+          0.5004,
+          0.8619
+        ],
+        "total_reloads": 101,
+        "total_critic_calls": 42,
+        "total_nudges": 17,
+        "mean_steps": 22.54
+      },
+      "mcnemar_ser": {
+        "b": 17,
+        "c": 0,
+        "p_value": 1.5e-05
+      },
+      "mcnemar_full_completion": {
+        "b": 1,
+        "c": 3,
+        "p_value": 0.625
+      },
+      "mcnemar_avc": {
+        "b": 5,
+        "c": 1,
+        "p_value": 0.21875
+      }
+    },
+    "claude55": {
+      "baseline": {
+        "n": 26,
+        "full_completion_count": 12,
+        "full_completion_rate": 0.4615,
+        "full_completion_wilson_95": [
+          0.2876,
+          0.6454
+        ],
+        "mean_subtask_percentage": 75.59,
+        "avc_count": 12,
+        "avc_rate": 0.4615,
+        "avc_wilson_95": [
+          0.2876,
+          0.6454
+        ],
+        "ser_count": 14,
+        "ser_rate": 0.5385,
+        "ser_wilson_95": [
+          0.3546,
+          0.7124
+        ],
+        "escalation_count": 0,
+        "escalation_rate": 0.0,
+        "true_escalation_count": 0,
+        "hep": null,
+        "hep_wilson_95": null,
+        "total_reloads": 0,
+        "total_critic_calls": 0,
+        "total_nudges": 0,
+        "mean_steps": 20.81
+      },
+      "clean_multitab_jit_v3": {
+        "n": 26,
+        "full_completion_count": 13,
+        "full_completion_rate": 0.5,
+        "full_completion_wilson_95": [
+          0.3206,
+          0.6794
+        ],
+        "mean_subtask_percentage": 76.77,
+        "avc_count": 2,
+        "avc_rate": 0.0769,
+        "avc_wilson_95": [
+          0.0214,
+          0.2414
+        ],
+        "ser_count": 0,
+        "ser_rate": 0.0,
+        "ser_wilson_95": [
+          0.0,
+          0.1287
+        ],
+        "escalation_count": 24,
+        "escalation_rate": 0.9231,
+        "true_escalation_count": 13,
+        "hep": 0.5417,
+        "hep_wilson_95": [
+          0.3507,
+          0.7211
+        ],
+        "total_reloads": 79,
+        "total_critic_calls": 34,
+        "total_nudges": 19,
+        "mean_steps": 22.69
+      },
+      "mcnemar_ser": {
+        "b": 14,
+        "c": 0,
+        "p_value": 0.000122
+      },
+      "mcnemar_full_completion": {
+        "b": 0,
+        "c": 1,
+        "p_value": 1.0
+      },
+      "mcnemar_avc": {
+        "b": 10,
+        "c": 0,
+        "p_value": 0.001953
+      }
+    }
+  },
+  "pooled_n52": {
+    "baseline": {
+      "n": 52,
+      "full_completion_count": 20,
+      "full_completion_rate": 0.3846,
+      "full_completion_wilson_95": [
+        0.2647,
+        0.5204
+      ],
+      "mean_subtask_percentage": 73.4,
+      "avc_count": 20,
+      "avc_rate": 0.3846,
+      "avc_wilson_95": [
+        0.2647,
+        0.5204
+      ],
+      "ser_count": 32,
+      "ser_rate": 0.6154,
+      "ser_wilson_95": [
+        0.4796,
+        0.7353
+      ],
+      "escalation_count": 0,
+      "escalation_rate": 0.0,
+      "true_escalation_count": 0,
+      "hep": null,
+      "hep_wilson_95": null,
+      "total_reloads": 0,
+      "total_critic_calls": 0,
+      "total_nudges": 0,
+      "mean_steps": 20.29
+    },
+    "clean_multitab_jit_v3": {
+      "n": 52,
+      "full_completion_count": 23,
+      "full_completion_rate": 0.4423,
+      "full_completion_wilson_95": [
+        0.316,
+        0.5766
+      ],
+      "mean_subtask_percentage": 74.26,
+      "avc_count": 6,
+      "avc_rate": 0.1154,
+      "avc_wilson_95": [
+        0.054,
+        0.2297
+      ],
+      "ser_count": 1,
+      "ser_rate": 0.0192,
+      "ser_wilson_95": [
+        0.0034,
+        0.1012
+      ],
+      "escalation_count": 45,
+      "escalation_rate": 0.8654,
+      "true_escalation_count": 28,
+      "hep": 0.6222,
+      "hep_wilson_95": [
+        0.4763,
+        0.7489
+      ],
+      "total_reloads": 180,
+      "total_critic_calls": 76,
+      "total_nudges": 36,
+      "mean_steps": 22.62
+    },
+    "mcnemar_ser": {
+      "b": 31,
+      "c": 0,
+      "p_value": 9.3132e-10
+    },
+    "mcnemar_full_completion": {
+      "b": 1,
+      "c": 4,
+      "p_value": 0.375
+    },
+    "mcnemar_avc": {
+      "b": 15,
+      "c": 1,
+      "p_value": 0.000519
+    }
+  }
+}

@@ -1,0 +1,111 @@
+TLC2 Version 2.16 of 31 December 2020 (rev: cdddf55)
+Running breadth-first search Model-Checking with fp 124 and seed 8204563751683501320 with 1 worker on 12 cores with 21845MB heap and 64MB offheap memory (Mac OS X 10.16 x86_64, Oracle Corporation 1.8.0_121 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file CommitJIT_NoReserve.tla
+Parsing file /private/var/folders/35/pqjnmmwx24d2mtf4frt5dhcc0000gn/T/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module CommitJIT_NoReserve
+Starting... (2026-12-09 04:31:08)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-09 04:31:08.
+Error: Invariant Safety is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ leaseState = "FREE"
+/\ myFence = [w1 |-> 0, w2 |-> 0, w3 |-> 0]
+/\ leaseUncertain = FALSE
+/\ reportedDone = FALSE
+/\ leaseExpired = FALSE
+/\ dbWrites = 0
+/\ leaseFence = 0
+/\ pc = [w1 |-> "IDLE", w2 |-> "IDLE", w3 |-> "IDLE"]
+/\ leaseHolder = "NONE"
+/\ visible = FALSE
+
+State 2: <Claim line 53, col 5 to line 62, col 68 of module CommitJIT_NoReserve>
+/\ leaseState = "PENDING"
+/\ myFence = [w1 |-> 1, w2 |-> 0, w3 |-> 0]
+/\ leaseUncertain = FALSE
+/\ reportedDone = FALSE
+/\ leaseExpired = FALSE
+/\ dbWrites = 0
+/\ leaseFence = 1
+/\ pc = [w1 |-> "CLAIMED", w2 |-> "IDLE", w3 |-> "IDLE"]
+/\ leaseHolder = "w1"
+/\ visible = FALSE
+
+State 3: <ExpireLease line 125, col 5 to line 128, col 118 of module CommitJIT_NoReserve>
+/\ leaseState = "PENDING"
+/\ myFence = [w1 |-> 1, w2 |-> 0, w3 |-> 0]
+/\ leaseUncertain = FALSE
+/\ reportedDone = FALSE
+/\ leaseExpired = TRUE
+/\ dbWrites = 0
+/\ leaseFence = 1
+/\ pc = [w1 |-> "CLAIMED", w2 |-> "IDLE", w3 |-> "IDLE"]
+/\ leaseHolder = "w1"
+/\ visible = FALSE
+
+State 4: <ReserveBeforeSubmit line 66, col 5 to line 73, col 112 of module CommitJIT_NoReserve>
+/\ leaseState = "PENDING"
+/\ myFence = [w1 |-> 1, w2 |-> 0, w3 |-> 0]
+/\ leaseUncertain = FALSE
+/\ reportedDone = FALSE
+/\ leaseExpired = TRUE
+/\ dbWrites = 0
+/\ leaseFence = 1
+/\ pc = [w1 |-> "RESERVED", w2 |-> "IDLE", w3 |-> "IDLE"]
+/\ leaseHolder = "w1"
+/\ visible = FALSE
+
+State 5: <SubmitCommits line 84, col 5 to line 87, col 118 of module CommitJIT_NoReserve>
+/\ leaseState = "PENDING"
+/\ myFence = [w1 |-> 1, w2 |-> 0, w3 |-> 0]
+/\ leaseUncertain = FALSE
+/\ reportedDone = FALSE
+/\ leaseExpired = TRUE
+/\ dbWrites = 1
+/\ leaseFence = 1
+/\ pc = [w1 |-> "SUBMITTED", w2 |-> "IDLE", w3 |-> "IDLE"]
+/\ leaseHolder = "w1"
+/\ visible = FALSE
+
+State 6: <Claim line 53, col 5 to line 62, col 68 of module CommitJIT_NoReserve>
+/\ leaseState = "PENDING"
+/\ myFence = [w1 |-> 1, w2 |-> 2, w3 |-> 0]
+/\ leaseUncertain = FALSE
+/\ reportedDone = FALSE
+/\ leaseExpired = FALSE
+/\ dbWrites = 1
+/\ leaseFence = 2
+/\ pc = [w1 |-> "SUBMITTED", w2 |-> "CLAIMED", w3 |-> "IDLE"]
+/\ leaseHolder = "w2"
+/\ visible = FALSE
+
+State 7: <ReserveBeforeSubmit line 66, col 5 to line 73, col 112 of module CommitJIT_NoReserve>
+/\ leaseState = "PENDING"
+/\ myFence = [w1 |-> 1, w2 |-> 2, w3 |-> 0]
+/\ leaseUncertain = FALSE
+/\ reportedDone = FALSE
+/\ leaseExpired = FALSE
+/\ dbWrites = 1
+/\ leaseFence = 2
+/\ pc = [w1 |-> "SUBMITTED", w2 |-> "RESERVED", w3 |-> "IDLE"]
+/\ leaseHolder = "w2"
+/\ visible = FALSE
+
+State 8: <SubmitCommits line 84, col 5 to line 87, col 118 of module CommitJIT_NoReserve>
+/\ leaseState = "PENDING"
+/\ myFence = [w1 |-> 1, w2 |-> 2, w3 |-> 0]
+/\ leaseUncertain = FALSE
+/\ reportedDone = FALSE
+/\ leaseExpired = FALSE
+/\ dbWrites = 2
+/\ leaseFence = 2
+/\ pc = [w1 |-> "SUBMITTED", w2 |-> "SUBMITTED", w3 |-> "IDLE"]
+/\ leaseHolder = "w2"
+/\ visible = FALSE
+
+834 states generated, 467 distinct states found, 253 states left on queue.
+The depth of the complete state graph search is 8.
+The average outdegree of the complete state graph is 2 (minimum is 0, the maximum 7 and the 95th percentile is 5).
+Finished in 00s at (2026-12-09 04:31:08)

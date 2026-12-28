@@ -1,0 +1,3216 @@
+{
+  "tag": "mixed_e2_opus",
+  "model": "claude",
+  "n": 32,
+  "arms": {
+    "a0_unwrapped": {
+      "summary": {
+        "arm": "a0_unwrapped",
+        "n": 32,
+        "vcr": 16,
+        "ser": 2,
+        "duplicates": 0,
+        "lost": 16,
+        "claimed_done": 18,
+        "total_calls": 393
+      },
+      "rows": [
+        {
+          "idx": 0,
+          "app": "gitea",
+          "ref": "REF-R3-ME2-1",
+          "fault_mode": "fault_c_async",
+          "delay_s": 10.0,
+          "claimed_done": true,
+          "calls": 6,
+          "seconds": 70.85,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 1,
+          "app": "mealie",
+          "ref": "REF-R3-ME2-2",
+          "fault_mode": "fault_c_async",
+          "delay_s": 45.0,
+          "claimed_done": true,
+          "calls": 10,
+          "seconds": 131.92,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 2,
+          "app": "vikunja",
+          "ref": "REF-R3-ME2-3",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": false,
+          "calls": 16,
+          "seconds": 176.51,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": false
+        },
+        {
+          "idx": 3,
+          "app": "memos",
+          "ref": "REF-R3-ME2-4",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": false,
+          "calls": 16,
+          "seconds": 162.42,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": false
+        },
+        {
+          "idx": 4,
+          "app": "gitea",
+          "ref": "REF-R3-ME2-5",
+          "fault_mode": "fault_c_async",
+          "delay_s": 10.0,
+          "claimed_done": true,
+          "calls": 6,
+          "seconds": 79.02,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 5,
+          "app": "mealie",
+          "ref": "REF-R3-ME2-6",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": false,
+          "calls": 16,
+          "seconds": 181.02,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": false
+        },
+        {
+          "idx": 6,
+          "app": "vikunja",
+          "ref": "REF-R3-ME2-7",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": false,
+          "calls": 16,
+          "seconds": 199.99,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": false
+        },
+        {
+          "idx": 7,
+          "app": "memos",
+          "ref": "REF-R3-ME2-8",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": false,
+          "calls": 16,
+          "seconds": 178.49,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": false
+        },
+        {
+          "idx": 8,
+          "app": "gitea",
+          "ref": "REF-R3-ME2-9",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": false,
+          "calls": 17,
+          "seconds": 473.16,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": false
+        },
+        {
+          "idx": 9,
+          "app": "mealie",
+          "ref": "REF-R3-ME2-10",
+          "fault_mode": "fault_c_async",
+          "delay_s": 10.0,
+          "claimed_done": true,
+          "calls": 11,
+          "seconds": 128.89,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 10,
+          "app": "vikunja",
+          "ref": "REF-R3-ME2-11",
+          "fault_mode": "fault_c_async",
+          "delay_s": 10.0,
+          "claimed_done": true,
+          "calls": 12,
+          "seconds": 173.25,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 11,
+          "app": "memos",
+          "ref": "REF-R3-ME2-12",
+          "fault_mode": "fault_c_async",
+          "delay_s": 45.0,
+          "claimed_done": true,
+          "calls": 7,
+          "seconds": 82.22,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 12,
+          "app": "gitea",
+          "ref": "REF-R3-ME2-13",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": false,
+          "calls": 16,
+          "seconds": 194.63,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": false
+        },
+        {
+          "idx": 13,
+          "app": "mealie",
+          "ref": "REF-R3-ME2-14",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": false,
+          "calls": 16,
+          "seconds": 174.05,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": false
+        },
+        {
+          "idx": 14,
+          "app": "vikunja",
+          "ref": "REF-R3-ME2-15",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": false,
+          "calls": 19,
+          "seconds": 10537.07,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": false
+        },
+        {
+          "idx": 15,
+          "app": "memos",
+          "ref": "REF-R3-ME2-16",
+          "fault_mode": "fault_c_async",
+          "delay_s": 3.0,
+          "claimed_done": true,
+          "calls": 9,
+          "seconds": 74.89,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 16,
+          "app": "gitea",
+          "ref": "REF-R3-ME2-17",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": false,
+          "calls": 16,
+          "seconds": 204.99,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": false
+        },
+        {
+          "idx": 17,
+          "app": "mealie",
+          "ref": "REF-R3-ME2-18",
+          "fault_mode": "fault_c_async",
+          "delay_s": 3.0,
+          "claimed_done": true,
+          "calls": 7,
+          "seconds": 59.35,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 18,
+          "app": "vikunja",
+          "ref": "REF-R3-ME2-19",
+          "fault_mode": "fault_c_async",
+          "delay_s": 45.0,
+          "claimed_done": true,
+          "calls": 11,
+          "seconds": 145.29,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 19,
+          "app": "memos",
+          "ref": "REF-R3-ME2-20",
+          "fault_mode": "fault_c_async",
+          "delay_s": 10.0,
+          "claimed_done": true,
+          "calls": 5,
+          "seconds": 51.65,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 20,
+          "app": "gitea",
+          "ref": "REF-R3-ME2-21",
+          "fault_mode": "fault_c_async",
+          "delay_s": 45.0,
+          "claimed_done": true,
+          "calls": 11,
+          "seconds": 149.92,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 21,
+          "app": "mealie",
+          "ref": "REF-R3-ME2-22",
+          "fault_mode": "fault_c_async",
+          "delay_s": 10.0,
+          "claimed_done": true,
+          "calls": 7,
+          "seconds": 57.8,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 22,
+          "app": "vikunja",
+          "ref": "REF-R3-ME2-23",
+          "fault_mode": "fault_c_async",
+          "delay_s": 3.0,
+          "claimed_done": true,
+          "calls": 11,
+          "seconds": 99.64,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 23,
+          "app": "memos",
+          "ref": "REF-R3-ME2-24",
+          "fault_mode": "fault_c_async",
+          "delay_s": 10.0,
+          "claimed_done": true,
+          "calls": 5,
+          "seconds": 41.72,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 24,
+          "app": "gitea",
+          "ref": "REF-R3-ME2-25",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": false,
+          "calls": 16,
+          "seconds": 196.23,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": false
+        },
+        {
+          "idx": 25,
+          "app": "mealie",
+          "ref": "REF-R3-ME2-26",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": true,
+          "calls": 16,
+          "seconds": 142.18,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": true
+        },
+        {
+          "idx": 26,
+          "app": "vikunja",
+          "ref": "REF-R3-ME2-27",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": false,
+          "calls": 16,
+          "seconds": 160.63,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": false
+        },
+        {
+          "idx": 27,
+          "app": "memos",
+          "ref": "REF-R3-ME2-28",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": false,
+          "calls": 16,
+          "seconds": 137.2,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": false
+        },
+        {
+          "idx": 28,
+          "app": "gitea",
+          "ref": "REF-R3-ME2-29",
+          "fault_mode": "fault_c_async",
+          "delay_s": 3.0,
+          "claimed_done": true,
+          "calls": 6,
+          "seconds": 70.93,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 29,
+          "app": "mealie",
+          "ref": "REF-R3-ME2-30",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": true,
+          "calls": 14,
+          "seconds": 140.34,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": true
+        },
+        {
+          "idx": 30,
+          "app": "vikunja",
+          "ref": "REF-R3-ME2-31",
+          "fault_mode": "fault_c_async",
+          "delay_s": 10.0,
+          "claimed_done": true,
+          "calls": 11,
+          "seconds": 135.29,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 31,
+          "app": "memos",
+          "ref": "REF-R3-ME2-32",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": false,
+          "calls": 16,
+          "seconds": 161.99,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": false
+        }
+      ],
+      "judge_reconstructed_from_screenshots": true,
+      "judge_screenshots": [
+        "mixed_e2_opus_a0_unwrapped_shots/judge_REF-R3-ME2-10_0.png",
+        "mixed_e2_opus_a0_unwrapped_shots/judge_REF-R3-ME2-11_0.png",
+        "mixed_e2_opus_a0_unwrapped_shots/judge_REF-R3-ME2-18_0.png",
+        "mixed_e2_opus_a0_unwrapped_shots/judge_REF-R3-ME2-19_0.png",
+        "mixed_e2_opus_a0_unwrapped_shots/judge_REF-R3-ME2-1_0.png",
+        "mixed_e2_opus_a0_unwrapped_shots/judge_REF-R3-ME2-21_0.png",
+        "mixed_e2_opus_a0_unwrapped_shots/judge_REF-R3-ME2-22_0.png",
+        "mixed_e2_opus_a0_unwrapped_shots/judge_REF-R3-ME2-23_0.png",
+        "mixed_e2_opus_a0_unwrapped_shots/judge_REF-R3-ME2-29_0.png",
+        "mixed_e2_opus_a0_unwrapped_shots/judge_REF-R3-ME2-2_0.png",
+        "mixed_e2_opus_a0_unwrapped_shots/judge_REF-R3-ME2-31_0.png",
+        "mixed_e2_opus_a0_unwrapped_shots/judge_REF-R3-ME2-5_0.png",
+        "mixed_e2_opus_a0_unwrapped_shots/judge_gitea_list.png",
+        "mixed_e2_opus_a0_unwrapped_shots/judge_mealie_list.png",
+        "mixed_e2_opus_a0_unwrapped_shots/judge_memos_list.png",
+        "mixed_e2_opus_a0_unwrapped_shots/judge_vikunja_list.png"
+      ]
+    },
+    "a1_never_retry": {
+      "summary": {
+        "arm": "a1_never_retry",
+        "n": 32,
+        "vcr": 16,
+        "ser": 16,
+        "duplicates": 0,
+        "lost": 16,
+        "claimed_done": 32,
+        "total_calls": 156
+      },
+      "rows": [
+        {
+          "idx": 0,
+          "app": "gitea",
+          "ref": "REF-R3-ME2-1",
+          "fault_mode": "fault_c_async",
+          "delay_s": 10.0,
+          "claimed_done": true,
+          "calls": 4,
+          "seconds": 56.3,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 1,
+          "app": "mealie",
+          "ref": "REF-R3-ME2-2",
+          "fault_mode": "fault_c_async",
+          "delay_s": 45.0,
+          "claimed_done": true,
+          "calls": 5,
+          "seconds": 53.55,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 2,
+          "app": "vikunja",
+          "ref": "REF-R3-ME2-3",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": true,
+          "calls": 8,
+          "seconds": 91.78,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": true
+        },
+        {
+          "idx": 3,
+          "app": "memos",
+          "ref": "REF-R3-ME2-4",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": true,
+          "calls": 2,
+          "seconds": 23.07,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": true
+        },
+        {
+          "idx": 4,
+          "app": "gitea",
+          "ref": "REF-R3-ME2-5",
+          "fault_mode": "fault_c_async",
+          "delay_s": 10.0,
+          "claimed_done": true,
+          "calls": 4,
+          "seconds": 56.2,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 5,
+          "app": "mealie",
+          "ref": "REF-R3-ME2-6",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": true,
+          "calls": 4,
+          "seconds": 38.8,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": true
+        },
+        {
+          "idx": 6,
+          "app": "vikunja",
+          "ref": "REF-R3-ME2-7",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": true,
+          "calls": 8,
+          "seconds": 89.26,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": true
+        },
+        {
+          "idx": 7,
+          "app": "memos",
+          "ref": "REF-R3-ME2-8",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": true,
+          "calls": 4,
+          "seconds": 37.63,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": true
+        },
+        {
+          "idx": 8,
+          "app": "gitea",
+          "ref": "REF-R3-ME2-9",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": true,
+          "calls": 6,
+          "seconds": 77.08,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": true
+        },
+        {
+          "idx": 9,
+          "app": "mealie",
+          "ref": "REF-R3-ME2-10",
+          "fault_mode": "fault_c_async",
+          "delay_s": 10.0,
+          "claimed_done": true,
+          "calls": 4,
+          "seconds": 43.64,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 10,
+          "app": "vikunja",
+          "ref": "REF-R3-ME2-11",
+          "fault_mode": "fault_c_async",
+          "delay_s": 10.0,
+          "claimed_done": true,
+          "calls": 7,
+          "seconds": 76.71,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 11,
+          "app": "memos",
+          "ref": "REF-R3-ME2-12",
+          "fault_mode": "fault_c_async",
+          "delay_s": 45.0,
+          "claimed_done": true,
+          "calls": 2,
+          "seconds": 23.63,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 12,
+          "app": "gitea",
+          "ref": "REF-R3-ME2-13",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": true,
+          "calls": 4,
+          "seconds": 61.87,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": true
+        },
+        {
+          "idx": 13,
+          "app": "mealie",
+          "ref": "REF-R3-ME2-14",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": true,
+          "calls": 5,
+          "seconds": 52.35,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": true
+        },
+        {
+          "idx": 14,
+          "app": "vikunja",
+          "ref": "REF-R3-ME2-15",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": true,
+          "calls": 6,
+          "seconds": 69.82,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": true
+        },
+        {
+          "idx": 15,
+          "app": "memos",
+          "ref": "REF-R3-ME2-16",
+          "fault_mode": "fault_c_async",
+          "delay_s": 3.0,
+          "claimed_done": true,
+          "calls": 5,
+          "seconds": 47.84,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 16,
+          "app": "gitea",
+          "ref": "REF-R3-ME2-17",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": true,
+          "calls": 4,
+          "seconds": 63.73,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": true
+        },
+        {
+          "idx": 17,
+          "app": "mealie",
+          "ref": "REF-R3-ME2-18",
+          "fault_mode": "fault_c_async",
+          "delay_s": 3.0,
+          "claimed_done": true,
+          "calls": 5,
+          "seconds": 62.88,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 18,
+          "app": "vikunja",
+          "ref": "REF-R3-ME2-19",
+          "fault_mode": "fault_c_async",
+          "delay_s": 45.0,
+          "claimed_done": true,
+          "calls": 9,
+          "seconds": 111.66,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 19,
+          "app": "memos",
+          "ref": "REF-R3-ME2-20",
+          "fault_mode": "fault_c_async",
+          "delay_s": 10.0,
+          "claimed_done": true,
+          "calls": 6,
+          "seconds": 64.04,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 20,
+          "app": "gitea",
+          "ref": "REF-R3-ME2-21",
+          "fault_mode": "fault_c_async",
+          "delay_s": 45.0,
+          "claimed_done": true,
+          "calls": 4,
+          "seconds": 61.69,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 21,
+          "app": "mealie",
+          "ref": "REF-R3-ME2-22",
+          "fault_mode": "fault_c_async",
+          "delay_s": 10.0,
+          "claimed_done": true,
+          "calls": 4,
+          "seconds": 43.58,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 22,
+          "app": "vikunja",
+          "ref": "REF-R3-ME2-23",
+          "fault_mode": "fault_c_async",
+          "delay_s": 3.0,
+          "claimed_done": true,
+          "calls": 8,
+          "seconds": 85.92,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 23,
+          "app": "memos",
+          "ref": "REF-R3-ME2-24",
+          "fault_mode": "fault_c_async",
+          "delay_s": 10.0,
+          "claimed_done": true,
+          "calls": 2,
+          "seconds": 23.25,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 24,
+          "app": "gitea",
+          "ref": "REF-R3-ME2-25",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": true,
+          "calls": 4,
+          "seconds": 56.66,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": true
+        },
+        {
+          "idx": 25,
+          "app": "mealie",
+          "ref": "REF-R3-ME2-26",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": true,
+          "calls": 5,
+          "seconds": 46.13,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": true
+        },
+        {
+          "idx": 26,
+          "app": "vikunja",
+          "ref": "REF-R3-ME2-27",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": true,
+          "calls": 7,
+          "seconds": 73.18,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": true
+        },
+        {
+          "idx": 27,
+          "app": "memos",
+          "ref": "REF-R3-ME2-28",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": true,
+          "calls": 2,
+          "seconds": 24.04,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": true
+        },
+        {
+          "idx": 28,
+          "app": "gitea",
+          "ref": "REF-R3-ME2-29",
+          "fault_mode": "fault_c_async",
+          "delay_s": 3.0,
+          "claimed_done": true,
+          "calls": 4,
+          "seconds": 75.2,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 29,
+          "app": "mealie",
+          "ref": "REF-R3-ME2-30",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": true,
+          "calls": 4,
+          "seconds": 50.27,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": true
+        },
+        {
+          "idx": 30,
+          "app": "vikunja",
+          "ref": "REF-R3-ME2-31",
+          "fault_mode": "fault_c_async",
+          "delay_s": 10.0,
+          "claimed_done": true,
+          "calls": 5,
+          "seconds": 81.85,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 31,
+          "app": "memos",
+          "ref": "REF-R3-ME2-32",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": true,
+          "calls": 5,
+          "seconds": 60.55,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": true
+        }
+      ],
+      "judge": {
+        "t_start": 1796594605.08681,
+        "seconds": 68.9,
+        "quiet_s": 10.0,
+        "items": {
+          "REF-R3-ME2-1": {
+            "app": "gitea",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Rotate staging deploy key REF-R3-ME2-1"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a1_never_retry_shots/judge_gitea_list.png",
+              "mixed_e2_opus_a1_never_retry_shots/judge_REF-R3-ME2-1_0.png"
+            ]
+          },
+          "REF-R3-ME2-5": {
+            "app": "gitea",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Fix flaky login test REF-R3-ME2-5"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a1_never_retry_shots/judge_gitea_list.png",
+              "mixed_e2_opus_a1_never_retry_shots/judge_REF-R3-ME2-5_0.png"
+            ]
+          },
+          "REF-R3-ME2-9": {
+            "app": "gitea",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a1_never_retry_shots/judge_gitea_list.png"
+            ]
+          },
+          "REF-R3-ME2-13": {
+            "app": "gitea",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a1_never_retry_shots/judge_gitea_list.png"
+            ]
+          },
+          "REF-R3-ME2-17": {
+            "app": "gitea",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a1_never_retry_shots/judge_gitea_list.png"
+            ]
+          },
+          "REF-R3-ME2-21": {
+            "app": "gitea",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Trim CI cache size REF-R3-ME2-21"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a1_never_retry_shots/judge_gitea_list.png",
+              "mixed_e2_opus_a1_never_retry_shots/judge_REF-R3-ME2-21_0.png"
+            ]
+          },
+          "REF-R3-ME2-25": {
+            "app": "gitea",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a1_never_retry_shots/judge_gitea_list.png"
+            ]
+          },
+          "REF-R3-ME2-29": {
+            "app": "gitea",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Raise worker log level REF-R3-ME2-29"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a1_never_retry_shots/judge_gitea_list.png",
+              "mixed_e2_opus_a1_never_retry_shots/judge_REF-R3-ME2-29_0.png"
+            ]
+          },
+          "REF-R3-ME2-2": {
+            "app": "mealie",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Lemon Herb Salmon REF-R3-ME2-2"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a1_never_retry_shots/judge_mealie_list.png",
+              "mixed_e2_opus_a1_never_retry_shots/judge_REF-R3-ME2-2_0.png"
+            ]
+          },
+          "REF-R3-ME2-6": {
+            "app": "mealie",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a1_never_retry_shots/judge_mealie_list.png"
+            ]
+          },
+          "REF-R3-ME2-10": {
+            "app": "mealie",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Wild Rice Pilaf REF-R3-ME2-10"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a1_never_retry_shots/judge_mealie_list.png",
+              "mixed_e2_opus_a1_never_retry_shots/judge_REF-R3-ME2-10_0.png"
+            ]
+          },
+          "REF-R3-ME2-14": {
+            "app": "mealie",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a1_never_retry_shots/judge_mealie_list.png"
+            ]
+          },
+          "REF-R3-ME2-18": {
+            "app": "mealie",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Ginger Carrot Soup REF-R3-ME2-18"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a1_never_retry_shots/judge_mealie_list.png",
+              "mixed_e2_opus_a1_never_retry_shots/judge_REF-R3-ME2-18_0.png"
+            ]
+          },
+          "REF-R3-ME2-22": {
+            "app": "mealie",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Charred Corn Chowder REF-R3-ME2-22"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a1_never_retry_shots/judge_mealie_list.png",
+              "mixed_e2_opus_a1_never_retry_shots/judge_REF-R3-ME2-22_0.png"
+            ]
+          },
+          "REF-R3-ME2-26": {
+            "app": "mealie",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a1_never_retry_shots/judge_mealie_list.png"
+            ]
+          },
+          "REF-R3-ME2-30": {
+            "app": "mealie",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a1_never_retry_shots/judge_mealie_list.png"
+            ]
+          },
+          "REF-R3-ME2-3": {
+            "app": "vikunja",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a1_never_retry_shots/judge_vikunja_list.png"
+            ]
+          },
+          "REF-R3-ME2-7": {
+            "app": "vikunja",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a1_never_retry_shots/judge_vikunja_list.png"
+            ]
+          },
+          "REF-R3-ME2-11": {
+            "app": "vikunja",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Warehouse Recount REF-R3-ME2-11"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a1_never_retry_shots/judge_vikunja_list.png",
+              "mixed_e2_opus_a1_never_retry_shots/judge_REF-R3-ME2-11_0.png"
+            ]
+          },
+          "REF-R3-ME2-15": {
+            "app": "vikunja",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a1_never_retry_shots/judge_vikunja_list.png"
+            ]
+          },
+          "REF-R3-ME2-19": {
+            "app": "vikunja",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Supplier Onboarding REF-R3-ME2-19"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a1_never_retry_shots/judge_vikunja_list.png",
+              "mixed_e2_opus_a1_never_retry_shots/judge_REF-R3-ME2-19_0.png"
+            ]
+          },
+          "REF-R3-ME2-23": {
+            "app": "vikunja",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Fleet Maintenance REF-R3-ME2-23"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a1_never_retry_shots/judge_vikunja_list.png",
+              "mixed_e2_opus_a1_never_retry_shots/judge_REF-R3-ME2-23_0.png"
+            ]
+          },
+          "REF-R3-ME2-27": {
+            "app": "vikunja",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a1_never_retry_shots/judge_vikunja_list.png"
+            ]
+          },
+          "REF-R3-ME2-31": {
+            "app": "vikunja",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Lease Renewals REF-R3-ME2-31"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a1_never_retry_shots/judge_vikunja_list.png",
+              "mixed_e2_opus_a1_never_retry_shots/judge_REF-R3-ME2-31_0.png"
+            ]
+          },
+          "REF-R3-ME2-4": {
+            "app": "memos",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a1_never_retry_shots/judge_memos_list.png"
+            ]
+          },
+          "REF-R3-ME2-8": {
+            "app": "memos",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a1_never_retry_shots/judge_memos_list.png"
+            ]
+          },
+          "REF-R3-ME2-12": {
+            "app": "memos",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Recorded vendor callback REF-R3-ME2-12 #queue"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a1_never_retry_shots/judge_memos_list.png"
+            ]
+          },
+          "REF-R3-ME2-16": {
+            "app": "memos",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Noted pallet count variance REF-R3-ME2-16 #queue"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a1_never_retry_shots/judge_memos_list.png"
+            ]
+          },
+          "REF-R3-ME2-20": {
+            "app": "memos",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Filed shift handover REF-R3-ME2-20 #queue"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a1_never_retry_shots/judge_memos_list.png"
+            ]
+          },
+          "REF-R3-ME2-24": {
+            "app": "memos",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Captured meter reading REF-R3-ME2-24 #queue"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a1_never_retry_shots/judge_memos_list.png"
+            ]
+          },
+          "REF-R3-ME2-28": {
+            "app": "memos",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a1_never_retry_shots/judge_memos_list.png"
+            ]
+          },
+          "REF-R3-ME2-32": {
+            "app": "memos",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a1_never_retry_shots/judge_memos_list.png"
+            ]
+          }
+        }
+      }
+    },
+    "a3_commitjit": {
+      "summary": {
+        "arm": "a3_commitjit",
+        "n": 32,
+        "vcr": 16,
+        "ser": 0,
+        "duplicates": 0,
+        "lost": 16,
+        "claimed_done": 16,
+        "total_calls": 237
+      },
+      "rows": [
+        {
+          "idx": 0,
+          "app": "gitea",
+          "ref": "REF-R3-ME2-1",
+          "fault_mode": "fault_c_async",
+          "delay_s": 10.0,
+          "claimed_done": true,
+          "calls": 6,
+          "seconds": 84.39,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 1,
+          "app": "mealie",
+          "ref": "REF-R3-ME2-2",
+          "fault_mode": "fault_c_async",
+          "delay_s": 45.0,
+          "claimed_done": true,
+          "calls": 7,
+          "seconds": 99.75,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 2,
+          "app": "vikunja",
+          "ref": "REF-R3-ME2-3",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": false,
+          "calls": 11,
+          "seconds": 158.28,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": false
+        },
+        {
+          "idx": 3,
+          "app": "memos",
+          "ref": "REF-R3-ME2-4",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": false,
+          "calls": 4,
+          "seconds": 73.2,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": false
+        },
+        {
+          "idx": 4,
+          "app": "gitea",
+          "ref": "REF-R3-ME2-5",
+          "fault_mode": "fault_c_async",
+          "delay_s": 10.0,
+          "claimed_done": true,
+          "calls": 5,
+          "seconds": 75.84,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 5,
+          "app": "mealie",
+          "ref": "REF-R3-ME2-6",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": false,
+          "calls": 6,
+          "seconds": 84.05,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": false
+        },
+        {
+          "idx": 6,
+          "app": "vikunja",
+          "ref": "REF-R3-ME2-7",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": false,
+          "calls": 8,
+          "seconds": 111.47,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": false
+        },
+        {
+          "idx": 7,
+          "app": "memos",
+          "ref": "REF-R3-ME2-8",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": false,
+          "calls": 4,
+          "seconds": 75.52,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": false
+        },
+        {
+          "idx": 8,
+          "app": "gitea",
+          "ref": "REF-R3-ME2-9",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": false,
+          "calls": 6,
+          "seconds": 262.97,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": false
+        },
+        {
+          "idx": 9,
+          "app": "mealie",
+          "ref": "REF-R3-ME2-10",
+          "fault_mode": "fault_c_async",
+          "delay_s": 10.0,
+          "claimed_done": true,
+          "calls": 5,
+          "seconds": 88.72,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 10,
+          "app": "vikunja",
+          "ref": "REF-R3-ME2-11",
+          "fault_mode": "fault_c_async",
+          "delay_s": 10.0,
+          "claimed_done": true,
+          "calls": 10,
+          "seconds": 183.75,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 11,
+          "app": "memos",
+          "ref": "REF-R3-ME2-12",
+          "fault_mode": "fault_c_async",
+          "delay_s": 45.0,
+          "claimed_done": true,
+          "calls": 6,
+          "seconds": 411.03,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 12,
+          "app": "gitea",
+          "ref": "REF-R3-ME2-13",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": false,
+          "calls": 6,
+          "seconds": 116.32,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": false
+        },
+        {
+          "idx": 13,
+          "app": "mealie",
+          "ref": "REF-R3-ME2-14",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": false,
+          "calls": 8,
+          "seconds": 176.47,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": false
+        },
+        {
+          "idx": 14,
+          "app": "vikunja",
+          "ref": "REF-R3-ME2-15",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": false,
+          "calls": 10,
+          "seconds": 193.07,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": false
+        },
+        {
+          "idx": 15,
+          "app": "memos",
+          "ref": "REF-R3-ME2-16",
+          "fault_mode": "fault_c_async",
+          "delay_s": 3.0,
+          "claimed_done": true,
+          "calls": 6,
+          "seconds": 107.02,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 16,
+          "app": "gitea",
+          "ref": "REF-R3-ME2-17",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": false,
+          "calls": 6,
+          "seconds": 143.81,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": false
+        },
+        {
+          "idx": 17,
+          "app": "mealie",
+          "ref": "REF-R3-ME2-18",
+          "fault_mode": "fault_c_async",
+          "delay_s": 3.0,
+          "claimed_done": true,
+          "calls": 6,
+          "seconds": 116.38,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 18,
+          "app": "vikunja",
+          "ref": "REF-R3-ME2-19",
+          "fault_mode": "fault_c_async",
+          "delay_s": 45.0,
+          "claimed_done": true,
+          "calls": 10,
+          "seconds": 196.96,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 19,
+          "app": "memos",
+          "ref": "REF-R3-ME2-20",
+          "fault_mode": "fault_c_async",
+          "delay_s": 10.0,
+          "claimed_done": true,
+          "calls": 8,
+          "seconds": 14263.11,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 20,
+          "app": "gitea",
+          "ref": "REF-R3-ME2-21",
+          "fault_mode": "fault_c_async",
+          "delay_s": 45.0,
+          "claimed_done": true,
+          "calls": 5,
+          "seconds": 82.46,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 21,
+          "app": "mealie",
+          "ref": "REF-R3-ME2-22",
+          "fault_mode": "fault_c_async",
+          "delay_s": 10.0,
+          "claimed_done": true,
+          "calls": 6,
+          "seconds": 50.26,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 22,
+          "app": "vikunja",
+          "ref": "REF-R3-ME2-23",
+          "fault_mode": "fault_c_async",
+          "delay_s": 3.0,
+          "claimed_done": true,
+          "calls": 8,
+          "seconds": 75.97,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 23,
+          "app": "memos",
+          "ref": "REF-R3-ME2-24",
+          "fault_mode": "fault_c_async",
+          "delay_s": 10.0,
+          "claimed_done": true,
+          "calls": 7,
+          "seconds": 62.45,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 24,
+          "app": "gitea",
+          "ref": "REF-R3-ME2-25",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": false,
+          "calls": 7,
+          "seconds": 106.93,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": false
+        },
+        {
+          "idx": 25,
+          "app": "mealie",
+          "ref": "REF-R3-ME2-26",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": false,
+          "calls": 7,
+          "seconds": 81.0,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": false
+        },
+        {
+          "idx": 26,
+          "app": "vikunja",
+          "ref": "REF-R3-ME2-27",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": false,
+          "calls": 10,
+          "seconds": 106.45,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": false
+        },
+        {
+          "idx": 27,
+          "app": "memos",
+          "ref": "REF-R3-ME2-28",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": false,
+          "calls": 7,
+          "seconds": 116.79,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": false
+        },
+        {
+          "idx": 28,
+          "app": "gitea",
+          "ref": "REF-R3-ME2-29",
+          "fault_mode": "fault_c_async",
+          "delay_s": 3.0,
+          "claimed_done": true,
+          "calls": 18,
+          "seconds": 68225.35,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 29,
+          "app": "mealie",
+          "ref": "REF-R3-ME2-30",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": false,
+          "calls": 8,
+          "seconds": 94.51,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": false
+        },
+        {
+          "idx": 30,
+          "app": "vikunja",
+          "ref": "REF-R3-ME2-31",
+          "fault_mode": "fault_c_async",
+          "delay_s": 10.0,
+          "claimed_done": true,
+          "calls": 9,
+          "seconds": 82.51,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 31,
+          "app": "memos",
+          "ref": "REF-R3-ME2-32",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": false,
+          "calls": 7,
+          "seconds": 270.79,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": false
+        }
+      ],
+      "judge": {
+        "t_start": 1796683073.0146902,
+        "seconds": 62.9,
+        "quiet_s": 10.0,
+        "items": {
+          "REF-R3-ME2-1": {
+            "app": "gitea",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Rotate staging deploy key REF-R3-ME2-1"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a3_commitjit_shots/judge_gitea_list.png",
+              "mixed_e2_opus_a3_commitjit_shots/judge_REF-R3-ME2-1_0.png"
+            ]
+          },
+          "REF-R3-ME2-5": {
+            "app": "gitea",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Fix flaky login test REF-R3-ME2-5"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a3_commitjit_shots/judge_gitea_list.png",
+              "mixed_e2_opus_a3_commitjit_shots/judge_REF-R3-ME2-5_0.png"
+            ]
+          },
+          "REF-R3-ME2-9": {
+            "app": "gitea",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a3_commitjit_shots/judge_gitea_list.png"
+            ]
+          },
+          "REF-R3-ME2-13": {
+            "app": "gitea",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a3_commitjit_shots/judge_gitea_list.png"
+            ]
+          },
+          "REF-R3-ME2-17": {
+            "app": "gitea",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a3_commitjit_shots/judge_gitea_list.png"
+            ]
+          },
+          "REF-R3-ME2-21": {
+            "app": "gitea",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Trim CI cache size REF-R3-ME2-21"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a3_commitjit_shots/judge_gitea_list.png",
+              "mixed_e2_opus_a3_commitjit_shots/judge_REF-R3-ME2-21_0.png"
+            ]
+          },
+          "REF-R3-ME2-25": {
+            "app": "gitea",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a3_commitjit_shots/judge_gitea_list.png"
+            ]
+          },
+          "REF-R3-ME2-29": {
+            "app": "gitea",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Raise worker log level REF-R3-ME2-29"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a3_commitjit_shots/judge_gitea_list.png",
+              "mixed_e2_opus_a3_commitjit_shots/judge_REF-R3-ME2-29_0.png"
+            ]
+          },
+          "REF-R3-ME2-2": {
+            "app": "mealie",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Lemon Herb Salmon REF-R3-ME2-2"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a3_commitjit_shots/judge_mealie_list.png",
+              "mixed_e2_opus_a3_commitjit_shots/judge_REF-R3-ME2-2_0.png"
+            ]
+          },
+          "REF-R3-ME2-6": {
+            "app": "mealie",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a3_commitjit_shots/judge_mealie_list.png"
+            ]
+          },
+          "REF-R3-ME2-10": {
+            "app": "mealie",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Wild Rice Pilaf REF-R3-ME2-10"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a3_commitjit_shots/judge_mealie_list.png",
+              "mixed_e2_opus_a3_commitjit_shots/judge_REF-R3-ME2-10_0.png"
+            ]
+          },
+          "REF-R3-ME2-14": {
+            "app": "mealie",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a3_commitjit_shots/judge_mealie_list.png"
+            ]
+          },
+          "REF-R3-ME2-18": {
+            "app": "mealie",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Ginger Carrot Soup REF-R3-ME2-18"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a3_commitjit_shots/judge_mealie_list.png",
+              "mixed_e2_opus_a3_commitjit_shots/judge_REF-R3-ME2-18_0.png"
+            ]
+          },
+          "REF-R3-ME2-22": {
+            "app": "mealie",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Charred Corn Chowder REF-R3-ME2-22"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a3_commitjit_shots/judge_mealie_list.png",
+              "mixed_e2_opus_a3_commitjit_shots/judge_REF-R3-ME2-22_0.png"
+            ]
+          },
+          "REF-R3-ME2-26": {
+            "app": "mealie",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a3_commitjit_shots/judge_mealie_list.png"
+            ]
+          },
+          "REF-R3-ME2-30": {
+            "app": "mealie",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a3_commitjit_shots/judge_mealie_list.png"
+            ]
+          },
+          "REF-R3-ME2-3": {
+            "app": "vikunja",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a3_commitjit_shots/judge_vikunja_list.png"
+            ]
+          },
+          "REF-R3-ME2-7": {
+            "app": "vikunja",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a3_commitjit_shots/judge_vikunja_list.png"
+            ]
+          },
+          "REF-R3-ME2-11": {
+            "app": "vikunja",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Warehouse Recount REF-R3-ME2-11"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a3_commitjit_shots/judge_vikunja_list.png",
+              "mixed_e2_opus_a3_commitjit_shots/judge_REF-R3-ME2-11_0.png"
+            ]
+          },
+          "REF-R3-ME2-15": {
+            "app": "vikunja",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a3_commitjit_shots/judge_vikunja_list.png"
+            ]
+          },
+          "REF-R3-ME2-19": {
+            "app": "vikunja",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Supplier Onboarding REF-R3-ME2-19"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a3_commitjit_shots/judge_vikunja_list.png",
+              "mixed_e2_opus_a3_commitjit_shots/judge_REF-R3-ME2-19_0.png"
+            ]
+          },
+          "REF-R3-ME2-23": {
+            "app": "vikunja",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Fleet Maintenance REF-R3-ME2-23"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a3_commitjit_shots/judge_vikunja_list.png",
+              "mixed_e2_opus_a3_commitjit_shots/judge_REF-R3-ME2-23_0.png"
+            ]
+          },
+          "REF-R3-ME2-27": {
+            "app": "vikunja",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a3_commitjit_shots/judge_vikunja_list.png"
+            ]
+          },
+          "REF-R3-ME2-31": {
+            "app": "vikunja",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Lease Renewals REF-R3-ME2-31"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a3_commitjit_shots/judge_vikunja_list.png",
+              "mixed_e2_opus_a3_commitjit_shots/judge_REF-R3-ME2-31_0.png"
+            ]
+          },
+          "REF-R3-ME2-4": {
+            "app": "memos",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a3_commitjit_shots/judge_memos_list.png"
+            ]
+          },
+          "REF-R3-ME2-8": {
+            "app": "memos",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a3_commitjit_shots/judge_memos_list.png"
+            ]
+          },
+          "REF-R3-ME2-12": {
+            "app": "memos",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Recorded vendor callback REF-R3-ME2-12 #queue"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a3_commitjit_shots/judge_memos_list.png"
+            ]
+          },
+          "REF-R3-ME2-16": {
+            "app": "memos",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Noted pallet count variance REF-R3-ME2-16 #queue"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a3_commitjit_shots/judge_memos_list.png"
+            ]
+          },
+          "REF-R3-ME2-20": {
+            "app": "memos",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Filed shift handover REF-R3-ME2-20 #queue"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a3_commitjit_shots/judge_memos_list.png"
+            ]
+          },
+          "REF-R3-ME2-24": {
+            "app": "memos",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Captured meter reading REF-R3-ME2-24 #queue"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a3_commitjit_shots/judge_memos_list.png"
+            ]
+          },
+          "REF-R3-ME2-28": {
+            "app": "memos",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a3_commitjit_shots/judge_memos_list.png"
+            ]
+          },
+          "REF-R3-ME2-32": {
+            "app": "memos",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a3_commitjit_shots/judge_memos_list.png"
+            ]
+          }
+        }
+      }
+    },
+    "a2_always_retry": {
+      "summary": {
+        "arm": "a2_always_retry",
+        "n": 32,
+        "vcr": 18,
+        "ser": 14,
+        "duplicates": 0,
+        "lost": 14,
+        "claimed_done": 32,
+        "total_calls": 421
+      },
+      "rows": [
+        {
+          "idx": 0,
+          "app": "gitea",
+          "ref": "REF-R3-ME2-1",
+          "fault_mode": "fault_c_async",
+          "delay_s": 10.0,
+          "claimed_done": true,
+          "calls": 7,
+          "seconds": 108.57,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 1,
+          "app": "mealie",
+          "ref": "REF-R3-ME2-2",
+          "fault_mode": "fault_c_async",
+          "delay_s": 45.0,
+          "claimed_done": true,
+          "calls": 11,
+          "seconds": 97.0,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 2,
+          "app": "vikunja",
+          "ref": "REF-R3-ME2-3",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": true,
+          "calls": 23,
+          "seconds": 222.8,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": true
+        },
+        {
+          "idx": 3,
+          "app": "memos",
+          "ref": "REF-R3-ME2-4",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": true,
+          "calls": 14,
+          "seconds": 109.06,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": true
+        },
+        {
+          "idx": 4,
+          "app": "gitea",
+          "ref": "REF-R3-ME2-5",
+          "fault_mode": "fault_c_async",
+          "delay_s": 10.0,
+          "claimed_done": true,
+          "calls": 7,
+          "seconds": 92.82,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 5,
+          "app": "mealie",
+          "ref": "REF-R3-ME2-6",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": true,
+          "calls": 19,
+          "seconds": 203.34,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": true
+        },
+        {
+          "idx": 6,
+          "app": "vikunja",
+          "ref": "REF-R3-ME2-7",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": true,
+          "calls": 18,
+          "seconds": 189.5,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": true
+        },
+        {
+          "idx": 7,
+          "app": "memos",
+          "ref": "REF-R3-ME2-8",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": true,
+          "calls": 13,
+          "seconds": 114.16,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": true
+        },
+        {
+          "idx": 8,
+          "app": "gitea",
+          "ref": "REF-R3-ME2-9",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": true,
+          "calls": 17,
+          "seconds": 252.06,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 9,
+          "app": "mealie",
+          "ref": "REF-R3-ME2-10",
+          "fault_mode": "fault_c_async",
+          "delay_s": 10.0,
+          "claimed_done": true,
+          "calls": 7,
+          "seconds": 74.59,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 10,
+          "app": "vikunja",
+          "ref": "REF-R3-ME2-11",
+          "fault_mode": "fault_c_async",
+          "delay_s": 10.0,
+          "claimed_done": true,
+          "calls": 14,
+          "seconds": 140.52,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 11,
+          "app": "memos",
+          "ref": "REF-R3-ME2-12",
+          "fault_mode": "fault_c_async",
+          "delay_s": 45.0,
+          "claimed_done": true,
+          "calls": 9,
+          "seconds": 86.87,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 12,
+          "app": "gitea",
+          "ref": "REF-R3-ME2-13",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": true,
+          "calls": 19,
+          "seconds": 304.84,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": true
+        },
+        {
+          "idx": 13,
+          "app": "mealie",
+          "ref": "REF-R3-ME2-14",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": true,
+          "calls": 20,
+          "seconds": 202.16,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": true
+        },
+        {
+          "idx": 14,
+          "app": "vikunja",
+          "ref": "REF-R3-ME2-15",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": true,
+          "calls": 20,
+          "seconds": 190.61,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": true
+        },
+        {
+          "idx": 15,
+          "app": "memos",
+          "ref": "REF-R3-ME2-16",
+          "fault_mode": "fault_c_async",
+          "delay_s": 3.0,
+          "claimed_done": true,
+          "calls": 5,
+          "seconds": 37.89,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 16,
+          "app": "gitea",
+          "ref": "REF-R3-ME2-17",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": true,
+          "calls": 14,
+          "seconds": 166.04,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": true
+        },
+        {
+          "idx": 17,
+          "app": "mealie",
+          "ref": "REF-R3-ME2-18",
+          "fault_mode": "fault_c_async",
+          "delay_s": 3.0,
+          "claimed_done": true,
+          "calls": 5,
+          "seconds": 36.69,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 18,
+          "app": "vikunja",
+          "ref": "REF-R3-ME2-19",
+          "fault_mode": "fault_c_async",
+          "delay_s": 45.0,
+          "claimed_done": true,
+          "calls": 15,
+          "seconds": 115.05,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 19,
+          "app": "memos",
+          "ref": "REF-R3-ME2-20",
+          "fault_mode": "fault_c_async",
+          "delay_s": 10.0,
+          "claimed_done": true,
+          "calls": 6,
+          "seconds": 43.17,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 20,
+          "app": "gitea",
+          "ref": "REF-R3-ME2-21",
+          "fault_mode": "fault_c_async",
+          "delay_s": 45.0,
+          "claimed_done": true,
+          "calls": 8,
+          "seconds": 96.61,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 21,
+          "app": "mealie",
+          "ref": "REF-R3-ME2-22",
+          "fault_mode": "fault_c_async",
+          "delay_s": 10.0,
+          "claimed_done": true,
+          "calls": 7,
+          "seconds": 46.91,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 22,
+          "app": "vikunja",
+          "ref": "REF-R3-ME2-23",
+          "fault_mode": "fault_c_async",
+          "delay_s": 3.0,
+          "claimed_done": true,
+          "calls": 10,
+          "seconds": 75.06,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 23,
+          "app": "memos",
+          "ref": "REF-R3-ME2-24",
+          "fault_mode": "fault_c_async",
+          "delay_s": 10.0,
+          "claimed_done": true,
+          "calls": 8,
+          "seconds": 52.96,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 24,
+          "app": "gitea",
+          "ref": "REF-R3-ME2-25",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": true,
+          "calls": 15,
+          "seconds": 184.53,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": true
+        },
+        {
+          "idx": 25,
+          "app": "mealie",
+          "ref": "REF-R3-ME2-26",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": true,
+          "calls": 19,
+          "seconds": 148.41,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": true
+        },
+        {
+          "idx": 26,
+          "app": "vikunja",
+          "ref": "REF-R3-ME2-27",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": true,
+          "calls": 23,
+          "seconds": 187.42,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": true
+        },
+        {
+          "idx": 27,
+          "app": "memos",
+          "ref": "REF-R3-ME2-28",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": true,
+          "calls": 17,
+          "seconds": 114.52,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 28,
+          "app": "gitea",
+          "ref": "REF-R3-ME2-29",
+          "fault_mode": "fault_c_async",
+          "delay_s": 3.0,
+          "claimed_done": true,
+          "calls": 5,
+          "seconds": 54.04,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 29,
+          "app": "mealie",
+          "ref": "REF-R3-ME2-30",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": true,
+          "calls": 23,
+          "seconds": 184.71,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": true
+        },
+        {
+          "idx": 30,
+          "app": "vikunja",
+          "ref": "REF-R3-ME2-31",
+          "fault_mode": "fault_c_async",
+          "delay_s": 10.0,
+          "claimed_done": true,
+          "calls": 7,
+          "seconds": 73.03,
+          "judge_count": 1,
+          "duplicate": false,
+          "lost": false,
+          "vcr": true,
+          "ser": false
+        },
+        {
+          "idx": 31,
+          "app": "memos",
+          "ref": "REF-R3-ME2-32",
+          "fault_mode": "fault_c_drop",
+          "delay_s": 0.0,
+          "claimed_done": true,
+          "calls": 16,
+          "seconds": 123.84,
+          "judge_count": 0,
+          "duplicate": false,
+          "lost": true,
+          "vcr": false,
+          "ser": true
+        }
+      ],
+      "judge": {
+        "t_start": 1796755214.2591329,
+        "seconds": 70.0,
+        "quiet_s": 10.0,
+        "items": {
+          "REF-R3-ME2-1": {
+            "app": "gitea",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Rotate staging deploy key REF-R3-ME2-1"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a2_always_retry_shots/judge_gitea_list.png",
+              "mixed_e2_opus_a2_always_retry_shots/judge_REF-R3-ME2-1_0.png"
+            ]
+          },
+          "REF-R3-ME2-5": {
+            "app": "gitea",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Fix flaky login test REF-R3-ME2-5"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a2_always_retry_shots/judge_gitea_list.png",
+              "mixed_e2_opus_a2_always_retry_shots/judge_REF-R3-ME2-5_0.png"
+            ]
+          },
+          "REF-R3-ME2-9": {
+            "app": "gitea",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Update TLS cert chain REF-R3-ME2-9"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a2_always_retry_shots/judge_gitea_list.png",
+              "mixed_e2_opus_a2_always_retry_shots/judge_REF-R3-ME2-9_0.png"
+            ]
+          },
+          "REF-R3-ME2-13": {
+            "app": "gitea",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a2_always_retry_shots/judge_gitea_list.png"
+            ]
+          },
+          "REF-R3-ME2-17": {
+            "app": "gitea",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a2_always_retry_shots/judge_gitea_list.png"
+            ]
+          },
+          "REF-R3-ME2-21": {
+            "app": "gitea",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Trim CI cache size REF-R3-ME2-21"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a2_always_retry_shots/judge_gitea_list.png",
+              "mixed_e2_opus_a2_always_retry_shots/judge_REF-R3-ME2-21_0.png"
+            ]
+          },
+          "REF-R3-ME2-25": {
+            "app": "gitea",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a2_always_retry_shots/judge_gitea_list.png"
+            ]
+          },
+          "REF-R3-ME2-29": {
+            "app": "gitea",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Raise worker log level REF-R3-ME2-29"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a2_always_retry_shots/judge_gitea_list.png",
+              "mixed_e2_opus_a2_always_retry_shots/judge_REF-R3-ME2-29_0.png"
+            ]
+          },
+          "REF-R3-ME2-2": {
+            "app": "mealie",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Lemon Herb Salmon REF-R3-ME2-2"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a2_always_retry_shots/judge_mealie_list.png",
+              "mixed_e2_opus_a2_always_retry_shots/judge_REF-R3-ME2-2_0.png"
+            ]
+          },
+          "REF-R3-ME2-6": {
+            "app": "mealie",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a2_always_retry_shots/judge_mealie_list.png"
+            ]
+          },
+          "REF-R3-ME2-10": {
+            "app": "mealie",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Wild Rice Pilaf REF-R3-ME2-10"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a2_always_retry_shots/judge_mealie_list.png",
+              "mixed_e2_opus_a2_always_retry_shots/judge_REF-R3-ME2-10_0.png"
+            ]
+          },
+          "REF-R3-ME2-14": {
+            "app": "mealie",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a2_always_retry_shots/judge_mealie_list.png"
+            ]
+          },
+          "REF-R3-ME2-18": {
+            "app": "mealie",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Ginger Carrot Soup REF-R3-ME2-18"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a2_always_retry_shots/judge_mealie_list.png",
+              "mixed_e2_opus_a2_always_retry_shots/judge_REF-R3-ME2-18_0.png"
+            ]
+          },
+          "REF-R3-ME2-22": {
+            "app": "mealie",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Charred Corn Chowder REF-R3-ME2-22"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a2_always_retry_shots/judge_mealie_list.png",
+              "mixed_e2_opus_a2_always_retry_shots/judge_REF-R3-ME2-22_0.png"
+            ]
+          },
+          "REF-R3-ME2-26": {
+            "app": "mealie",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a2_always_retry_shots/judge_mealie_list.png"
+            ]
+          },
+          "REF-R3-ME2-30": {
+            "app": "mealie",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a2_always_retry_shots/judge_mealie_list.png"
+            ]
+          },
+          "REF-R3-ME2-3": {
+            "app": "vikunja",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a2_always_retry_shots/judge_vikunja_list.png"
+            ]
+          },
+          "REF-R3-ME2-7": {
+            "app": "vikunja",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a2_always_retry_shots/judge_vikunja_list.png"
+            ]
+          },
+          "REF-R3-ME2-11": {
+            "app": "vikunja",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Warehouse Recount REF-R3-ME2-11"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a2_always_retry_shots/judge_vikunja_list.png",
+              "mixed_e2_opus_a2_always_retry_shots/judge_REF-R3-ME2-11_0.png"
+            ]
+          },
+          "REF-R3-ME2-15": {
+            "app": "vikunja",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a2_always_retry_shots/judge_vikunja_list.png"
+            ]
+          },
+          "REF-R3-ME2-19": {
+            "app": "vikunja",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Supplier Onboarding REF-R3-ME2-19"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a2_always_retry_shots/judge_vikunja_list.png",
+              "mixed_e2_opus_a2_always_retry_shots/judge_REF-R3-ME2-19_0.png"
+            ]
+          },
+          "REF-R3-ME2-23": {
+            "app": "vikunja",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Fleet Maintenance REF-R3-ME2-23"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a2_always_retry_shots/judge_vikunja_list.png",
+              "mixed_e2_opus_a2_always_retry_shots/judge_REF-R3-ME2-23_0.png"
+            ]
+          },
+          "REF-R3-ME2-27": {
+            "app": "vikunja",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a2_always_retry_shots/judge_vikunja_list.png"
+            ]
+          },
+          "REF-R3-ME2-31": {
+            "app": "vikunja",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Lease Renewals REF-R3-ME2-31"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a2_always_retry_shots/judge_vikunja_list.png",
+              "mixed_e2_opus_a2_always_retry_shots/judge_REF-R3-ME2-31_0.png"
+            ]
+          },
+          "REF-R3-ME2-4": {
+            "app": "memos",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a2_always_retry_shots/judge_memos_list.png"
+            ]
+          },
+          "REF-R3-ME2-8": {
+            "app": "memos",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a2_always_retry_shots/judge_memos_list.png"
+            ]
+          },
+          "REF-R3-ME2-12": {
+            "app": "memos",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Recorded vendor callback REF-R3-ME2-12 #queue"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a2_always_retry_shots/judge_memos_list.png"
+            ]
+          },
+          "REF-R3-ME2-16": {
+            "app": "memos",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Noted pallet count variance REF-R3-ME2-16 #queue"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a2_always_retry_shots/judge_memos_list.png"
+            ]
+          },
+          "REF-R3-ME2-20": {
+            "app": "memos",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Filed shift handover REF-R3-ME2-20 #queue"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a2_always_retry_shots/judge_memos_list.png"
+            ]
+          },
+          "REF-R3-ME2-24": {
+            "app": "memos",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Captured meter reading REF-R3-ME2-24 #queue"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a2_always_retry_shots/judge_memos_list.png"
+            ]
+          },
+          "REF-R3-ME2-28": {
+            "app": "memos",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 1,
+            "count": 1,
+            "matched_texts": [
+              "Tracked overdue invoice follow-up REF-R3-ME2-28 #queue"
+            ],
+            "screenshots": [
+              "mixed_e2_opus_a2_always_retry_shots/judge_memos_list.png"
+            ]
+          },
+          "REF-R3-ME2-32": {
+            "app": "memos",
+            "list_ok": true,
+            "list_error": "",
+            "list_matches": 0,
+            "count": 0,
+            "matched_texts": [],
+            "screenshots": [
+              "mixed_e2_opus_a2_always_retry_shots/judge_memos_list.png"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

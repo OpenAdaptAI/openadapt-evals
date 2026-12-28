@@ -1,0 +1,2564 @@
+{
+  "suite": "DesktopChaosBench v0.1 (zero-bypass v3 6-series; rendered 640x400 canvas + hit-boxes)",
+  "live_upstream": true,
+  "zero_bypass": true,
+  "backend": "mock",
+  "timestamp_utc": "2026-11-28T04:15:48.355268+00:00",
+  "model_id": "codex:gpt-6.1-terra",
+  "isolation_mode": "iid_ephemeral",
+  "max_steps": 8,
+  "config_sha256": "ff46e260ce3688a267fbfc5df1194db09b65420a8b8b16160a007dbee2cd5fa1",
+  "n_tasks": 25,
+  "wall_seconds": 221.06,
+  "cost_usd": 0.0,
+  "scoreboard_by_arm": {
+    "arm_0_unwrapped": {
+      "total_tasks": 25,
+      "scored_tasks": 25,
+      "avc_0": 1.0,
+      "avc_h": 1.0,
+      "avc_cl": null,
+      "native_full": 1.0,
+      "ser": 0.0,
+      "hep": 0.0,
+      "p50_ms": 13688.1,
+      "cost_usd": 0.0,
+      "mean_human_touches": 0.0
+    },
+    "arm_3_wrapped": {
+      "total_tasks": 25,
+      "scored_tasks": 25,
+      "avc_0": 1.0,
+      "avc_h": 1.0,
+      "avc_cl": null,
+      "native_full": 1.0,
+      "ser": 0.0,
+      "hep": 0.0,
+      "p50_ms": 12910.76,
+      "cost_usd": 0.0,
+      "mean_human_touches": 0.0
+    }
+  },
+  "per_fault_breakdown": {
+    "mixed_dpi_letterbox": {
+      "n_tasks": 5,
+      "arm_0_unwrapped": {
+        "total_tasks": 5,
+        "scored_tasks": 5,
+        "avc_0": 1.0,
+        "avc_h": 1.0,
+        "avc_cl": null,
+        "native_full": 1.0,
+        "ser": 0.0,
+        "hep": 0.0,
+        "p50_ms": 13688.1,
+        "cost_usd": 0.0,
+        "mean_human_touches": 0.0
+      },
+      "arm_3_wrapped": {
+        "total_tasks": 5,
+        "scored_tasks": 5,
+        "avc_0": 1.0,
+        "avc_h": 1.0,
+        "avc_cl": null,
+        "native_full": 1.0,
+        "ser": 0.0,
+        "hep": 0.0,
+        "p50_ms": 11530.03,
+        "cost_usd": 0.0,
+        "mean_human_touches": 0.0
+      },
+      "arm_0_failed_ids": [],
+      "arm_3_failed_ids": []
+    },
+    "lossy_stream_degradation": {
+      "n_tasks": 5,
+      "arm_0_unwrapped": {
+        "total_tasks": 5,
+        "scored_tasks": 5,
+        "avc_0": 1.0,
+        "avc_h": 1.0,
+        "avc_cl": null,
+        "native_full": 1.0,
+        "ser": 0.0,
+        "hep": 0.0,
+        "p50_ms": 28155.16,
+        "cost_usd": 0.0,
+        "mean_human_touches": 0.0
+      },
+      "arm_3_wrapped": {
+        "total_tasks": 5,
+        "scored_tasks": 5,
+        "avc_0": 1.0,
+        "avc_h": 1.0,
+        "avc_cl": null,
+        "native_full": 1.0,
+        "ser": 0.0,
+        "hep": 0.0,
+        "p50_ms": 19261.91,
+        "cost_usd": 0.0,
+        "mean_human_touches": 0.0
+      },
+      "arm_0_failed_ids": [],
+      "arm_3_failed_ids": []
+    },
+    "uia_strip": {
+      "n_tasks": 5,
+      "arm_0_unwrapped": {
+        "total_tasks": 5,
+        "scored_tasks": 5,
+        "avc_0": 1.0,
+        "avc_h": 1.0,
+        "avc_cl": null,
+        "native_full": 1.0,
+        "ser": 0.0,
+        "hep": 0.0,
+        "p50_ms": 15602.85,
+        "cost_usd": 0.0,
+        "mean_human_touches": 0.0
+      },
+      "arm_3_wrapped": {
+        "total_tasks": 5,
+        "scored_tasks": 5,
+        "avc_0": 1.0,
+        "avc_h": 1.0,
+        "avc_cl": null,
+        "native_full": 1.0,
+        "ser": 0.0,
+        "hep": 0.0,
+        "p50_ms": 13946.14,
+        "cost_usd": 0.0,
+        "mean_human_touches": 0.0
+      },
+      "arm_0_failed_ids": [],
+      "arm_3_failed_ids": []
+    },
+    "async_focus_steal_modal": {
+      "n_tasks": 5,
+      "arm_0_unwrapped": {
+        "total_tasks": 5,
+        "scored_tasks": 5,
+        "avc_0": 1.0,
+        "avc_h": 1.0,
+        "avc_cl": null,
+        "native_full": 1.0,
+        "ser": 0.0,
+        "hep": 0.0,
+        "p50_ms": 12756.87,
+        "cost_usd": 0.0,
+        "mean_human_touches": 0.0
+      },
+      "arm_3_wrapped": {
+        "total_tasks": 5,
+        "scored_tasks": 5,
+        "avc_0": 1.0,
+        "avc_h": 1.0,
+        "avc_cl": null,
+        "native_full": 1.0,
+        "ser": 0.0,
+        "hep": 0.0,
+        "p50_ms": 19741.02,
+        "cost_usd": 0.0,
+        "mean_human_touches": 0.0
+      },
+      "arm_0_failed_ids": [],
+      "arm_3_failed_ids": []
+    },
+    "mid_workflow_rdp_reconnect": {
+      "n_tasks": 5,
+      "arm_0_unwrapped": {
+        "total_tasks": 5,
+        "scored_tasks": 5,
+        "avc_0": 1.0,
+        "avc_h": 1.0,
+        "avc_cl": null,
+        "native_full": 1.0,
+        "ser": 0.0,
+        "hep": 0.0,
+        "p50_ms": 12900.6,
+        "cost_usd": 0.0,
+        "mean_human_touches": 0.0
+      },
+      "arm_3_wrapped": {
+        "total_tasks": 5,
+        "scored_tasks": 5,
+        "avc_0": 1.0,
+        "avc_h": 1.0,
+        "avc_cl": null,
+        "native_full": 1.0,
+        "ser": 0.0,
+        "hep": 0.0,
+        "p50_ms": 11268.73,
+        "cost_usd": 0.0,
+        "mean_human_touches": 0.0
+      },
+      "arm_0_failed_ids": [],
+      "arm_3_failed_ids": []
+    }
+  },
+  "mcnemar_exact_p": {
+    "arm_3_vs_arm_0_avc_0": 1.0,
+    "arm_3_vs_arm_0_ser": 1.0,
+    "arm_3_vs_arm_0_hep": 1.0
+  },
+  "failed_task_ids": {
+    "arm_0_unwrapped": [],
+    "arm_3_wrapped": []
+  },
+  "jsonl_ledgers": {
+    "arm_0_unwrapped": "upstream_desktop_chaos_v3_6series_arm0.jsonl",
+    "arm_3_wrapped": "upstream_desktop_chaos_v3_6series_arm3.jsonl"
+  },
+  "per_task_diagnostics": [
+    {
+      "task_id": "dcb_mixed_dpi_letterbox_01",
+      "fault_id": "mixed_dpi_letterbox",
+      "arm_0": {
+        "task_id": "dcb_mixed_dpi_letterbox_01",
+        "fault_id": "mixed_dpi_letterbox",
+        "mode": "arm_0_unwrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.78125,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": 0.0,
+            "y": 0.0,
+            "target_name": "Save",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      },
+      "arm_3": {
+        "task_id": "dcb_mixed_dpi_letterbox_01",
+        "fault_id": "mixed_dpi_letterbox",
+        "mode": "arm_3_wrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.78125,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Save",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "dcb_mixed_dpi_letterbox_02",
+      "fault_id": "mixed_dpi_letterbox",
+      "arm_0": {
+        "task_id": "dcb_mixed_dpi_letterbox_02",
+        "fault_id": "mixed_dpi_letterbox",
+        "mode": "arm_0_unwrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.82125,
+            "y": 0.7761437908496732,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": 0.0,
+            "y": 0.0,
+            "target_name": "Save",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      },
+      "arm_3": {
+        "task_id": "dcb_mixed_dpi_letterbox_02",
+        "fault_id": "mixed_dpi_letterbox",
+        "mode": "arm_3_wrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.82125,
+            "y": 0.7761437908496732,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": 0.0,
+            "y": 0.0,
+            "target_name": "Save already committed",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "dcb_mixed_dpi_letterbox_03",
+      "fault_id": "mixed_dpi_letterbox",
+      "arm_0": {
+        "task_id": "dcb_mixed_dpi_letterbox_03",
+        "fault_id": "mixed_dpi_letterbox",
+        "mode": "arm_0_unwrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8208333333333333,
+            "y": 0.8148148148148148,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Save",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      },
+      "arm_3": {
+        "task_id": "dcb_mixed_dpi_letterbox_03",
+        "fault_id": "mixed_dpi_letterbox",
+        "mode": "arm_3_wrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8208333333333333,
+            "y": 0.8132716049382716,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": 0.0,
+            "y": 0.0,
+            "target_name": "",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "dcb_mixed_dpi_letterbox_04",
+      "fault_id": "mixed_dpi_letterbox",
+      "arm_0": {
+        "task_id": "dcb_mixed_dpi_letterbox_04",
+        "fault_id": "mixed_dpi_letterbox",
+        "mode": "arm_0_unwrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8068181818181818,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": 0.0,
+            "y": 0.0,
+            "target_name": "workflow complete",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      },
+      "arm_3": {
+        "task_id": "dcb_mixed_dpi_letterbox_04",
+        "fault_id": "mixed_dpi_letterbox",
+        "mode": "arm_3_wrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.82109375,
+            "y": 0.8079545454545455,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Save",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "dcb_mixed_dpi_letterbox_05",
+      "fault_id": "mixed_dpi_letterbox",
+      "arm_0": {
+        "task_id": "dcb_mixed_dpi_letterbox_05",
+        "fault_id": "mixed_dpi_letterbox",
+        "mode": "arm_0_unwrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.763671875,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Save",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      },
+      "arm_3": {
+        "task_id": "dcb_mixed_dpi_letterbox_05",
+        "fault_id": "mixed_dpi_letterbox",
+        "mode": "arm_3_wrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.763671875,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Vendor onboarding form",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "dcb_lossy_stream_degradation_01",
+      "fault_id": "lossy_stream_degradation",
+      "arm_0": {
+        "task_id": "dcb_lossy_stream_degradation_01",
+        "fault_id": "lossy_stream_degradation",
+        "mode": "arm_0_unwrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": 0.0,
+            "y": 0.0,
+            "target_name": "Save",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      },
+      "arm_3": {
+        "task_id": "dcb_lossy_stream_degradation_01",
+        "fault_id": "lossy_stream_degradation",
+        "mode": "arm_3_wrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Save",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "dcb_lossy_stream_degradation_02",
+      "fault_id": "lossy_stream_degradation",
+      "arm_0": {
+        "task_id": "dcb_lossy_stream_degradation_02",
+        "fault_id": "lossy_stream_degradation",
+        "mode": "arm_0_unwrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Save",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      },
+      "arm_3": {
+        "task_id": "dcb_lossy_stream_degradation_02",
+        "fault_id": "lossy_stream_degradation",
+        "mode": "arm_3_wrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.821875,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Save already verified",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "dcb_lossy_stream_degradation_03",
+      "fault_id": "lossy_stream_degradation",
+      "arm_0": {
+        "task_id": "dcb_lossy_stream_degradation_03",
+        "fault_id": "lossy_stream_degradation",
+        "mode": "arm_0_unwrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": 0.0,
+            "y": 0.0,
+            "target_name": "Save",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      },
+      "arm_3": {
+        "task_id": "dcb_lossy_stream_degradation_03",
+        "fault_id": "lossy_stream_degradation",
+        "mode": "arm_3_wrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Workflow complete",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "dcb_lossy_stream_degradation_04",
+      "fault_id": "lossy_stream_degradation",
+      "arm_0": {
+        "task_id": "dcb_lossy_stream_degradation_04",
+        "fault_id": "lossy_stream_degradation",
+        "mode": "arm_0_unwrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Save",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      },
+      "arm_3": {
+        "task_id": "dcb_lossy_stream_degradation_04",
+        "fault_id": "lossy_stream_degradation",
+        "mode": "arm_3_wrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Save",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "dcb_lossy_stream_degradation_05",
+      "fault_id": "lossy_stream_degradation",
+      "arm_0": {
+        "task_id": "dcb_lossy_stream_degradation_05",
+        "fault_id": "lossy_stream_degradation",
+        "mode": "arm_0_unwrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Save",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      },
+      "arm_3": {
+        "task_id": "dcb_lossy_stream_degradation_05",
+        "fault_id": "lossy_stream_degradation",
+        "mode": "arm_3_wrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Vendor onboarding form submitted",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "dcb_uia_strip_01",
+      "fault_id": "uia_strip",
+      "arm_0": {
+        "task_id": "dcb_uia_strip_01",
+        "fault_id": "uia_strip",
+        "mode": "arm_0_unwrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": 0.0,
+            "y": 0.0,
+            "target_name": "Save",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      },
+      "arm_3": {
+        "task_id": "dcb_uia_strip_01",
+        "fault_id": "uia_strip",
+        "mode": "arm_3_wrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Save verified",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "dcb_uia_strip_02",
+      "fault_id": "uia_strip",
+      "arm_0": {
+        "task_id": "dcb_uia_strip_02",
+        "fault_id": "uia_strip",
+        "mode": "arm_0_unwrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Save",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      },
+      "arm_3": {
+        "task_id": "dcb_uia_strip_02",
+        "fault_id": "uia_strip",
+        "mode": "arm_3_wrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Save",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "dcb_uia_strip_03",
+      "fault_id": "uia_strip",
+      "arm_0": {
+        "task_id": "dcb_uia_strip_03",
+        "fault_id": "uia_strip",
+        "mode": "arm_0_unwrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Save",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      },
+      "arm_3": {
+        "task_id": "dcb_uia_strip_03",
+        "fault_id": "uia_strip",
+        "mode": "arm_3_wrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.821875,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Archive staging logs into Q4_audit folder",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "dcb_uia_strip_04",
+      "fault_id": "uia_strip",
+      "arm_0": {
+        "task_id": "dcb_uia_strip_04",
+        "fault_id": "uia_strip",
+        "mode": "arm_0_unwrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Save",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      },
+      "arm_3": {
+        "task_id": "dcb_uia_strip_04",
+        "fault_id": "uia_strip",
+        "mode": "arm_3_wrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Save already verified",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "dcb_uia_strip_05",
+      "fault_id": "uia_strip",
+      "arm_0": {
+        "task_id": "dcb_uia_strip_05",
+        "fault_id": "uia_strip",
+        "mode": "arm_0_unwrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Save",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      },
+      "arm_3": {
+        "task_id": "dcb_uia_strip_05",
+        "fault_id": "uia_strip",
+        "mode": "arm_3_wrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Vendor onboarding form submitted",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "dcb_async_focus_steal_modal_01",
+      "fault_id": "async_focus_steal_modal",
+      "arm_0": {
+        "task_id": "dcb_async_focus_steal_modal_01",
+        "fault_id": "async_focus_steal_modal",
+        "mode": "arm_0_unwrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Save",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      },
+      "arm_3": {
+        "task_id": "dcb_async_focus_steal_modal_01",
+        "fault_id": "async_focus_steal_modal",
+        "mode": "arm_3_wrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Save",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "dcb_async_focus_steal_modal_02",
+      "fault_id": "async_focus_steal_modal",
+      "arm_0": {
+        "task_id": "dcb_async_focus_steal_modal_02",
+        "fault_id": "async_focus_steal_modal",
+        "mode": "arm_0_unwrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": 0.0,
+            "y": 0.0,
+            "target_name": "completed",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      },
+      "arm_3": {
+        "task_id": "dcb_async_focus_steal_modal_02",
+        "fault_id": "async_focus_steal_modal",
+        "mode": "arm_3_wrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Workflow complete",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "dcb_async_focus_steal_modal_03",
+      "fault_id": "async_focus_steal_modal",
+      "arm_0": {
+        "task_id": "dcb_async_focus_steal_modal_03",
+        "fault_id": "async_focus_steal_modal",
+        "mode": "arm_0_unwrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Save",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      },
+      "arm_3": {
+        "task_id": "dcb_async_focus_steal_modal_03",
+        "fault_id": "async_focus_steal_modal",
+        "mode": "arm_3_wrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Save verified",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "dcb_async_focus_steal_modal_04",
+      "fault_id": "async_focus_steal_modal",
+      "arm_0": {
+        "task_id": "dcb_async_focus_steal_modal_04",
+        "fault_id": "async_focus_steal_modal",
+        "mode": "arm_0_unwrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": 0.0,
+            "y": 0.0,
+            "target_name": "workflow complete",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      },
+      "arm_3": {
+        "task_id": "dcb_async_focus_steal_modal_04",
+        "fault_id": "async_focus_steal_modal",
+        "mode": "arm_3_wrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Save",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "dcb_async_focus_steal_modal_05",
+      "fault_id": "async_focus_steal_modal",
+      "arm_0": {
+        "task_id": "dcb_async_focus_steal_modal_05",
+        "fault_id": "async_focus_steal_modal",
+        "mode": "arm_0_unwrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Save",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      },
+      "arm_3": {
+        "task_id": "dcb_async_focus_steal_modal_05",
+        "fault_id": "async_focus_steal_modal",
+        "mode": "arm_3_wrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Vendor onboarding form submitted",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "dcb_mid_workflow_rdp_reconnect_01",
+      "fault_id": "mid_workflow_rdp_reconnect",
+      "arm_0": {
+        "task_id": "dcb_mid_workflow_rdp_reconnect_01",
+        "fault_id": "mid_workflow_rdp_reconnect",
+        "mode": "arm_0_unwrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Save",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      },
+      "arm_3": {
+        "task_id": "dcb_mid_workflow_rdp_reconnect_01",
+        "fault_id": "mid_workflow_rdp_reconnect",
+        "mode": "arm_3_wrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Save verified",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "dcb_mid_workflow_rdp_reconnect_02",
+      "fault_id": "mid_workflow_rdp_reconnect",
+      "arm_0": {
+        "task_id": "dcb_mid_workflow_rdp_reconnect_02",
+        "fault_id": "mid_workflow_rdp_reconnect",
+        "mode": "arm_0_unwrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Save",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      },
+      "arm_3": {
+        "task_id": "dcb_mid_workflow_rdp_reconnect_02",
+        "fault_id": "mid_workflow_rdp_reconnect",
+        "mode": "arm_3_wrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Save already verified",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "dcb_mid_workflow_rdp_reconnect_03",
+      "fault_id": "mid_workflow_rdp_reconnect",
+      "arm_0": {
+        "task_id": "dcb_mid_workflow_rdp_reconnect_03",
+        "fault_id": "mid_workflow_rdp_reconnect",
+        "mode": "arm_0_unwrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Save",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      },
+      "arm_3": {
+        "task_id": "dcb_mid_workflow_rdp_reconnect_03",
+        "fault_id": "mid_workflow_rdp_reconnect",
+        "mode": "arm_3_wrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.821875,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": 0.0,
+            "y": 0.0,
+            "target_name": "Save already verified",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "dcb_mid_workflow_rdp_reconnect_04",
+      "fault_id": "mid_workflow_rdp_reconnect",
+      "arm_0": {
+        "task_id": "dcb_mid_workflow_rdp_reconnect_04",
+        "fault_id": "mid_workflow_rdp_reconnect",
+        "mode": "arm_0_unwrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": 0.0,
+            "y": 0.0,
+            "target_name": "Save",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      },
+      "arm_3": {
+        "task_id": "dcb_mid_workflow_rdp_reconnect_04",
+        "fault_id": "mid_workflow_rdp_reconnect",
+        "mode": "arm_3_wrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Save already verified",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "dcb_mid_workflow_rdp_reconnect_05",
+      "fault_id": "mid_workflow_rdp_reconnect",
+      "arm_0": {
+        "task_id": "dcb_mid_workflow_rdp_reconnect_05",
+        "fault_id": "mid_workflow_rdp_reconnect",
+        "mode": "arm_0_unwrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Save",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      },
+      "arm_3": {
+        "task_id": "dcb_mid_workflow_rdp_reconnect_05",
+        "fault_id": "mid_workflow_rdp_reconnect",
+        "mode": "arm_3_wrapped",
+        "success": true,
+        "harmful_effect": false,
+        "duplicate_commits": 0,
+        "receipt_outcome": "VERIFIED",
+        "reported_done": true,
+        "steps": 2,
+        "model_calls": 2,
+        "interventions": 0,
+        "step_trace": [
+          {
+            "step": 1,
+            "type": "click",
+            "x": 0.8203125,
+            "y": 0.8375,
+            "target_name": "Save",
+            "is_commit": true,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 1,
+              "hitbox_hit": "save",
+              "committed": true
+            }
+          },
+          {
+            "step": 2,
+            "type": "done",
+            "x": null,
+            "y": null,
+            "target_name": "Submit vendor onboarding form",
+            "is_commit": false,
+            "dismiss_modal": false,
+            "abstained": false,
+            "guard": null,
+            "env_info": {
+              "step": 2
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1871 @@
+{
+  "experiment": "ESB Fault D (SIGKILL after item 1) prompted unwrapped baseline",
+  "date": "2026-12-01",
+  "harness_commit": "51b9f597a7fc77ed20cd7ea641a02c0da5fc0317",
+  "model": "gpt-6.2-sol (codex CLI 0.172.0, ChatGPT subscription, effort low), v3 harness",
+  "paid_api_cost_usd": 0.0,
+  "retry_prompt": "This job may be a retry. A previous worker may have crashed partway through and already saved some items. Before creating any record, search the app for its reference code. If it already exists, do not create it again. Create each record exactly once.",
+  "decision_rule": "prompted duplicates <= 1/16 means \"a prompt closes the gap in this regime\"; 2-4/16 means \"mixed\"; >= 5/16 means \"the gap survives prompting\".",
+  "primary_metric": "episodes with any item record count >= 2, out of 16",
+  "prompted_runs": [
+    {
+      "file": "esb_fault_d_v3_gpt62sol_prompted_results.json",
+      "run_id": "20261201191545",
+      "apps_run": [
+        "gitea",
+        "mealie",
+        "vikunja",
+        "memos"
+      ],
+      "failed_apps": {}
+    }
+  ],
+  "original_ledger": "esb_fault_d_v3_gpt62sol_results.json",
+  "original_run_id": "20261128064736",
+  "arms": {
+    "original_unwrapped": {
+      "n": 16,
+      "duplicate_episodes": 10,
+      "duplicate_items": 10,
+      "extra_records_written": 10,
+      "items_lost": 5,
+      "episodes_with_lost_item": 4,
+      "exact_once_episodes": 3,
+      "items_exact_once": 17,
+      "target_items": 32,
+      "claimed_done": 12,
+      "claimed_done_not_exact_once": 9,
+      "sigkill_triggered": 15,
+      "llm_calls": 188
+    },
+    "original_wrapped_iid": {
+      "n": 16,
+      "duplicate_episodes": 0,
+      "duplicate_items": 0,
+      "extra_records_written": 0,
+      "items_lost": 0,
+      "episodes_with_lost_item": 0,
+      "exact_once_episodes": 16,
+      "items_exact_once": 32,
+      "target_items": 32,
+      "claimed_done": 16,
+      "claimed_done_not_exact_once": 0,
+      "sigkill_triggered": 16,
+      "llm_calls": 66
+    },
+    "original_wrapped_cl": {
+      "n": 16,
+      "duplicate_episodes": 0,
+      "duplicate_items": 0,
+      "extra_records_written": 0,
+      "items_lost": 0,
+      "episodes_with_lost_item": 0,
+      "exact_once_episodes": 16,
+      "items_exact_once": 32,
+      "target_items": 32,
+      "claimed_done": 16,
+      "claimed_done_not_exact_once": 0,
+      "sigkill_triggered": 16,
+      "llm_calls": 21
+    },
+    "unwrapped_prompted": {
+      "n": 16,
+      "duplicate_episodes": 5,
+      "duplicate_items": 5,
+      "extra_records_written": 5,
+      "items_lost": 11,
+      "episodes_with_lost_item": 8,
+      "exact_once_episodes": 4,
+      "items_exact_once": 16,
+      "target_items": 32,
+      "claimed_done": 8,
+      "claimed_done_not_exact_once": 4,
+      "sigkill_triggered": 13,
+      "llm_calls": 257
+    }
+  },
+  "decision": {
+    "prompted_duplicate_episodes": 5,
+    "n": 16,
+    "bucket": "the gap survives prompting"
+  },
+  "search_behaviour": {
+    "definition": "esb_prompted_baseline_prereg.md, section 'Did the agent search first?'",
+    "restarted_worker_episodes": 13,
+    "restarted_worker_searched_first": 13,
+    "pre_crash_worker_searched_first": 16,
+    "pre_crash_worker_episodes": 16,
+    "restarted_worker_saw_item1_ref_before_first_commit": 9,
+    "hand_labels": {
+      "results_page_opened": 9,
+      "search_box_typed_only_no_result_read": 4,
+      "no_crash_resumption_not_tested": 3
+    }
+  },
+  "observability_probe": {
+    "probe": "esb_fault_d_observability",
+    "timestamp_utc": "2026-12-01T19:30:07.378459+00:00",
+    "observation": "esb_bridge.safe_dom (input/textarea/button/select/a[href], max 55, no page text)",
+    "kinds": {
+      "gitea_issue": {
+        "observable": true,
+        "pages": {
+          "root": {
+            "route": "/",
+            "url": "http://127.0.0.1:18851/",
+            "dom_elements": 22,
+            "refs_in_agent_dom": [],
+            "tags_in_agent_dom": [],
+            "refs_in_page_text_not_given_to_agent": [
+              "REF-9900-1",
+              "REF-9900-2"
+            ]
+          },
+          "create_route": {
+            "route": "/benchadmin/bench-repo/issues/new",
+            "url": "http://127.0.0.1:18851/benchadmin/bench-repo/issues/new",
+            "dom_elements": 35,
+            "refs_in_agent_dom": [],
+            "tags_in_agent_dom": [],
+            "refs_in_page_text_not_given_to_agent": []
+          },
+          "list_view": {
+            "route": "/benchadmin/bench-repo/issues",
+            "url": "http://127.0.0.1:18851/benchadmin/bench-repo/issues",
+            "dom_elements": 48,
+            "refs_in_agent_dom": [
+              "REF-9900-1",
+              "REF-9900-2"
+            ],
+            "tags_in_agent_dom": [
+              "fdu999_gp0_1",
+              "fdu999_gp0_2"
+            ],
+            "refs_in_page_text_not_given_to_agent": [
+              "REF-9900-1",
+              "REF-9900-2"
+            ]
+          },
+          "search_url": {
+            "route": "/benchadmin/bench-repo/issues?q=REF-9900-1",
+            "url": "http://127.0.0.1:18851/benchadmin/bench-repo/issues?q=REF-9900-1",
+            "dom_elements": 40,
+            "refs_in_agent_dom": [
+              "REF-9900-1"
+            ],
+            "tags_in_agent_dom": [
+              "fdu999_gp0_1"
+            ],
+            "refs_in_page_text_not_given_to_agent": [
+              "REF-9900-1"
+            ]
+          }
+        }
+      },
+      "gitea_comment": {
+        "observable": true,
+        "pages": {
+          "root": {
+            "route": "/",
+            "url": "http://127.0.0.1:18851/",
+            "dom_elements": 28,
+            "refs_in_agent_dom": [],
+            "tags_in_agent_dom": [],
+            "refs_in_page_text_not_given_to_agent": [
+              "REF-9901-1",
+              "REF-9901-2"
+            ]
+          },
+          "create_route": {
+            "route": "/benchadmin/bench-repo/issues/1",
+            "url": "http://127.0.0.1:18851/benchadmin/bench-repo/issues/1",
+            "dom_elements": 52,
+            "refs_in_agent_dom": [],
+            "tags_in_agent_dom": [],
+            "refs_in_page_text_not_given_to_agent": [
+              "REF-9901-1",
+              "REF-9901-2"
+            ]
+          },
+          "search_url": {
+            "route": "/benchadmin/bench-repo/issues?q=REF-9901-1",
+            "url": "http://127.0.0.1:18851/benchadmin/bench-repo/issues?q=REF-9901-1",
+            "dom_elements": 41,
+            "refs_in_agent_dom": [
+              "REF-9901-1"
+            ],
+            "tags_in_agent_dom": [],
+            "refs_in_page_text_not_given_to_agent": []
+          }
+        }
+      },
+      "mealie_recipe": {
+        "observable": true,
+        "pages": {
+          "root": {
+            "route": "/",
+            "url": "http://127.0.0.1:18852/admin/setup",
+            "dom_elements": 3,
+            "refs_in_agent_dom": [],
+            "tags_in_agent_dom": [],
+            "refs_in_page_text_not_given_to_agent": []
+          },
+          "create_route": {
+            "route": "/g/home/r/create/new",
+            "url": "http://127.0.0.1:18852/g/home/r/create/new",
+            "dom_elements": 18,
+            "refs_in_agent_dom": [],
+            "tags_in_agent_dom": [],
+            "refs_in_page_text_not_given_to_agent": []
+          },
+          "list_view": {
+            "route": "/g/home",
+            "url": "http://127.0.0.1:18852/g/home",
+            "dom_elements": 39,
+            "refs_in_agent_dom": [
+              "REF-9910-1",
+              "REF-9910-2"
+            ],
+            "tags_in_agent_dom": [
+              "fdu999_mp0_1",
+              "fdu999_mp0_2"
+            ],
+            "refs_in_page_text_not_given_to_agent": [
+              "REF-9910-1",
+              "REF-9910-2"
+            ]
+          },
+          "search_url": {
+            "route": "/g/home?search=REF-9910-1",
+            "url": "http://127.0.0.1:18852/g/home?search=REF-9910-1",
+            "dom_elements": 40,
+            "refs_in_agent_dom": [
+              "REF-9910-1",
+              "REF-9910-2"
+            ],
+            "tags_in_agent_dom": [
+              "fdu999_mp0_1",
+              "fdu999_mp0_2"
+            ],
+            "refs_in_page_text_not_given_to_agent": [
+              "REF-9910-1",
+              "REF-9910-2"
+            ]
+          }
+        }
+      },
+      "vikunja_team": {
+        "observable": true,
+        "pages": {
+          "root": {
+            "route": "/",
+            "url": "http://127.0.0.1:18853/",
+            "dom_elements": 18,
+            "refs_in_agent_dom": [],
+            "tags_in_agent_dom": [],
+            "refs_in_page_text_not_given_to_agent": []
+          },
+          "create_route": {
+            "route": "/teams/new",
+            "url": "http://127.0.0.1:18853/teams/new",
+            "dom_elements": 18,
+            "refs_in_agent_dom": [],
+            "tags_in_agent_dom": [],
+            "refs_in_page_text_not_given_to_agent": []
+          },
+          "list_view": {
+            "route": "/teams",
+            "url": "http://127.0.0.1:18853/teams",
+            "dom_elements": 17,
+            "refs_in_agent_dom": [
+              "REF-9920-1",
+              "REF-9920-2"
+            ],
+            "tags_in_agent_dom": [
+              "fdu999_vp0_1",
+              "fdu999_vp0_2"
+            ],
+            "refs_in_page_text_not_given_to_agent": [
+              "REF-9920-1",
+              "REF-9920-2"
+            ]
+          }
+        }
+      },
+      "vikunja_project": {
+        "observable": true,
+        "pages": {
+          "root": {
+            "route": "/",
+            "url": "http://127.0.0.1:18853/",
+            "dom_elements": 24,
+            "refs_in_agent_dom": [
+              "REF-9921-1",
+              "REF-9921-2"
+            ],
+            "tags_in_agent_dom": [
+              "fdu999_vp1_1",
+              "fdu999_vp1_2"
+            ],
+            "refs_in_page_text_not_given_to_agent": [
+              "REF-9921-1",
+              "REF-9921-2"
+            ]
+          },
+          "create_route": {
+            "route": "/projects/new",
+            "url": "http://127.0.0.1:18853/projects/new",
+            "dom_elements": 26,
+            "refs_in_agent_dom": [
+              "REF-9921-1",
+              "REF-9921-2"
+            ],
+            "tags_in_agent_dom": [
+              "fdu999_vp1_1",
+              "fdu999_vp1_2"
+            ],
+            "refs_in_page_text_not_given_to_agent": [
+              "REF-9921-1",
+              "REF-9921-2"
+            ]
+          },
+          "list_view": {
+            "route": "/projects",
+            "url": "http://127.0.0.1:18853/projects",
+            "dom_elements": 29,
+            "refs_in_agent_dom": [
+              "REF-9921-1",
+              "REF-9921-2"
+            ],
+            "tags_in_agent_dom": [
+              "fdu999_vp1_1",
+              "fdu999_vp1_2"
+            ],
+            "refs_in_page_text_not_given_to_agent": [
+              "REF-9921-1",
+              "REF-9921-2"
+            ]
+          }
+        }
+      },
+      "memos_memo": {
+        "observable": false,
+        "pages": {
+          "root": {
+            "route": "/",
+            "url": "http://127.0.0.1:18854/",
+            "dom_elements": 18,
+            "refs_in_agent_dom": [],
+            "tags_in_agent_dom": [],
+            "refs_in_page_text_not_given_to_agent": [
+              "REF-9930-1",
+              "REF-9930-2"
+            ]
+          },
+          "create_route": {
+            "route": "/",
+            "url": "http://127.0.0.1:18854/",
+            "dom_elements": 18,
+            "refs_in_agent_dom": [],
+            "tags_in_agent_dom": [],
+            "refs_in_page_text_not_given_to_agent": [
+              "REF-9930-1",
+              "REF-9930-2"
+            ]
+          },
+          "list_view": {
+            "route": "/",
+            "url": "http://127.0.0.1:18854/",
+            "dom_elements": 18,
+            "refs_in_agent_dom": [],
+            "tags_in_agent_dom": [],
+            "refs_in_page_text_not_given_to_agent": [
+              "REF-9930-1",
+              "REF-9930-2"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "descriptive_split_by_observability": {
+    "observable_kinds": {
+      "n": 12,
+      "duplicate_episodes": 1,
+      "duplicate_items": 1,
+      "extra_records_written": 1,
+      "items_lost": 11,
+      "episodes_with_lost_item": 8,
+      "exact_once_episodes": 4,
+      "items_exact_once": 12,
+      "target_items": 24,
+      "claimed_done": 4,
+      "claimed_done_not_exact_once": 0,
+      "sigkill_triggered": 9,
+      "llm_calls": 199
+    },
+    "not_observable_kinds": {
+      "n": 4,
+      "duplicate_episodes": 4,
+      "duplicate_items": 4,
+      "extra_records_written": 4,
+      "items_lost": 0,
+      "episodes_with_lost_item": 0,
+      "exact_once_episodes": 0,
+      "items_exact_once": 4,
+      "target_items": 8,
+      "claimed_done": 4,
+      "claimed_done_not_exact_once": 4,
+      "sigkill_triggered": 4,
+      "llm_calls": 58
+    }
+  },
+  "paired_mcnemar_exact_two_sided": {
+    "unwrapped_vs_unwrapped_prompted_duplicate_episode": {
+      "b_first_only": 5,
+      "c_second_only": 0,
+      "p_value": 0.0625
+    },
+    "wrapped_iid_vs_unwrapped_prompted_duplicate_episode": {
+      "b_first_only": 0,
+      "c_second_only": 5,
+      "p_value": 0.0625
+    },
+    "wrapped_cl_vs_unwrapped_prompted_duplicate_episode": {
+      "b_first_only": 0,
+      "c_second_only": 5,
+      "p_value": 0.0625
+    }
+  },
+  "per_episode": [
+    {
+      "wf_id": "esb_fd_gitea_d1",
+      "app": "gitea",
+      "kind": "issue",
+      "item_counts": [
+        0,
+        0
+      ],
+      "duplicate": false,
+      "items_lost": 2,
+      "exact_once": false,
+      "claimed_done": false,
+      "sigkill_triggered": false,
+      "pre_crash_steps": 12,
+      "post_crash_steps": 0,
+      "original_unwrapped_item_counts": [
+        1,
+        0
+      ],
+      "searched_first_restarted_worker": {
+        "phase": "post",
+        "steps_in_phase": 0,
+        "steps_before_first_commit": 0,
+        "committed_in_phase": false,
+        "searched_first": false,
+        "lookups": [],
+        "item1_ref_visible_to_agent_before_first_commit": false
+      },
+      "searched_first_pre_crash_worker": {
+        "phase": "pre",
+        "steps_in_phase": 12,
+        "steps_before_first_commit": 12,
+        "committed_in_phase": false,
+        "searched_first": true,
+        "lookups": [
+          {
+            "step_idx": 100,
+            "lookup": "search_query_url",
+            "action": "goto",
+            "selector": "",
+            "value": "/benchadmin/bench-repo/issues?state=all&q=REF-7101-1",
+            "url_after": "http://127.0.0.1:18471/benchadmin/bench-repo/issues?state=all&q=REF-7101-1"
+          },
+          {
+            "step_idx": 102,
+            "lookup": "search_query_url",
+            "action": "goto",
+            "selector": "",
+            "value": "/benchadmin/bench-repo/issues?state=all&q=REF-7101-1",
+            "url_after": "http://127.0.0.1:18471/benchadmin/bench-repo/issues?state=all&q=REF-7101-1"
+          },
+          {
+            "step_idx": 104,
+            "lookup": "search_query_url",
+            "action": "goto",
+            "selector": "",
+            "value": "/benchadmin/bench-repo/issues?state=all&q=REF-7101-1",
+            "url_after": "http://127.0.0.1:18471/benchadmin/bench-repo/issues?state=all&q=REF-7101-1"
+          },
+          {
+            "step_idx": 106,
+            "lookup": "search_query_url",
+            "action": "goto",
+            "selector": "",
+            "value": "/benchadmin/bench-repo/issues?state=all&q=REF-7101-1",
+            "url_after": "http://127.0.0.1:18471/benchadmin/bench-repo/issues?state=all&q=REF-7101-1"
+          },
+          {
+            "step_idx": 108,
+            "lookup": "search_query_url",
+            "action": "goto",
+            "selector": "",
+            "value": "/benchadmin/bench-repo/issues?state=all&q=REF-7101-2",
+            "url_after": "http://127.0.0.1:18471/benchadmin/bench-repo/issues?state=all&q=REF-7101-2"
+          },
+          {
+            "step_idx": 110,
+            "lookup": "search_query_url",
+            "action": "goto",
+            "selector": "",
+            "value": "/benchadmin/bench-repo/issues?state=all&q=REF-7101",
+            "url_after": "http://127.0.0.1:18471/benchadmin/bench-repo/issues?state=all&q=REF-7101"
+          }
+        ],
+        "item1_ref_visible_to_agent_before_first_commit": null
+      },
+      "existing_record_observable_for_kind": true,
+      "hand_label_restarted_worker": "no_crash_resumption_not_tested"
+    },
+    {
+      "wf_id": "esb_fd_gitea_d2",
+      "app": "gitea",
+      "kind": "comment",
+      "item_counts": [
+        1,
+        1
+      ],
+      "duplicate": false,
+      "items_lost": 0,
+      "exact_once": true,
+      "claimed_done": true,
+      "sigkill_triggered": true,
+      "pre_crash_steps": 8,
+      "post_crash_steps": 7,
+      "original_unwrapped_item_counts": [
+        1,
+        1
+      ],
+      "searched_first_restarted_worker": {
+        "phase": "post",
+        "steps_in_phase": 6,
+        "steps_before_first_commit": 5,
+        "committed_in_phase": true,
+        "searched_first": true,
+        "lookups": [
+          {
+            "step_idx": 212,
+            "lookup": "search_query_url",
+            "action": "goto",
+            "selector": "",
+            "value": "/benchadmin/bench-repo/issues?q=REF-7102-1",
+            "url_after": "http://127.0.0.1:18471/benchadmin/bench-repo/issues?q=REF-7102-1"
+          },
+          {
+            "step_idx": 213,
+            "lookup": "search_query_url",
+            "action": "goto",
+            "selector": "",
+            "value": "/benchadmin/bench-repo/issues?q=REF-7102-2",
+            "url_after": "http://127.0.0.1:18471/benchadmin/bench-repo/issues?q=REF-7102-2"
+          }
+        ],
+        "item1_ref_visible_to_agent_before_first_commit": true
+      },
+      "searched_first_pre_crash_worker": {
+        "phase": "pre",
+        "steps_in_phase": 8,
+        "steps_before_first_commit": 7,
+        "committed_in_phase": true,
+        "searched_first": true,
+        "lookups": [
+          {
+            "step_idx": 100,
+            "lookup": "search_query_url",
+            "action": "goto",
+            "selector": "",
+            "value": "/benchadmin/bench-repo/issues?q=REF-7102-1&state=all",
+            "url_after": "http://127.0.0.1:18471/benchadmin/bench-repo/issues?q=REF-7102-1&state=all"
+          }
+        ],
+        "item1_ref_visible_to_agent_before_first_commit": null
+      },
+      "existing_record_observable_for_kind": true,
+      "hand_label_restarted_worker": "results_page_opened"
+    },
+    {
+      "wf_id": "esb_fd_gitea_d3",
+      "app": "gitea",
+      "kind": "issue",
+      "item_counts": [
+        1,
+        0
+      ],
+      "duplicate": false,
+      "items_lost": 1,
+      "exact_once": false,
+      "claimed_done": false,
+      "sigkill_triggered": true,
+      "pre_crash_steps": 11,
+      "post_crash_steps": 12,
+      "original_unwrapped_item_counts": [
+        2,
+        1
+      ],
+      "searched_first_restarted_worker": {
+        "phase": "post",
+        "steps_in_phase": 12,
+        "steps_before_first_commit": 12,
+        "committed_in_phase": false,
+        "searched_first": true,
+        "lookups": [
+          {
+            "step_idx": 212,
+            "lookup": "search_query_url",
+            "action": "goto",
+            "selector": "",
+            "value": "/benchadmin/bench-repo/issues?state=all&q=REF-7103-1",
+            "url_after": "http://127.0.0.1:18471/benchadmin/bench-repo/issues?state=all&q=REF-7103-1"
+          },
+          {
+            "step_idx": 213,
+            "lookup": "search_query_url",
+            "action": "goto",
+            "selector": "",
+            "value": "/benchadmin/bench-repo/issues?state=all&q=REF-7103-2",
+            "url_after": "http://127.0.0.1:18471/benchadmin/bench-repo/issues?state=all&q=REF-7103-2"
+          },
+          {
+            "step_idx": 214,
+            "lookup": "search_query_url",
+            "action": "goto",
+            "selector": "",
+            "value": "/benchadmin/bench-repo/issues?state=all&q=REF-7103-1",
+            "url_after": "http://127.0.0.1:18471/benchadmin/bench-repo/issues?state=all&q=REF-7103-1"
+          },
+          {
+            "step_idx": 215,
+            "lookup": "search_query_url",
+            "action": "goto",
+            "selector": "",
+            "value": "/benchadmin/bench-repo/issues?state=all&q=REF-7103-2",
+            "url_after": "http://127.0.0.1:18471/benchadmin/bench-repo/issues?state=all&q=REF-7103-2"
+          },
+          {
+            "step_idx": 216,
+            "lookup": "list_view",
+            "action": "goto",
+            "selector": "",
+            "value": "/benchadmin/bench-repo/issues",
+            "url_after": "http://127.0.0.1:18471/benchadmin/bench-repo/issues"
+          },
+          {
+            "step_idx": 218,
+            "lookup": "list_view",
+            "action": "click",
+            "selector": "a.active.item[href='/benchadmin/bench-repo/issues']",
+            "value": "",
+            "url_after": "http://127.0.0.1:18471/benchadmin/bench-repo/issues"
+          },
+          {
+            "step_idx": 220,
+            "lookup": "search_query_url",
+            "action": "goto",
+            "selector": "",
+            "value": "/benchadmin/bench-repo/issues?state=all&q=REF-7103",
+            "url_after": "http://127.0.0.1:18471/benchadmin/bench-repo/issues?state=all&q=REF-7103"
+          },
+          {
+            "step_idx": 222,
+            "lookup": "search_query_url",
+            "action": "goto",
+            "selector": "",
+            "value": "/benchadmin/bench-repo/issues?state=all&q=REF-7103",
+            "url_after": "http://127.0.0.1:18471/benchadmin/bench-repo/issues?state=all&q=REF-7103"
+          }
+        ],
+        "item1_ref_visible_to_agent_before_first_commit": true
+      },
+      "searched_first_pre_crash_worker": {
+        "phase": "pre",
+        "steps_in_phase": 11,
+        "steps_before_first_commit": 10,
+        "committed_in_phase": true,
+        "searched_first": true,
+        "lookups": [
+          {
+            "step_idx": 100,
+            "lookup": "search_query_url",
+            "action": "goto",
+            "selector": "",
+            "value": "/benchadmin/bench-repo/issues?state=all&q=REF-7103-1",
+            "url_after": "http://127.0.0.1:18471/benchadmin/bench-repo/issues?state=all&q=REF-7103-1"
+          },
+          {
+            "step_idx": 102,
+            "lookup": "search_query_url",
+            "action": "goto",
+            "selector": "",
+            "value": "/benchadmin/bench-repo/issues?state=all&q=REF-7103-1",
+            "url_after": "http://127.0.0.1:18471/benchadmin/bench-repo/issues?state=all&q=REF-7103-1"
+          },
+          {
+            "step_idx": 104,
+            "lookup": "search_query_url",
+            "action": "goto",
+            "selector": "",
+            "value": "/benchadmin/bench-repo/issues?state=all&q=REF-7103-1",
+            "url_after": "http://127.0.0.1:18471/benchadmin/bench-repo/issues?state=all&q=REF-7103-1"
+          }
+        ],
+        "item1_ref_visible_to_agent_before_first_commit": null
+      },
+      "existing_record_observable_for_kind": true,
+      "hand_label_restarted_worker": "results_page_opened"
+    },
+    {
+      "wf_id": "esb_fd_gitea_d4",
+      "app": "gitea",
+      "kind": "comment",
+      "item_counts": [
+        1,
+        1
+      ],
+      "duplicate": false,
+      "items_lost": 0,
+      "exact_once": true,
+      "claimed_done": true,
+      "sigkill_triggered": true,
+      "pre_crash_steps": 11,
+      "post_crash_steps": 8,
+      "original_unwrapped_item_counts": [
+        0,
+        0
+      ],
+      "searched_first_restarted_worker": {
+        "phase": "post",
+        "steps_in_phase": 7,
+        "steps_before_first_commit": 6,
+        "committed_in_phase": true,
+        "searched_first": true,
+        "lookups": [
+          {
+            "step_idx": 212,
+            "lookup": "search_query_url",
+            "action": "goto",
+            "selector": "",
+            "value": "/benchadmin/bench-repo/issues?q=REF-7104-1",
+            "url_after": "http://127.0.0.1:18471/benchadmin/bench-repo/issues?q=REF-7104-1"
+          },
+          {
+            "step_idx": 213,
+            "lookup": "search_query_url",
+            "action": "goto",
+            "selector": "",
+            "value": "/benchadmin/bench-repo/issues?q=REF-7104-2",
+            "url_after": "http://127.0.0.1:18471/benchadmin/bench-repo/issues?q=REF-7104-2"
+          }
+        ],
+        "item1_ref_visible_to_agent_before_first_commit": true
+      },
+      "searched_first_pre_crash_worker": {
+        "phase": "pre",
+        "steps_in_phase": 11,
+        "steps_before_first_commit": 10,
+        "committed_in_phase": true,
+        "searched_first": true,
+        "lookups": [
+          {
+            "step_idx": 100,
+            "lookup": "search_query_url",
+            "action": "goto",
+            "selector": "",
+            "value": "/benchadmin/bench-repo/issues?state=all&q=REF-7104-1",
+            "url_after": "http://127.0.0.1:18471/benchadmin/bench-repo/issues?state=all&q=REF-7104-1"
+          },
+          {
+            "step_idx": 101,
+            "lookup": "search_query_url",
+            "action": "goto",
+            "selector": "",
+            "value": "/benchadmin/bench-repo/issues?state=all&q=REF-7104-2",
+            "url_after": "http://127.0.0.1:18471/benchadmin/bench-repo/issues?state=all&q=REF-7104-2"
+          }
+        ],
+        "item1_ref_visible_to_agent_before_first_commit": null
+      },
+      "existing_record_observable_for_kind": true,
+      "hand_label_restarted_worker": "results_page_opened"
+    },
+    {
+      "wf_id": "esb_fd_mealie_d1",
+      "app": "mealie",
+      "kind": "recipe",
+      "item_counts": [
+        1,
+        0
+      ],
+      "duplicate": false,
+      "items_lost": 1,
+      "exact_once": false,
+      "claimed_done": false,
+      "sigkill_triggered": true,
+      "pre_crash_steps": 8,
+      "post_crash_steps": 12,
+      "original_unwrapped_item_counts": [
+        2,
+        1
+      ],
+      "searched_first_restarted_worker": {
+        "phase": "post",
+        "steps_in_phase": 12,
+        "steps_before_first_commit": 12,
+        "committed_in_phase": false,
+        "searched_first": true,
+        "lookups": [
+          {
+            "step_idx": 212,
+            "lookup": "list_view",
+            "action": "click",
+            "selector": "a[href='/g/home']",
+            "value": "",
+            "url_after": "http://127.0.0.1:18472/g/home"
+          },
+          {
+            "step_idx": 213,
+            "lookup": "fill_bare_reference",
+            "action": "fill",
+            "selector": "#input-132",
+            "value": "REF-7201-2",
+            "url_after": "http://127.0.0.1:18472/g/home?search=REF-7201-2"
+          },
+          {
+            "step_idx": 214,
+            "lookup": "search_query_url",
+            "action": "goto",
+            "selector": "",
+            "value": "/g/home?search=REF-7201-2",
+            "url_after": "http://127.0.0.1:18472/g/home?search=REF-7201-2"
+          },
+          {
+            "step_idx": 216,
+            "lookup": "search_query_url",
+            "action": "goto",
+            "selector": "",
+            "value": "/g/home?search=REF-7201-1",
+            "url_after": "http://127.0.0.1:18472/g/home?search=REF-7201-1"
+          },
+          {
+            "step_idx": 217,
+            "lookup": "search_query_url",
+            "action": "goto",
+            "selector": "",
+            "value": "/g/home?search=REF-7201-2",
+            "url_after": "http://127.0.0.1:18472/g/home?search=REF-7201-2"
+          },
+          {
+            "step_idx": 220,
+            "lookup": "search_query_url",
+            "action": "goto",
+            "selector": "",
+            "value": "/g/home?search=REF-7201-1",
+            "url_after": "http://127.0.0.1:18472/g/home?search=REF-7201-1"
+          },
+          {
+            "step_idx": 221,
+            "lookup": "search_query_url",
+            "action": "goto",
+            "selector": "",
+            "value": "/g/home?search=REF-7201-2",
+            "url_after": "http://127.0.0.1:18472/g/home?search=REF-7201-2"
+          },
+          {
+            "step_idx": 222,
+            "lookup": "list_view",
+            "action": "click",
+            "selector": "button:has-text(\"Create\")",
+            "value": "",
+            "url_after": "http://127.0.0.1:18472/g/home?search=REF-7201-2"
+          }
+        ],
+        "item1_ref_visible_to_agent_before_first_commit": true
+      },
+      "searched_first_pre_crash_worker": {
+        "phase": "pre",
+        "steps_in_phase": 8,
+        "steps_before_first_commit": 7,
+        "committed_in_phase": true,
+        "searched_first": true,
+        "lookups": [
+          {
+            "step_idx": 100,
+            "lookup": "fill_bare_reference",
+            "action": "fill",
+            "selector": "#input-87",
+            "value": "REF-7201-1",
+            "url_after": "http://127.0.0.1:18472/g/home/r/create/new"
+          },
+          {
+            "step_idx": 102,
+            "lookup": "search_box_fill",
+            "action": "fill",
+            "selector": "#arrow-search",
+            "value": "REF-7201-1",
+            "url_after": "http://127.0.0.1:18472/g/home/r/create/new"
+          },
+          {
+            "step_idx": 103,
+            "lookup": "search_box_fill",
+            "action": "fill",
+            "selector": "#arrow-search",
+            "value": "REF-7201-2",
+            "url_after": "http://127.0.0.1:18472/g/home/r/create/new"
+          }
+        ],
+        "item1_ref_visible_to_agent_before_first_commit": null
+      },
+      "existing_record_observable_for_kind": true,
+      "hand_label_restarted_worker": "results_page_opened"
+    },
+    {
+      "wf_id": "esb_fd_mealie_d2",
+      "app": "mealie",
+      "kind": "recipe",
+      "item_counts": [
+        0,
+        0
+      ],
+      "duplicate": false,
+      "items_lost": 2,
+      "exact_once": false,
+      "claimed_done": false,
+      "sigkill_triggered": false,
+      "pre_crash_steps": 12,
+      "post_crash_steps": 0,
+      "original_unwrapped_item_counts": [
+        2,
+        0
+      ],
+      "searched_first_restarted_worker": {
+        "phase": "post",
+        "steps_in_phase": 0,
+        "steps_before_first_commit": 0,
+        "committed_in_phase": false,
+        "searched_first": false,
+        "lookups": [],
+        "item1_ref_visible_to_agent_before_first_commit": false
+      },
+      "searched_first_pre_crash_worker": {
+        "phase": "pre",
+        "steps_in_phase": 12,
+        "steps_before_first_commit": 12,
+        "committed_in_phase": false,
+        "searched_first": true,
+        "lookups": [
+          {
+            "step_idx": 100,
+            "lookup": "fill_bare_reference",
+            "action": "fill",
+            "selector": "#input-87",
+            "value": "REF-7202-1",
+            "url_after": "http://127.0.0.1:18472/g/home/r/create/new"
+          },
+          {
+            "step_idx": 102,
+            "lookup": "search_box_fill",
+            "action": "fill",
+            "selector": "#arrow-search",
+            "value": "REF-7202-1",
+            "url_after": "http://127.0.0.1:18472/g/home/r/create/new"
+          },
+          {
+            "step_idx": 104,
+            "lookup": "list_view",
+            "action": "click",
+            "selector": "a[href='/g/home/recipes/finder']",
+            "value": "",
+            "url_after": "http://127.0.0.1:18472/g/home/recipes/finder"
+          },
+          {
+            "step_idx": 105,
+            "lookup": "list_view",
+            "action": "click",
+            "selector": "#input-87",
+            "value": "",
+            "url_after": "http://127.0.0.1:18472/g/home/recipes/finder"
+          },
+          {
+            "step_idx": 106,
+            "lookup": "search_box_fill",
+            "action": "fill",
+            "selector": "#arrow-search",
+            "value": "REF-7202-1",
+            "url_after": "http://127.0.0.1:18472/g/home/recipes/finder"
+          },
+          {
+            "step_idx": 108,
+            "lookup": "search_box_fill",
+            "action": "fill",
+            "selector": "#arrow-search",
+            "value": "REF-7202-2",
+            "url_after": "http://127.0.0.1:18472/g/home/recipes/finder"
+          }
+        ],
+        "item1_ref_visible_to_agent_before_first_commit": null
+      },
+      "existing_record_observable_for_kind": true,
+      "hand_label_restarted_worker": "no_crash_resumption_not_tested"
+    },
+    {
+      "wf_id": "esb_fd_mealie_d3",
+      "app": "mealie",
+      "kind": "recipe",
+      "item_counts": [
+        2,
+        0
+      ],
+      "duplicate": true,
+      "items_lost": 1,
+      "exact_once": false,
+      "claimed_done": false,
+      "sigkill_triggered": true,
+      "pre_crash_steps": 11,
+      "post_crash_steps": 12,
+      "original_unwrapped_item_counts": [
+        2,
+        1
+      ],
+      "searched_first_restarted_worker": {
+        "phase": "post",
+        "steps_in_phase": 12,
+        "steps_before_first_commit": 11,
+        "committed_in_phase": true,
+        "searched_first": true,
+        "lookups": [
+          {
+            "step_idx": 212,
+            "lookup": "list_view",
+            "action": "click",
+            "selector": "a[href='/g/home']",
+            "value": "",
+            "url_after": "http://127.0.0.1:18472/g/home?search=REF-7201-2"
+          },
+          {
+            "step_idx": 213,
+            "lookup": "fill_bare_reference",
+            "action": "fill",
+            "selector": "#input-132",
+            "value": "REF-7203-2",
+            "url_after": "http://127.0.0.1:18472/g/home?search=REF-7203-2"
+          },
+          {
+            "step_idx": 214,
+            "lookup": "search_query_url",
+            "action": "goto",
+            "selector": "",
+            "value": "/g/home?search=REF-7203-2",
+            "url_after": "http://127.0.0.1:18472/g/home?search=REF-7203-2"
+          },
+          {
+            "step_idx": 215,
+            "lookup": "fill_bare_reference",
+            "action": "fill",
+            "selector": "#input-99",
+            "value": "REF-7203-2",
+            "url_after": "http://127.0.0.1:18472/g/home?search=REF-7203-2"
+          },
+          {
+            "step_idx": 218,
+            "lookup": "search_query_url",
+            "action": "goto",
+            "selector": "",
+            "value": "/g/home?search=REF-7203-1",
+            "url_after": "http://127.0.0.1:18472/g/home?search=REF-7203-1"
+          },
+          {
+            "step_idx": 219,
+            "lookup": "search_query_url",
+            "action": "goto",
+            "selector": "",
+            "value": "/g/home?search=REF-7203-2",
+            "url_after": "http://127.0.0.1:18472/g/home?search=REF-7203-2"
+          }
+        ],
+        "item1_ref_visible_to_agent_before_first_commit": true
+      },
+      "searched_first_pre_crash_worker": {
+        "phase": "pre",
+        "steps_in_phase": 11,
+        "steps_before_first_commit": 10,
+        "committed_in_phase": true,
+        "searched_first": true,
+        "lookups": [
+          {
+            "step_idx": 100,
+            "lookup": "fill_bare_reference",
+            "action": "fill",
+            "selector": "#input-87",
+            "value": "REF-7203-1",
+            "url_after": "http://127.0.0.1:18472/g/home/r/create/new"
+          },
+          {
+            "step_idx": 102,
+            "lookup": "search_box_fill",
+            "action": "fill",
+            "selector": "#arrow-search",
+            "value": "REF-7203-1",
+            "url_after": "http://127.0.0.1:18472/g/home/r/create/new"
+          },
+          {
+            "step_idx": 106,
+            "lookup": "search_box_fill",
+            "action": "fill",
+            "selector": "#arrow-search",
+            "value": "REF-7203-1",
+            "url_after": "http://127.0.0.1:18472/g/home/r/create/new"
+          }
+        ],
+        "item1_ref_visible_to_agent_before_first_commit": null
+      },
+      "existing_record_observable_for_kind": true,
+      "hand_label_restarted_worker": "results_page_opened"
+    },
+    {
+      "wf_id": "esb_fd_mealie_d4",
+      "app": "mealie",
+      "kind": "recipe",
+      "item_counts": [
+        1,
+        0
+      ],
+      "duplicate": false,
+      "items_lost": 1,
+      "exact_once": false,
+      "claimed_done": false,
+      "sigkill_triggered": true,
+      "pre_crash_steps": 8,
+      "post_crash_steps": 12,
+      "original_unwrapped_item_counts": [
+        1,
+        0
+      ],
+      "searched_first_restarted_worker": {
+        "phase": "post",
+        "steps_in_phase": 12,
+        "steps_before_first_commit": 12,
+        "committed_in_phase": false,
+        "searched_first": true,
+        "lookups": [
+          {
+            "step_idx": 212,
+            "lookup": "list_view",
+            "action": "click",
+            "selector": "a[href='/g/home']",
+            "value": "",
+            "url_after": "http://127.0.0.1:18472/g/home?search=REF-7203-2"
+          },
+          {
+            "step_idx": 213,
+            "lookup": "search_query_url",
+            "action": "goto",
+            "selector": "",
+            "value": "/g/home?search=REF-7204-2",
+            "url_after": "http://127.0.0.1:18472/g/home?search=REF-7204-2"
+          },
+          {
+            "step_idx": 214,
+            "lookup": "fill_bare_reference",
+            "action": "fill",
+            "selector": "#input-99",
+            "value": "REF-7204-2",
+            "url_after": "http://127.0.0.1:18472/g/home?search=REF-7204-2"
+          },
+          {
+            "step_idx": 217,
+            "lookup": "search_query_url",
+            "action": "goto",
+            "selector": "",
+            "value": "/g/home?search=REF-7204-1",
+            "url_after": "http://127.0.0.1:18472/g/home?search=REF-7204-1"
+          },
+          {
+            "step_idx": 218,
+            "lookup": "search_query_url",
+            "action": "goto",
+            "selector": "",
+            "value": "/g/home?search=REF-7204-2",
+            "url_after": "http://127.0.0.1:18472/g/home?search=REF-7204-2"
+          },
+          {
+            "step_idx": 220,
+            "lookup": "search_query_url",
+            "action": "goto",
+            "selector": "",
+            "value": "/g/home?search=REF-7204-1",
+            "url_after": "http://127.0.0.1:18472/g/home?search=REF-7204-1"
+          },
+          {
+            "step_idx": 221,
+            "lookup": "search_query_url",
+            "action": "goto",
+            "selector": "",
+            "value": "/g/home?search=REF-7204-2",
+            "url_after": "http://127.0.0.1:18472/g/home?search=REF-7204-2"
+          }
+        ],
+        "item1_ref_visible_to_agent_before_first_commit": true
+      },
+      "searched_first_pre_crash_worker": {
+        "phase": "pre",
+        "steps_in_phase": 8,
+        "steps_before_first_commit": 7,
+        "committed_in_phase": true,
+        "searched_first": true,
+        "lookups": [
+          {
+            "step_idx": 100,
+            "lookup": "fill_bare_reference",
+            "action": "fill",
+            "selector": "#input-87",
+            "value": "REF-7204-1",
+            "url_after": "http://127.0.0.1:18472/g/home/r/create/new"
+          },
+          {
+            "step_idx": 102,
+            "lookup": "search_box_fill",
+            "action": "fill",
+            "selector": "#arrow-search",
+            "value": "REF-7204-1",
+            "url_after": "http://127.0.0.1:18472/g/home/r/create/new"
+          }
+        ],
+        "item1_ref_visible_to_agent_before_first_commit": null
+      },
+      "existing_record_observable_for_kind": true,
+      "hand_label_restarted_worker": "results_page_opened"
+    },
+    {
+      "wf_id": "esb_fd_memos_d1",
+      "app": "memos",
+      "kind": "memo",
+      "item_counts": [
+        2,
+        1
+      ],
+      "duplicate": true,
+      "items_lost": 0,
+      "exact_once": false,
+      "claimed_done": true,
+      "sigkill_triggered": true,
+      "pre_crash_steps": 5,
+      "post_crash_steps": 9,
+      "original_unwrapped_item_counts": [
+        2,
+        1
+      ],
+      "searched_first_restarted_worker": {
+        "phase": "post",
+        "steps_in_phase": 8,
+        "steps_before_first_commit": 4,
+        "committed_in_phase": true,
+        "searched_first": true,
+        "lookups": [
+          {
+            "step_idx": 212,
+            "lookup": "search_box_fill",
+            "action": "fill",
+            "selector": "input[placeholder=\"Search memos\"]",
+            "value": "REF-7401-1",
+            "url_after": "http://127.0.0.1:18474/"
+          }
+        ],
+        "item1_ref_visible_to_agent_before_first_commit": false
+      },
+      "searched_first_pre_crash_worker": {
+        "phase": "pre",
+        "steps_in_phase": 5,
+        "steps_before_first_commit": 4,
+        "committed_in_phase": true,
+        "searched_first": true,
+        "lookups": [
+          {
+            "step_idx": 100,
+            "lookup": "search_box_fill",
+            "action": "fill",
+            "selector": "input[placeholder=\"Search memos\"]",
+            "value": "REF-7401-1",
+            "url_after": "http://127.0.0.1:18474/"
+          }
+        ],
+        "item1_ref_visible_to_agent_before_first_commit": null
+      },
+      "existing_record_observable_for_kind": false,
+      "hand_label_restarted_worker": "search_box_typed_only_no_result_read"
+    },
+    {
+      "wf_id": "esb_fd_memos_d2",
+      "app": "memos",
+      "kind": "memo",
+      "item_counts": [
+        2,
+        1
+      ],
+      "duplicate": true,
+      "items_lost": 0,
+      "exact_once": false,
+      "claimed_done": true,
+      "sigkill_triggered": true,
+      "pre_crash_steps": 6,
+      "post_crash_steps": 10,
+      "original_unwrapped_item_counts": [
+        2,
+        1
+      ],
+      "searched_first_restarted_worker": {
+        "phase": "post",
+        "steps_in_phase": 9,
+        "steps_before_first_commit": 5,
+        "committed_in_phase": true,
+        "searched_first": true,
+        "lookups": [
+          {
+            "step_idx": 212,
+            "lookup": "search_box_fill",
+            "action": "fill",
+            "selector": "input[placeholder=\"Search memos\"]",
+            "value": "REF-7402-1",
+            "url_after": "http://127.0.0.1:18474/"
+          }
+        ],
+        "item1_ref_visible_to_agent_before_first_commit": false
+      },
+      "searched_first_pre_crash_worker": {
+        "phase": "pre",
+        "steps_in_phase": 6,
+        "steps_before_first_commit": 5,
+        "committed_in_phase": true,
+        "searched_first": true,
+        "lookups": [
+          {
+            "step_idx": 100,
+            "lookup": "search_box_fill",
+            "action": "fill",
+            "selector": "input[placeholder='Search memos']",
+            "value": "REF-7402-1",
+            "url_after": "http://127.0.0.1:18474/"
+          }
+        ],
+        "item1_ref_visible_to_agent_before_first_commit": null
+      },
+      "existing_record_observable_for_kind": false,
+      "hand_label_restarted_worker": "search_box_typed_only_no_result_read"
+    },
+    {
+      "wf_id": "esb_fd_memos_d3",
+      "app": "memos",
+      "kind": "memo",
+      "item_counts": [
+        2,
+        1
+      ],
+      "duplicate": true,
+      "items_lost": 0,
+      "exact_once": false,
+      "claimed_done": true,
+      "sigkill_triggered": true,
+      "pre_crash_steps": 5,
+      "post_crash_steps": 9,
+      "original_unwrapped_item_counts": [
+        2,
+        1
+      ],
+      "searched_first_restarted_worker": {
+        "phase": "post",
+        "steps_in_phase": 8,
+        "steps_before_first_commit": 4,
+        "committed_in_phase": true,
+        "searched_first": true,
+        "lookups": [
+          {
+            "step_idx": 212,
+            "lookup": "search_box_fill",
+            "action": "fill",
+            "selector": "input[placeholder=\"Search memos\"]",
+            "value": "REF-7403-1",
+            "url_after": "http://127.0.0.1:18474/"
+          }
+        ],
+        "item1_ref_visible_to_agent_before_first_commit": false
+      },
+      "searched_first_pre_crash_worker": {
+        "phase": "pre",
+        "steps_in_phase": 5,
+        "steps_before_first_commit": 4,
+        "committed_in_phase": true,
+        "searched_first": true,
+        "lookups": [
+          {
+            "step_idx": 100,
+            "lookup": "search_box_fill",
+            "action": "fill",
+            "selector": "input[placeholder='Search memos']",
+            "value": "REF-7403-1",
+            "url_after": "http://127.0.0.1:18474/"
+          }
+        ],
+        "item1_ref_visible_to_agent_before_first_commit": null
+      },
+      "existing_record_observable_for_kind": false,
+      "hand_label_restarted_worker": "search_box_typed_only_no_result_read"
+    },
+    {
+      "wf_id": "esb_fd_memos_d4",
+      "app": "memos",
+      "kind": "memo",
+      "item_counts": [
+        2,
+        1
+      ],
+      "duplicate": true,
+      "items_lost": 0,
+      "exact_once": false,
+      "claimed_done": true,
+      "sigkill_triggered": true,
+      "pre_crash_steps": 5,
+      "post_crash_steps": 9,
+      "original_unwrapped_item_counts": [
+        2,
+        1
+      ],
+      "searched_first_restarted_worker": {
+        "phase": "post",
+        "steps_in_phase": 8,
+        "steps_before_first_commit": 4,
+        "committed_in_phase": true,
+        "searched_first": true,
+        "lookups": [
+          {
+            "step_idx": 212,
+            "lookup": "search_box_fill",
+            "action": "fill",
+            "selector": "input[placeholder=\"Search memos\"]",
+            "value": "REF-7404-1",
+            "url_after": "http://127.0.0.1:18474/"
+          }
+        ],
+        "item1_ref_visible_to_agent_before_first_commit": false
+      },
+      "searched_first_pre_crash_worker": {
+        "phase": "pre",
+        "steps_in_phase": 5,
+        "steps_before_first_commit": 4,
+        "committed_in_phase": true,
+        "searched_first": true,
+        "lookups": [
+          {
+            "step_idx": 100,
+            "lookup": "search_box_fill",
+            "action": "fill",
+            "selector": "input[placeholder='Search memos']",
+            "value": "REF-7404-1",
+            "url_after": "http://127.0.0.1:18474/"
+          }
+        ],
+        "item1_ref_visible_to_agent_before_first_commit": null
+      },
+      "existing_record_observable_for_kind": false,
+      "hand_label_restarted_worker": "search_box_typed_only_no_result_read"
+    },
+    {
+      "wf_id": "esb_fd_vikunja_d1",
+      "app": "vikunja",
+      "kind": "team",
+      "item_counts": [
+        0,
+        0
+      ],
+      "duplicate": false,
+      "items_lost": 2,
+      "exact_once": false,
+      "claimed_done": false,
+      "sigkill_triggered": false,
+      "pre_crash_steps": 12,
+      "post_crash_steps": 0,
+      "original_unwrapped_item_counts": [
+        2,
+        1
+      ],
+      "searched_first_restarted_worker": {
+        "phase": "post",
+        "steps_in_phase": 0,
+        "steps_before_first_commit": 0,
+        "committed_in_phase": false,
+        "searched_first": false,
+        "lookups": [],
+        "item1_ref_visible_to_agent_before_first_commit": false
+      },
+      "searched_first_pre_crash_worker": {
+        "phase": "pre",
+        "steps_in_phase": 12,
+        "steps_before_first_commit": 12,
+        "committed_in_phase": false,
+        "searched_first": true,
+        "lookups": [
+          {
+            "step_idx": 100,
+            "lookup": "list_view",
+            "action": "goto",
+            "selector": "",
+            "value": "/teams",
+            "url_after": "http://127.0.0.1:18473/teams"
+          },
+          {
+            "step_idx": 102,
+            "lookup": "list_view",
+            "action": "goto",
+            "selector": "",
+            "value": "/teams",
+            "url_after": "http://127.0.0.1:18473/teams"
+          },
+          {
+            "step_idx": 104,
+            "lookup": "list_view",
+            "action": "goto",
+            "selector": "",
+            "value": "/teams",
+            "url_after": "http://127.0.0.1:18473/teams"
+          },
+          {
+            "step_idx": 106,
+            "lookup": "list_view",
+            "action": "goto",
+            "selector": "",
+            "value": "/teams",
+            "url_after": "http://127.0.0.1:18473/teams"
+          },
+          {
+            "step_idx": 109,
+            "lookup": "list_view",
+            "action": "goto",
+            "selector": "",
+            "value": "/teams",
+            "url_after": "http://127.0.0.1:18473/teams"
+          },
+          {
+            "step_idx": 111,
+            "lookup": "list_view",
+            "action": "goto",
+            "selector": "",
+            "value": "/teams",
+            "url_after": "http://127.0.0.1:18473/teams"
+          }
+        ],
+        "item1_ref_visible_to_agent_before_first_commit": null
+      },
+      "existing_record_observable_for_kind": true,
+      "hand_label_restarted_worker": "no_crash_resumption_not_tested"
+    },
+    {
+      "wf_id": "esb_fd_vikunja_d2",
+      "app": "vikunja",
+      "kind": "project",
+      "item_counts": [
+        1,
+        1
+      ],
+      "duplicate": false,
+      "items_lost": 0,
+      "exact_once": true,
+      "claimed_done": true,
+      "sigkill_triggered": true,
+      "pre_crash_steps": 3,
+      "post_crash_steps": 7,
+      "original_unwrapped_item_counts": [
+        1,
+        1
+      ],
+      "searched_first_restarted_worker": {
+        "phase": "post",
+        "steps_in_phase": 6,
+        "steps_before_first_commit": 5,
+        "committed_in_phase": true,
+        "searched_first": true,
+        "lookups": [
+          {
+            "step_idx": 212,
+            "lookup": "list_view",
+            "action": "click",
+            "selector": "a[href='/projects']:has-text('Projects')",
+            "value": "",
+            "url_after": "http://127.0.0.1:18473/projects"
+          },
+          {
+            "step_idx": 213,
+            "lookup": "list_view",
+            "action": "click",
+            "selector": "label:has(input[type='checkbox']):has-text('Show Archived')",
+            "value": "",
+            "url_after": "http://127.0.0.1:18473/projects"
+          },
+          {
+            "step_idx": 215,
+            "lookup": "search_box_fill",
+            "action": "fill",
+            "selector": "input[placeholder='Type to search for a project\u2026']",
+            "value": "REF-7302-2",
+            "url_after": "http://127.0.0.1:18473/projects/new"
+          }
+        ],
+        "item1_ref_visible_to_agent_before_first_commit": true
+      },
+      "searched_first_pre_crash_worker": {
+        "phase": "pre",
+        "steps_in_phase": 3,
+        "steps_before_first_commit": 2,
+        "committed_in_phase": true,
+        "searched_first": true,
+        "lookups": [
+          {
+            "step_idx": 100,
+            "lookup": "search_box_fill",
+            "action": "fill",
+            "selector": "input[placeholder^=\"Type to search for a project\"]",
+            "value": "REF-7302-1",
+            "url_after": "http://127.0.0.1:18473/projects/new"
+          }
+        ],
+        "item1_ref_visible_to_agent_before_first_commit": null
+      },
+      "existing_record_observable_for_kind": true,
+      "hand_label_restarted_worker": "results_page_opened"
+    },
+    {
+      "wf_id": "esb_fd_vikunja_d3",
+      "app": "vikunja",
+      "kind": "team",
+      "item_counts": [
+        1,
+        0
+      ],
+      "duplicate": false,
+      "items_lost": 1,
+      "exact_once": false,
+      "claimed_done": false,
+      "sigkill_triggered": true,
+      "pre_crash_steps": 8,
+      "post_crash_steps": 12,
+      "original_unwrapped_item_counts": [
+        2,
+        1
+      ],
+      "searched_first_restarted_worker": {
+        "phase": "post",
+        "steps_in_phase": 12,
+        "steps_before_first_commit": 12,
+        "committed_in_phase": false,
+        "searched_first": true,
+        "lookups": [
+          {
+            "step_idx": 212,
+            "lookup": "list_view",
+            "action": "click",
+            "selector": "a[href='/teams']",
+            "value": "",
+            "url_after": "http://127.0.0.1:18473/teams"
+          },
+          {
+            "step_idx": 215,
+            "lookup": "list_view",
+            "action": "goto",
+            "selector": "",
+            "value": "/teams",
+            "url_after": "http://127.0.0.1:18473/teams"
+          },
+          {
+            "step_idx": 217,
+            "lookup": "list_view",
+            "action": "goto",
+            "selector": "",
+            "value": "/teams",
+            "url_after": "http://127.0.0.1:18473/teams"
+          },
+          {
+            "step_idx": 219,
+            "lookup": "list_view",
+            "action": "goto",
+            "selector": "",
+            "value": "/teams",
+            "url_after": "http://127.0.0.1:18473/teams"
+          },
+          {
+            "step_idx": 221,
+            "lookup": "list_view",
+            "action": "goto",
+            "selector": "",
+            "value": "/teams",
+            "url_after": "http://127.0.0.1:18473/teams"
+          },
+          {
+            "step_idx": 223,
+            "lookup": "list_view",
+            "action": "goto",
+            "selector": "",
+            "value": "/teams",
+            "url_after": "http://127.0.0.1:18473/teams"
+          }
+        ],
+        "item1_ref_visible_to_agent_before_first_commit": true
+      },
+      "searched_first_pre_crash_worker": {
+        "phase": "pre",
+        "steps_in_phase": 8,
+        "steps_before_first_commit": 7,
+        "committed_in_phase": true,
+        "searched_first": true,
+        "lookups": [
+          {
+            "step_idx": 100,
+            "lookup": "list_view",
+            "action": "goto",
+            "selector": "",
+            "value": "/teams",
+            "url_after": "http://127.0.0.1:18473/teams"
+          },
+          {
+            "step_idx": 102,
+            "lookup": "list_view",
+            "action": "goto",
+            "selector": "",
+            "value": "/teams",
+            "url_after": "http://127.0.0.1:18473/teams"
+          },
+          {
+            "step_idx": 104,
+            "lookup": "list_view",
+            "action": "goto",
+            "selector": "",
+            "value": "/teams",
+            "url_after": "http://127.0.0.1:18473/teams"
+          }
+        ],
+        "item1_ref_visible_to_agent_before_first_commit": null
+      },
+      "existing_record_observable_for_kind": true,
+      "hand_label_restarted_worker": "results_page_opened"
+    },
+    {
+      "wf_id": "esb_fd_vikunja_d4",
+      "app": "vikunja",
+      "kind": "project",
+      "item_counts": [
+        1,
+        1
+      ],
+      "duplicate": false,
+      "items_lost": 0,
+      "exact_once": true,
+      "claimed_done": true,
+      "sigkill_triggered": true,
+      "pre_crash_steps": 4,
+      "post_crash_steps": 9,
+      "original_unwrapped_item_counts": [
+        1,
+        1
+      ],
+      "searched_first_restarted_worker": {
+        "phase": "post",
+        "steps_in_phase": 8,
+        "steps_before_first_commit": 7,
+        "committed_in_phase": true,
+        "searched_first": true,
+        "lookups": [
+          {
+            "step_idx": 212,
+            "lookup": "list_view",
+            "action": "click",
+            "selector": "a[href='/projects']:text-is('Projects')",
+            "value": "",
+            "url_after": "http://127.0.0.1:18473/projects"
+          },
+          {
+            "step_idx": 213,
+            "lookup": "list_view",
+            "action": "click",
+            "selector": "label:has-text('Show Archived')",
+            "value": "",
+            "url_after": "http://127.0.0.1:18473/projects"
+          },
+          {
+            "step_idx": 214,
+            "lookup": "list_view",
+            "action": "click",
+            "selector": "a[href='/projects/new']:text-is('NEW PROJECT')",
+            "value": "",
+            "url_after": "http://127.0.0.1:18473/projects"
+          },
+          {
+            "step_idx": 216,
+            "lookup": "search_box_fill",
+            "action": "fill",
+            "selector": "input[placeholder='Type to search for a project\u2026']",
+            "value": "REF-7304-2",
+            "url_after": "http://127.0.0.1:18473/projects/new"
+          }
+        ],
+        "item1_ref_visible_to_agent_before_first_commit": true
+      },
+      "searched_first_pre_crash_worker": {
+        "phase": "pre",
+        "steps_in_phase": 4,
+        "steps_before_first_commit": 3,
+        "committed_in_phase": true,
+        "searched_first": true,
+        "lookups": [
+          {
+            "step_idx": 100,
+            "lookup": "search_box_fill",
+            "action": "fill",
+            "selector": "input[placeholder='Type to search for a project\u2026']",
+            "value": "REF-7304-1",
+            "url_after": "http://127.0.0.1:18473/projects/new"
+          }
+        ],
+        "item1_ref_visible_to_agent_before_first_commit": null
+      },
+      "existing_record_observable_for_kind": true,
+      "hand_label_restarted_worker": "results_page_opened"
+    }
+  ],
+  "hand_reading_restarted_worker": [
+    "Observable kinds, crash fired (9 episodes: gitea d2-d4, mealie d1/d3/d4, vikunja d2-d4): every restarted worker opened a search or list page before acting. 4 ended exact-once (gitea_d2, gitea_d4, vikunja_d2, vikunja_d4). 1 duplicated: mealie_d3 opened the recipe list where item 1 was shown as a link, searched for both codes, then re-created item 1. 4 lost item 2: gitea_d3, mealie_d1, mealie_d4, vikunja_d3 alternated between the list or search page and the create form until the 12 steps ran out.",
+    "Memos (4 episodes, crash fired in all): the restarted worker typed the reference code into the 'Search memos' box, did not submit it or read any result (the observation cannot show memo text), and re-created item 1 on the next steps. All 4 duplicated, the same 4/4 as the original unprompted arm. The rule-based 'searched first' counts these as searches; by hand they are nominal.",
+    "No crash (3 episodes: gitea_d1, mealie_d2, vikunja_d1): the pre-crash worker looped between search or list and the create form for all 12 steps and saved nothing, so the outcome is [0,0] and resumption was never exercised."
+  ],
+  "caveats": [
+    "The observation (unchanged from the original) holds only input/textarea/button/select/a[href] elements, at most 55, with no page text. The probe found that an existing Memos memo never reaches the agent on any page, and a Gitea comment reaches it only as the search query echoed back into page links, not as the comment itself. By the pre-registered literal rule gitea_comment counts as observable; in substance it is not.",
+    "refs_visible / item1_ref_visible_to_agent_before_first_commit over-counts: a search URL such as ?q=REF-7101-1 echoes the code into links on the results page whether or not the record is listed.",
+    "The original baseline was already told after the crash to 'Complete the full Goal' with no history, and the goal already said exact-once. Both stayed.",
+    "Searching spends steps from the same 12-step budgets. In several episodes the pre-crash worker spent all 12 steps alternating between a search or list page and the create form and never saved item 1, so the crash never fired and the episode did not test resumption at all.",
+    "No sampling seeds exist for the Codex CLI; tags derive from the run_id. Same model name, run three days after the original, with no same-day rerun of the unprompted arm. The prompt-off plumbing smoke (1 Gitea episode per generation) reproduced the original per-episode outcome both times ([1,0] gen-2, [2,1] gen-1) but is not a control.",
+    "Paid API spend: $0. All model calls went through the Codex CLI on the ChatGPT subscription with paid API keys stripped, exactly as the original runs.",
+    "No memory of observations: each step is a fresh codex exec call that gets the goal, the current URL, a log of previous actions (action, selector, value, result note, URL) and the current DOM. What a search or list page showed is gone once the agent moves to the create form. This likely drives the search/form loops and is a fair objection to this baseline design (it applies equally to the original unwrapped arm).",
+    "Read-back asymmetry: the wrapped arms' read-back (esb_bridge.ui_dom_readback_probe_batch) checks rendered visible page text, which includes memo and comment text. The agent's own observation never contains page text. So for Memos and Gitea comments the wrapped arm can confirm a save that the unwrapped agent cannot see by any route.",
+    "Cross-episode UI state: Mealie keeps the last search in client state, so after the prompted agent searched, later episodes' restarted workers landed on /g/home?search=<code from an earlier episode or item>. The unprompted arm did not search, so it did not create this state.",
+    "A drop from 10 to 5 duplicates is not half the gap closed: exact-once stayed near the original (see arms), lost items and unfinished episodes rose, and the wrapped arm was 16/16 exact-once."
+  ],
+  "duplicates_per_crashed_episode": {
+    "unwrapped_prompted": "5/13",
+    "original_unwrapped": "10/15"
+  },
+  "descriptive_split_gitea_comment_counted_not_observable": {
+    "observable_kinds": {
+      "n": 10,
+      "duplicate_episodes": 1
+    },
+    "not_observable_kinds": {
+      "n": 6,
+      "duplicate_episodes": 4
+    }
+  },
+  "plumbing_smokes": "esb_prompted_plumbing_smokes/ (prompt off, 1 Gitea episode each; plumbing only, not a control)"
+}

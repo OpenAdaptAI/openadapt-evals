@@ -1,0 +1,59 @@
+##### CommitJIT_Liveness: 3 workers, MaxFence=5, MaxCrashes=2, MaxExpiries=2 (official TLC2 2.16, Java 8)
+##### cmd: java -XX:+UseParallelGC -cp /tmp/tla2tools_j8.jar tlc2.TLC -workers auto -config cfgs/live_3w_F5_c2_e2.cfg CommitJIT_Liveness.tla
+##### cfg:
+SPECIFICATION Spec
+CONSTANTS
+    Workers = {"w1","w2","w3"}
+    MaxFence = 5
+    MaxCrashes = 2
+    MaxExpiries = 2
+INVARIANT TypeOK
+INVARIANT Safety
+INVARIANT FenceInv
+PROPERTY MonotonicFence
+PROPERTY Liveness
+PROPERTY ClaimedLeadsToTerminal
+PROPERTY EventuallyClaimed
+
+TLC2 Version 2.16 of 31 December 2020 (rev: cdddf55)
+Running breadth-first search Model-Checking with fp 13 and seed -2018686639097603662 with 12 workers on 12 cores with 21845MB heap and 64MB offheap memory (Mac OS X 10.16 x86_64, Oracle Corporation 1.8.0_121 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file tla/CommitJIT_Liveness.tla
+Parsing file /private/var/folders/35/pqjnmmwx24d2mtf4frt5dhcc0000gn/T/Naturals.tla
+Parsing file /private/var/folders/35/pqjnmmwx24d2mtf4frt5dhcc0000gn/T/FiniteSets.tla
+Parsing file /private/var/folders/35/pqjnmmwx24d2mtf4frt5dhcc0000gn/T/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module CommitJIT_Liveness
+Starting... (2026-12-09 06:24:59)
+Implied-temporal checking--satisfiability problem has 3 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-09 06:24:59.
+Progress(18) at 2026-12-09 06:25:01: 13,456 states generated, 5,275 distinct states found, 0 states left on queue.
+Checking 3 branches of temporal properties for the complete state space with 15825 total distinct states at (2026-12-09 06:25:01)
+Finished checking temporal properties in 00s at 2026-12-09 06:25:01
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 2.3E-12
+13456 states generated, 5275 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 18.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile is 3).
+Finished in 02s at (2026-12-09 06:25:01)
+real 3.27
+user 6.34
+sys 1.15
+
+##### NEGATIVE CONTROLS for the liveness check (each must FAIL):
+=== neg_allcrash
+Error: Deadlock reached.
+Error: The behavior up to this point is:
+2690 states generated, 1298 distinct states found, 259 states left on queue.
+=== neg_fenceceiling
+Error: Deadlock reached.
+Error: The behavior up to this point is:
+4535 states generated, 2058 distinct states found, 654 states left on queue.
+=== neg_nofair
+Progress(18) at 2026-12-09 06:24:51: 13,456 states generated, 5,275 distinct states found, 0 states left on queue.
+Error: Temporal properties were violated.
+Error: The following behavior constitutes a counter-example:
