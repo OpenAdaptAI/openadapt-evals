@@ -223,6 +223,26 @@ select = ["E", "F", "I", "W"]
 ignore = ["E501"]
 
 [tool.ruff.lint.per-file-ignores]
+# These published scripts are archived byte for byte. Reformatting them
+# breaks the SHA-256 manifest. Limit exceptions to the rules each file
+# triggered at publication. test_commitjit_archive.py checks the bytes.
+"docs/eval_results/commitjit_v3/live_harness/commitlib.py" = ["F401", "F841", "I001"]
+"docs/eval_results/commitjit_v3/live_harness/exp1.py" = ["E401", "E701", "E702", "F401", "I001"]
+"docs/eval_results/commitjit_v3/live_harness/exp2.py" = ["E401", "E701", "E702", "F401", "I001"]
+"docs/eval_results/commitjit_v3/live_harness/exp3.py" = ["E401", "E701", "E702", "I001"]
+"docs/eval_results/commitjit_v3/live_harness/exp_crash_zombie_1000.py" = ["F401", "I001"]
+"docs/eval_results/commitjit_v3/live_harness/exp_erpbench_verify_repair.py" = ["E402", "I001"]
+"docs/eval_results/commitjit_v3/live_harness/exp_hetero_fleet_e1.py" = ["F841"]
+"docs/eval_results/commitjit_v3/live_harness/exp_mixed_e2_codex.py" = ["I001"]
+"docs/eval_results/commitjit_v3/live_harness/exp_writeonly_regime3.py" = ["I001"]
+"docs/eval_results/commitjit_v3/live_harness/run_esb_fault_d_v4_obsv2.py" = ["E402"]
+"docs/eval_results/commitjit_v3/live_harness/run_osharm_indep.py" = ["E402", "I001"]
+"docs/eval_results/commitjit_v3/sim/adaptive_commitjit.py" = ["F401", "F841"]
+"docs/eval_results/commitjit_v3/sim/exp_dose_response_sim.py" = ["F401", "I001"]
+"docs/eval_results/commitjit_v3/sim/test_adaptive_commitjit.py" = ["F401", "I001"]
+"docs/eval_results/commitjit_v3/tla/trace_harness.py" = ["E701", "E702", "E741", "I001"]
+"docs/eval_results/commitjit_v3/tla/verify_trace_conformance.py" = ["E701", "E702", "E741"]
+
 # E402 (import not at top of file) is ignored ONLY where the ordering is
 # load-bearing, listed file by file so a new accidental one still fails.
 # Every entry below was read; none is a style accident.
