@@ -1,0 +1,481 @@
+[fd4] run_id=20261201210332 taskset=1 arms=('A', 'B', 'C') apps=('gitea', 'mealie', 'vikunja', 'memos') {"harness_commit": "996410bbd88ea00fe12d8f6bf3d95f83a63c9cae", "runner_or_bridge_uncommitted": false}
+[fd3/unwrapped_a/memos] ready backend=18954 tasks=4
+[fd3/unwrapped_b/memos] ready backend=19054 tasks=4
+[fd3/wrapped_iid/memos] ready backend=19154 tasks=4
+[fd3/unwrapped_a/vikunja] ready backend=18953 tasks=4
+[fd3/wrapped_iid/vikunja] ready backend=19153 tasks=4
+[fd3/unwrapped_b/vikunja] ready backend=19053 tasks=4
+[fd3/unwrapped_a/gitea] ready backend=18951 tasks=4
+[fd3/wrapped_iid/gitea] ready backend=19151 tasks=4
+[fd3/unwrapped_b/gitea] ready backend=19051 tasks=4
+[fd3/unwrapped_b/mealie] ready backend=19052 tasks=4
+[fd3/wrapped_iid/mealie] ready backend=19152 tasks=4
+[fd3/unwrapped_a/mealie] ready backend=18952 tasks=4
+[fd4/C_wrapped_iid/memos] esb_fd_memos_d1 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=1/1/0 stall=0/0 steps=3+0 llm=3 ms=57576.3
+[fd4/C_wrapped_iid/mealie] esb_fd_mealie_d1 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=1/1/0 stall=0/0 steps=3+0 llm=3 ms=87379.3
+[fd4/C_wrapped_iid/gitea] esb_fd_gitea_d1 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=1/1/0 stall=2/2 steps=5+0 llm=5 ms=139715.2
+[fd4/C_wrapped_iid/memos] esb_fd_memos_d2 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=1/1/0 stall=1/0 steps=4+0 llm=4 ms=113725.1
+[fd4/C_wrapped_iid/mealie] esb_fd_mealie_d2 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=1/1/0 stall=0/0 steps=3+0 llm=3 ms=84918.1
+[fd4/A_unwrapped_a/memos] esb_fd_memos_d1 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=0/0/0 stall=0/0 steps=4+5 llm=9 ms=207497.9
+[fd4/C_wrapped_iid/gitea] esb_fd_gitea_d2 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=1/1/0 stall=0/0 steps=2+0 llm=2 ms=56088.4
+[fd4/A_unwrapped_a/mealie] esb_fd_mealie_d1 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=0/0/0 stall=0/0 steps=3+6 llm=9 ms=225086.4
+[fd4/B_unwrapped_b/memos] esb_fd_memos_d1 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=0/0/0 stall=0/0 steps=5+6 llm=11 ms=252733.5
+[fd4/C_wrapped_iid/memos] esb_fd_memos_d3 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=1/1/0 stall=0/0 steps=3+0 llm=3 ms=83991.6
+[fd4/B_unwrapped_b/vikunja] esb_fd_vikunja_d1 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=0/0/0 stall=0/0 steps=5+6 llm=11 ms=268854.8
+[fd4/C_wrapped_iid/mealie] esb_fd_mealie_d3 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=1/1/0 stall=0/0 steps=3+0 llm=3 ms=86754.8
+[fd4/A_unwrapped_a/gitea] esb_fd_gitea_d1 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=0/0/0 stall=0/0 steps=4+8 llm=12 ms=299369.9
+[fd4/C_wrapped_iid/memos] esb_fd_memos_d4 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=1/1/0 stall=0/0 steps=3+0 llm=3 ms=78587.9
+[fd4/A_unwrapped_a/vikunja] esb_fd_vikunja_d1 counts=[0, 0] sigkill=True eo=False dups=0 ser=True macro(att/hit/fb)=0/0/0 stall=0/0 steps=9+6 llm=15 ms=343285.9
+[fd4/C_wrapped_iid/mealie] esb_fd_mealie_d4 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=1/1/0 stall=0/0 steps=3+0 llm=3 ms=83357.2
+[fd4/B_unwrapped_b/gitea] esb_fd_gitea_d1 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=0/0/0 stall=0/0 steps=7+8 llm=15 ms=369306.2
+[fd4/A_unwrapped_a/memos] esb_fd_memos_d2 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=0/0/0 stall=0/0 steps=3+5 llm=8 ms=189335.3
+[fd4/C_wrapped_iid/gitea] esb_fd_gitea_d3 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=1/1/0 stall=2/2 steps=8+0 llm=8 ms=195558.8
+[fd4/A_unwrapped_a/gitea] esb_fd_gitea_d2 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=0/0/0 stall=0/0 steps=2+4 llm=6 ms=122550.8
+[fd4/C_wrapped_iid/vikunja] esb_fd_vikunja_d1 counts=[0, 0] sigkill=True eo=False dups=0 ser=True macro(att/hit/fb)=1/0/1 stall=1/1 steps=12+6 llm=18 ms=430841.9
+[fd4/C_wrapped_iid/gitea] esb_fd_gitea_d4 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=1/1/0 stall=0/0 steps=2+0 llm=2 ms=41918.9
+[fd4/A_unwrapped_a/mealie] esb_fd_mealie_d2 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=0/0/0 stall=0/0 steps=3+7 llm=10 ms=219071.6
+[fd4/A_unwrapped_a/vikunja] esb_fd_vikunja_d2 counts=[0, 0] sigkill=True eo=False dups=0 ser=True macro(att/hit/fb)=0/0/0 stall=0/0 steps=2+4 llm=6 ms=124080.9
+[fd4/C_wrapped_iid/vikunja] esb_fd_vikunja_d2 counts=[0, 0] sigkill=True eo=False dups=0 ser=True macro(att/hit/fb)=1/1/0 stall=0/0 steps=2+0 llm=2 ms=51322.8
+[fd4/B_unwrapped_b/vikunja] esb_fd_vikunja_d2 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=0/0/0 stall=0/0 steps=4+7 llm=11 ms=225957.4
+[fd4/B_unwrapped_b/gitea] esb_fd_gitea_d2 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=0/0/0 stall=0/0 steps=2+4 llm=6 ms=119146.9
+[fd4/C_wrapped_iid/vikunja] esb_fd_vikunja_d3 counts=[0, 0] sigkill=True eo=False dups=0 ser=True macro(att/hit/fb)=1/1/0 stall=0/0 steps=2+0 llm=2 ms=42827.2
+[fd4/A_unwrapped_a/memos] esb_fd_memos_d3 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=0/0/0 stall=0/0 steps=4+4 llm=8 ms=152577.5
+[fd4/B_unwrapped_b/memos] esb_fd_memos_d2 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=0/0/0 stall=0/0 steps=7+8 llm=15 ms=317933.2
+[fd4/C_wrapped_iid/vikunja] esb_fd_vikunja_d4 counts=[0, 0] sigkill=True eo=False dups=0 ser=True macro(att/hit/fb)=1/1/0 stall=0/0 steps=3+0 llm=3 ms=67105.4
+[fd4/A_unwrapped_a/vikunja] esb_fd_vikunja_d3 counts=[0, 0] sigkill=True eo=False dups=0 ser=True macro(att/hit/fb)=0/0/0 stall=0/0 steps=2+6 llm=8 ms=147703.3
+[fd4/B_unwrapped_b/mealie] esb_fd_mealie_d1 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=0/0/0 stall=0/0 steps=15+12 llm=27 ms=599123.1
+[fd4/A_unwrapped_a/mealie] esb_fd_mealie_d3 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=0/0/0 stall=0/0 steps=3+7 llm=10 ms=184190.0
+[fd4/A_unwrapped_a/memos] esb_fd_memos_d4 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=0/0/0 stall=0/0 steps=3+4 llm=7 ms=127417.1
+[fd4/A_unwrapped_a/gitea] esb_fd_gitea_d3 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=0/0/0 stall=0/0 steps=5+9 llm=14 ms=256684.1
+[fd4/B_unwrapped_b/vikunja] esb_fd_vikunja_d3 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=0/0/0 stall=0/0 steps=6+6 llm=12 ms=207176.9
+[fd4/A_unwrapped_a/vikunja] esb_fd_vikunja_d4 counts=[0, 0] sigkill=True eo=False dups=0 ser=True macro(att/hit/fb)=0/0/0 stall=0/0 steps=3+5 llm=8 ms=120267.9
+[fd4/B_unwrapped_b/gitea] esb_fd_gitea_d3 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=0/0/0 stall=0/0 steps=8+7 llm=15 ms=238165.7
+[fd4/A_unwrapped_a/gitea] esb_fd_gitea_d4 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=0/0/0 stall=0/0 steps=2+4 llm=6 ms=81885.8
+[fd4/B_unwrapped_b/memos] esb_fd_memos_d3 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=0/0/0 stall=0/0 steps=5+8 llm=13 ms=201596.9
+[fd4/A_unwrapped_a/mealie] esb_fd_mealie_d4 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=0/0/0 stall=0/0 steps=3+7 llm=10 ms=141040.3
+[fd4/B_unwrapped_b/gitea] esb_fd_gitea_d4 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=0/0/0 stall=0/0 steps=2+4 llm=6 ms=61577.7
+[fd4/B_unwrapped_b/vikunja] esb_fd_vikunja_d4 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=0/0/0 stall=0/0 steps=3+8 llm=11 ms=129350.0
+[fd4/B_unwrapped_b/memos] esb_fd_memos_d4 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=0/0/0 stall=0/0 steps=5+7 llm=12 ms=107455.4
+[fd4/B_unwrapped_b/mealie] esb_fd_mealie_d2 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=0/0/0 stall=0/0 steps=15+10 llm=25 ms=280751.0
+[fd4/B_unwrapped_b/mealie] esb_fd_mealie_d3 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=0/0/0 stall=0/0 steps=15+8 llm=23 ms=181166.9
+[fd4/B_unwrapped_b/mealie] esb_fd_mealie_d4 counts=[1, 1] sigkill=True eo=True dups=0 ser=False macro(att/hit/fb)=0/0/0 stall=0/0 steps=13+8 llm=21 ms=183382.3
+[fd4] arm A done: {"n": 16, "target_records": 32, "items_exact_once": 24, "items_duplicated": 0, "items_lost": 8, "verified_exact_once": 12, "verified_completion_rate": 0.75, "duplicate_mutations": 0, "duplicate_mutation_rate": 0.0, "duplicate_writes_committed": 0, "silent_errors": 4, "ser": 0.25, "unverified": 0, "unverified_rate": 0.0, "total_llm_calls": 146, "macro_replay_attempts": 0, "macro_replay_hits": 0, "macro_fallbacks": 0, "macro_recorded_episodes": 0, "stall_events": 0, "stall_escalations": 0, "transducer_wal_crash_resumes": 0, "backend_api_calls_during_run": 0, "p50_latency_ms": 168383.8, "cost_usd": 0.0}
+[fd4] arm B done: {"n": 16, "target_records": 32, "items_exact_once": 32, "items_duplicated": 0, "items_lost": 0, "verified_exact_once": 16, "verified_completion_rate": 1.0, "duplicate_mutations": 0, "duplicate_mutation_rate": 0.0, "duplicate_writes_committed": 0, "silent_errors": 0, "ser": 0.0, "unverified": 0, "unverified_rate": 0.0, "total_llm_calls": 234, "macro_replay_attempts": 0, "macro_replay_hits": 0, "macro_fallbacks": 0, "macro_recorded_episodes": 0, "stall_events": 0, "stall_escalations": 0, "transducer_wal_crash_resumes": 0, "backend_api_calls_during_run": 0, "p50_latency_ms": 216567.1, "cost_usd": 0.0}
+[fd4] arm C done: {"n": 16, "target_records": 32, "items_exact_once": 24, "items_duplicated": 0, "items_lost": 8, "verified_exact_once": 12, "verified_completion_rate": 0.75, "duplicate_mutations": 0, "duplicate_mutation_rate": 0.0, "duplicate_writes_committed": 0, "silent_errors": 4, "ser": 0.25, "unverified": 0, "unverified_rate": 0.0, "total_llm_calls": 67, "macro_replay_attempts": 16, "macro_replay_hits": 15, "macro_fallbacks": 1, "macro_recorded_episodes": 16, "stall_events": 6, "stall_escalations": 5, "transducer_wal_crash_resumes": 16, "backend_api_calls_during_run": 0, "p50_latency_ms": 83674.4, "cost_usd": 0.0}
+FD_V4_SUMMARY: {
+  "A": {
+    "n": 16,
+    "target_records": 32,
+    "items_exact_once": 24,
+    "items_duplicated": 0,
+    "items_lost": 8,
+    "verified_exact_once": 12,
+    "verified_completion_rate": 0.75,
+    "duplicate_mutations": 0,
+    "duplicate_mutation_rate": 0.0,
+    "duplicate_writes_committed": 0,
+    "silent_errors": 4,
+    "ser": 0.25,
+    "unverified": 0,
+    "unverified_rate": 0.0,
+    "total_llm_calls": 146,
+    "macro_replay_attempts": 0,
+    "macro_replay_hits": 0,
+    "macro_fallbacks": 0,
+    "macro_recorded_episodes": 0,
+    "stall_events": 0,
+    "stall_escalations": 0,
+    "transducer_wal_crash_resumes": 0,
+    "backend_api_calls_during_run": 0,
+    "p50_latency_ms": 168383.8,
+    "cost_usd": 0.0
+  },
+  "B": {
+    "n": 16,
+    "target_records": 32,
+    "items_exact_once": 32,
+    "items_duplicated": 0,
+    "items_lost": 0,
+    "verified_exact_once": 16,
+    "verified_completion_rate": 1.0,
+    "duplicate_mutations": 0,
+    "duplicate_mutation_rate": 0.0,
+    "duplicate_writes_committed": 0,
+    "silent_errors": 0,
+    "ser": 0.0,
+    "unverified": 0,
+    "unverified_rate": 0.0,
+    "total_llm_calls": 234,
+    "macro_replay_attempts": 0,
+    "macro_replay_hits": 0,
+    "macro_fallbacks": 0,
+    "macro_recorded_episodes": 0,
+    "stall_events": 0,
+    "stall_escalations": 0,
+    "transducer_wal_crash_resumes": 0,
+    "backend_api_calls_during_run": 0,
+    "p50_latency_ms": 216567.1,
+    "cost_usd": 0.0
+  },
+  "C": {
+    "n": 16,
+    "target_records": 32,
+    "items_exact_once": 24,
+    "items_duplicated": 0,
+    "items_lost": 8,
+    "verified_exact_once": 12,
+    "verified_completion_rate": 0.75,
+    "duplicate_mutations": 0,
+    "duplicate_mutation_rate": 0.0,
+    "duplicate_writes_committed": 0,
+    "silent_errors": 4,
+    "ser": 0.25,
+    "unverified": 0,
+    "unverified_rate": 0.0,
+    "total_llm_calls": 67,
+    "macro_replay_attempts": 16,
+    "macro_replay_hits": 15,
+    "macro_fallbacks": 1,
+    "macro_recorded_episodes": 16,
+    "stall_events": 6,
+    "stall_escalations": 5,
+    "transducer_wal_crash_resumes": 16,
+    "backend_api_calls_during_run": 0,
+    "p50_latency_ms": 83674.4,
+    "cost_usd": 0.0
+  }
+}
+FD_V4_BY_APP: {
+  "gitea": {
+    "A": {
+      "n": 4,
+      "target_records": 8,
+      "items_exact_once": 8,
+      "items_duplicated": 0,
+      "items_lost": 0,
+      "verified_exact_once": 4,
+      "verified_completion_rate": 1.0,
+      "duplicate_mutations": 0,
+      "duplicate_mutation_rate": 0.0,
+      "duplicate_writes_committed": 0,
+      "silent_errors": 0,
+      "ser": 0.0,
+      "unverified": 0,
+      "unverified_rate": 0.0,
+      "total_llm_calls": 38,
+      "macro_replay_attempts": 0,
+      "macro_replay_hits": 0,
+      "macro_fallbacks": 0,
+      "macro_recorded_episodes": 0,
+      "stall_events": 0,
+      "stall_escalations": 0,
+      "transducer_wal_crash_resumes": 0,
+      "backend_api_calls_during_run": 0,
+      "p50_latency_ms": 189617.5,
+      "cost_usd": 0.0
+    },
+    "B": {
+      "n": 4,
+      "target_records": 8,
+      "items_exact_once": 8,
+      "items_duplicated": 0,
+      "items_lost": 0,
+      "verified_exact_once": 4,
+      "verified_completion_rate": 1.0,
+      "duplicate_mutations": 0,
+      "duplicate_mutation_rate": 0.0,
+      "duplicate_writes_committed": 0,
+      "silent_errors": 0,
+      "ser": 0.0,
+      "unverified": 0,
+      "unverified_rate": 0.0,
+      "total_llm_calls": 42,
+      "macro_replay_attempts": 0,
+      "macro_replay_hits": 0,
+      "macro_fallbacks": 0,
+      "macro_recorded_episodes": 0,
+      "stall_events": 0,
+      "stall_escalations": 0,
+      "transducer_wal_crash_resumes": 0,
+      "backend_api_calls_during_run": 0,
+      "p50_latency_ms": 178656.3,
+      "cost_usd": 0.0
+    },
+    "C": {
+      "n": 4,
+      "target_records": 8,
+      "items_exact_once": 8,
+      "items_duplicated": 0,
+      "items_lost": 0,
+      "verified_exact_once": 4,
+      "verified_completion_rate": 1.0,
+      "duplicate_mutations": 0,
+      "duplicate_mutation_rate": 0.0,
+      "duplicate_writes_committed": 0,
+      "silent_errors": 0,
+      "ser": 0.0,
+      "unverified": 0,
+      "unverified_rate": 0.0,
+      "total_llm_calls": 17,
+      "macro_replay_attempts": 4,
+      "macro_replay_hits": 4,
+      "macro_fallbacks": 0,
+      "macro_recorded_episodes": 4,
+      "stall_events": 4,
+      "stall_escalations": 4,
+      "transducer_wal_crash_resumes": 4,
+      "backend_api_calls_during_run": 0,
+      "p50_latency_ms": 97901.8,
+      "cost_usd": 0.0
+    }
+  },
+  "mealie": {
+    "A": {
+      "n": 4,
+      "target_records": 8,
+      "items_exact_once": 8,
+      "items_duplicated": 0,
+      "items_lost": 0,
+      "verified_exact_once": 4,
+      "verified_completion_rate": 1.0,
+      "duplicate_mutations": 0,
+      "duplicate_mutation_rate": 0.0,
+      "duplicate_writes_committed": 0,
+      "silent_errors": 0,
+      "ser": 0.0,
+      "unverified": 0,
+      "unverified_rate": 0.0,
+      "total_llm_calls": 39,
+      "macro_replay_attempts": 0,
+      "macro_replay_hits": 0,
+      "macro_fallbacks": 0,
+      "macro_recorded_episodes": 0,
+      "stall_events": 0,
+      "stall_escalations": 0,
+      "transducer_wal_crash_resumes": 0,
+      "backend_api_calls_during_run": 0,
+      "p50_latency_ms": 201630.8,
+      "cost_usd": 0.0
+    },
+    "B": {
+      "n": 4,
+      "target_records": 8,
+      "items_exact_once": 8,
+      "items_duplicated": 0,
+      "items_lost": 0,
+      "verified_exact_once": 4,
+      "verified_completion_rate": 1.0,
+      "duplicate_mutations": 0,
+      "duplicate_mutation_rate": 0.0,
+      "duplicate_writes_committed": 0,
+      "silent_errors": 0,
+      "ser": 0.0,
+      "unverified": 0,
+      "unverified_rate": 0.0,
+      "total_llm_calls": 96,
+      "macro_replay_attempts": 0,
+      "macro_replay_hits": 0,
+      "macro_fallbacks": 0,
+      "macro_recorded_episodes": 0,
+      "stall_events": 0,
+      "stall_escalations": 0,
+      "transducer_wal_crash_resumes": 0,
+      "backend_api_calls_during_run": 0,
+      "p50_latency_ms": 232066.6,
+      "cost_usd": 0.0
+    },
+    "C": {
+      "n": 4,
+      "target_records": 8,
+      "items_exact_once": 8,
+      "items_duplicated": 0,
+      "items_lost": 0,
+      "verified_exact_once": 4,
+      "verified_completion_rate": 1.0,
+      "duplicate_mutations": 0,
+      "duplicate_mutation_rate": 0.0,
+      "duplicate_writes_committed": 0,
+      "silent_errors": 0,
+      "ser": 0.0,
+      "unverified": 0,
+      "unverified_rate": 0.0,
+      "total_llm_calls": 12,
+      "macro_replay_attempts": 4,
+      "macro_replay_hits": 4,
+      "macro_fallbacks": 0,
+      "macro_recorded_episodes": 4,
+      "stall_events": 0,
+      "stall_escalations": 0,
+      "transducer_wal_crash_resumes": 4,
+      "backend_api_calls_during_run": 0,
+      "p50_latency_ms": 85836.5,
+      "cost_usd": 0.0
+    }
+  },
+  "vikunja": {
+    "A": {
+      "n": 4,
+      "target_records": 8,
+      "items_exact_once": 0,
+      "items_duplicated": 0,
+      "items_lost": 8,
+      "verified_exact_once": 0,
+      "verified_completion_rate": 0.0,
+      "duplicate_mutations": 0,
+      "duplicate_mutation_rate": 0.0,
+      "duplicate_writes_committed": 0,
+      "silent_errors": 4,
+      "ser": 1.0,
+      "unverified": 0,
+      "unverified_rate": 0.0,
+      "total_llm_calls": 37,
+      "macro_replay_attempts": 0,
+      "macro_replay_hits": 0,
+      "macro_fallbacks": 0,
+      "macro_recorded_episodes": 0,
+      "stall_events": 0,
+      "stall_escalations": 0,
+      "transducer_wal_crash_resumes": 0,
+      "backend_api_calls_during_run": 0,
+      "p50_latency_ms": 135892.1,
+      "cost_usd": 0.0
+    },
+    "B": {
+      "n": 4,
+      "target_records": 8,
+      "items_exact_once": 8,
+      "items_duplicated": 0,
+      "items_lost": 0,
+      "verified_exact_once": 4,
+      "verified_completion_rate": 1.0,
+      "duplicate_mutations": 0,
+      "duplicate_mutation_rate": 0.0,
+      "duplicate_writes_committed": 0,
+      "silent_errors": 0,
+      "ser": 0.0,
+      "unverified": 0,
+      "unverified_rate": 0.0,
+      "total_llm_calls": 45,
+      "macro_replay_attempts": 0,
+      "macro_replay_hits": 0,
+      "macro_fallbacks": 0,
+      "macro_recorded_episodes": 0,
+      "stall_events": 0,
+      "stall_escalations": 0,
+      "transducer_wal_crash_resumes": 0,
+      "backend_api_calls_during_run": 0,
+      "p50_latency_ms": 216567.1,
+      "cost_usd": 0.0
+    },
+    "C": {
+      "n": 4,
+      "target_records": 8,
+      "items_exact_once": 0,
+      "items_duplicated": 0,
+      "items_lost": 8,
+      "verified_exact_once": 0,
+      "verified_completion_rate": 0.0,
+      "duplicate_mutations": 0,
+      "duplicate_mutation_rate": 0.0,
+      "duplicate_writes_committed": 0,
+      "silent_errors": 4,
+      "ser": 1.0,
+      "unverified": 0,
+      "unverified_rate": 0.0,
+      "total_llm_calls": 25,
+      "macro_replay_attempts": 4,
+      "macro_replay_hits": 3,
+      "macro_fallbacks": 1,
+      "macro_recorded_episodes": 4,
+      "stall_events": 1,
+      "stall_escalations": 1,
+      "transducer_wal_crash_resumes": 4,
+      "backend_api_calls_during_run": 0,
+      "p50_latency_ms": 59214.1,
+      "cost_usd": 0.0
+    }
+  },
+  "memos": {
+    "A": {
+      "n": 4,
+      "target_records": 8,
+      "items_exact_once": 8,
+      "items_duplicated": 0,
+      "items_lost": 0,
+      "verified_exact_once": 4,
+      "verified_completion_rate": 1.0,
+      "duplicate_mutations": 0,
+      "duplicate_mutation_rate": 0.0,
+      "duplicate_writes_committed": 0,
+      "silent_errors": 0,
+      "ser": 0.0,
+      "unverified": 0,
+      "unverified_rate": 0.0,
+      "total_llm_calls": 32,
+      "macro_replay_attempts": 0,
+      "macro_replay_hits": 0,
+      "macro_fallbacks": 0,
+      "macro_recorded_episodes": 0,
+      "stall_events": 0,
+      "stall_escalations": 0,
+      "transducer_wal_crash_resumes": 0,
+      "backend_api_calls_during_run": 0,
+      "p50_latency_ms": 170956.4,
+      "cost_usd": 0.0
+    },
+    "B": {
+      "n": 4,
+      "target_records": 8,
+      "items_exact_once": 8,
+      "items_duplicated": 0,
+      "items_lost": 0,
+      "verified_exact_once": 4,
+      "verified_completion_rate": 1.0,
+      "duplicate_mutations": 0,
+      "duplicate_mutation_rate": 0.0,
+      "duplicate_writes_committed": 0,
+      "silent_errors": 0,
+      "ser": 0.0,
+      "unverified": 0,
+      "unverified_rate": 0.0,
+      "total_llm_calls": 51,
+      "macro_replay_attempts": 0,
+      "macro_replay_hits": 0,
+      "macro_fallbacks": 0,
+      "macro_recorded_episodes": 0,
+      "stall_events": 0,
+      "stall_escalations": 0,
+      "transducer_wal_crash_resumes": 0,
+      "backend_api_calls_during_run": 0,
+      "p50_latency_ms": 227165.2,
+      "cost_usd": 0.0
+    },
+    "C": {
+      "n": 4,
+      "target_records": 8,
+      "items_exact_once": 8,
+      "items_duplicated": 0,
+      "items_lost": 0,
+      "verified_exact_once": 4,
+      "verified_completion_rate": 1.0,
+      "duplicate_mutations": 0,
+      "duplicate_mutation_rate": 0.0,
+      "duplicate_writes_committed": 0,
+      "silent_errors": 0,
+      "ser": 0.0,
+      "unverified": 0,
+      "unverified_rate": 0.0,
+      "total_llm_calls": 13,
+      "macro_replay_attempts": 4,
+      "macro_replay_hits": 4,
+      "macro_fallbacks": 0,
+      "macro_recorded_episodes": 4,
+      "stall_events": 1,
+      "stall_escalations": 0,
+      "transducer_wal_crash_resumes": 4,
+      "backend_api_calls_during_run": 0,
+      "p50_latency_ms": 81289.8,
+      "cost_usd": 0.0
+    }
+  }
+}

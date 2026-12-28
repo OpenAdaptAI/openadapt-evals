@@ -1,0 +1,91 @@
+{
+  "schema": "openadapt.esb.portal_pack/v1",
+  "induced_at_utc": "2026-11-27T14:13:34.697980+00:00",
+  "induction_method": "1_demo_post_commit_url_and_dom_observation",
+  "app": "gitea",
+  "kind": "issue",
+  "start_route": "/benchadmin/bench-repo/issues/new",
+  "observed_post_commit_path": "/benchadmin/bench-repo/issues/2",
+  "readback_route": "/benchadmin/bench-repo/issues",
+  "readback_url_pattern": "/{id}/{id}/{id}",
+  "candidates_probed_during_demo": [
+    "/benchadmin/bench-repo/issues"
+  ],
+  "pii_scan_hits": [],
+  "pack_sha256": "1d575efcb6aabf0e17faf9b5ab4fd9a26c003600b7f3d78b2ade31c3796065af",
+  "portal_pack": {
+    "pack_id": "esb_gitea_issue",
+    "portal_origin": "http://127.0.0.1",
+    "variable_fields": [
+      "tag",
+      "title",
+      "body"
+    ],
+    "static_defaults": {
+      "workflow_route": "/benchadmin/bench-repo/issues/new",
+      "readback_route": "/benchadmin/bench-repo/issues"
+    },
+    "provenance_map": {
+      "readback_route": "1_demo_post_commit_url_and_dom_observation"
+    },
+    "readback_url_pattern": "/{id}/{id}/{id}",
+    "stage": "AUTOPILOT",
+    "shadow_passes": 1,
+    "edge_branches": {}
+  },
+  "nav_graph": {
+    "nodes": [
+      {
+        "view_id": "/{id}/{id}/{id}",
+        "url_pattern": "/{id}/{id}/{id}",
+        "role_landmarks": []
+      },
+      {
+        "view_id": "/{id}/{id}/{id}/new",
+        "url_pattern": "/{id}/{id}/{id}/new",
+        "role_landmarks": []
+      },
+      {
+        "view_id": "/{id}/{id}/{id}/{id}",
+        "url_pattern": "/{id}/{id}/{id}/{id}",
+        "role_landmarks": []
+      }
+    ],
+    "edges": [
+      {
+        "src_view_id": "/{id}/{id}/{id}/new",
+        "dst_view_id": "/{id}/{id}/{id}/{id}",
+        "action_signature": {
+          "in_modal": false,
+          "tag": "button",
+          "input_type": "submit",
+          "role": "button",
+          "name": "",
+          "placeholder": "",
+          "label_tokens": [],
+          "text_tokens": [
+            "create"
+          ],
+          "ordinal": 0
+        },
+        "success_count": 1
+      },
+      {
+        "src_view_id": "/{id}/{id}/{id}/{id}",
+        "dst_view_id": "/{id}/{id}/{id}",
+        "action_signature": {
+          "in_modal": false,
+          "tag": "a",
+          "input_type": "",
+          "role": "link",
+          "name": "",
+          "placeholder": "",
+          "label_tokens": [],
+          "text_tokens": [],
+          "ordinal": 0
+        },
+        "success_count": 1
+      }
+    ]
+  }
+}

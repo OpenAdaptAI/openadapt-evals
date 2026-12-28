@@ -1,0 +1,91 @@
+{
+  "schema": "openadapt.esb.portal_pack/v1",
+  "induced_at_utc": "2026-11-27T14:18:25.216029+00:00",
+  "induction_method": "1_demo_post_commit_url_and_dom_observation",
+  "app": "vikunja",
+  "kind": "team",
+  "start_route": "/teams/new",
+  "observed_post_commit_path": "/teams/1/edit",
+  "readback_route": "/teams",
+  "readback_url_pattern": "/teams",
+  "candidates_probed_during_demo": [
+    "/teams"
+  ],
+  "pii_scan_hits": [],
+  "pack_sha256": "756ee820177c819d92a073ce620d3d62d8835c386ed3ed6f528c97bf67bdd511",
+  "portal_pack": {
+    "pack_id": "esb_vikunja_team",
+    "portal_origin": "http://127.0.0.1",
+    "variable_fields": [
+      "tag",
+      "ref_code",
+      "title"
+    ],
+    "static_defaults": {
+      "workflow_route": "/teams/new",
+      "readback_route": "/teams"
+    },
+    "provenance_map": {
+      "readback_route": "1_demo_post_commit_url_and_dom_observation"
+    },
+    "readback_url_pattern": "/teams",
+    "stage": "AUTOPILOT",
+    "shadow_passes": 1,
+    "edge_branches": {}
+  },
+  "nav_graph": {
+    "nodes": [
+      {
+        "view_id": "/teams",
+        "url_pattern": "/teams",
+        "role_landmarks": []
+      },
+      {
+        "view_id": "/teams/new",
+        "url_pattern": "/teams/new",
+        "role_landmarks": []
+      },
+      {
+        "view_id": "/teams/{id}/edit",
+        "url_pattern": "/teams/{id}/edit",
+        "role_landmarks": []
+      }
+    ],
+    "edges": [
+      {
+        "src_view_id": "/teams/new",
+        "dst_view_id": "/teams/{id}/edit",
+        "action_signature": {
+          "in_modal": false,
+          "tag": "button",
+          "input_type": "submit",
+          "role": "button",
+          "name": "",
+          "placeholder": "",
+          "label_tokens": [],
+          "text_tokens": [
+            "create"
+          ],
+          "ordinal": 0
+        },
+        "success_count": 1
+      },
+      {
+        "src_view_id": "/teams/{id}/edit",
+        "dst_view_id": "/teams",
+        "action_signature": {
+          "in_modal": false,
+          "tag": "a",
+          "input_type": "",
+          "role": "link",
+          "name": "",
+          "placeholder": "",
+          "label_tokens": [],
+          "text_tokens": [],
+          "ordinal": 0
+        },
+        "success_count": 1
+      }
+    ]
+  }
+}

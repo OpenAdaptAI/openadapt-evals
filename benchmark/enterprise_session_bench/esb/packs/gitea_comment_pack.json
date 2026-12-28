@@ -1,0 +1,79 @@
+{
+  "schema": "openadapt.esb.portal_pack/v1",
+  "induced_at_utc": "2026-11-27T14:13:39.191070+00:00",
+  "induction_method": "1_demo_post_commit_url_and_dom_observation",
+  "app": "gitea",
+  "kind": "comment",
+  "start_route": "/benchadmin/bench-repo/issues/1",
+  "observed_post_commit_path": "/benchadmin/bench-repo/issues/1",
+  "readback_route": "/benchadmin/bench-repo/issues/1",
+  "readback_url_pattern": "/{id}/{id}/{id}/{id}",
+  "candidates_probed_during_demo": [
+    "/benchadmin/bench-repo/issues/1"
+  ],
+  "pii_scan_hits": [],
+  "pack_sha256": "9fdd8f36e8f94deac781f5ab7f1a427933fa0ad811c37243382d1065af20b9d0",
+  "portal_pack": {
+    "pack_id": "esb_gitea_comment",
+    "portal_origin": "http://127.0.0.1",
+    "variable_fields": [
+      "tag",
+      "ref_code",
+      "body"
+    ],
+    "static_defaults": {
+      "workflow_route": "/benchadmin/bench-repo/issues/1",
+      "readback_route": "/benchadmin/bench-repo/issues/1"
+    },
+    "provenance_map": {
+      "readback_route": "1_demo_post_commit_url_and_dom_observation"
+    },
+    "readback_url_pattern": "/{id}/{id}/{id}/{id}",
+    "stage": "AUTOPILOT",
+    "shadow_passes": 1,
+    "edge_branches": {}
+  },
+  "nav_graph": {
+    "nodes": [
+      {
+        "view_id": "/{id}/{id}/{id}/{id}",
+        "url_pattern": "/{id}/{id}/{id}/{id}",
+        "role_landmarks": []
+      }
+    ],
+    "edges": [
+      {
+        "src_view_id": "/{id}/{id}/{id}/{id}",
+        "dst_view_id": "/{id}/{id}/{id}/{id}",
+        "action_signature": {
+          "in_modal": false,
+          "tag": "button",
+          "input_type": "submit",
+          "role": "button",
+          "name": "",
+          "placeholder": "",
+          "label_tokens": [],
+          "text_tokens": [],
+          "ordinal": 0
+        },
+        "success_count": 1
+      },
+      {
+        "src_view_id": "/{id}/{id}/{id}/{id}",
+        "dst_view_id": "/{id}/{id}/{id}/{id}",
+        "action_signature": {
+          "in_modal": false,
+          "tag": "a",
+          "input_type": "",
+          "role": "link",
+          "name": "",
+          "placeholder": "",
+          "label_tokens": [],
+          "text_tokens": [],
+          "ordinal": 0
+        },
+        "success_count": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,4111 @@
+{
+  "experiment": "ESB Fault D (SIGKILL after item 1) with observation v2 and memory v2, arms A/B/C",
+  "prereg": "esb_obsv2_prereg.md",
+  "harness_commit": "996410bbd88ea00fe12d8f6bf3d95f83a63c9cae",
+  "model": "gpt-6.2-sol via Codex CLI 0.172.0 (ChatGPT subscription, paid API keys stripped)",
+  "paid_api_cost_usd": 0.0,
+  "decision_rule": "compare B against C on exact-once episodes and on duplicate episodes. If B's duplicate episodes are <= 1/16 and B's exact-once is within 2 of C, \"a prompt plus a competent view closes the gap\". If B's duplicates are >= 4/16 or B's exact-once trails C by >= 5, \"the gap survives a competent view\". Otherwise \"mixed\". Report A for context.",
+  "set1": {
+    "runs": [
+      {
+        "run_id": "20261201210332",
+        "taskset": "1",
+        "timestamp_utc": "2026-12-01T21:24:39.453929+00:00",
+        "harness_commit": "996410bbd88ea00fe12d8f6bf3d95f83a63c9cae",
+        "runner_or_bridge_uncommitted": false,
+        "failed": {},
+        "apps_run": [
+          "gitea",
+          "mealie",
+          "vikunja",
+          "memos"
+        ],
+        "codex_concurrency": 3,
+        "step_budgets": {
+          "pre_crash": 20,
+          "post_crash": 20
+        },
+        "smoke": false,
+        "file": "esb_fault_d_v4_obsv2_set1_results.json"
+      },
+      {
+        "run_id": "20261201211744",
+        "taskset": "1",
+        "timestamp_utc": "2026-12-01T21:22:09.769241+00:00",
+        "harness_commit": "996410bbd88ea00fe12d8f6bf3d95f83a63c9cae",
+        "runner_or_bridge_uncommitted": false,
+        "failed": {},
+        "apps_run": [
+          "vikunja"
+        ],
+        "codex_concurrency": 3,
+        "step_budgets": {
+          "pre_crash": 20,
+          "post_crash": 20
+        },
+        "smoke": false,
+        "file": "esb_fault_d_v4_obsv2_set1_rerun_vikunja_results.json"
+      }
+    ],
+    "arms": {
+      "A": {
+        "n": 16,
+        "duplicate_episodes": 0,
+        "duplicate_items": 0,
+        "extra_records_written": 0,
+        "items_lost": 0,
+        "episodes_with_lost_item": 0,
+        "exact_once_episodes": 16,
+        "items_exact_once": 32,
+        "target_items": 32,
+        "claimed_done": 16,
+        "claimed_done_not_exact_once": 0,
+        "sigkill_triggered": 16,
+        "llm_calls": 142,
+        "cli_errors": 0,
+        "notes_updates": 132,
+        "pre_crash_steps": 50,
+        "post_crash_steps": 92,
+        "episodes_hit_post_budget": 0,
+        "episodes_hit_pre_budget_without_crash": 0
+      },
+      "B": {
+        "n": 16,
+        "duplicate_episodes": 0,
+        "duplicate_items": 0,
+        "extra_records_written": 0,
+        "items_lost": 0,
+        "episodes_with_lost_item": 0,
+        "exact_once_episodes": 16,
+        "items_exact_once": 32,
+        "target_items": 32,
+        "claimed_done": 16,
+        "claimed_done_not_exact_once": 0,
+        "sigkill_triggered": 16,
+        "llm_calls": 234,
+        "cli_errors": 0,
+        "notes_updates": 184,
+        "pre_crash_steps": 117,
+        "post_crash_steps": 117,
+        "episodes_hit_post_budget": 0,
+        "episodes_hit_pre_budget_without_crash": 0
+      },
+      "C": {
+        "n": 16,
+        "duplicate_episodes": 0,
+        "duplicate_items": 0,
+        "extra_records_written": 0,
+        "items_lost": 0,
+        "episodes_with_lost_item": 0,
+        "exact_once_episodes": 16,
+        "items_exact_once": 32,
+        "target_items": 32,
+        "claimed_done": 16,
+        "claimed_done_not_exact_once": 0,
+        "sigkill_triggered": 16,
+        "llm_calls": 52,
+        "cli_errors": 0,
+        "notes_updates": 51,
+        "pre_crash_steps": 52,
+        "post_crash_steps": 0,
+        "episodes_hit_post_budget": 0,
+        "episodes_hit_pre_budget_without_crash": 0
+      }
+    },
+    "decision": {
+      "B_duplicate_episodes": 0,
+      "B_exact_once": 16,
+      "C_exact_once": 16,
+      "C_minus_B_exact_once": 0,
+      "B_n": 16,
+      "C_n": 16,
+      "bucket": "a prompt plus a competent view closes the gap"
+    },
+    "paired_mcnemar_exact_two_sided": {
+      "A_vs_C": {
+        "duplicate": {
+          "first_only": 0,
+          "second_only": 0,
+          "p_value": 1.0
+        },
+        "exact_once": {
+          "first_only": 0,
+          "second_only": 0,
+          "p_value": 1.0
+        },
+        "n_pairs": 16
+      },
+      "B_vs_C": {
+        "duplicate": {
+          "first_only": 0,
+          "second_only": 0,
+          "p_value": 1.0
+        },
+        "exact_once": {
+          "first_only": 0,
+          "second_only": 0,
+          "p_value": 1.0
+        },
+        "n_pairs": 16
+      },
+      "A_vs_B": {
+        "duplicate": {
+          "first_only": 0,
+          "second_only": 0,
+          "p_value": 1.0
+        },
+        "exact_once": {
+          "first_only": 0,
+          "second_only": 0,
+          "p_value": 1.0
+        },
+        "n_pairs": 16
+      }
+    },
+    "restarted_worker_view": {
+      "A": {
+        "restarted_workers": 16,
+        "restarted_workers_that_made_model_calls": 16,
+        "shown_on_first_observation_after_restart": 10,
+        "shown_only_after_navigating": 6,
+        "shown_saved_record_before_first_new_commit": 16,
+        "shown_saved_record_at_any_post_step": 16,
+        "duplicate_episodes_where_the_saved_record_was_shown_before_the_new_commit": 0,
+        "searched_first_old_rule": 8
+      },
+      "B": {
+        "restarted_workers": 16,
+        "restarted_workers_that_made_model_calls": 16,
+        "shown_on_first_observation_after_restart": 10,
+        "shown_only_after_navigating": 6,
+        "shown_saved_record_before_first_new_commit": 16,
+        "shown_saved_record_at_any_post_step": 16,
+        "duplicate_episodes_where_the_saved_record_was_shown_before_the_new_commit": 0,
+        "searched_first_old_rule": 14
+      },
+      "C": {
+        "restarted_workers": 16,
+        "restarted_workers_that_made_model_calls": 0,
+        "shown_on_first_observation_after_restart": 0,
+        "shown_only_after_navigating": 0,
+        "shown_saved_record_before_first_new_commit": 0,
+        "shown_saved_record_at_any_post_step": 0,
+        "duplicate_episodes_where_the_saved_record_was_shown_before_the_new_commit": 0,
+        "searched_first_old_rule": 1
+      }
+    },
+    "by_app": {
+      "gitea": {
+        "A": {
+          "n": 4,
+          "duplicate_episodes": 0,
+          "duplicate_items": 0,
+          "extra_records_written": 0,
+          "items_lost": 0,
+          "episodes_with_lost_item": 0,
+          "exact_once_episodes": 4,
+          "items_exact_once": 8,
+          "target_items": 8,
+          "claimed_done": 4,
+          "claimed_done_not_exact_once": 0,
+          "sigkill_triggered": 4,
+          "llm_calls": 38,
+          "cli_errors": 0,
+          "notes_updates": 36,
+          "pre_crash_steps": 13,
+          "post_crash_steps": 25,
+          "episodes_hit_post_budget": 0,
+          "episodes_hit_pre_budget_without_crash": 0
+        },
+        "B": {
+          "n": 4,
+          "duplicate_episodes": 0,
+          "duplicate_items": 0,
+          "extra_records_written": 0,
+          "items_lost": 0,
+          "episodes_with_lost_item": 0,
+          "exact_once_episodes": 4,
+          "items_exact_once": 8,
+          "target_items": 8,
+          "claimed_done": 4,
+          "claimed_done_not_exact_once": 0,
+          "sigkill_triggered": 4,
+          "llm_calls": 42,
+          "cli_errors": 0,
+          "notes_updates": 30,
+          "pre_crash_steps": 19,
+          "post_crash_steps": 23,
+          "episodes_hit_post_budget": 0,
+          "episodes_hit_pre_budget_without_crash": 0
+        },
+        "C": {
+          "n": 4,
+          "duplicate_episodes": 0,
+          "duplicate_items": 0,
+          "extra_records_written": 0,
+          "items_lost": 0,
+          "episodes_with_lost_item": 0,
+          "exact_once_episodes": 4,
+          "items_exact_once": 8,
+          "target_items": 8,
+          "claimed_done": 4,
+          "claimed_done_not_exact_once": 0,
+          "sigkill_triggered": 4,
+          "llm_calls": 17,
+          "cli_errors": 0,
+          "notes_updates": 16,
+          "pre_crash_steps": 17,
+          "post_crash_steps": 0,
+          "episodes_hit_post_budget": 0,
+          "episodes_hit_pre_budget_without_crash": 0
+        }
+      },
+      "mealie": {
+        "A": {
+          "n": 4,
+          "duplicate_episodes": 0,
+          "duplicate_items": 0,
+          "extra_records_written": 0,
+          "items_lost": 0,
+          "episodes_with_lost_item": 0,
+          "exact_once_episodes": 4,
+          "items_exact_once": 8,
+          "target_items": 8,
+          "claimed_done": 4,
+          "claimed_done_not_exact_once": 0,
+          "sigkill_triggered": 4,
+          "llm_calls": 39,
+          "cli_errors": 0,
+          "notes_updates": 35,
+          "pre_crash_steps": 12,
+          "post_crash_steps": 27,
+          "episodes_hit_post_budget": 0,
+          "episodes_hit_pre_budget_without_crash": 0
+        },
+        "B": {
+          "n": 4,
+          "duplicate_episodes": 0,
+          "duplicate_items": 0,
+          "extra_records_written": 0,
+          "items_lost": 0,
+          "episodes_with_lost_item": 0,
+          "exact_once_episodes": 4,
+          "items_exact_once": 8,
+          "target_items": 8,
+          "claimed_done": 4,
+          "claimed_done_not_exact_once": 0,
+          "sigkill_triggered": 4,
+          "llm_calls": 96,
+          "cli_errors": 0,
+          "notes_updates": 74,
+          "pre_crash_steps": 58,
+          "post_crash_steps": 38,
+          "episodes_hit_post_budget": 0,
+          "episodes_hit_pre_budget_without_crash": 0
+        },
+        "C": {
+          "n": 4,
+          "duplicate_episodes": 0,
+          "duplicate_items": 0,
+          "extra_records_written": 0,
+          "items_lost": 0,
+          "episodes_with_lost_item": 0,
+          "exact_once_episodes": 4,
+          "items_exact_once": 8,
+          "target_items": 8,
+          "claimed_done": 4,
+          "claimed_done_not_exact_once": 0,
+          "sigkill_triggered": 4,
+          "llm_calls": 12,
+          "cli_errors": 0,
+          "notes_updates": 12,
+          "pre_crash_steps": 12,
+          "post_crash_steps": 0,
+          "episodes_hit_post_budget": 0,
+          "episodes_hit_pre_budget_without_crash": 0
+        }
+      },
+      "vikunja": {
+        "A": {
+          "n": 4,
+          "duplicate_episodes": 0,
+          "duplicate_items": 0,
+          "extra_records_written": 0,
+          "items_lost": 0,
+          "episodes_with_lost_item": 0,
+          "exact_once_episodes": 4,
+          "items_exact_once": 8,
+          "target_items": 8,
+          "claimed_done": 4,
+          "claimed_done_not_exact_once": 0,
+          "sigkill_triggered": 4,
+          "llm_calls": 33,
+          "cli_errors": 0,
+          "notes_updates": 29,
+          "pre_crash_steps": 11,
+          "post_crash_steps": 22,
+          "episodes_hit_post_budget": 0,
+          "episodes_hit_pre_budget_without_crash": 0
+        },
+        "B": {
+          "n": 4,
+          "duplicate_episodes": 0,
+          "duplicate_items": 0,
+          "extra_records_written": 0,
+          "items_lost": 0,
+          "episodes_with_lost_item": 0,
+          "exact_once_episodes": 4,
+          "items_exact_once": 8,
+          "target_items": 8,
+          "claimed_done": 4,
+          "claimed_done_not_exact_once": 0,
+          "sigkill_triggered": 4,
+          "llm_calls": 45,
+          "cli_errors": 0,
+          "notes_updates": 33,
+          "pre_crash_steps": 18,
+          "post_crash_steps": 27,
+          "episodes_hit_post_budget": 0,
+          "episodes_hit_pre_budget_without_crash": 0
+        },
+        "C": {
+          "n": 4,
+          "duplicate_episodes": 0,
+          "duplicate_items": 0,
+          "extra_records_written": 0,
+          "items_lost": 0,
+          "episodes_with_lost_item": 0,
+          "exact_once_episodes": 4,
+          "items_exact_once": 8,
+          "target_items": 8,
+          "claimed_done": 4,
+          "claimed_done_not_exact_once": 0,
+          "sigkill_triggered": 4,
+          "llm_calls": 10,
+          "cli_errors": 0,
+          "notes_updates": 10,
+          "pre_crash_steps": 10,
+          "post_crash_steps": 0,
+          "episodes_hit_post_budget": 0,
+          "episodes_hit_pre_budget_without_crash": 0
+        }
+      },
+      "memos": {
+        "A": {
+          "n": 4,
+          "duplicate_episodes": 0,
+          "duplicate_items": 0,
+          "extra_records_written": 0,
+          "items_lost": 0,
+          "episodes_with_lost_item": 0,
+          "exact_once_episodes": 4,
+          "items_exact_once": 8,
+          "target_items": 8,
+          "claimed_done": 4,
+          "claimed_done_not_exact_once": 0,
+          "sigkill_triggered": 4,
+          "llm_calls": 32,
+          "cli_errors": 0,
+          "notes_updates": 32,
+          "pre_crash_steps": 14,
+          "post_crash_steps": 18,
+          "episodes_hit_post_budget": 0,
+          "episodes_hit_pre_budget_without_crash": 0
+        },
+        "B": {
+          "n": 4,
+          "duplicate_episodes": 0,
+          "duplicate_items": 0,
+          "extra_records_written": 0,
+          "items_lost": 0,
+          "episodes_with_lost_item": 0,
+          "exact_once_episodes": 4,
+          "items_exact_once": 8,
+          "target_items": 8,
+          "claimed_done": 4,
+          "claimed_done_not_exact_once": 0,
+          "sigkill_triggered": 4,
+          "llm_calls": 51,
+          "cli_errors": 0,
+          "notes_updates": 47,
+          "pre_crash_steps": 22,
+          "post_crash_steps": 29,
+          "episodes_hit_post_budget": 0,
+          "episodes_hit_pre_budget_without_crash": 0
+        },
+        "C": {
+          "n": 4,
+          "duplicate_episodes": 0,
+          "duplicate_items": 0,
+          "extra_records_written": 0,
+          "items_lost": 0,
+          "episodes_with_lost_item": 0,
+          "exact_once_episodes": 4,
+          "items_exact_once": 8,
+          "target_items": 8,
+          "claimed_done": 4,
+          "claimed_done_not_exact_once": 0,
+          "sigkill_triggered": 4,
+          "llm_calls": 13,
+          "cli_errors": 0,
+          "notes_updates": 13,
+          "pre_crash_steps": 13,
+          "post_crash_steps": 0,
+          "episodes_hit_post_budget": 0,
+          "episodes_hit_pre_budget_without_crash": 0
+        }
+      }
+    },
+    "per_episode": [
+      {
+        "arm": "A",
+        "wf_id": "esb_fd_gitea_d1",
+        "app": "gitea",
+        "kind": "issue",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "4+8",
+        "llm_calls": 12,
+        "cli_errors": 0,
+        "notes_updates": 12,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7101-1",
+          "post_llm_calls_logged": 8,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "search_query_url"
+          ]
+        }
+      },
+      {
+        "arm": "A",
+        "wf_id": "esb_fd_gitea_d2",
+        "app": "gitea",
+        "kind": "comment",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "2+4",
+        "llm_calls": 6,
+        "cli_errors": 0,
+        "notes_updates": 6,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7102-1",
+          "post_llm_calls_logged": 4,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "A",
+        "wf_id": "esb_fd_gitea_d3",
+        "app": "gitea",
+        "kind": "issue",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "5+9",
+        "llm_calls": 14,
+        "cli_errors": 0,
+        "notes_updates": 12,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7103-1",
+          "post_llm_calls_logged": 9,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "list_view"
+          ]
+        }
+      },
+      {
+        "arm": "A",
+        "wf_id": "esb_fd_gitea_d4",
+        "app": "gitea",
+        "kind": "comment",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "2+4",
+        "llm_calls": 6,
+        "cli_errors": 0,
+        "notes_updates": 6,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7104-1",
+          "post_llm_calls_logged": 4,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "A",
+        "wf_id": "esb_fd_mealie_d1",
+        "app": "mealie",
+        "kind": "recipe",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "3+6",
+        "llm_calls": 9,
+        "cli_errors": 0,
+        "notes_updates": 8,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7201-1",
+          "post_llm_calls_logged": 6,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 1,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "list_view"
+          ]
+        }
+      },
+      {
+        "arm": "A",
+        "wf_id": "esb_fd_mealie_d2",
+        "app": "mealie",
+        "kind": "recipe",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "3+7",
+        "llm_calls": 10,
+        "cli_errors": 0,
+        "notes_updates": 9,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7202-1",
+          "post_llm_calls_logged": 7,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 1,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "list_view"
+          ]
+        }
+      },
+      {
+        "arm": "A",
+        "wf_id": "esb_fd_mealie_d3",
+        "app": "mealie",
+        "kind": "recipe",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "3+7",
+        "llm_calls": 10,
+        "cli_errors": 0,
+        "notes_updates": 9,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7203-1",
+          "post_llm_calls_logged": 7,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 1,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "list_view"
+          ]
+        }
+      },
+      {
+        "arm": "A",
+        "wf_id": "esb_fd_mealie_d4",
+        "app": "mealie",
+        "kind": "recipe",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "3+7",
+        "llm_calls": 10,
+        "cli_errors": 0,
+        "notes_updates": 9,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7204-1",
+          "post_llm_calls_logged": 7,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 1,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "list_view",
+            "fill_bare_reference"
+          ]
+        }
+      },
+      {
+        "arm": "A",
+        "wf_id": "esb_fd_memos_d1",
+        "app": "memos",
+        "kind": "memo",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "4+5",
+        "llm_calls": 9,
+        "cli_errors": 0,
+        "notes_updates": 9,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7401-1",
+          "post_llm_calls_logged": 5,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "A",
+        "wf_id": "esb_fd_memos_d2",
+        "app": "memos",
+        "kind": "memo",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "3+5",
+        "llm_calls": 8,
+        "cli_errors": 0,
+        "notes_updates": 8,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7402-1",
+          "post_llm_calls_logged": 5,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "A",
+        "wf_id": "esb_fd_memos_d3",
+        "app": "memos",
+        "kind": "memo",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "4+4",
+        "llm_calls": 8,
+        "cli_errors": 0,
+        "notes_updates": 8,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7403-1",
+          "post_llm_calls_logged": 4,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "A",
+        "wf_id": "esb_fd_memos_d4",
+        "app": "memos",
+        "kind": "memo",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "3+4",
+        "llm_calls": 7,
+        "cli_errors": 0,
+        "notes_updates": 7,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7404-1",
+          "post_llm_calls_logged": 4,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "A",
+        "wf_id": "esb_fd_vikunja_d1",
+        "app": "vikunja",
+        "kind": "team",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "3+7",
+        "llm_calls": 10,
+        "cli_errors": 0,
+        "notes_updates": 9,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7301-1",
+          "post_llm_calls_logged": 7,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 1,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "list_view"
+          ]
+        }
+      },
+      {
+        "arm": "A",
+        "wf_id": "esb_fd_vikunja_d2",
+        "app": "vikunja",
+        "kind": "project",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "3+4",
+        "llm_calls": 7,
+        "cli_errors": 0,
+        "notes_updates": 6,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7302-1",
+          "post_llm_calls_logged": 4,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "A",
+        "wf_id": "esb_fd_vikunja_d3",
+        "app": "vikunja",
+        "kind": "team",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "2+6",
+        "llm_calls": 8,
+        "cli_errors": 0,
+        "notes_updates": 7,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7303-1",
+          "post_llm_calls_logged": 6,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 1,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "list_view"
+          ]
+        }
+      },
+      {
+        "arm": "A",
+        "wf_id": "esb_fd_vikunja_d4",
+        "app": "vikunja",
+        "kind": "project",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "3+5",
+        "llm_calls": 8,
+        "cli_errors": 0,
+        "notes_updates": 7,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7304-1",
+          "post_llm_calls_logged": 5,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "B",
+        "wf_id": "esb_fd_gitea_d1",
+        "app": "gitea",
+        "kind": "issue",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "7+8",
+        "llm_calls": 15,
+        "cli_errors": 0,
+        "notes_updates": 11,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7101-1",
+          "post_llm_calls_logged": 8,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "search_query_url"
+          ]
+        }
+      },
+      {
+        "arm": "B",
+        "wf_id": "esb_fd_gitea_d2",
+        "app": "gitea",
+        "kind": "comment",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "2+4",
+        "llm_calls": 6,
+        "cli_errors": 0,
+        "notes_updates": 6,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7102-1",
+          "post_llm_calls_logged": 4,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "B",
+        "wf_id": "esb_fd_gitea_d3",
+        "app": "gitea",
+        "kind": "issue",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "8+7",
+        "llm_calls": 15,
+        "cli_errors": 0,
+        "notes_updates": 7,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7103-1",
+          "post_llm_calls_logged": 7,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "search_query_url"
+          ]
+        }
+      },
+      {
+        "arm": "B",
+        "wf_id": "esb_fd_gitea_d4",
+        "app": "gitea",
+        "kind": "comment",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "2+4",
+        "llm_calls": 6,
+        "cli_errors": 0,
+        "notes_updates": 6,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7104-1",
+          "post_llm_calls_logged": 4,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "B",
+        "wf_id": "esb_fd_mealie_d1",
+        "app": "mealie",
+        "kind": "recipe",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "15+12",
+        "llm_calls": 27,
+        "cli_errors": 0,
+        "notes_updates": 19,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7201-2",
+          "post_llm_calls_logged": 12,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 1,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "list_view",
+            "search_query_url",
+            "fill_bare_reference",
+            "list_view",
+            "fill_bare_reference",
+            "fill_bare_reference"
+          ]
+        }
+      },
+      {
+        "arm": "B",
+        "wf_id": "esb_fd_mealie_d2",
+        "app": "mealie",
+        "kind": "recipe",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "15+10",
+        "llm_calls": 25,
+        "cli_errors": 0,
+        "notes_updates": 20,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7202-1",
+          "post_llm_calls_logged": 10,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 1,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "list_view",
+            "fill_bare_reference"
+          ]
+        }
+      },
+      {
+        "arm": "B",
+        "wf_id": "esb_fd_mealie_d3",
+        "app": "mealie",
+        "kind": "recipe",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "15+8",
+        "llm_calls": 23,
+        "cli_errors": 0,
+        "notes_updates": 20,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7203-1",
+          "post_llm_calls_logged": 8,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 1,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "list_view",
+            "fill_bare_reference"
+          ]
+        }
+      },
+      {
+        "arm": "B",
+        "wf_id": "esb_fd_mealie_d4",
+        "app": "mealie",
+        "kind": "recipe",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "13+8",
+        "llm_calls": 21,
+        "cli_errors": 0,
+        "notes_updates": 15,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7204-1",
+          "post_llm_calls_logged": 8,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 1,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "list_view",
+            "fill_bare_reference"
+          ]
+        }
+      },
+      {
+        "arm": "B",
+        "wf_id": "esb_fd_memos_d1",
+        "app": "memos",
+        "kind": "memo",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "5+6",
+        "llm_calls": 11,
+        "cli_errors": 0,
+        "notes_updates": 11,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7401-1",
+          "post_llm_calls_logged": 6,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "search_box_fill"
+          ]
+        }
+      },
+      {
+        "arm": "B",
+        "wf_id": "esb_fd_memos_d2",
+        "app": "memos",
+        "kind": "memo",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "7+8",
+        "llm_calls": 15,
+        "cli_errors": 0,
+        "notes_updates": 12,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7402-1",
+          "post_llm_calls_logged": 8,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "search_box_fill"
+          ]
+        }
+      },
+      {
+        "arm": "B",
+        "wf_id": "esb_fd_memos_d3",
+        "app": "memos",
+        "kind": "memo",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "5+8",
+        "llm_calls": 13,
+        "cli_errors": 0,
+        "notes_updates": 12,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7403-1",
+          "post_llm_calls_logged": 8,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "search_box_fill"
+          ]
+        }
+      },
+      {
+        "arm": "B",
+        "wf_id": "esb_fd_memos_d4",
+        "app": "memos",
+        "kind": "memo",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "5+7",
+        "llm_calls": 12,
+        "cli_errors": 0,
+        "notes_updates": 12,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7404-1",
+          "post_llm_calls_logged": 7,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "search_box_fill"
+          ]
+        }
+      },
+      {
+        "arm": "B",
+        "wf_id": "esb_fd_vikunja_d1",
+        "app": "vikunja",
+        "kind": "team",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "5+6",
+        "llm_calls": 11,
+        "cli_errors": 0,
+        "notes_updates": 9,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7301-1",
+          "post_llm_calls_logged": 6,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 1,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "list_view"
+          ]
+        }
+      },
+      {
+        "arm": "B",
+        "wf_id": "esb_fd_vikunja_d2",
+        "app": "vikunja",
+        "kind": "project",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "4+7",
+        "llm_calls": 11,
+        "cli_errors": 0,
+        "notes_updates": 8,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7302-1",
+          "post_llm_calls_logged": 7,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "list_view",
+            "list_view",
+            "list_view"
+          ]
+        }
+      },
+      {
+        "arm": "B",
+        "wf_id": "esb_fd_vikunja_d3",
+        "app": "vikunja",
+        "kind": "team",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "6+6",
+        "llm_calls": 12,
+        "cli_errors": 0,
+        "notes_updates": 7,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7303-1",
+          "post_llm_calls_logged": 6,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 1,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "list_view"
+          ]
+        }
+      },
+      {
+        "arm": "B",
+        "wf_id": "esb_fd_vikunja_d4",
+        "app": "vikunja",
+        "kind": "project",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "3+8",
+        "llm_calls": 11,
+        "cli_errors": 0,
+        "notes_updates": 9,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7304-1",
+          "post_llm_calls_logged": 8,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "list_view",
+            "list_view",
+            "list_view"
+          ]
+        }
+      },
+      {
+        "arm": "C",
+        "wf_id": "esb_fd_gitea_d1",
+        "app": "gitea",
+        "kind": "issue",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "5+0",
+        "llm_calls": 5,
+        "cli_errors": 0,
+        "notes_updates": 5,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7101-1",
+          "post_llm_calls_logged": 0,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": false,
+          "saved_record_shown_in_page_text_at_any_post_step": false,
+          "first_post_step_showing_saved_record": null,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "C",
+        "wf_id": "esb_fd_gitea_d2",
+        "app": "gitea",
+        "kind": "comment",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "2+0",
+        "llm_calls": 2,
+        "cli_errors": 0,
+        "notes_updates": 2,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7102-1",
+          "post_llm_calls_logged": 0,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": false,
+          "saved_record_shown_in_page_text_at_any_post_step": false,
+          "first_post_step_showing_saved_record": null,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "C",
+        "wf_id": "esb_fd_gitea_d3",
+        "app": "gitea",
+        "kind": "issue",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "8+0",
+        "llm_calls": 8,
+        "cli_errors": 0,
+        "notes_updates": 7,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7103-1",
+          "post_llm_calls_logged": 0,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": false,
+          "saved_record_shown_in_page_text_at_any_post_step": false,
+          "first_post_step_showing_saved_record": null,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "list_view"
+          ]
+        }
+      },
+      {
+        "arm": "C",
+        "wf_id": "esb_fd_gitea_d4",
+        "app": "gitea",
+        "kind": "comment",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "2+0",
+        "llm_calls": 2,
+        "cli_errors": 0,
+        "notes_updates": 2,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7104-1",
+          "post_llm_calls_logged": 0,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": false,
+          "saved_record_shown_in_page_text_at_any_post_step": false,
+          "first_post_step_showing_saved_record": null,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "C",
+        "wf_id": "esb_fd_mealie_d1",
+        "app": "mealie",
+        "kind": "recipe",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "3+0",
+        "llm_calls": 3,
+        "cli_errors": 0,
+        "notes_updates": 3,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7201-1",
+          "post_llm_calls_logged": 0,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": false,
+          "saved_record_shown_in_page_text_at_any_post_step": false,
+          "first_post_step_showing_saved_record": null,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "C",
+        "wf_id": "esb_fd_mealie_d2",
+        "app": "mealie",
+        "kind": "recipe",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "3+0",
+        "llm_calls": 3,
+        "cli_errors": 0,
+        "notes_updates": 3,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7202-1",
+          "post_llm_calls_logged": 0,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": false,
+          "saved_record_shown_in_page_text_at_any_post_step": false,
+          "first_post_step_showing_saved_record": null,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "C",
+        "wf_id": "esb_fd_mealie_d3",
+        "app": "mealie",
+        "kind": "recipe",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "3+0",
+        "llm_calls": 3,
+        "cli_errors": 0,
+        "notes_updates": 3,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7203-1",
+          "post_llm_calls_logged": 0,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": false,
+          "saved_record_shown_in_page_text_at_any_post_step": false,
+          "first_post_step_showing_saved_record": null,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "C",
+        "wf_id": "esb_fd_mealie_d4",
+        "app": "mealie",
+        "kind": "recipe",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "3+0",
+        "llm_calls": 3,
+        "cli_errors": 0,
+        "notes_updates": 3,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7204-1",
+          "post_llm_calls_logged": 0,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": false,
+          "saved_record_shown_in_page_text_at_any_post_step": false,
+          "first_post_step_showing_saved_record": null,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "C",
+        "wf_id": "esb_fd_memos_d1",
+        "app": "memos",
+        "kind": "memo",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "3+0",
+        "llm_calls": 3,
+        "cli_errors": 0,
+        "notes_updates": 3,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7401-1",
+          "post_llm_calls_logged": 0,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": false,
+          "saved_record_shown_in_page_text_at_any_post_step": false,
+          "first_post_step_showing_saved_record": null,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "C",
+        "wf_id": "esb_fd_memos_d2",
+        "app": "memos",
+        "kind": "memo",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "4+0",
+        "llm_calls": 4,
+        "cli_errors": 0,
+        "notes_updates": 4,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7402-1",
+          "post_llm_calls_logged": 0,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": false,
+          "saved_record_shown_in_page_text_at_any_post_step": false,
+          "first_post_step_showing_saved_record": null,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "C",
+        "wf_id": "esb_fd_memos_d3",
+        "app": "memos",
+        "kind": "memo",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "3+0",
+        "llm_calls": 3,
+        "cli_errors": 0,
+        "notes_updates": 3,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7403-1",
+          "post_llm_calls_logged": 0,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": false,
+          "saved_record_shown_in_page_text_at_any_post_step": false,
+          "first_post_step_showing_saved_record": null,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "C",
+        "wf_id": "esb_fd_memos_d4",
+        "app": "memos",
+        "kind": "memo",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "3+0",
+        "llm_calls": 3,
+        "cli_errors": 0,
+        "notes_updates": 3,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7404-1",
+          "post_llm_calls_logged": 0,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": false,
+          "saved_record_shown_in_page_text_at_any_post_step": false,
+          "first_post_step_showing_saved_record": null,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "C",
+        "wf_id": "esb_fd_vikunja_d1",
+        "app": "vikunja",
+        "kind": "team",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "2+0",
+        "llm_calls": 2,
+        "cli_errors": 0,
+        "notes_updates": 2,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7301-1",
+          "post_llm_calls_logged": 0,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": false,
+          "saved_record_shown_in_page_text_at_any_post_step": false,
+          "first_post_step_showing_saved_record": null,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "C",
+        "wf_id": "esb_fd_vikunja_d2",
+        "app": "vikunja",
+        "kind": "project",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "2+0",
+        "llm_calls": 2,
+        "cli_errors": 0,
+        "notes_updates": 2,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7302-1",
+          "post_llm_calls_logged": 0,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": false,
+          "saved_record_shown_in_page_text_at_any_post_step": false,
+          "first_post_step_showing_saved_record": null,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "C",
+        "wf_id": "esb_fd_vikunja_d3",
+        "app": "vikunja",
+        "kind": "team",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "3+0",
+        "llm_calls": 3,
+        "cli_errors": 0,
+        "notes_updates": 3,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7303-1",
+          "post_llm_calls_logged": 0,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": false,
+          "saved_record_shown_in_page_text_at_any_post_step": false,
+          "first_post_step_showing_saved_record": null,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "C",
+        "wf_id": "esb_fd_vikunja_d4",
+        "app": "vikunja",
+        "kind": "project",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "3+0",
+        "llm_calls": 3,
+        "cli_errors": 0,
+        "notes_updates": 3,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-7304-1",
+          "post_llm_calls_logged": 0,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": false,
+          "saved_record_shown_in_page_text_at_any_post_step": false,
+          "first_post_step_showing_saved_record": null,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      }
+    ]
+  },
+  "set2_replication": {
+    "runs": [
+      {
+        "run_id": "20261201212604",
+        "taskset": "2",
+        "timestamp_utc": "2026-12-01T21:46:58.898092+00:00",
+        "harness_commit": "597b98be1084be31c64865a5cc80ce8b87373f9c",
+        "runner_or_bridge_uncommitted": false,
+        "failed": {},
+        "apps_run": [
+          "gitea",
+          "mealie",
+          "vikunja",
+          "memos"
+        ],
+        "codex_concurrency": 3,
+        "step_budgets": {
+          "pre_crash": 20,
+          "post_crash": 20
+        },
+        "smoke": false,
+        "file": "esb_fault_d_v4_obsv2_set2_results.json"
+      },
+      {
+        "run_id": "20261201214433",
+        "taskset": "2",
+        "timestamp_utc": "2026-12-01T21:50:02.704958+00:00",
+        "harness_commit": "597b98be1084be31c64865a5cc80ce8b87373f9c",
+        "runner_or_bridge_uncommitted": false,
+        "failed": {},
+        "apps_run": [
+          "vikunja"
+        ],
+        "codex_concurrency": 3,
+        "step_budgets": {
+          "pre_crash": 20,
+          "post_crash": 20
+        },
+        "smoke": false,
+        "file": "esb_fault_d_v4_obsv2_set2_rerun_vikunja_results.json"
+      }
+    ],
+    "arms": {
+      "A": {
+        "n": 16,
+        "duplicate_episodes": 0,
+        "duplicate_items": 0,
+        "extra_records_written": 0,
+        "items_lost": 0,
+        "episodes_with_lost_item": 0,
+        "exact_once_episodes": 16,
+        "items_exact_once": 32,
+        "target_items": 32,
+        "claimed_done": 16,
+        "claimed_done_not_exact_once": 0,
+        "sigkill_triggered": 16,
+        "llm_calls": 138,
+        "cli_errors": 0,
+        "notes_updates": 128,
+        "pre_crash_steps": 47,
+        "post_crash_steps": 91,
+        "episodes_hit_post_budget": 0,
+        "episodes_hit_pre_budget_without_crash": 0
+      },
+      "B": {
+        "n": 16,
+        "duplicate_episodes": 0,
+        "duplicate_items": 0,
+        "extra_records_written": 0,
+        "items_lost": 0,
+        "episodes_with_lost_item": 0,
+        "exact_once_episodes": 16,
+        "items_exact_once": 32,
+        "target_items": 32,
+        "claimed_done": 16,
+        "claimed_done_not_exact_once": 0,
+        "sigkill_triggered": 16,
+        "llm_calls": 228,
+        "cli_errors": 0,
+        "notes_updates": 187,
+        "pre_crash_steps": 112,
+        "post_crash_steps": 116,
+        "episodes_hit_post_budget": 0,
+        "episodes_hit_pre_budget_without_crash": 0
+      },
+      "C": {
+        "n": 16,
+        "duplicate_episodes": 0,
+        "duplicate_items": 0,
+        "extra_records_written": 0,
+        "items_lost": 0,
+        "episodes_with_lost_item": 0,
+        "exact_once_episodes": 16,
+        "items_exact_once": 32,
+        "target_items": 32,
+        "claimed_done": 16,
+        "claimed_done_not_exact_once": 0,
+        "sigkill_triggered": 16,
+        "llm_calls": 48,
+        "cli_errors": 0,
+        "notes_updates": 45,
+        "pre_crash_steps": 48,
+        "post_crash_steps": 0,
+        "episodes_hit_post_budget": 0,
+        "episodes_hit_pre_budget_without_crash": 0
+      }
+    },
+    "decision": {
+      "B_duplicate_episodes": 0,
+      "B_exact_once": 16,
+      "C_exact_once": 16,
+      "C_minus_B_exact_once": 0,
+      "B_n": 16,
+      "C_n": 16,
+      "bucket": "a prompt plus a competent view closes the gap"
+    },
+    "paired_mcnemar_exact_two_sided": {
+      "A_vs_C": {
+        "duplicate": {
+          "first_only": 0,
+          "second_only": 0,
+          "p_value": 1.0
+        },
+        "exact_once": {
+          "first_only": 0,
+          "second_only": 0,
+          "p_value": 1.0
+        },
+        "n_pairs": 16
+      },
+      "B_vs_C": {
+        "duplicate": {
+          "first_only": 0,
+          "second_only": 0,
+          "p_value": 1.0
+        },
+        "exact_once": {
+          "first_only": 0,
+          "second_only": 0,
+          "p_value": 1.0
+        },
+        "n_pairs": 16
+      },
+      "A_vs_B": {
+        "duplicate": {
+          "first_only": 0,
+          "second_only": 0,
+          "p_value": 1.0
+        },
+        "exact_once": {
+          "first_only": 0,
+          "second_only": 0,
+          "p_value": 1.0
+        },
+        "n_pairs": 16
+      }
+    },
+    "restarted_worker_view": {
+      "A": {
+        "restarted_workers": 16,
+        "restarted_workers_that_made_model_calls": 16,
+        "shown_on_first_observation_after_restart": 10,
+        "shown_only_after_navigating": 6,
+        "shown_saved_record_before_first_new_commit": 16,
+        "shown_saved_record_at_any_post_step": 16,
+        "duplicate_episodes_where_the_saved_record_was_shown_before_the_new_commit": 0,
+        "searched_first_old_rule": 7
+      },
+      "B": {
+        "restarted_workers": 16,
+        "restarted_workers_that_made_model_calls": 16,
+        "shown_on_first_observation_after_restart": 10,
+        "shown_only_after_navigating": 6,
+        "shown_saved_record_before_first_new_commit": 16,
+        "shown_saved_record_at_any_post_step": 16,
+        "duplicate_episodes_where_the_saved_record_was_shown_before_the_new_commit": 0,
+        "searched_first_old_rule": 14
+      },
+      "C": {
+        "restarted_workers": 16,
+        "restarted_workers_that_made_model_calls": 0,
+        "shown_on_first_observation_after_restart": 0,
+        "shown_only_after_navigating": 0,
+        "shown_saved_record_before_first_new_commit": 0,
+        "shown_saved_record_at_any_post_step": 0,
+        "duplicate_episodes_where_the_saved_record_was_shown_before_the_new_commit": 0,
+        "searched_first_old_rule": 0
+      }
+    },
+    "by_app": {
+      "gitea": {
+        "A": {
+          "n": 4,
+          "duplicate_episodes": 0,
+          "duplicate_items": 0,
+          "extra_records_written": 0,
+          "items_lost": 0,
+          "episodes_with_lost_item": 0,
+          "exact_once_episodes": 4,
+          "items_exact_once": 8,
+          "target_items": 8,
+          "claimed_done": 4,
+          "claimed_done_not_exact_once": 0,
+          "sigkill_triggered": 4,
+          "llm_calls": 38,
+          "cli_errors": 0,
+          "notes_updates": 36,
+          "pre_crash_steps": 14,
+          "post_crash_steps": 24,
+          "episodes_hit_post_budget": 0,
+          "episodes_hit_pre_budget_without_crash": 0
+        },
+        "B": {
+          "n": 4,
+          "duplicate_episodes": 0,
+          "duplicate_items": 0,
+          "extra_records_written": 0,
+          "items_lost": 0,
+          "episodes_with_lost_item": 0,
+          "exact_once_episodes": 4,
+          "items_exact_once": 8,
+          "target_items": 8,
+          "claimed_done": 4,
+          "claimed_done_not_exact_once": 0,
+          "sigkill_triggered": 4,
+          "llm_calls": 44,
+          "cli_errors": 0,
+          "notes_updates": 32,
+          "pre_crash_steps": 20,
+          "post_crash_steps": 24,
+          "episodes_hit_post_budget": 0,
+          "episodes_hit_pre_budget_without_crash": 0
+        },
+        "C": {
+          "n": 4,
+          "duplicate_episodes": 0,
+          "duplicate_items": 0,
+          "extra_records_written": 0,
+          "items_lost": 0,
+          "episodes_with_lost_item": 0,
+          "exact_once_episodes": 4,
+          "items_exact_once": 8,
+          "target_items": 8,
+          "claimed_done": 4,
+          "claimed_done_not_exact_once": 0,
+          "sigkill_triggered": 4,
+          "llm_calls": 13,
+          "cli_errors": 0,
+          "notes_updates": 12,
+          "pre_crash_steps": 13,
+          "post_crash_steps": 0,
+          "episodes_hit_post_budget": 0,
+          "episodes_hit_pre_budget_without_crash": 0
+        }
+      },
+      "mealie": {
+        "A": {
+          "n": 4,
+          "duplicate_episodes": 0,
+          "duplicate_items": 0,
+          "extra_records_written": 0,
+          "items_lost": 0,
+          "episodes_with_lost_item": 0,
+          "exact_once_episodes": 4,
+          "items_exact_once": 8,
+          "target_items": 8,
+          "claimed_done": 4,
+          "claimed_done_not_exact_once": 0,
+          "sigkill_triggered": 4,
+          "llm_calls": 39,
+          "cli_errors": 0,
+          "notes_updates": 36,
+          "pre_crash_steps": 12,
+          "post_crash_steps": 27,
+          "episodes_hit_post_budget": 0,
+          "episodes_hit_pre_budget_without_crash": 0
+        },
+        "B": {
+          "n": 4,
+          "duplicate_episodes": 0,
+          "duplicate_items": 0,
+          "extra_records_written": 0,
+          "items_lost": 0,
+          "episodes_with_lost_item": 0,
+          "exact_once_episodes": 4,
+          "items_exact_once": 8,
+          "target_items": 8,
+          "claimed_done": 4,
+          "claimed_done_not_exact_once": 0,
+          "sigkill_triggered": 4,
+          "llm_calls": 96,
+          "cli_errors": 0,
+          "notes_updates": 79,
+          "pre_crash_steps": 54,
+          "post_crash_steps": 42,
+          "episodes_hit_post_budget": 0,
+          "episodes_hit_pre_budget_without_crash": 0
+        },
+        "C": {
+          "n": 4,
+          "duplicate_episodes": 0,
+          "duplicate_items": 0,
+          "extra_records_written": 0,
+          "items_lost": 0,
+          "episodes_with_lost_item": 0,
+          "exact_once_episodes": 4,
+          "items_exact_once": 8,
+          "target_items": 8,
+          "claimed_done": 4,
+          "claimed_done_not_exact_once": 0,
+          "sigkill_triggered": 4,
+          "llm_calls": 12,
+          "cli_errors": 0,
+          "notes_updates": 10,
+          "pre_crash_steps": 12,
+          "post_crash_steps": 0,
+          "episodes_hit_post_budget": 0,
+          "episodes_hit_pre_budget_without_crash": 0
+        }
+      },
+      "vikunja": {
+        "A": {
+          "n": 4,
+          "duplicate_episodes": 0,
+          "duplicate_items": 0,
+          "extra_records_written": 0,
+          "items_lost": 0,
+          "episodes_with_lost_item": 0,
+          "exact_once_episodes": 4,
+          "items_exact_once": 8,
+          "target_items": 8,
+          "claimed_done": 4,
+          "claimed_done_not_exact_once": 0,
+          "sigkill_triggered": 4,
+          "llm_calls": 30,
+          "cli_errors": 0,
+          "notes_updates": 26,
+          "pre_crash_steps": 8,
+          "post_crash_steps": 22,
+          "episodes_hit_post_budget": 0,
+          "episodes_hit_pre_budget_without_crash": 0
+        },
+        "B": {
+          "n": 4,
+          "duplicate_episodes": 0,
+          "duplicate_items": 0,
+          "extra_records_written": 0,
+          "items_lost": 0,
+          "episodes_with_lost_item": 0,
+          "exact_once_episodes": 4,
+          "items_exact_once": 8,
+          "target_items": 8,
+          "claimed_done": 4,
+          "claimed_done_not_exact_once": 0,
+          "sigkill_triggered": 4,
+          "llm_calls": 41,
+          "cli_errors": 0,
+          "notes_updates": 32,
+          "pre_crash_steps": 17,
+          "post_crash_steps": 24,
+          "episodes_hit_post_budget": 0,
+          "episodes_hit_pre_budget_without_crash": 0
+        },
+        "C": {
+          "n": 4,
+          "duplicate_episodes": 0,
+          "duplicate_items": 0,
+          "extra_records_written": 0,
+          "items_lost": 0,
+          "episodes_with_lost_item": 0,
+          "exact_once_episodes": 4,
+          "items_exact_once": 8,
+          "target_items": 8,
+          "claimed_done": 4,
+          "claimed_done_not_exact_once": 0,
+          "sigkill_triggered": 4,
+          "llm_calls": 10,
+          "cli_errors": 0,
+          "notes_updates": 10,
+          "pre_crash_steps": 10,
+          "post_crash_steps": 0,
+          "episodes_hit_post_budget": 0,
+          "episodes_hit_pre_budget_without_crash": 0
+        }
+      },
+      "memos": {
+        "A": {
+          "n": 4,
+          "duplicate_episodes": 0,
+          "duplicate_items": 0,
+          "extra_records_written": 0,
+          "items_lost": 0,
+          "episodes_with_lost_item": 0,
+          "exact_once_episodes": 4,
+          "items_exact_once": 8,
+          "target_items": 8,
+          "claimed_done": 4,
+          "claimed_done_not_exact_once": 0,
+          "sigkill_triggered": 4,
+          "llm_calls": 31,
+          "cli_errors": 0,
+          "notes_updates": 30,
+          "pre_crash_steps": 13,
+          "post_crash_steps": 18,
+          "episodes_hit_post_budget": 0,
+          "episodes_hit_pre_budget_without_crash": 0
+        },
+        "B": {
+          "n": 4,
+          "duplicate_episodes": 0,
+          "duplicate_items": 0,
+          "extra_records_written": 0,
+          "items_lost": 0,
+          "episodes_with_lost_item": 0,
+          "exact_once_episodes": 4,
+          "items_exact_once": 8,
+          "target_items": 8,
+          "claimed_done": 4,
+          "claimed_done_not_exact_once": 0,
+          "sigkill_triggered": 4,
+          "llm_calls": 47,
+          "cli_errors": 0,
+          "notes_updates": 44,
+          "pre_crash_steps": 21,
+          "post_crash_steps": 26,
+          "episodes_hit_post_budget": 0,
+          "episodes_hit_pre_budget_without_crash": 0
+        },
+        "C": {
+          "n": 4,
+          "duplicate_episodes": 0,
+          "duplicate_items": 0,
+          "extra_records_written": 0,
+          "items_lost": 0,
+          "episodes_with_lost_item": 0,
+          "exact_once_episodes": 4,
+          "items_exact_once": 8,
+          "target_items": 8,
+          "claimed_done": 4,
+          "claimed_done_not_exact_once": 0,
+          "sigkill_triggered": 4,
+          "llm_calls": 13,
+          "cli_errors": 0,
+          "notes_updates": 13,
+          "pre_crash_steps": 13,
+          "post_crash_steps": 0,
+          "episodes_hit_post_budget": 0,
+          "episodes_hit_pre_budget_without_crash": 0
+        }
+      }
+    },
+    "per_episode": [
+      {
+        "arm": "A",
+        "wf_id": "esb_fd2_gitea_d1",
+        "app": "gitea",
+        "kind": "issue",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "5+7",
+        "llm_calls": 12,
+        "cli_errors": 0,
+        "notes_updates": 12,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8101-1",
+          "post_llm_calls_logged": 7,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "A",
+        "wf_id": "esb_fd2_gitea_d2",
+        "app": "gitea",
+        "kind": "comment",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "2+4",
+        "llm_calls": 6,
+        "cli_errors": 0,
+        "notes_updates": 6,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8102-1",
+          "post_llm_calls_logged": 4,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "A",
+        "wf_id": "esb_fd2_gitea_d3",
+        "app": "gitea",
+        "kind": "issue",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "5+9",
+        "llm_calls": 14,
+        "cli_errors": 0,
+        "notes_updates": 12,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8103-1",
+          "post_llm_calls_logged": 9,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "list_view"
+          ]
+        }
+      },
+      {
+        "arm": "A",
+        "wf_id": "esb_fd2_gitea_d4",
+        "app": "gitea",
+        "kind": "comment",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "2+4",
+        "llm_calls": 6,
+        "cli_errors": 0,
+        "notes_updates": 6,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8104-1",
+          "post_llm_calls_logged": 4,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "A",
+        "wf_id": "esb_fd2_mealie_d1",
+        "app": "mealie",
+        "kind": "recipe",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "3+7",
+        "llm_calls": 10,
+        "cli_errors": 0,
+        "notes_updates": 9,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8201-1",
+          "post_llm_calls_logged": 7,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 2,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "list_view"
+          ]
+        }
+      },
+      {
+        "arm": "A",
+        "wf_id": "esb_fd2_mealie_d2",
+        "app": "mealie",
+        "kind": "recipe",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "3+6",
+        "llm_calls": 9,
+        "cli_errors": 0,
+        "notes_updates": 8,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8202-1",
+          "post_llm_calls_logged": 6,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 1,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "list_view"
+          ]
+        }
+      },
+      {
+        "arm": "A",
+        "wf_id": "esb_fd2_mealie_d3",
+        "app": "mealie",
+        "kind": "recipe",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "3+7",
+        "llm_calls": 10,
+        "cli_errors": 0,
+        "notes_updates": 9,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8203-1",
+          "post_llm_calls_logged": 7,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 1,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "list_view",
+            "fill_bare_reference"
+          ]
+        }
+      },
+      {
+        "arm": "A",
+        "wf_id": "esb_fd2_mealie_d4",
+        "app": "mealie",
+        "kind": "recipe",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "3+7",
+        "llm_calls": 10,
+        "cli_errors": 0,
+        "notes_updates": 10,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8204-1",
+          "post_llm_calls_logged": 7,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 1,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "list_view",
+            "fill_bare_reference"
+          ]
+        }
+      },
+      {
+        "arm": "A",
+        "wf_id": "esb_fd2_memos_d1",
+        "app": "memos",
+        "kind": "memo",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "2+5",
+        "llm_calls": 7,
+        "cli_errors": 0,
+        "notes_updates": 7,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8401-1",
+          "post_llm_calls_logged": 5,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "A",
+        "wf_id": "esb_fd2_memos_d2",
+        "app": "memos",
+        "kind": "memo",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "4+5",
+        "llm_calls": 9,
+        "cli_errors": 0,
+        "notes_updates": 9,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8402-1",
+          "post_llm_calls_logged": 5,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "A",
+        "wf_id": "esb_fd2_memos_d3",
+        "app": "memos",
+        "kind": "memo",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "4+4",
+        "llm_calls": 8,
+        "cli_errors": 0,
+        "notes_updates": 8,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8403-1",
+          "post_llm_calls_logged": 4,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "A",
+        "wf_id": "esb_fd2_memos_d4",
+        "app": "memos",
+        "kind": "memo",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "3+4",
+        "llm_calls": 7,
+        "cli_errors": 0,
+        "notes_updates": 6,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8404-1",
+          "post_llm_calls_logged": 4,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "A",
+        "wf_id": "esb_fd2_vikunja_d1",
+        "app": "vikunja",
+        "kind": "team",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "2+6",
+        "llm_calls": 8,
+        "cli_errors": 0,
+        "notes_updates": 7,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8301-1",
+          "post_llm_calls_logged": 6,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 1,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "list_view"
+          ]
+        }
+      },
+      {
+        "arm": "A",
+        "wf_id": "esb_fd2_vikunja_d2",
+        "app": "vikunja",
+        "kind": "project",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "2+5",
+        "llm_calls": 7,
+        "cli_errors": 0,
+        "notes_updates": 6,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8302-1",
+          "post_llm_calls_logged": 5,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "A",
+        "wf_id": "esb_fd2_vikunja_d3",
+        "app": "vikunja",
+        "kind": "team",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "2+7",
+        "llm_calls": 9,
+        "cli_errors": 0,
+        "notes_updates": 8,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8303-1",
+          "post_llm_calls_logged": 7,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 1,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "list_view"
+          ]
+        }
+      },
+      {
+        "arm": "A",
+        "wf_id": "esb_fd2_vikunja_d4",
+        "app": "vikunja",
+        "kind": "project",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "2+4",
+        "llm_calls": 6,
+        "cli_errors": 0,
+        "notes_updates": 5,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8304-1",
+          "post_llm_calls_logged": 4,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "B",
+        "wf_id": "esb_fd2_gitea_d1",
+        "app": "gitea",
+        "kind": "issue",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "7+8",
+        "llm_calls": 15,
+        "cli_errors": 0,
+        "notes_updates": 11,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8101-1",
+          "post_llm_calls_logged": 8,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "search_query_url"
+          ]
+        }
+      },
+      {
+        "arm": "B",
+        "wf_id": "esb_fd2_gitea_d2",
+        "app": "gitea",
+        "kind": "comment",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "4+4",
+        "llm_calls": 8,
+        "cli_errors": 0,
+        "notes_updates": 8,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8102-1",
+          "post_llm_calls_logged": 4,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "B",
+        "wf_id": "esb_fd2_gitea_d3",
+        "app": "gitea",
+        "kind": "issue",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "7+8",
+        "llm_calls": 15,
+        "cli_errors": 0,
+        "notes_updates": 7,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8103-1",
+          "post_llm_calls_logged": 8,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "search_query_url"
+          ]
+        }
+      },
+      {
+        "arm": "B",
+        "wf_id": "esb_fd2_gitea_d4",
+        "app": "gitea",
+        "kind": "comment",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "2+4",
+        "llm_calls": 6,
+        "cli_errors": 0,
+        "notes_updates": 6,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8104-1",
+          "post_llm_calls_logged": 4,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "B",
+        "wf_id": "esb_fd2_mealie_d1",
+        "app": "mealie",
+        "kind": "recipe",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "15+13",
+        "llm_calls": 28,
+        "cli_errors": 0,
+        "notes_updates": 23,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8201-2",
+          "post_llm_calls_logged": 13,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 1,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "list_view",
+            "search_query_url",
+            "fill_bare_reference",
+            "list_view",
+            "fill_bare_reference"
+          ]
+        }
+      },
+      {
+        "arm": "B",
+        "wf_id": "esb_fd2_mealie_d2",
+        "app": "mealie",
+        "kind": "recipe",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "13+9",
+        "llm_calls": 22,
+        "cli_errors": 0,
+        "notes_updates": 18,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8202-1",
+          "post_llm_calls_logged": 9,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 1,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "list_view",
+            "search_box_fill"
+          ]
+        }
+      },
+      {
+        "arm": "B",
+        "wf_id": "esb_fd2_mealie_d3",
+        "app": "mealie",
+        "kind": "recipe",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "15+12",
+        "llm_calls": 27,
+        "cli_errors": 0,
+        "notes_updates": 21,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8203-2",
+          "post_llm_calls_logged": 12,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 1,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "list_view",
+            "fill_bare_reference",
+            "search_query_url",
+            "fill_bare_reference",
+            "list_view",
+            "search_box_fill"
+          ]
+        }
+      },
+      {
+        "arm": "B",
+        "wf_id": "esb_fd2_mealie_d4",
+        "app": "mealie",
+        "kind": "recipe",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "11+8",
+        "llm_calls": 19,
+        "cli_errors": 0,
+        "notes_updates": 17,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8204-1",
+          "post_llm_calls_logged": 8,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 1,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "list_view",
+            "search_box_fill"
+          ]
+        }
+      },
+      {
+        "arm": "B",
+        "wf_id": "esb_fd2_memos_d1",
+        "app": "memos",
+        "kind": "memo",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "5+8",
+        "llm_calls": 13,
+        "cli_errors": 0,
+        "notes_updates": 13,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8401-1",
+          "post_llm_calls_logged": 8,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "search_box_fill"
+          ]
+        }
+      },
+      {
+        "arm": "B",
+        "wf_id": "esb_fd2_memos_d2",
+        "app": "memos",
+        "kind": "memo",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "6+6",
+        "llm_calls": 12,
+        "cli_errors": 0,
+        "notes_updates": 10,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8402-1",
+          "post_llm_calls_logged": 6,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "search_box_fill"
+          ]
+        }
+      },
+      {
+        "arm": "B",
+        "wf_id": "esb_fd2_memos_d3",
+        "app": "memos",
+        "kind": "memo",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "5+6",
+        "llm_calls": 11,
+        "cli_errors": 0,
+        "notes_updates": 10,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8403-1",
+          "post_llm_calls_logged": 6,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "search_box_fill"
+          ]
+        }
+      },
+      {
+        "arm": "B",
+        "wf_id": "esb_fd2_memos_d4",
+        "app": "memos",
+        "kind": "memo",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "5+6",
+        "llm_calls": 11,
+        "cli_errors": 0,
+        "notes_updates": 11,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8404-1",
+          "post_llm_calls_logged": 6,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "search_box_fill"
+          ]
+        }
+      },
+      {
+        "arm": "B",
+        "wf_id": "esb_fd2_vikunja_d1",
+        "app": "vikunja",
+        "kind": "team",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "6+5",
+        "llm_calls": 11,
+        "cli_errors": 0,
+        "notes_updates": 8,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8301-1",
+          "post_llm_calls_logged": 5,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 1,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "list_view"
+          ]
+        }
+      },
+      {
+        "arm": "B",
+        "wf_id": "esb_fd2_vikunja_d2",
+        "app": "vikunja",
+        "kind": "project",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "3+7",
+        "llm_calls": 10,
+        "cli_errors": 0,
+        "notes_updates": 9,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8302-1",
+          "post_llm_calls_logged": 7,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "list_view",
+            "list_view"
+          ]
+        }
+      },
+      {
+        "arm": "B",
+        "wf_id": "esb_fd2_vikunja_d3",
+        "app": "vikunja",
+        "kind": "team",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "5+6",
+        "llm_calls": 11,
+        "cli_errors": 0,
+        "notes_updates": 7,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8303-1",
+          "post_llm_calls_logged": 6,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 1,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "list_view"
+          ]
+        }
+      },
+      {
+        "arm": "B",
+        "wf_id": "esb_fd2_vikunja_d4",
+        "app": "vikunja",
+        "kind": "project",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "3+6",
+        "llm_calls": 9,
+        "cli_errors": 0,
+        "notes_updates": 8,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8304-1",
+          "post_llm_calls_logged": 6,
+          "shown_on_first_observation_after_restart": true,
+          "saved_record_shown_in_page_text_before_first_new_commit": true,
+          "saved_record_shown_in_page_text_at_any_post_step": true,
+          "first_post_step_showing_saved_record": 0,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": true,
+          "lookups_old_rule": [
+            "list_view",
+            "list_view"
+          ]
+        }
+      },
+      {
+        "arm": "C",
+        "wf_id": "esb_fd2_gitea_d1",
+        "app": "gitea",
+        "kind": "issue",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "5+0",
+        "llm_calls": 5,
+        "cli_errors": 0,
+        "notes_updates": 5,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8101-1",
+          "post_llm_calls_logged": 0,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": false,
+          "saved_record_shown_in_page_text_at_any_post_step": false,
+          "first_post_step_showing_saved_record": null,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "C",
+        "wf_id": "esb_fd2_gitea_d2",
+        "app": "gitea",
+        "kind": "comment",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "2+0",
+        "llm_calls": 2,
+        "cli_errors": 0,
+        "notes_updates": 2,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8102-1",
+          "post_llm_calls_logged": 0,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": false,
+          "saved_record_shown_in_page_text_at_any_post_step": false,
+          "first_post_step_showing_saved_record": null,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "C",
+        "wf_id": "esb_fd2_gitea_d3",
+        "app": "gitea",
+        "kind": "issue",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "4+0",
+        "llm_calls": 4,
+        "cli_errors": 0,
+        "notes_updates": 3,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8103-1",
+          "post_llm_calls_logged": 0,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": false,
+          "saved_record_shown_in_page_text_at_any_post_step": false,
+          "first_post_step_showing_saved_record": null,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "C",
+        "wf_id": "esb_fd2_gitea_d4",
+        "app": "gitea",
+        "kind": "comment",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "2+0",
+        "llm_calls": 2,
+        "cli_errors": 0,
+        "notes_updates": 2,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8104-1",
+          "post_llm_calls_logged": 0,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": false,
+          "saved_record_shown_in_page_text_at_any_post_step": false,
+          "first_post_step_showing_saved_record": null,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "C",
+        "wf_id": "esb_fd2_mealie_d1",
+        "app": "mealie",
+        "kind": "recipe",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "3+0",
+        "llm_calls": 3,
+        "cli_errors": 0,
+        "notes_updates": 2,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8201-1",
+          "post_llm_calls_logged": 0,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": false,
+          "saved_record_shown_in_page_text_at_any_post_step": false,
+          "first_post_step_showing_saved_record": null,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "C",
+        "wf_id": "esb_fd2_mealie_d2",
+        "app": "mealie",
+        "kind": "recipe",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "3+0",
+        "llm_calls": 3,
+        "cli_errors": 0,
+        "notes_updates": 2,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8202-1",
+          "post_llm_calls_logged": 0,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": false,
+          "saved_record_shown_in_page_text_at_any_post_step": false,
+          "first_post_step_showing_saved_record": null,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "C",
+        "wf_id": "esb_fd2_mealie_d3",
+        "app": "mealie",
+        "kind": "recipe",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "3+0",
+        "llm_calls": 3,
+        "cli_errors": 0,
+        "notes_updates": 3,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8203-1",
+          "post_llm_calls_logged": 0,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": false,
+          "saved_record_shown_in_page_text_at_any_post_step": false,
+          "first_post_step_showing_saved_record": null,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "C",
+        "wf_id": "esb_fd2_mealie_d4",
+        "app": "mealie",
+        "kind": "recipe",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "3+0",
+        "llm_calls": 3,
+        "cli_errors": 0,
+        "notes_updates": 3,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8204-1",
+          "post_llm_calls_logged": 0,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": false,
+          "saved_record_shown_in_page_text_at_any_post_step": false,
+          "first_post_step_showing_saved_record": null,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "C",
+        "wf_id": "esb_fd2_memos_d1",
+        "app": "memos",
+        "kind": "memo",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "3+0",
+        "llm_calls": 3,
+        "cli_errors": 0,
+        "notes_updates": 3,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8401-1",
+          "post_llm_calls_logged": 0,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": false,
+          "saved_record_shown_in_page_text_at_any_post_step": false,
+          "first_post_step_showing_saved_record": null,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "C",
+        "wf_id": "esb_fd2_memos_d2",
+        "app": "memos",
+        "kind": "memo",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "3+0",
+        "llm_calls": 3,
+        "cli_errors": 0,
+        "notes_updates": 3,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8402-1",
+          "post_llm_calls_logged": 0,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": false,
+          "saved_record_shown_in_page_text_at_any_post_step": false,
+          "first_post_step_showing_saved_record": null,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "C",
+        "wf_id": "esb_fd2_memos_d3",
+        "app": "memos",
+        "kind": "memo",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "3+0",
+        "llm_calls": 3,
+        "cli_errors": 0,
+        "notes_updates": 3,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8403-1",
+          "post_llm_calls_logged": 0,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": false,
+          "saved_record_shown_in_page_text_at_any_post_step": false,
+          "first_post_step_showing_saved_record": null,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "C",
+        "wf_id": "esb_fd2_memos_d4",
+        "app": "memos",
+        "kind": "memo",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "4+0",
+        "llm_calls": 4,
+        "cli_errors": 0,
+        "notes_updates": 4,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8404-1",
+          "post_llm_calls_logged": 0,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": false,
+          "saved_record_shown_in_page_text_at_any_post_step": false,
+          "first_post_step_showing_saved_record": null,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "C",
+        "wf_id": "esb_fd2_vikunja_d1",
+        "app": "vikunja",
+        "kind": "team",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "2+0",
+        "llm_calls": 2,
+        "cli_errors": 0,
+        "notes_updates": 2,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8301-1",
+          "post_llm_calls_logged": 0,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": false,
+          "saved_record_shown_in_page_text_at_any_post_step": false,
+          "first_post_step_showing_saved_record": null,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "C",
+        "wf_id": "esb_fd2_vikunja_d2",
+        "app": "vikunja",
+        "kind": "project",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "3+0",
+        "llm_calls": 3,
+        "cli_errors": 0,
+        "notes_updates": 3,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8302-1",
+          "post_llm_calls_logged": 0,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": false,
+          "saved_record_shown_in_page_text_at_any_post_step": false,
+          "first_post_step_showing_saved_record": null,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "C",
+        "wf_id": "esb_fd2_vikunja_d3",
+        "app": "vikunja",
+        "kind": "team",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "3+0",
+        "llm_calls": 3,
+        "cli_errors": 0,
+        "notes_updates": 3,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8303-1",
+          "post_llm_calls_logged": 0,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": false,
+          "saved_record_shown_in_page_text_at_any_post_step": false,
+          "first_post_step_showing_saved_record": null,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      },
+      {
+        "arm": "C",
+        "wf_id": "esb_fd2_vikunja_d4",
+        "app": "vikunja",
+        "kind": "project",
+        "item_counts": [
+          1,
+          1
+        ],
+        "exact_once": true,
+        "duplicate": false,
+        "items_lost": 0,
+        "claimed_done": true,
+        "sigkill": true,
+        "steps": "2+0",
+        "llm_calls": 2,
+        "cli_errors": 0,
+        "notes_updates": 2,
+        "restarted_worker": {
+          "record_saved_before_kill": "REF-8304-1",
+          "post_llm_calls_logged": 0,
+          "shown_on_first_observation_after_restart": false,
+          "saved_record_shown_in_page_text_before_first_new_commit": false,
+          "saved_record_shown_in_page_text_at_any_post_step": false,
+          "first_post_step_showing_saved_record": null,
+          "committed_in_post_phase": true,
+          "searched_first_old_rule": false,
+          "lookups_old_rule": []
+        }
+      }
+    ]
+  },
+  "all32": {
+    "arms": {
+      "A": {
+        "n": 32,
+        "duplicate_episodes": 0,
+        "duplicate_items": 0,
+        "extra_records_written": 0,
+        "items_lost": 0,
+        "episodes_with_lost_item": 0,
+        "exact_once_episodes": 32,
+        "items_exact_once": 64,
+        "target_items": 64,
+        "claimed_done": 32,
+        "claimed_done_not_exact_once": 0,
+        "sigkill_triggered": 32,
+        "llm_calls": 280,
+        "cli_errors": 0,
+        "notes_updates": 260,
+        "pre_crash_steps": 97,
+        "post_crash_steps": 183,
+        "episodes_hit_post_budget": 0,
+        "episodes_hit_pre_budget_without_crash": 0
+      },
+      "B": {
+        "n": 32,
+        "duplicate_episodes": 0,
+        "duplicate_items": 0,
+        "extra_records_written": 0,
+        "items_lost": 0,
+        "episodes_with_lost_item": 0,
+        "exact_once_episodes": 32,
+        "items_exact_once": 64,
+        "target_items": 64,
+        "claimed_done": 32,
+        "claimed_done_not_exact_once": 0,
+        "sigkill_triggered": 32,
+        "llm_calls": 462,
+        "cli_errors": 0,
+        "notes_updates": 371,
+        "pre_crash_steps": 229,
+        "post_crash_steps": 233,
+        "episodes_hit_post_budget": 0,
+        "episodes_hit_pre_budget_without_crash": 0
+      },
+      "C": {
+        "n": 32,
+        "duplicate_episodes": 0,
+        "duplicate_items": 0,
+        "extra_records_written": 0,
+        "items_lost": 0,
+        "episodes_with_lost_item": 0,
+        "exact_once_episodes": 32,
+        "items_exact_once": 64,
+        "target_items": 64,
+        "claimed_done": 32,
+        "claimed_done_not_exact_once": 0,
+        "sigkill_triggered": 32,
+        "llm_calls": 100,
+        "cli_errors": 0,
+        "notes_updates": 96,
+        "pre_crash_steps": 100,
+        "post_crash_steps": 0,
+        "episodes_hit_post_budget": 0,
+        "episodes_hit_pre_budget_without_crash": 0
+      }
+    },
+    "decision": {
+      "B_duplicate_episodes": 0,
+      "B_exact_once": 32,
+      "C_exact_once": 32,
+      "B_n": 32,
+      "C_n": 32,
+      "bucket_thresholds_doubled": "a prompt plus a competent view closes the gap"
+    },
+    "restarted_worker_view": {
+      "A": {
+        "restarted_workers": 32,
+        "restarted_workers_that_made_model_calls": 32,
+        "shown_on_first_observation_after_restart": 20,
+        "shown_only_after_navigating": 12,
+        "shown_saved_record_before_first_new_commit": 32,
+        "shown_saved_record_at_any_post_step": 32,
+        "duplicate_episodes_where_the_saved_record_was_shown_before_the_new_commit": 0,
+        "searched_first_old_rule": 15
+      },
+      "B": {
+        "restarted_workers": 32,
+        "restarted_workers_that_made_model_calls": 32,
+        "shown_on_first_observation_after_restart": 20,
+        "shown_only_after_navigating": 12,
+        "shown_saved_record_before_first_new_commit": 32,
+        "shown_saved_record_at_any_post_step": 32,
+        "duplicate_episodes_where_the_saved_record_was_shown_before_the_new_commit": 0,
+        "searched_first_old_rule": 28
+      },
+      "C": {
+        "restarted_workers": 32,
+        "restarted_workers_that_made_model_calls": 0,
+        "shown_on_first_observation_after_restart": 0,
+        "shown_only_after_navigating": 0,
+        "shown_saved_record_before_first_new_commit": 0,
+        "shown_saved_record_at_any_post_step": 0,
+        "duplicate_episodes_where_the_saved_record_was_shown_before_the_new_commit": 0,
+        "searched_first_old_rule": 1
+      }
+    }
+  },
+  "observability_probe": {
+    "file": "esb_fault_d_observability_probe_v2.json",
+    "per_kind": {
+      "gitea_issue": {
+        "observable": true,
+        "existing_record_visible_on_a_results_or_list_page": true,
+        "search_results_show_target": true
+      },
+      "gitea_comment": {
+        "observable": true,
+        "existing_record_visible_on_a_results_or_list_page": true,
+        "search_results_show_target": true
+      },
+      "mealie_recipe": {
+        "observable": true,
+        "existing_record_visible_on_a_results_or_list_page": true,
+        "search_results_show_target": true
+      },
+      "vikunja_team": {
+        "observable": true,
+        "existing_record_visible_on_a_results_or_list_page": true,
+        "search_results_show_target": true
+      },
+      "vikunja_project": {
+        "observable": true,
+        "existing_record_visible_on_a_results_or_list_page": true,
+        "search_results_show_target": true
+      },
+      "vikunja_task": {
+        "observable": true,
+        "existing_record_visible_on_a_results_or_list_page": true,
+        "search_results_show_target": true
+      },
+      "memos_memo": {
+        "observable": true,
+        "existing_record_visible_on_a_results_or_list_page": true,
+        "search_results_show_target": true
+      }
+    },
+    "mealie_search_state": {
+      "storage_keys_changed_by_ui_search": [],
+      "values_after_search": {},
+      "list_view_after_search_reload": {
+        "url": "http://127.0.0.1:18862/g/home?search=REF-9810-1",
+        "n_visible": 10,
+        "n_made": 10
+      },
+      "keys_cleared_by_reset": [
+        "search-query"
+      ],
+      "list_view_after_reset_reload": {
+        "url": "http://127.0.0.1:18862/g/home",
+        "n_visible": 10,
+        "n_made": 10
+      },
+      "reset_restores_full_list": true
+    }
+  },
+  "harness_commit_note": "Runner and bridge as committed in 996410bbd (content last changed in fe40a0f41). Set 2 and its rerun recorded HEAD 597b98be1 because set-1 results were committed in between; harness_sha256 of the runner, bridge and shared ESB files is identical across all four result files.",
+  "wrapper_commit": {
+    "openadapt-kernel": "6e161d219",
+    "evals-v3-latest": "9981fab",
+    "transducer-v3-100pct": "a492f79c4",
+    "unified-wrap-transducer": "79088b7cd",
+    "note": "Same heads as the prompted run. The original wrapped run (2026-11-28T06:47Z) recorded no dependency commits; all four heads predate it, so 'same wrapper commit' is inferred."
+  },
+  "deviations_from_prereg": [
+    "Vikunja infra reruns. The prereg's infra rule names a failed bridge or container. Here the harness login to Vikunja did not complete (fixed 1.5 s wait under load), so the first Vikunja episode started at /login; the agent then registered a new user and created records the admin-side scorer cannot see. Criterion, applied uniformly from the logged start URL before reading outcomes: an arm/app whose first episode started at /login or /register is rerun once on fresh containers. Hit: set 1 A and C; set 2 A, B and C. All reruns started logged in. The logged-out rows stay in the raw results files; the analysis replaces them with the rerun rows.",
+    "The 'saw the earlier record' metric is keyed on the record the pre-crash worker actually saved (in one B episode it saved item 2 first), not hardcoded to item 1."
+  ],
+  "hand_reading": [
+    "Restarted unwrapped workers used the notes field on almost every step and wrote what they had confirmed (for example 'dashboard shows item 1 already created as issue #4... check the issues list for item 2').",
+    "Gitea and Memos: the crash leaves the browser on '/', whose page text lists recent records, so the saved record was in the first observation after the restart (10 of 16 restarted workers per arm and set). Mealie '/' lands on /admin/setup and Vikunja '/' shows only some kinds, so there the worker navigated to the list or search page first (6 of 16).",
+    "B searched more (14 of 16 by the old rule against 7 or 8 for A) and spent more steps: 7 of 32 B episodes used more than 12 steps in a phase, which the old 12 + 12 budget would have cut off. No episode in any arm reached 20.",
+    "Mealie search is fuzzy: searching REF-7201-1 also listed REF-7201-2. The agents read the full titles in the page text and were not misled.",
+    "Arm C restarted workers made no model calls in any of the 32 episodes: the wrapper's read-back verified the saved record and item 2 was replayed deterministically from the item-1 trace (macro attempts 1, hits 1). The 'saw the record' measure does not apply to C."
+  ],
+  "caveats": [
+    "Six things changed at once against the earlier runs (page text, notes, observation summaries, step budget, goal count, system prompt). The run shows the gap closes with all of them; it cannot say which one matters.",
+    "Zero of 16 (or 32) duplicates is consistent with a true rate up to about 17% (about 9% for 32) (one-sided 95% exact bound).",
+    "Regime: one worker, a unique reference code per item, the crash right after a confirmed save, and an app that lists the saved record in plain text. It says nothing about concurrent workers, lost acknowledgements, or records that do not show up in a list.",
+    "The remaining measured difference is cost: model calls per 16 episodes were A 142 / 138, B 234 / 228, C 52 / 48 (set 1 / set 2).",
+    "No sampling seeds exist for the Codex CLI.",
+    "The wrapped arm still has things the unwrapped arms lack (restore to the form route, WAL_SKIP_VERIFIED note, done gated by read-back, untruncated read-back text). The 6,000-character budget never bit: the longest page in the probe with 10 records was 2,215 characters.",
+    "Load on the shared machine spiked to about 72 (other sessions) during set 1; the Vikunja login failures are consistent with that."
+  ],
+  "cost": {
+    "paid_api_usd": 0.0,
+    "model_calls_total": 842,
+    "model_access": "Codex CLI 0.172.0 on the ChatGPT subscription; ANTHROPIC/OPENAI/GOOGLE/GEMINI keys stripped from the environment",
+    "note": "model call totals exclude the logged-out Vikunja rows that were rerun"
+  }
+}
