@@ -1,8 +1,8 @@
 # EnterpriseSessionBench: crash rerun (Regime I) and Regime III runs
 
 This folder holds the harness for three live Docker experiments in
-[*Screenshots Are Not State*](https://arxiv.org/abs/2611.39728)
-(arXiv:2611.39728). The raw results are in
+[*Screenshots Are Not State*](https://arxiv.org/abs/2611.39728v3)
+(arXiv:2611.39728v3). The raw results are in
 [`docs/eval_results/screenshots_are_not_state/`](../../docs/eval_results/screenshots_are_not_state/).
 
 - **Regime I, fair crash rerun.** One worker is killed with `SIGKILL` right
@@ -30,11 +30,11 @@ environment. Paid API spend was $0.
 ## Where each paper number comes from
 
 Paths are relative to `docs/eval_results/screenshots_are_not_state/`.
-"Table ESB" is the paper's EnterpriseSessionBench table (`tab:esb`).
+[Table 7](https://arxiv.org/pdf/2611.39728v3#page=16) reports the three experiments.
 
 | Paper item | Numbers | Ledger file(s) | Field(s) |
 | --- | --- | --- | --- |
-| Table ESB, `SIGKILL` rerun rows; Fig. 2(b) | 0/32 duplicates, 32/32 exact-once, 0/32 SER in every arm; model calls 280 (unwrapped), 462 (retry prompt), 100 (wrapped) | `regime1_fair_crash_rerun/esb_fault_d_v4_obsv2_ledger.json` | `all32.arms.{A,B,C}` |
+| Table 7, `SIGKILL` rerun rows; Fig. 4(b) | 0/32 duplicates, 32/32 exact-once, 0/32 SER in every arm; model calls 280 (unwrapped), 462 (retry prompt), 100 (wrapped) | `regime1_fair_crash_rerun/esb_fault_d_v4_obsv2_ledger.json` | `all32.arms.{A,B,C}` |
 | Same, per task set | set 1: 142 / 234 / 52 calls; set 2: 138 / 228 / 48 | same | `set1.arms`, `set2_replication.arms` |
 | Same, footnote: every paired McNemar p = 1.0 | no discordant pairs | same | `set1.paired_mcnemar_exact_two_sided`, `set2_replication.paired_mcnemar_exact_two_sided` |
 | Erratum paragraph: restarted workers saw their record | 32/32 per unwrapped arm, 20 on the first frame, 12 after navigating | same | `all32.restarted_worker_view` |
@@ -42,9 +42,9 @@ Paths are relative to `docs/eval_results/screenshots_are_not_state/`.
 | Vikunja login reruns (deviation) | arms whose first Vikunja episode started logged out, rerun once | `regime1_fair_crash_rerun/esb_fault_d_v4_obsv2_set{1,2}_rerun_vikunja_*` | |
 | Preregistration | decision rule fixed before any episode | `regime1_fair_crash_rerun/esb_obsv2_prereg.md` | |
 | Observability probe | which saved records reach the agent's page text | `regime1_fair_crash_rerun/esb_fault_d_observability_probe_v2.json` | `per_kind` |
-| Table ESB, E1 rows; Fig. 2(c) | Arm 0: VCR 28/32, duplicates 4/32, SER 4/32, 325 calls. Arm 3: 32/32, 0/32, 0/32, 270 calls. McNemar p = 0.125 | `regime3/regime3_e1_concurrent_results.json` | `arms.arm0`, `arms.arm3`, `mcnemar_duplicates` |
+| Table 7, E1 rows; Fig. 4(c) | Arm 0: VCR 28/32, duplicates 4/32, SER 4/32, 325 calls. Arm 3: 32/32, 0/32, 0/32, 270 calls. McNemar p = 0.125 | `regime3/regime3_e1_concurrent_results.json` | `arms.arm0`, `arms.arm3`, `mcnemar_duplicates` |
 | E1 per item | 32 items per arm | `regime3/regime3_e1_concurrent_arm{0,3}.jsonl` | `result`, `worker_rows` |
-| Table ESB, E2 rows; Fig. 2(c) | Arm 0: VCR 24/32, duplicates 8/32, SER 5/32, 360 calls, 50 save requests. Arm 3: 31/32, 0/32, 0/32, 193 calls, 32 save requests. Duplicates p = 0.0078 | `regime3/regime3_e2_dropped_ack_results.json` | `arms.arm0`, `arms.arm3`, `mcnemar_duplicates` |
+| Table 7, E2 rows; Fig. 4(c) | Arm 0: VCR 24/32, duplicates 8/32, SER 5/32, 360 calls, 50 save requests. Arm 3: 31/32, 0/32, 0/32, 193 calls, 32 save requests. Duplicates p = 0.0078 | `regime3/regime3_e2_dropped_ack_results.json` | `arms.arm0`, `arms.arm3`, `mcnemar_duplicates` |
 | E2 per item, settle outcome by delay | 24/24 `COMMITTED` at D <= 10 s, 8/8 `COMPLETED_UNVERIFIED` at D = 45 s, 1 left unsigned | `regime3/regime3_e2_dropped_ack_arm{0,3}.jsonl` | `result.delay_s`, `result.settle_first`, `result.wrapper_final_receipt` |
 | Regime III disclosures: second-model check of the judge | 32/32 agreement on the seeded 25% sample | `regime3/regime3_automated_25pct_audit.json` | `agreement`, `by_cell` |
 | Preregistration | success, falsification and "fault not shown" rules | `regime3/regime3_prereg.md` | |
@@ -58,7 +58,7 @@ files with `fault_d_v4_obsv2/analyze_esb_obsv2.py`:
 uv run pytest tests/test_regime3_ledgers.py -v
 ```
 
-The Auth-Chaos rows of Table ESB and the superseded v1 crash runs are not part
+The Auth-Chaos rows of Appendix Table 15 and the superseded v1 crash runs are not part
 of this folder.
 
 ## Rebuild the summaries from the published raw files
@@ -169,7 +169,9 @@ smoke runs and the intermediate `*_partial.json` checkpoints are not published.
   four apps and drives Playwright. `auth_chaos_proxy.py` is the fault-injecting
   reverse proxy. `induce_packs.py` and `packs/` hold the per-app navigation
   packs. `run_exp_proof_gpt54_unwrapped_n60.py` provides the container and
-  login helpers that the bridge imports.
+  login helpers that the bridge imports. The paper withdrew the separate
+  60-workflow upgrade study in Appendix E. Only the helpers from that script
+  are used here.
 - `fault_d_v4_obsv2/`: crash rerun. `run_esb_fault_d_v4_obsv2.py` is the runner,
   `esb_fault_d_v4_obsv2_bridge.py` the per-arm browser bridge,
   `probe_esb_observability_v2.py` the observability probe, and
