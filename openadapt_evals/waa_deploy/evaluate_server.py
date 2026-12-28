@@ -606,19 +606,22 @@ def evaluate():
         func_spec = evaluator_config.get("func", "exact_match")
         result_spec = evaluator_config.get("result", {})
         expected_spec = evaluator_config.get("expected", {})
+        options_spec = evaluator_config.get("options", {})
 
         # Handle list-type evaluators (multiple metrics)
         if isinstance(func_spec, list):
             results = result_spec if isinstance(result_spec, list) else [result_spec]
             expecteds = expected_spec if isinstance(expected_spec, list) else [expected_spec]
+            options = options_spec if isinstance(options_spec, list) else [options_spec]
             scores = []
 
             for i, fn in enumerate(func_spec):
                 r = results[i] if i < len(results) else {}
                 e = expecteds[i] if i < len(expecteds) else {}
+                o = options[i] if i < len(options) else {}
                 actual = _get_actual(r)
                 expected = _get_expected(e) if e else None
-                score = _run_metric(fn, actual, expected, has_expected=bool(e))
+                score = _run_metric(fn, actual, expected, o, has_expected=bool(e))
                 logger.info(f"  Metric {fn}: actual={repr(actual)[:200]}, expected={repr(expected)[:200]}, score={score}")
                 scores.append(score)
 
@@ -628,7 +631,7 @@ def evaluate():
             actual = _get_actual(result_spec)
             expected = _get_expected(expected_spec) if expected_spec else None
             final_score = _run_metric(
-                func_spec, actual, expected, has_expected=bool(expected_spec)
+                func_spec, actual, expected, options_spec, has_expected=bool(expected_spec)
             )
             logger.info(f"  Metric {func_spec}: actual={repr(actual)[:200]}, expected={repr(expected)[:200]}, score={final_score}")
 
@@ -729,21 +732,17 @@ def _get_expected(expected_spec):
     return expected_spec.get("expected")
 
 
-def _run_metric(func_name, actual, expected, has_expected=True):
-    """Run a metric function.
-
-    When the task declares no expected value, the metric gets the result
-    only, as in WAA's harness.
-    """
+def _run_metric(func_name, actual, expected, options=None, *, has_expected=True):
+    """Omit the second argument only when the task declares no expected value."""
     metric_func = getattr(metric_module, func_name, None)
     if metric_func is None:
         logger.error(f"Metric not found: {func_name}")
         return 0.0
     try:
         if has_expected:
-            score = metric_func(actual, expected)
+            score = metric_func(actual, expected, **(options or {}))
         else:
-            score = metric_func(actual)
+            score = metric_func(actual, **(options or {}))
         return float(score)
     except Exception as e:
         logger.error(f"Metric {func_name} failed: {e}")
