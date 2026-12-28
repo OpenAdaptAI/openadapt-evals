@@ -295,3 +295,120 @@ class TestEvaluateServerImport:
         assert resp.status_code == 200
         data = resp.get_json()
         assert data["status"] == "ok"
+
+    @pytest.fixture
+    def server(self, monkeypatch):
+        """evaluate_server with file getters that return the file's dest name."""
+        from openadapt_evals.waa_deploy import evaluate_server
+
+        def get_file(env, config):
+            return config["dest"]
+
+        monkeypatch.setattr(evaluate_server.getter_module, "get_vm_file", get_file, raising=False)
+        monkeypatch.setattr(
+            evaluate_server.getter_module, "get_cloud_file", get_file, raising=False
+        )
+        return evaluate_server
+
+    def test_evaluate_passes_task_options_to_metric(self, server, monkeypatch):
+        """/evaluate must hand evaluator.options to the metric, as WAA's harness does."""
+        # Evaluator of WAA task 01b269ae-2111-4a07-81fd-3fcd711993b0-WOS, without postconfig
+        # and the path keys.
+        rules = [{"type": "sheet_data", "sheet_idx0": 0, "sheet_idx1": "EI0"}]
+        received = []
+
+        def compare_table(result, expected=None, **options):
+            # WAA's compare_table reads options["rules"] with no default.
+            received.append(options)
+            return 1.0 if options["rules"] == rules else 0.0
+
+        monkeypatch.setattr(server.metric_module, "compare_table", compare_table, raising=False)
+
+        resp = server.app.test_client().post("/evaluate", json={
+            "evaluator": {
+                "func": "compare_table",
+                "result": {"type": "vm_file", "dest": "Student_Level_Fill_Blank.xlsx"},
+                "expected": {"type": "cloud_file", "dest": "Student_Level_Fill_Blank_gold.xlsx"},
+                "options": {"rules": rules},
+            },
+        })
+
+        assert resp.status_code == 200
+        assert received == [{"rules": rules}]
+        assert resp.get_json()["score"] == 1.0
+        assert resp.get_json()["success"] is True
+
+    def test_evaluate_option_overrides_metric_default(self, server, monkeypatch):
+        """An option that turns off a metric default must reach the metric."""
+
+        def compare_docx_files(file1, file2, **options):
+            # Two files that differ only in blank lines; WAA's default is ignore_blanks=True.
+            return 1 if options.get("ignore_blanks", True) else 0
+
+        monkeypatch.setattr(
+            server.metric_module, "compare_docx_files", compare_docx_files, raising=False
+        )
+
+        resp = server.app.test_client().post("/evaluate", json={
+            "evaluator": {
+                "func": "compare_docx_files",
+                "result": {"type": "vm_file", "dest": "guidelines.docx"},
+                "expected": {"type": "cloud_file", "dest": "guidelines_gold.docx"},
+                "options": {"ignore_blanks": False},
+            },
+        })
+
+        assert resp.status_code == 200
+        assert resp.get_json()["score"] == 0.0
+        assert resp.get_json()["success"] is False
+
+    def test_evaluate_passes_per_metric_options_for_metric_list(self, server, monkeypatch):
+        """With a list of metrics, options is a list too; None means no options."""
+        received = {}
+
+        def metric_a(result, expected=None, **options):
+            received["metric_a"] = options
+            return 1.0 if options["threshold"] == 3 else 0.0
+
+        def metric_b(result, expected=None, **options):
+            received["metric_b"] = options
+            return 1.0
+
+        monkeypatch.setattr(server.metric_module, "metric_a", metric_a, raising=False)
+        monkeypatch.setattr(server.metric_module, "metric_b", metric_b, raising=False)
+
+        resp = server.app.test_client().post("/evaluate", json={
+            "evaluator": {
+                "func": ["metric_a", "metric_b"],
+                "result": [{"type": "vm_file", "dest": "a"}, {"type": "vm_file", "dest": "b"}],
+                "expected": [{"value": "a"}, {"value": "b"}],
+                "options": [{"threshold": 3}, None],
+            },
+        })
+
+        assert resp.status_code == 200
+        assert received == {"metric_a": {"threshold": 3}, "metric_b": {}}
+        assert resp.get_json()["score"] == 1.0
+
+    def test_evaluate_metric_list_without_options(self, server, monkeypatch):
+        """A metric list with no options key still calls each metric with two arguments."""
+
+        def metric_a(result, expected):
+            return 1.0 if (result, expected) == ("a", "a") else 0.0
+
+        def metric_b(result, expected):
+            return 1.0 if (result, expected) == ("b", "b") else 0.0
+
+        monkeypatch.setattr(server.metric_module, "metric_a", metric_a, raising=False)
+        monkeypatch.setattr(server.metric_module, "metric_b", metric_b, raising=False)
+
+        resp = server.app.test_client().post("/evaluate", json={
+            "evaluator": {
+                "func": ["metric_a", "metric_b"],
+                "result": [{"type": "vm_file", "dest": "a"}, {"type": "vm_file", "dest": "b"}],
+                "expected": [{"value": "a"}, {"value": "b"}],
+            },
+        })
+
+        assert resp.status_code == 200
+        assert resp.get_json()["score"] == 1.0
