@@ -2,9 +2,14 @@
 
 from __future__ import annotations
 
-from unittest.mock import MagicMock, patch
+import logging
+import sys
+import traceback
+from io import BytesIO
+from unittest.mock import MagicMock
 
 import pytest
+from PIL import Image
 
 from openadapt_evals.adapters.base import (
     BenchmarkAction,
@@ -21,6 +26,7 @@ from openadapt_evals.adapters.scrub_middleware import ScrubMiddleware
 
 FAKE_PNG = b"\x89PNG\r\n\x1a\nFAKE"
 SCRUBBED_PNG = b"\x89PNG\r\n\x1a\nSCRUBBED"
+PRIVATE_TEXT = "user@example.org"
 
 
 class DummyAdapter(BenchmarkAdapter):
@@ -56,6 +62,17 @@ class DummyAdapter(BenchmarkAdapter):
 @pytest.fixture
 def dummy_adapter():
     return DummyAdapter()
+
+
+@pytest.fixture
+def privacy(monkeypatch):
+    module = MagicMock()
+    provider = module.PresidioScrubbingProvider.return_value
+    provider.capabilities = []
+    provider.scrub_image.return_value = SCRUBBED_PNG
+    provider.scrub_text.side_effect = lambda text: text.replace(PRIVATE_TEXT, "[EMAIL]")
+    monkeypatch.setitem(sys.modules, "openadapt_privacy", module)
+    return module
 
 
 @pytest.fixture
@@ -113,102 +130,154 @@ class TestScrubMiddlewareWrapping:
 
 
 class TestScrubMiddlewareScrubbing:
-    def _make_middleware_with_mock_provider(self, dummy_adapter):
-        """Create middleware with a mock scrubbing provider."""
-        mw = ScrubMiddleware(dummy_adapter)
-        mock_provider = MagicMock()
-        mock_provider.scrub_image.return_value = SCRUBBED_PNG
-        mw._provider = mock_provider
-        mw._provider_load_attempted = True
-        return mw, mock_provider
-
-    def test_observe_scrubs_screenshot(self, dummy_adapter):
-        mw, provider = self._make_middleware_with_mock_provider(dummy_adapter)
-        obs = mw.observe()
-        provider.scrub_image.assert_called_once_with(FAKE_PNG)
+    @pytest.mark.parametrize("allow_unscrubbed", [False, True])
+    def test_all_entry_points_scrub(
+        self, dummy_adapter, sample_task, privacy, caplog, allow_unscrubbed
+    ):
+        mw = ScrubMiddleware(dummy_adapter, allow_unscrubbed=allow_unscrubbed)
+        assert mw.observe().screenshot == SCRUBBED_PNG
+        assert mw.reset(sample_task).screenshot == SCRUBBED_PNG
+        obs, done, info = mw.step(BenchmarkAction(type="click", x=100, y=200))
         assert obs.screenshot == SCRUBBED_PNG
-
-    def test_reset_scrubs_screenshot(self, dummy_adapter, sample_task):
-        mw, provider = self._make_middleware_with_mock_provider(dummy_adapter)
-        obs = mw.reset(sample_task)
-        provider.scrub_image.assert_called_once_with(FAKE_PNG)
-        assert obs.screenshot == SCRUBBED_PNG
-
-    def test_step_scrubs_screenshot(self, dummy_adapter, sample_task):
-        mw, provider = self._make_middleware_with_mock_provider(dummy_adapter)
-        action = BenchmarkAction(type="click", x=100, y=200)
-        obs, done, info = mw.step(action)
-        provider.scrub_image.assert_called_once_with(FAKE_PNG)
-        assert obs.screenshot == SCRUBBED_PNG
-
-    def test_original_screenshot_stored(self, dummy_adapter, sample_task):
-        mw, _ = self._make_middleware_with_mock_provider(dummy_adapter)
-        mw.reset(sample_task)
+        assert (done, info) == (False, {})
+        privacy.PresidioScrubbingProvider.assert_called_once_with()
+        assert privacy.PresidioScrubbingProvider.return_value.scrub_image.call_count == 3
         assert mw.last_original_screenshot == FAKE_PNG
+        assert not any(r.levelno >= logging.WARNING for r in caplog.records)
 
-    def test_none_screenshot_skips_scrub(self, dummy_adapter, sample_task):
-        """If the inner adapter returns no screenshot, scrubbing is skipped."""
+    def test_empty_observation_needs_no_provider(self, dummy_adapter, sample_task, privacy):
         dummy_adapter.reset = lambda t: BenchmarkObservation(screenshot=None)
-        mw, provider = self._make_middleware_with_mock_provider(dummy_adapter)
-        obs = mw.reset(sample_task)
-        provider.scrub_image.assert_not_called()
+        obs = ScrubMiddleware(dummy_adapter).reset(sample_task)
         assert obs.screenshot is None
+        privacy.PresidioScrubbingProvider.assert_not_called()
+
+    def test_presidio_image_round_trip(self, dummy_adapter, privacy):
+        """Presidio consumes and returns Pillow images. The adapter uses PNG bytes."""
+        png = BytesIO()
+        Image.new("RGB", (2, 1), "white").save(png, format="PNG")
+        dummy_adapter.observe = lambda: BenchmarkObservation(screenshot=png.getvalue())
+        provider = privacy.PresidioScrubbingProvider.return_value
+        provider.capabilities = ["PIL_IMAGE"]
+        provider.scrub_image.side_effect = lambda image: Image.new("RGB", image.size, "black")
+        obs = ScrubMiddleware(dummy_adapter).observe()
+        with Image.open(BytesIO(obs.screenshot)) as image:
+            assert image.format == "PNG"
+            assert image.getpixel((0, 0)) == (0, 0, 0)
+
+    def test_scrubs_text_and_nested_copies(self, dummy_adapter, privacy):
+        original = BenchmarkObservation(
+            screenshot=FAKE_PNG,
+            screenshot_path="original.png",
+            window_title=PRIVATE_TEXT,
+            accessibility_tree={"children": [{"name": PRIVATE_TEXT}]},
+            raw_observation={"screenshot": FAKE_PNG, "instruction": PRIVATE_TEXT},
+        )
+        dummy_adapter.observe = lambda: original
+        obs = ScrubMiddleware(dummy_adapter).observe()
+        assert obs.screenshot_path is None
+        assert obs.window_title == "[EMAIL]"
+        assert obs.accessibility_tree == {"children": [{"name": "[EMAIL]"}]}
+        assert obs.raw_observation == {"screenshot": SCRUBBED_PNG, "instruction": "[EMAIL]"}
+        assert original.screenshot == FAKE_PNG
+        assert original.window_title == PRIVATE_TEXT
+
+    def test_step_scrubs_metadata(self, dummy_adapter, privacy, sample_click_action):
+        info = {"step": 1, "command": PRIVATE_TEXT}
+        dummy_adapter.step = lambda action: (BenchmarkObservation(), True, info)
+        _, done, result = ScrubMiddleware(dummy_adapter).step(sample_click_action)
+        assert done
+        assert result == {"step": 1, "command": "[EMAIL]"}
 
 
 # ---------------------------------------------------------------------------
-# Fallback when openadapt-privacy not installed
-# ---------------------------------------------------------------------------
-
-
-class TestScrubMiddlewareFallback:
-    def test_fallback_when_not_installed(self, dummy_adapter, sample_task):
-        """If openadapt-privacy is not installed, screenshots pass through."""
-        mw = ScrubMiddleware(dummy_adapter)
-        # Simulate import failure
-        mw._provider_load_attempted = True
-        mw._provider = None
-
-        obs = mw.reset(sample_task)
-        # Screenshot should be the original (unscrubbed)
-        assert obs.screenshot == FAKE_PNG
-
-    def test_import_error_logged_once(self, dummy_adapter):
-        """The import error warning should only fire once."""
-        mw = ScrubMiddleware(dummy_adapter)
-        with patch(
-            "openadapt_evals.adapters.scrub_middleware.ScrubMiddleware._get_provider",
-            return_value=None,
-        ):
-            mw._scrub(FAKE_PNG)
-            mw._scrub(FAKE_PNG)
-
-    def test_scrub_disabled_passes_through(self, dummy_adapter, sample_task):
-        """When both scrub_text and scrub_images are False, no scrubbing occurs."""
-        mw = ScrubMiddleware(dummy_adapter, scrub_text=False, scrub_images=False)
-        mock_provider = MagicMock()
-        mw._provider = mock_provider
-
-        obs = mw.reset(sample_task)
-        mock_provider.scrub_image.assert_not_called()
-        assert obs.screenshot == FAKE_PNG
-
-
-# ---------------------------------------------------------------------------
-# Error handling
+# Failure policy
 # ---------------------------------------------------------------------------
 
 
 class TestScrubMiddlewareErrors:
-    def test_scrub_error_returns_original(self, dummy_adapter, sample_task):
-        """If scrubbing raises, the original screenshot is returned."""
+    @pytest.mark.parametrize("text_only", [False, True])
+    def test_missing_provider_never_returns_raw(self, dummy_adapter, monkeypatch, text_only):
+        monkeypatch.setitem(sys.modules, "openadapt_privacy", None)
+        if text_only:
+            dummy_adapter.observe = lambda: BenchmarkObservation(window_title=PRIVATE_TEXT)
         mw = ScrubMiddleware(dummy_adapter)
-        mock_provider = MagicMock()
-        mock_provider.scrub_image.side_effect = RuntimeError("scrub failed")
-        mw._provider = mock_provider
-        mw._provider_load_attempted = True
+        # The second call used to bypass scrubbing after a failed lazy load.
+        for _ in range(2):
+            with pytest.raises(ImportError, match="openadapt-privacy"):
+                mw.observe()
+            assert mw.last_original_screenshot is None
 
-        obs = mw.reset(sample_task)
-        assert obs.screenshot == FAKE_PNG
+    @pytest.mark.parametrize("failure", ["init", "scrub_image", "scrub_text"])
+    def test_provider_error_blocks_observation(self, dummy_adapter, sample_task, privacy, failure):
+        factory = privacy.PresidioScrubbingProvider
+        failing_call = factory if failure == "init" else getattr(factory.return_value, failure)
+        failing_call.side_effect = ValueError(PRIVATE_TEXT)
+        dummy_adapter.reset = lambda t: BenchmarkObservation(
+            screenshot=FAKE_PNG, dom_html=PRIVATE_TEXT
+        )
+        mw = ScrubMiddleware(dummy_adapter)
+        for _ in range(2):
+            with pytest.raises(RuntimeError, match="scrub") as error:
+                mw.reset(sample_task)
+            assert PRIVATE_TEXT not in "".join(traceback.format_exception(error.value))
+            assert mw.last_original_screenshot is None
+
+    def test_failed_load_can_recover(self, dummy_adapter, privacy):
+        factory = privacy.PresidioScrubbingProvider
+        factory.side_effect = [RuntimeError("init failed"), factory.return_value]
+        mw = ScrubMiddleware(dummy_adapter)
+        with pytest.raises(RuntimeError, match="scrub"):
+            mw.observe()
+        assert mw.observe().screenshot == SCRUBBED_PNG
+
+    def test_path_only_cannot_bypass_scrubbing(self, dummy_adapter):
+        dummy_adapter.observe = lambda: BenchmarkObservation(screenshot_path="original.png")
+        with pytest.raises(RuntimeError, match="scrub"):
+            ScrubMiddleware(dummy_adapter).observe()
+
+    def test_invalid_scrubber_result_raises(self, dummy_adapter, privacy):
+        privacy.PresidioScrubbingProvider.return_value.scrub_image.return_value = None
+        with pytest.raises(RuntimeError, match="scrub"):
+            ScrubMiddleware(dummy_adapter).observe()
+
+    @pytest.mark.parametrize("failure", ["missing", "init", "scrub_image", "scrub_text"])
+    def test_opt_in_warns_before_fallback(
+        self, dummy_adapter, privacy, monkeypatch, caplog, failure
+    ):
+        factory = privacy.PresidioScrubbingProvider
+        if failure == "missing":
+            monkeypatch.setitem(sys.modules, "openadapt_privacy", None)
+        elif failure == "init":
+            factory.side_effect = ValueError(PRIVATE_TEXT)
+        else:
+            getattr(factory.return_value, failure).side_effect = ValueError(PRIVATE_TEXT)
+        mw = ScrubMiddleware(dummy_adapter, allow_unscrubbed=True)
+        if failure == "scrub_text":
+            dummy_adapter.observe = lambda: BenchmarkObservation(window_title=PRIVATE_TEXT)
+            assert mw.observe().window_title == PRIVATE_TEXT
+        else:
+            assert mw.observe().screenshot == FAKE_PNG
+        assert any(
+            r.levelno == logging.WARNING and "allow_unscrubbed=True" in r.message
+            for r in caplog.records
+        )
+        assert PRIVATE_TEXT not in caplog.text
+
+    @pytest.mark.parametrize(
+        "options",
+        [
+            {"strict": False},
+            {"strict": True},
+            {"strict": True, "allow_unscrubbed": True},
+            {"allow_unscrubbed": "false"},
+            {"scrub_text": False, "scrub_images": False},
+        ],
+    )
+    def test_no_implicit_opt_in(self, dummy_adapter, monkeypatch, options):
+        monkeypatch.setitem(sys.modules, "openadapt_privacy", None)
+        mw = ScrubMiddleware(dummy_adapter, **options)
+        with pytest.raises((ImportError, RuntimeError)):
+            mw.step(BenchmarkAction(type="click", x=100, y=200))
 
     def test_observe_without_inner_observe_raises(self):
         """If inner adapter lacks observe(), ScrubMiddleware.observe() raises."""
